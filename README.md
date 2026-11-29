@@ -46,7 +46,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - Plays the introduction marked in the hymnbook.
 - Tempo, count-in, metronome, repeat (the whole song or chosen measures).
 - Mute or solo soprano, alto, tenor or bass to practice one part.
-- Plays the Church's recorded accompaniment or vocal track when one exists, at any tempo (pitch kept).
+- Plays the Church's recorded accompaniment or vocal track when one exists, at any tempo (pitch kept), with a seek bar: drag or click to any point, or go back or forward 10 seconds.
 - Plays an MP3 or MIDI file you attach to a song.
 
 **Setlists**

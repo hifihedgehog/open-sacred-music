@@ -404,6 +404,13 @@
     const a = $("#recording");
     a.addEventListener("ended", () => post({ type: "playstate", playing: false, ended: true, recording: true }));
     a.addEventListener("error", () => post({ type: "playstate", playing: false, recording: true, message: "The recording couldn't be played." }));
+    // Where the recording is, for the app's seek bar (a few times a second while it plays).
+    let lastPos = 0;
+    const pos = () => post({ type: "recpos", t: a.currentTime || 0, d: isFinite(a.duration) ? a.duration : 0 });
+    a.addEventListener("loadedmetadata", pos);
+    a.addEventListener("seeked", pos);
+    a.addEventListener("timeupdate", () => { const now = performance.now(); if (now - lastPos >= 200) { lastPos = now; pos(); } });
+    const seekTo = (t) => { if (isFinite(a.duration)) a.currentTime = Math.max(0, Math.min(a.duration - 0.05, t)); };
     return {
       cmd(m) {
         if (m.cmd === "play") {
@@ -416,8 +423,10 @@
         } else if (m.cmd === "pause") { a.pause(); post({ type: "playstate", playing: false, recording: true }); }
         else if (m.cmd === "stop") this.stop();
         else if (m.cmd === "rate") a.playbackRate = m.tempo || 1;
+        else if (m.cmd === "seek") seekTo(m.t || 0);              // a point in seconds
+        else if (m.cmd === "skip") seekTo(a.currentTime + (m.dt || 0));   // back or forward by seconds
       },
-      stop() { if (!a.paused || a.currentTime) { a.pause(); a.currentTime = 0; post({ type: "playstate", playing: false, recording: true }); } },
+      stop() { if (!a.paused || a.currentTime) { a.pause(); a.currentTime = 0; post({ type: "playstate", playing: false, recording: true }); pos(); } },
     };
   })();
 

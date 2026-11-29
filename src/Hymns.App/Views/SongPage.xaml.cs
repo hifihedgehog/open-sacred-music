@@ -80,6 +80,7 @@ public sealed partial class SongPage : Page
     public async void Open(SongNav nav)
     {
         StopAll();
+        RecBar.Visibility = Visibility.Collapsed;
         current = nav;
         ErrorPanel.Visibility = Visibility.Collapsed;
         Busy.Visibility = Visibility.Visible;
@@ -245,6 +246,9 @@ public sealed partial class SongPage : Page
             }
             case "seek":
                 Seek(m["m"]?.GetValue<int>() ?? 0);
+                break;
+            case "recpos":
+                ShowRecordingPosition(m["t"]?.GetValue<double>() ?? 0, m["d"]?.GetValue<double>() ?? 0);
                 break;
             case "ink":
                 if (vm.Song != null) db.SaveInk(vm.Song.Id, m["layoutKey"]?.GetValue<string>() ?? vm.LayoutKey, m["json"]?.GetValue<string>());
@@ -604,6 +608,7 @@ public sealed partial class SongPage : Page
         bool wasPlaying = playing;
         StopAll();
         source = s.Id;
+        RecBar.Visibility = Visibility.Collapsed;   // shown again once this recording plays
         if (!IsRecording) { settings.Instrument = s.Id; ApplyInstruments(); }
         UpdatePlayControls();
         BuildMixer();
@@ -800,6 +805,41 @@ public sealed partial class SongPage : Page
         }
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
         finally { Busy.Visibility = Visibility.Collapsed; }
+    }
+
+    // ---------------------------------------------------------------- recording position
+    bool recPosFromViewer;
+    DateTime lastRecSeek;
+
+    /// <summary>The viewer reports where the recording is; the seek bar follows (unless the user is moving it).</summary>
+    void ShowRecordingPosition(double t, double d)
+    {
+        if (d <= 0 || !IsRecording) return;
+        RecBar.Visibility = Visibility.Visible;
+        RecTotal.Text = FormatTime(d);
+        if ((DateTime.UtcNow - lastRecSeek).TotalMilliseconds < 700) return;   // let a drag finish
+        recPosFromViewer = true;
+        RecSeek.Maximum = d;
+        RecSeek.Value = Math.Min(d, t);
+        recPosFromViewer = false;
+        RecTime.Text = FormatTime(t);
+    }
+
+    void RecSeek_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
+    {
+        if (recPosFromViewer || host == null) return;
+        lastRecSeek = DateTime.UtcNow;
+        RecTime.Text = FormatTime(e.NewValue);
+        host.Send(new { type = "recording", cmd = "seek", t = e.NewValue });
+    }
+
+    void RecBack_Click(object sender, RoutedEventArgs e) => host?.Send(new { type = "recording", cmd = "skip", dt = -10 });
+    void RecForward_Click(object sender, RoutedEventArgs e) => host?.Send(new { type = "recording", cmd = "skip", dt = 10 });
+
+    static string FormatTime(double seconds)
+    {
+        var t = TimeSpan.FromSeconds(Math.Max(0, seconds));
+        return t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss") : $"{(int)t.TotalMinutes}:{t.Seconds:00}";
     }
 
     void Stop_Click(object sender, RoutedEventArgs e) { prelude = false; StopAll(); }

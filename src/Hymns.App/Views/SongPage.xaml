@@ -219,7 +219,30 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal" Spacing="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <!-- A recording's position: drag or click to jump; shown once a recording has been played. -->
+            <Grid x:Name="RecBar" Grid.ColumnSpan="2" ColumnSpacing="8" Margin="0,0,0,6" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Style="{StaticResource ToolButton}" Height="32" Click="RecBack_Click" Content="−10 s"
+                        AutomationProperties.Name="Back 10 seconds" ToolTipService.ToolTip="Back 10 seconds" />
+                <TextBlock x:Name="RecTime" Grid.Column="1" Style="{StaticResource ToolLabel}" Text="0:00" MinWidth="40" TextAlignment="Right" />
+                <Slider x:Name="RecSeek" Grid.Column="2" Minimum="0" Maximum="1" StepFrequency="0.1" VerticalAlignment="Center"
+                        IsThumbToolTipEnabled="False" ValueChanged="RecSeek_ValueChanged"
+                        AutomationProperties.Name="Position in the recording" ToolTipService.ToolTip="Drag or click to go to any point in the recording" />
+                <TextBlock x:Name="RecTotal" Grid.Column="3" Style="{StaticResource ToolLabel}" Text="0:00" MinWidth="40" />
+                <Button Grid.Column="4" Style="{StaticResource ToolButton}" Height="32" Click="RecForward_Click" Content="+10 s"
+                        AutomationProperties.Name="Forward 10 seconds" ToolTipService.ToolTip="Forward 10 seconds" />
+            </Grid>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4">
                 <Button x:Name="PlayButton" Style="{StaticResource AccentButtonStyle}" Width="44" Height="36" Padding="0" Click="Play_Click"
                         ToolTipService.ToolTip="Play (Space)" AutomationProperties.Name="Play">
                     <FontIcon x:Name="PlayIcon" Glyph="&#xE768;" FontSize="16" />
@@ -231,7 +254,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8D6;" FontSize="14" /><TextBlock Text="Introduction" /></StackPanel>
                 </Button>
             </StackPanel>
-            <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled">
+            <ScrollViewer Grid.Row="1" Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled">
                 <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                     <ToggleButton x:Name="FullHymnButton" Style="{StaticResource ToolToggle}" Height="34" Click="FullHymn_Click"
                                   AutomationProperties.Name="Play the full hymn"
