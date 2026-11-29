@@ -183,6 +183,51 @@ public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
     }
 
     [Fact]
+    public void RemovingDownloadedMusicLeavesBuiltInSongsAlone()
+    {
+        // A library of its own, so the shared one isn't changed.
+        string data = Path.Combine(Path.GetTempPath(), "hymns-dl-" + Guid.NewGuid().ToString("N"));
+        using var lib = new LibraryDb(new LibraryPaths(TestData.SeedFolder, data));
+        try
+        {
+            lib.EnsureSeed();
+            var songs = new SongService(lib, new ChurchMusicLibrary(new HttpClient()));
+
+            // A newly released hymn: on the song list, nothing stored yet.
+            lib.MergeCatalog(new SeedCollection { Slug = "hymns", Title = "Hymns", Short = "Hymns",
+                Songs = [new SeedSong { Number = "9999", Title = "A New Hymn", Slug = "a-new-hymn" }] });
+            var fresh = lib.GetSong(SongId.Of("hymns", "a-new-hymn"))!;
+            Assert.True(songs.NeedsDownload(fresh));
+
+            // "Downloaded" (as SongService does): files in Downloads, recorded in the library.
+            string dir = Path.Combine(lib.Paths.DownloadsFolder, "hymns");
+            Directory.CreateDirectory(dir);
+            string mxl = Path.Combine(dir, "a-new-hymn.mxl"), json = Path.Combine(dir, "a-new-hymn.json");
+            File.Copy(Path.Combine(TestData.SeedFolder, "hymns", "the-morning-breaks.mxl"), mxl);
+            File.Copy(Path.Combine(TestData.SeedFolder, "hymns", "the-morning-breaks.json"), json);
+            lib.CompleteDownload(fresh.Id, mxl, null, json);
+            Assert.False(songs.NeedsDownload(fresh));
+            Assert.Equal(1, lib.CountDownloadedSongs());
+
+            // Settings > Remove downloads > music and words: forget them, delete the folder.
+            lib.ForgetDownloadedSongs();
+            Directory.Delete(lib.Paths.DownloadsFolder, true);
+
+            Assert.Equal(0, lib.CountDownloadedSongs());
+            Assert.True(songs.NeedsDownload(lib.GetSong(fresh.Id)!));            // downloads again when opened
+            var builtIn = lib.GetSongs("hymns").First(s => s.Number == "1");
+            Assert.False(songs.NeedsDownload(builtIn));                           // built-in songs untouched
+            Assert.True(File.Exists(Path.Combine(TestData.SeedFolder, "hymns", "the-morning-breaks.mxl")));
+        }
+        finally
+        {
+            lib.Dispose();
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            try { Directory.Delete(data, true); } catch { }
+        }
+    }
+
+    [Fact]
     public void BackupContainsTheLibrary()
     {
         string zip = Path.Combine(f.Folder, "backup.zip");
