@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "O Rest in the Lord",
+                 "slug":  "o-rest-in-the-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a850000\" data-pid=\"1\"\u003e\u003ci\u003e(Piano only)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e26e10000\" data-pid=\"p_zwjBu\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Felix Mendelssohn, 1809–1847. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

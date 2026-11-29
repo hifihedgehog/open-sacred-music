@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "The Sacred Grove",
+                 "slug":  "the-sacred-grove",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc670000\" data-pid=\"1\"\u003eThe Sacred Grove was green and fresh,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc670001\" data-pid=\"2\"\u003eThe morning sun shone bright around,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc670002\" data-pid=\"3\"\u003eAs Joseph knelt in fervent prayer,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc670003\" data-pid=\"4\"\u003eAs Joseph knelt in fervent prayer\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc670004\" data-pid=\"5\"\u003eUpon that sacred ground.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc6f0000\" data-pid=\"1\"\u003eThe Father and the Son appeared.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc6f0001\" data-pid=\"2\"\u003eThey spoke to him as with one voice.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc6f0002\" data-pid=\"3\"\u003eTheir message answered all his fears,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc6f0003\" data-pid=\"4\"\u003eTheir message answered all his fears\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc6f0004\" data-pid=\"5\"\u003eAnd made his heart rejoice.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Joseph Smith—History 1:14, 17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b0b420000\" data-pid=\"p_xX1LI\"\u003eText: Joan D. Campbell, b. 1929. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b0b420001\" data-pid=\"p_uXFai\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Hal K. Campbell, b. 1927. © 1969 IRI. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

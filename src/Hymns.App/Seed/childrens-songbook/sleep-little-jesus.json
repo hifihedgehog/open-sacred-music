@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Sleep, Little Jesus",
+                 "slug":  "sleep-little-jesus",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f94b0000\" data-pid=\"1\"\u003eSleep, little Jesus, Lord of the earth.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f94b0001\" data-pid=\"2\"\u003eAngels are telling the news of thy birth.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f94b0002\" data-pid=\"3\"\u003eShepherds will come to thee, bringing thee love.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f94b0003\" data-pid=\"4\"\u003eBright shines the star in heaven above.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9530000\" data-pid=\"1\"\u003e“Sleep, little Jesus,” softly we sing.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9530001\" data-pid=\"2\"\u003eEarth long has waited her Savior and King.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9530002\" data-pid=\"3\"\u003eHeavenly hosts sing, “Alleluia,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9530003\" data-pid=\"4\"\u003ePeace to all men, Alleluia!”\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:4–16"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1acb8b0000\" data-pid=\"p_uDipb\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1981 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1acb8c0000\" data-pid=\"p_indSL\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Michael Finlinson Moody, b. 1941. © 1981 IRI\u003c/p\u003e"
+             }
+}

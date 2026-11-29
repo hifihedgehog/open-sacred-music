@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Little Seeds Lie Fast Asleep",
+                 "slug":  "little-seeds-lie-fast-asleep",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706e80000\" data-pid=\"1\"\u003eLittle seeds lie fast asleep\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706e80001\" data-pid=\"2\"\u003eIn a row, in a row.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706e80002\" data-pid=\"3\"\u003e“Wake up, wake up,” calls the sun,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706e80003\" data-pid=\"4\"\u003e“Wake up now and grow.”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706f00000\" data-pid=\"1\"\u003eLittle seeds wake one by one\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706f00001\" data-pid=\"2\"\u003eIn a row, in a row.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706f00002\" data-pid=\"3\"\u003eThen they stretch up t’ward the sun\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706f00003\" data-pid=\"4\"\u003eAnd begin to grow.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706f80000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be2920000\" data-pid=\"p_nX1GF\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Moiselle Renstrom, 1889–1956\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be2920001\" data-pid=\"p_eoeYZ\"\u003eWords and music © 1958, 1986 by Pioneer Music Press, Inc. (Jackman Music Corporation). All rights reserved. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

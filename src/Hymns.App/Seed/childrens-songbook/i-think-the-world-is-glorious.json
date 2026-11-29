@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "I Think the World Is Glorious",
+                 "slug":  "i-think-the-world-is-glorious",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7059a0000\" data-pid=\"1\"\u003eI think the world is glorious and lovely as can be.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7059a0001\" data-pid=\"2\"\u003eThe birds and bees and blossoms bring sweet messages to me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705a10000\" data-pid=\"1\"\u003eI sing, and sing, and sing, and sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705a10001\" data-pid=\"2\"\u003eA song of joy and love.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705a10002\" data-pid=\"3\"\u003eI sing, and sing, and sing, and sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705a10003\" data-pid=\"4\"\u003eMy thanks to God above.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705aa0000\" data-pid=\"1\"\u003eI think the world is glorious and lovely as can be,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705aa0001\" data-pid=\"2\"\u003eFor I have teachers kind and true, and parents who love me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705b20000\" data-pid=\"1\"\u003eI sing, and sing, and sing, and sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705b20001\" data-pid=\"2\"\u003eA song of joy and love.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705b20002\" data-pid=\"3\"\u003eI sing, and sing, and sing, and sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705b20003\" data-pid=\"4\"\u003eMy thanks to God above.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 100:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a1-ae23-db96-a7a7-afe3f7360000\" data-pid=\"p_rN8qe\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anna Johnson, 1892–1979. © 1962 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a1-ae23-db96-a7a7-afe3f7360001\" data-pid=\"p_sxaQm\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Alexander Schreiner, 1901–1987. © 1962 IRI\u003c/p\u003e"
+             }
+}

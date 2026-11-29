@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "We Are Different",
+                 "slug":  "we-are-different",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7081c0000\" data-pid=\"1\"\u003eI know you, and you know me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7081c0001\" data-pid=\"2\"\u003eWe are as diff’rent as the sun and the sea.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7081c0002\" data-pid=\"3\"\u003eI know you, and you know me,\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafd3520000\" data-pid=\"p_n43NK\"\u003eAnd that’s the way that it’s supposed to be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7082c0000\" data-pid=\"1\"\u003eI help you, and you help me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7082c0001\" data-pid=\"2\"\u003eWe learn from problems, and we’re starting to see.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7082c0002\" data-pid=\"3\"\u003eI help you, and you help me,\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafd35a0000\" data-pid=\"p_kE9L0\"\u003eAnd that’s the way that it’s supposed to be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7083b0000\" data-pid=\"1\"\u003eI love you, and you love me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7083b0001\" data-pid=\"2\"\u003eWe reach together for the best we can be.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7083b0002\" data-pid=\"3\"\u003eI love you, and you love me,\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafd3610000\" data-pid=\"p_eY3WH\"\u003eAnd that’s the way that it’s supposed to be.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bfcc30000\" data-pid=\"p_uHbCN\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Patricia Kelsey Graham, b. 1940. © 1989 IRI\u003c/p\u003e"
+             }
+}

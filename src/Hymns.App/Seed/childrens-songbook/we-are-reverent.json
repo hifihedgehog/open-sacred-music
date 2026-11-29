@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "We Are Reverent",
+                 "slug":  "we-are-reverent",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7830000\" data-pid=\"1\"\u003eQuiet as deep waters run,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7830001\" data-pid=\"2\"\u003eStill as meadows in the sun;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7830002\" data-pid=\"3\"\u003eAs we do what is right,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7830003\" data-pid=\"4\"\u003eWe are rev’rent in thy sight.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f78b0000\" data-pid=\"1\"\u003eQuiet as the shadows are,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f78b0001\" data-pid=\"2\"\u003eStill as distant, watching star;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f78b0002\" data-pid=\"3\"\u003eAs we learn, sing, and pray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f78b0003\" data-pid=\"4\"\u003eWe are rev’rent here today.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aabd90000\" data-pid=\"p_ju5J1\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004 © 1964 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aabd90001\" data-pid=\"p_pwWtt\"\u003e\u003ci\u003eMusic:\u003c/i\u003e A. Laurence Lyon, 1934–2006. © 1964 IRI\u003c/p\u003e"
+             }
+}

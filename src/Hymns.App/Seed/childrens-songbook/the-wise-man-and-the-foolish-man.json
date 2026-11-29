@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "The Wise Man and the Foolish Man",
+                 "slug":  "the-wise-man-and-the-foolish-man",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709bd0000\" data-pid=\"1\"\u003eThe wise man built his house upon the \u003ci\u003erock,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709bd0001\" data-pid=\"2\"\u003eThe wise man built his house upon the \u003ci\u003erock,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709bd0002\" data-pid=\"3\"\u003eThe wise man built his house upon the \u003ci\u003erock,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709bd0003\" data-pid=\"4\"\u003eAnd the \u003ci\u003erains\u003c/i\u003e came tumbling down.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709c50000\" data-pid=\"1\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709c50001\" data-pid=\"2\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709c50002\" data-pid=\"3\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709c50003\" data-pid=\"4\"\u003eAnd the house on the \u003ci\u003erock\u003c/i\u003e stood still.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709cd0000\" data-pid=\"1\"\u003eThe foolish man built his house upon the \u003ci\u003esand,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709cd0001\" data-pid=\"2\"\u003eThe foolish man built his house upon the \u003ci\u003esand,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709cd0002\" data-pid=\"3\"\u003eThe foolish man built his house upon the \u003ci\u003esand,\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709cd0003\" data-pid=\"4\"\u003eAnd the \u003ci\u003erains\u003c/i\u003e came tumbling down.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709d50000\" data-pid=\"1\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709d50001\" data-pid=\"2\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709d50002\" data-pid=\"3\"\u003eThe \u003ci\u003erains\u003c/i\u003e came down, and the \u003ci\u003efloods\u003c/i\u003e came up,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709d50003\" data-pid=\"4\"\u003eAnd the house on the \u003ci\u003esand washed away.\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709dd0000\" data-pid=\"1\"\u003eActions:\u003cbr\u003e\u003ci\u003eRock:\u003c/i\u003e Plant right fist solidly in palm of left hand.\u003cbr\u003e\u003ci\u003eRains:\u003c/i\u003e Let hands descend from high in the air.\u003cbr\u003e\u003ci\u003eFloods:\u003c/i\u003e Raise hands with palms up.\u003cbr\u003e\u003ci\u003eSand:\u003c/i\u003e Wiggle fingers and move arms back and forth in front of body.\u003cbr\u003e\u003ci\u003eWashed away:\u003c/i\u003e Wiggle fingers and move arms out away from the body.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 7:24–27"
+                                    },
+                                    {
+                                        "linkText":  "Helaman 5:12"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e15af0000\" data-pid=\"p_nUjT2\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Southern folk song\u003c/p\u003e"
+             }
+}

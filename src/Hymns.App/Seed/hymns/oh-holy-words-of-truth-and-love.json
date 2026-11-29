@@ -1,0 +1,67 @@
+{
+    "data":  {
+                 "title":  "Oh, Holy Words of Truth and Love",
+                 "slug":  "oh-holy-words-of-truth-and-love",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fb60000\" data-pid=\"1\"\u003eOh, holy words of truth and love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fb60001\" data-pid=\"2\"\u003eWe hear from day to day,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fb60002\" data-pid=\"3\"\u003eRevealed to Saints from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fb60003\" data-pid=\"4\"\u003eTo guide in heaven’s way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fbe0000\" data-pid=\"1\"\u003eBeautiful words of love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fbe0001\" data-pid=\"2\"\u003eComing from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fbe0002\" data-pid=\"3\"\u003eHow sweet, how dear the words we hear!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fbe0003\" data-pid=\"4\"\u003eThey’re beautiful words of love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fc60000\" data-pid=\"1\"\u003eThey’re from Apostles good and true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fc60001\" data-pid=\"2\"\u003eWhose names we all revere,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fc60002\" data-pid=\"3\"\u003eWho daily teach us what to do\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fc60003\" data-pid=\"4\"\u003eIn words of love and cheer.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fce0000\" data-pid=\"1\"\u003eBeautiful words of love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fce0001\" data-pid=\"2\"\u003eComing from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fce0002\" data-pid=\"3\"\u003eHow sweet, how dear the words we hear!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fce0003\" data-pid=\"4\"\u003eThey’re beautiful words of love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fd80000\" data-pid=\"1\"\u003eThey’re from the prophets God inspires,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fd80001\" data-pid=\"2\"\u003eIn counsels oft withstood,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fd80002\" data-pid=\"3\"\u003eReproving all our ill desires,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fd80003\" data-pid=\"4\"\u003eCommending all that’s good.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe10000\" data-pid=\"1\"\u003eBeautiful words of love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe10001\" data-pid=\"2\"\u003eComing from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe10002\" data-pid=\"3\"\u003eHow sweet, how dear the words we hear!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe10003\" data-pid=\"4\"\u003eThey’re beautiful words of love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe90000\" data-pid=\"1\"\u003eAnd from each chosen one that speaks\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe90001\" data-pid=\"2\"\u003eBy aid the Spirit gives,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe90002\" data-pid=\"3\"\u003eFor every sphere of life it seeks,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fe90003\" data-pid=\"4\"\u003eFor everyone that lives.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff10000\" data-pid=\"1\"\u003eBeautiful words of love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff10001\" data-pid=\"2\"\u003eComing from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff10002\" data-pid=\"3\"\u003eHow sweet, how dear the words we hear!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff10003\" data-pid=\"4\"\u003eThey’re beautiful words of love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  5,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff90000\" data-pid=\"1\"\u003eAs gems of wisdom, pure and bright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff90001\" data-pid=\"2\"\u003eThat glow with lustrous ray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff90002\" data-pid=\"3\"\u003eWe’ll seek to gain these words of light,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76ff90003\" data-pid=\"4\"\u003eTheir counsels to obey.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770010000\" data-pid=\"1\"\u003eBeautiful words of love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770010001\" data-pid=\"2\"\u003eComing from God above,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770010002\" data-pid=\"3\"\u003eHow sweet, how dear the words we hear!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770010003\" data-pid=\"4\"\u003eThey’re beautiful words of love.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 1:38"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 84:43–45"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed139f340000\" data-pid=\"p_ze6c1\"\u003e\u003ci\u003eText:\u003c/i\u003e Joseph L. Townsend, 1849–1942\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed139f340001\" data-pid=\"p_zlR3P\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Edwin F. Parry, 1850–1935\u003c/p\u003e"
+             }
+}

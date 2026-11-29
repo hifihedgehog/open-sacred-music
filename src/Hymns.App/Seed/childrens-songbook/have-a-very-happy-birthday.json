@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Have a Very Happy Birthday!",
+                 "slug":  "have-a-very-happy-birthday",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a1f0000\" data-pid=\"1\"\u003eHave a very happy birthday\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a1f0001\" data-pid=\"2\"\u003eFilled with sunshine ev’rywhere!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a1f0002\" data-pid=\"3\"\u003eMay the year bring joy and gladness\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a1f0003\" data-pid=\"4\"\u003eAnd the love of friends who care.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a260000\" data-pid=\"1\"\u003eHave a most exciting birthday!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a260001\" data-pid=\"2\"\u003eShare a smile with someone new.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a260002\" data-pid=\"3\"\u003eSay a kind word to your neighbor;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a260003\" data-pid=\"4\"\u003eLet him know a happy you.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a2e0000\" data-pid=\"1\"\u003eHave a very special birthday!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a2e0001\" data-pid=\"2\"\u003eAdd a candle, blow it out,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a2e0002\" data-pid=\"3\"\u003eShare your cake, and share your friendship;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a2e0003\" data-pid=\"4\"\u003eThat’s what birthdays are about.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e1c040000\" data-pid=\"p_tFVuS\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1976 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e1c040001\" data-pid=\"p_nsFEN\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Michael Finlinson Moody, b. 1941. © 1976 IRI\u003c/p\u003e"
+             }
+}

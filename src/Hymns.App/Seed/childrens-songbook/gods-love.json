@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "God’s Love",
+                 "slug":  "gods-love",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce00000\" data-pid=\"1\"\u003eWe do not see the wind;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce00001\" data-pid=\"2\"\u003eWe only hear it sigh.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce00002\" data-pid=\"3\"\u003eIt makes the grasses bend\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce00003\" data-pid=\"4\"\u003eWhenever it goes by.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce80000\" data-pid=\"1\"\u003eWe do not see God’s love,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce80001\" data-pid=\"2\"\u003eBut in our hearts we know\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce80002\" data-pid=\"3\"\u003eHe watches over us\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fce80003\" data-pid=\"4\"\u003eWherever we may go.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fcf00000\" data-pid=\"1\"\u003eWe do not have to see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fcf00001\" data-pid=\"2\"\u003eTo know the wind is here;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fcf00002\" data-pid=\"3\"\u003eWe do not have to see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fcf00003\" data-pid=\"4\"\u003eTo know God’s love is near.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Hebrews 11:1–3"
+                                    },
+                                    {
+                                        "linkText":  "2 Corinthians 5:7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b1b630000\" data-pid=\"p_mgXuL\"\u003e\u003ci\u003eWords:\u003c/i\u003e Elizabeth Cushing Taylor\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b1b630001\" data-pid=\"p_tCar9\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Grace Wilbur Conant, 1858–1948\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b1b630002\" data-pid=\"p_uCYgp\"\u003eMusic © 1930 by Presbyterian Board of Christian Education; renewed 1958; from \u003ccite\u003ePrimary Music and Worship.\u003c/cite\u003e Used by permission of Westminister/John Knox Press. MAKING COPIES OF THIS MATERIAL IS PROHIBITED.\u003c/p\u003e"
+             }
+}

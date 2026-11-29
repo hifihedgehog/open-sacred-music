@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "The First Noel",
+                 "slug":  "the-first-noel",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766eb0000\" data-pid=\"1\"\u003eThe first Noel the angel did say\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766eb0001\" data-pid=\"2\"\u003eWas to certain poor shepherds in fields as they lay,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766eb0002\" data-pid=\"3\"\u003eIn fields where they lay keeping their sheep\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766eb0003\" data-pid=\"4\"\u003eOn a cold winter’s night that was so deep.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766f30000\" data-pid=\"1\"\u003eNoel, Noel, Noel, Noel!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766f30001\" data-pid=\"2\"\u003eBorn is the King of Israel!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766fb0000\" data-pid=\"1\"\u003eThey looked up and saw a star\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766fb0001\" data-pid=\"2\"\u003eShining in the East beyond them far,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766fb0002\" data-pid=\"3\"\u003eAnd to the earth it gave great light,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766fb0003\" data-pid=\"4\"\u003eAnd so it continued both day and night.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767050000\" data-pid=\"1\"\u003eNoel, Noel, Noel, Noel!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767050001\" data-pid=\"2\"\u003eBorn is the King of Israel!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:8–20"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13391b0000\" data-pid=\"p_w8GaQ\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Traditional English carol, ca. 17th century\u003c/p\u003e"
+             }
+}

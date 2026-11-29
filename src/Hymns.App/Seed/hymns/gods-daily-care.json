@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "God’s Daily Care",
+                 "slug":  "gods-daily-care",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f00000\" data-pid=\"1\"\u003eAs I watch the rising sun\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f00001\" data-pid=\"2\"\u003eWhen the day has just begun,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f00002\" data-pid=\"3\"\u003eI am thinking of the love\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f00003\" data-pid=\"4\"\u003eThat comes daily from above.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f80000\" data-pid=\"1\"\u003eFather, turn thine ear to me;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f80001\" data-pid=\"2\"\u003eLet me offer thanks to thee\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f80002\" data-pid=\"3\"\u003eFor thy wise and tender care\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774f80003\" data-pid=\"4\"\u003eOf thy children ev’rywhere.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 68:19"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 36:7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13e0e80000\" data-pid=\"p_adgx2\"\u003e\u003ci\u003eText:\u003c/i\u003e Marie C. Turk. © 1951 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13e0e80001\" data-pid=\"p_djVof\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Willy Reske, 1897–1991. © 1951 IRI\u003c/p\u003e"
+             }
+}

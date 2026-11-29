@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "I’m Glad to Pay a Tithing",
+                 "slug":  "im-glad-to-pay-a-tithing",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700540000\" data-pid=\"1\"\u003eMy Heav’nly Father gives me all good and lovely things:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700540001\" data-pid=\"2\"\u003eThe sun that shines, the rain that falls, the meadowlark that sings.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7005b0000\" data-pid=\"1\"\u003eI’m glad to pay a tithing, one-tenth of all I earn;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7005b0001\" data-pid=\"2\"\u003eIt’s little when I think of all God gives me in return.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 119:1–7"
+                                    },
+                                    {
+                                        "linkText":  "Malachi 3:10"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b63c90000\" data-pid=\"p_ywINO\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Ruth Benson Lehenbauer, b. 1933. © 1969 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,25 @@
+{
+    "data":  {
+                 "title":  "Our Primary Colors",
+                 "slug":  "our-primary-colors",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90000\" data-pid=\"1\"\u003eOur Primary colors are one, two, three—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90001\" data-pid=\"2\"\u003eRed, yellow, and blue.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90002\" data-pid=\"3\"\u003eEach one has a message for you and me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90003\" data-pid=\"4\"\u003eEach is a symbol true!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90004\" data-pid=\"5\"\u003eRed is for courage to do what is right,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90005\" data-pid=\"6\"\u003eYellow for service from morning till night.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90006\" data-pid=\"7\"\u003eBlue is for truth in our thought and our deed.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d90007\" data-pid=\"8\"\u003eWe will be happy when this is our creed.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Deuteronomy 31:6"
+                                    },
+                                    {
+                                        "linkText":  "Mosiah 2:17"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 4:25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf5620000\" data-pid=\"p_yJtbD\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Marzelle Mangum, 1914–2003. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

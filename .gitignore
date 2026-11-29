@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+artifacts/
+Packages/
+AppPackages/
+TestResults/
+*.pfx
+*.part
+prototype/

@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "A Happy Helper",
+                 "slug":  "a-happy-helper",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703020000\" data-pid=\"1\"\u003eWhenever I am good and kind\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703020001\" data-pid=\"2\"\u003eAnd help someone I see,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703020002\" data-pid=\"3\"\u003eI feel so very happy,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703020003\" data-pid=\"4\"\u003eFor then I’m helping me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7030a0000\" data-pid=\"1\"\u003eTra la la la la la la la,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7030a0001\" data-pid=\"2\"\u003eI’m happy as can be\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7030a0002\" data-pid=\"3\"\u003eWhen I am helping others,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7030a0003\" data-pid=\"4\"\u003eFor then I’m helping me.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Mosiah 2:17"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 23:11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba41a0000\" data-pid=\"p_iOvVR\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Moiselle Renstrom, 1889–1956. © 1969 IRI\u003c/p\u003e"
+             }
+}

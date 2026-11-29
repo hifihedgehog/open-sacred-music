@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Dare to Do Right",
+                 "slug":  "dare-to-do-right",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700e90000\" data-pid=\"1\"\u003eDare to do right! Dare to be true!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700e90001\" data-pid=\"2\"\u003eYou have a work that no other can do;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700e90002\" data-pid=\"3\"\u003eDo it so bravely, so kindly, so well,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700e90003\" data-pid=\"4\"\u003eAngels will hasten the story to tell.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f10000\" data-pid=\"1\"\u003eDare, dare, dare to do right;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f10001\" data-pid=\"2\"\u003eDare, dare, dare to be true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f10002\" data-pid=\"3\"\u003eDare to be true, dare to be true.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f90000\" data-pid=\"1\"\u003eDare to do right! Dare to be true!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f90001\" data-pid=\"2\"\u003eOther men’s failures can never save you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f90002\" data-pid=\"3\"\u003eStand by your conscience, your honor, your faith;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700f90003\" data-pid=\"4\"\u003eStand like a hero and battle till death.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701010000\" data-pid=\"1\"\u003eDare, dare, dare to do right;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701010001\" data-pid=\"2\"\u003eDare, dare, dare to be true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701010002\" data-pid=\"3\"\u003eDare to be true, dare to be true.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 4:1–11"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 6:1"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b70dd0000\" data-pid=\"p_iJa7f\"\u003e\u003ci\u003eWords:\u003c/i\u003e George L. Taylor, b. 1835\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b70dd0001\" data-pid=\"p_cqvl8\"\u003e\u003ci\u003eMusic:\u003c/i\u003e William B. Bradbury, 1816–1868; arr. by A. C. Smyth, 1840–1909\u003c/p\u003e"
+             }
+}

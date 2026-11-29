@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Have a Very Merry Christmas!",
+                 "slug":  "have-a-very-merry-christmas",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9af0000\" data-pid=\"1\"\u003eHave a very merry Christmas!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9af0001\" data-pid=\"2\"\u003eScatter gladness ev’rywhere!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9af0002\" data-pid=\"3\"\u003eSing the carols of the Christ child:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9af0003\" data-pid=\"4\"\u003eLet your neighbors know you care.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9b80000\" data-pid=\"1\"\u003eHave a most exciting Christmas!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9b80001\" data-pid=\"2\"\u003eRing a bell and trim a tree;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9b80002\" data-pid=\"3\"\u003eStuff a stocking for a loved one;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9b80003\" data-pid=\"4\"\u003eHang the holly joyously.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c00000\" data-pid=\"1\"\u003eHave a happy fam’ly Christmas!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c00001\" data-pid=\"2\"\u003eGather all your loved ones near;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c00002\" data-pid=\"3\"\u003eTalk about the baby Jesus;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c00003\" data-pid=\"4\"\u003eWrap your hearts in love this year.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad0c30000\" data-pid=\"p_fPM8u\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1978 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad0c30001\" data-pid=\"p_mr3se\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Michael Finlinson Moody, b. 1941. © 1978 IRI\u003c/p\u003e"
+             }
+}

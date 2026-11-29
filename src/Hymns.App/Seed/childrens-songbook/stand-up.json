@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Stand Up",
+                 "slug":  "stand-up",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870000\" data-pid=\"1\"\u003eI will stand up when “stand up” is said,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870001\" data-pid=\"2\"\u003ePlace my hands on top of my head,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870002\" data-pid=\"3\"\u003eBend down low and touch the floor,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870003\" data-pid=\"4\"\u003eShake my hands (one, two, three, four),\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870004\" data-pid=\"5\"\u003eHands on hips and turn around,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709870005\" data-pid=\"6\"\u003eGive a smile, and then sit down.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7098f0000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e12a60000\" data-pid=\"p_msT8a\"\u003e\u003ci\u003eWords:\u003c/i\u003e Glenna Tate Holbrook, b. 1925. © 1977 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e12a60001\" data-pid=\"p_nmsWx\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Marjorie Castleton Kjar, 1927–2019. © 1977 IRI\u003c/p\u003e"
+             }
+}

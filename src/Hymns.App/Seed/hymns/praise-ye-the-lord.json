@@ -1,0 +1,52 @@
+{
+    "data":  {
+                 "title":  "Praise Ye the Lord",
+                 "slug":  "praise-ye-the-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754910000\" data-pid=\"1\"\u003ePraise ye the Lord! My heart shall join\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754910001\" data-pid=\"2\"\u003eIn work so pleasant, so divine,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754910002\" data-pid=\"3\"\u003eNow, while the flesh is my abode,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754910003\" data-pid=\"4\"\u003eAnd when my soul ascends to God.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754990000\" data-pid=\"1\"\u003ePraise shall employ my noblest pow’rs\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754990001\" data-pid=\"2\"\u003eWhile immortality endures;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754990002\" data-pid=\"3\"\u003eMy days of praise shall ne’er be past\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754990003\" data-pid=\"4\"\u003eWhile life and thought and being last.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a10000\" data-pid=\"1\"\u003eWhy should I make a man my trust?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a10001\" data-pid=\"2\"\u003ePrinces must die and turn to dust.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a10002\" data-pid=\"3\"\u003eTheir breath departs; their pomp and pow’r\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a10003\" data-pid=\"4\"\u003eAnd thoughts all vanish in an hour.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a90000\" data-pid=\"1\"\u003eHappy the man whose hopes rely\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a90001\" data-pid=\"2\"\u003eOn Israel’s God! He made the sky\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a90002\" data-pid=\"3\"\u003eAnd earth and seas with all their train,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754a90003\" data-pid=\"4\"\u003eAnd none shall find his promise vain.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  5,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b00000\" data-pid=\"1\"\u003eHis truth forever stands secure.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b00001\" data-pid=\"2\"\u003eHe saves th’oppressed; he feeds the poor;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b00002\" data-pid=\"3\"\u003eHe sends the troubled conscience peace\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b00003\" data-pid=\"4\"\u003eAnd grants the captive sweet release.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  6,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b80000\" data-pid=\"1\"\u003eThe Lord gives eyesight to the blind;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b80001\" data-pid=\"2\"\u003eThe Lord supports the sinking mind.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b80002\" data-pid=\"3\"\u003eHe helps the stranger in distress,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754b80003\" data-pid=\"4\"\u003eThe widow, and the fatherless.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  7,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754c00000\" data-pid=\"1\"\u003eHe loves the Saints—he knows them well—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754c00001\" data-pid=\"2\"\u003eBut turns the wicked down to hell.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754c00002\" data-pid=\"3\"\u003eThy God, O Zion, ever reigns;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b754c00003\" data-pid=\"4\"\u003ePraise him in everlasting strains.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 146"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 4:34"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1238010000\" data-pid=\"p_zZtiK\"\u003e\u003ci\u003eText:\u003c/i\u003e Isaac Watts, 1674–1748; based on \u003ca href=\"../../../../../../../scriptures/ot/ps/146\"\u003ePsalm 146\u003c/a\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1238010001\" data-pid=\"p_zWUCM\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Evan Stephens, 1854–1930\u003c/p\u003e"
+             }
+}

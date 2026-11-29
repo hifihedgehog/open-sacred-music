@@ -1,0 +1,29 @@
+{
+    "data":  {
+                 "title":  "Mother Dear",
+                 "slug":  "mother-dear",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703c30000\" data-pid=\"1\"\u003eMother dear, I love you so.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703c30001\" data-pid=\"2\"\u003eYour happy, smiling face\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703c30002\" data-pid=\"3\"\u003eIs such a joy to look at;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703c30003\" data-pid=\"4\"\u003eIt makes home a lovely place.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703cb0000\" data-pid=\"1\"\u003eMother dear, I love you so.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703cb0001\" data-pid=\"2\"\u003eYour lovely, shining eyes\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703cb0002\" data-pid=\"3\"\u003eAre just like stars that twinkle\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703cb0003\" data-pid=\"4\"\u003eWay up in the bright blue skies.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703d20000\" data-pid=\"1\"\u003eMother dear, I love you so.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703d20001\" data-pid=\"2\"\u003eI’ll try the whole day through\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703d20002\" data-pid=\"3\"\u003eTo please our Heav’nly Father.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703d20003\" data-pid=\"4\"\u003eI’m so glad he gave me you.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Exodus 20:12"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bb2b40000\" data-pid=\"p_r4zQh\"\u003e\u003ci\u003eWords:\u003c/i\u003e Maud Belnap Kimball, 1889–1971\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bb2b40001\" data-pid=\"p_wNmiB\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Mildred Tanner Pettit, 1895–1977. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Beautiful Savior",
+                 "slug":  "beautiful-savior",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0000\" data-pid=\"1\"\u003eFair is the sunshine,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0001\" data-pid=\"2\"\u003eFairer the moonlight\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0002\" data-pid=\"3\"\u003eAnd all the stars in heav’n above;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0003\" data-pid=\"4\"\u003eJesus shines brighter,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0004\" data-pid=\"5\"\u003eJesus shines purer\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa9d0005\" data-pid=\"6\"\u003eAnd brings to all the world his love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50000\" data-pid=\"1\"\u003eFair are the meadows,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50001\" data-pid=\"2\"\u003eFairer the woodlands,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50002\" data-pid=\"3\"\u003eRobed in the flowers of blooming spring;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50003\" data-pid=\"4\"\u003eJesus is fairer,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50004\" data-pid=\"5\"\u003eJesus is purer.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faa50005\" data-pid=\"6\"\u003eHe makes the sorrowing spirit sing.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0000\" data-pid=\"1\"\u003eBeautiful Savior!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0001\" data-pid=\"2\"\u003eLord of the nations!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0002\" data-pid=\"3\"\u003eSon of God and Son of Man!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0003\" data-pid=\"4\"\u003eThee will I honor, praise, and give glory,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0004\" data-pid=\"5\"\u003eGive praise and glory evermore!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faad0005\" data-pid=\"6\"\u003eEvermore!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fab60000\" data-pid=\"1\"\u003eSing verse 1 in unison. Verse 2 may be sung as a duet.\u003cbr\u003e\u003ci\u003eOptional descant for voice or instrument (verse 3)\u003c/i\u003e\u003cbr\u003eBeautiful Savior!\u003cbr\u003eLord of the nations!\u003cbr\u003eSon of God and Son of Man!\u003cbr\u003eThee I honor, praise, and give glory,\u003cbr\u003eGive glory evermore!\u003cbr\u003eEvermore!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 43:34"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 110:2–4"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ae4680000\" data-pid=\"p_hNpVx\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon., 12th century\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ae4680001\" data-pid=\"p_gbGBa\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Silesian folk song, arr. by Darwin Wolford, b. 1936. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

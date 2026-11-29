@@ -1,0 +1,44 @@
+{
+    "data":  {
+                 "title":  "Covered Wagons",
+                 "slug":  "covered-wagons",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704cf0000\" data-pid=\"1\"\u003eDay after day the wagons are rolling.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704cf0001\" data-pid=\"2\"\u003eOnward and westward we ever must roam.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704d60000\" data-pid=\"1\"\u003eRoll along, roll along, covered wagons!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704d60001\" data-pid=\"2\"\u003eTake us safely to our new home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704df0000\" data-pid=\"1\"\u003eNight after night we sit round the campfire,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704df0001\" data-pid=\"2\"\u003eSinging the songs that remind us of home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704e60000\" data-pid=\"1\"\u003eRoll along, roll along, covered wagons!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704e60001\" data-pid=\"2\"\u003eTake us safely to our new home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704ee0000\" data-pid=\"1\"\u003eSomeday we’ll reach the land of our dreaming,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704ee0001\" data-pid=\"2\"\u003eSettle and build on some land of our own.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704f50000\" data-pid=\"1\"\u003eRoll along, roll along, covered wagons!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704f50001\" data-pid=\"2\"\u003eTake us safely to our new home.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 136:1–11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc7cc0000\" data-pid=\"p_q1NHd\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anne Kaelin, b. 1917\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc7cc0001\" data-pid=\"p_xcm0y\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Richard Randolph, 1911–1969. Arr. © 1989 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc7cc0002\" data-pid=\"p_qGrOF\"\u003eLyrics © Doris R. Fisher. Used by permission. Melody from THIS IS MUSIC FOR TODAY, by William R. Sur and others, © 1971 by Allyn and Bacon, Inc. Used with permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

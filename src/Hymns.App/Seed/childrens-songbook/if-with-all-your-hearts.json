@@ -1,0 +1,25 @@
+{
+    "data":  {
+                 "title":  "If with All Your Hearts",
+                 "slug":  "if-with-all-your-hearts",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ac0000\" data-pid=\"1\"\u003eIf with all your hearts ye truly seek me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ac0001\" data-pid=\"2\"\u003eYe shall ever surely find me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ac0002\" data-pid=\"3\"\u003eThus saith our God.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ac0003\" data-pid=\"4\"\u003eYe shall ever surely find me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ac0004\" data-pid=\"5\"\u003eThus saith our God.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 88:63"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 105:4"
+                                    },
+                                    {
+                                        "linkText":  "Jeremiah 29:13"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a942a0000\" data-pid=\"p_ybMiW\"\u003e\u003ci\u003eWords:\u003c/i\u003e Julius Schubring, 1806–1889\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a942a0001\" data-pid=\"p_bjhS8\"\u003e\u003ci\u003eMusic:\u003c/i\u003e From \u003ccite\u003eElijah\u003c/cite\u003e by Felix Mendelssohn, 1809–1847\u003c/p\u003e"
+             }
+}

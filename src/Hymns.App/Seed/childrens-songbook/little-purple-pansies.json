@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Little Purple Pansies",
+                 "slug":  "little-purple-pansies",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707000000\" data-pid=\"1\"\u003eLittle purple pansies, touched with yellow gold,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707000001\" data-pid=\"2\"\u003eGrowing in one corner of the garden old;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707000002\" data-pid=\"3\"\u003eWe are very tiny but must try, try, try\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707070000\" data-pid=\"1\"\u003eJust one spot to gladden, you and I.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7070f0000\" data-pid=\"1\"\u003eIn whatever corner we may chance to grow,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7070f0001\" data-pid=\"2\"\u003eWhether cold or warm the wind may ever blow,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7070f0002\" data-pid=\"3\"\u003eDark the day or sunny, we must try, try, try\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707170000\" data-pid=\"1\"\u003eJust one spot to gladden, you and I.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be4450000\" data-pid=\"p_oBceE\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be4450001\" data-pid=\"p_vgByU\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Joseph Ballantyne, 1868–1944. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

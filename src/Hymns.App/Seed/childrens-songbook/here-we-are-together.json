@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Here We Are Together",
+                 "slug":  "here-we-are-together",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707f90000\" data-pid=\"1\"\u003eHere we are together,* together, together;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707f90001\" data-pid=\"2\"\u003eOh, here we are together in our family.†\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707f90002\" data-pid=\"3\"\u003eThere’s \u003ci\u003e(name)\u003c/i\u003e and \u003ci\u003e(name)\u003c/i\u003e and \u003ci\u003e(name)\u003c/i\u003e and \u003ci\u003e(name);\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707f90003\" data-pid=\"4\"\u003eOh, here we are together this bright, sunny day.†\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708010000\" data-pid=\"1\"\u003e*Alternate phrases:\u003cbr\u003e\u003ci\u003eHere we go a-walking\u003c/i\u003e\u003cbr\u003e\u003ci\u003eHere we go a-marching\u003c/i\u003e\u003cbr\u003e\u003ci\u003eHere we are a-singing\u003c/i\u003e\u003cbr\u003e\u003ci\u003eHere we are a-clapping\u003c/i\u003e\u003cbr\u003eImprovise actions as suggested by the words.\u003cbr\u003e†Alternate phrases:\u003cbr\u003e\u003ci\u003ein our Primary\u003c/i\u003e\u003cbr\u003e\u003ci\u003ein our nursery\u003c/i\u003e\u003cbr\u003e\u003ci\u003ethis fine Sabbath day\u003c/i\u003e\u003cbr\u003e\u003ci\u003eon\u003c/i\u003e (name)’\u003ci\u003es birthday\u003c/i\u003e\u003cbr\u003e\u003ci\u003ethis bright Easter Day\u003c/i\u003e\u003cbr\u003e\u003ci\u003eon this Mother’s Day\u003c/i\u003e\u003cbr\u003e\u003ci\u003eon this rainy day\u003c/i\u003e\u003cbr\u003e\u003ci\u003ethis cold, wintry day\u003c/i\u003e\u003cbr\u003eThe lists above give only a few of the possibilities. Consider other phrases that might fit the music and the occasion.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf9cf0000\" data-pid=\"p_j7mPb\"\u003e\u003ci\u003eWords:\u003c/i\u003e Traditional\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf9cf0001\" data-pid=\"p_jkaix\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Old tune\u003c/p\u003e"
+             }
+}

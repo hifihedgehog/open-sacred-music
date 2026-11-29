@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "The Priesthood of Our Lord",
+                 "slug":  "the-priesthood-of-our-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776860000\" data-pid=\"1\"\u003eBrethren, pow’r by earthly standards\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776860001\" data-pid=\"2\"\u003eComes by rank or wealth or sword;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776860002\" data-pid=\"3\"\u003eBut the pow’r above all others\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776860003\" data-pid=\"4\"\u003eIs the priesthood of our Lord.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7768e0000\" data-pid=\"1\"\u003eIt is ours, the total armor—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7768e0001\" data-pid=\"2\"\u003ePriesthood held by Christ, our Lord—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7768e0002\" data-pid=\"3\"\u003eIf, as brethren, we are worthy\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7768e0003\" data-pid=\"4\"\u003eOf the Spirit’s whispered word.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776950000\" data-pid=\"1\"\u003eLet us venture forth in freedom\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776950001\" data-pid=\"2\"\u003eWith the priesthood as our guide—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776950002\" data-pid=\"3\"\u003eDeacons, teachers, priests, and elders,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b776950003\" data-pid=\"4\"\u003eSeeking virtue side by side.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b79c4f0000\" data-pid=\"1\"\u003eMay be sung without accompaniment as a round in unison by beginning every two measures.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 121:34–46"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 107:1–4"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13f58f0000\" data-pid=\"p_vmnIP\"\u003e\u003ci\u003eText and music:\u003c/i\u003e John Craven, b. 1929. © 1985 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Hymns.App.Views.LibraryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Hymns.App.ViewModels"
+    xmlns:core="using:Hymns.Core"
+    AllowDrop="True" DragOver="Page_DragOver" Drop="Page_Drop"
+    NavigationCacheMode="Enabled">
+
+    <Page.Resources>
+        <CollectionViewSource x:Key="GroupedSongs" x:Name="GroupedSongs" IsSourceGrouped="True" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Padding="32,20,32,8" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="2">
+                <TextBlock Text="{x:Bind Vm.Title, Mode=OneWay}" Style="{StaticResource PageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Text="{x:Bind Vm.Summary, Mode=OneWay}" Style="{StaticResource DescriptionStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <Button x:Name="AddMusicButton" Click="AddMusic_Click" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed"
+                        ToolTipService.ToolTip="Add MusicXML, PDF, MIDI or MP3 files">
+                    <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="14" /><TextBlock Text="Add music" /></StackPanel>
+                </Button>
+                <Button x:Name="UpdateListButton" Click="UpdateList_Click" Visibility="Collapsed"
+                        ToolTipService.ToolTip="Check the Church music library for new songs">
+                    <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE72C;" FontSize="14" /><TextBlock Text="Check for new songs" /></StackPanel>
+                </Button>
+                <Button x:Name="ClearRecentButton" Click="ClearRecent_Click" Content="Clear list" Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Book tabs and filters -->
+        <StackPanel Grid.Row="1" Padding="32,0,32,8" Spacing="8">
+            <SelectorBar x:Name="Books" SelectionChanged="Books_SelectionChanged" Visibility="Collapsed" AutomationProperties.Name="Books" />
+            <Grid x:Name="FilterRow" ColumnSpacing="8" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="360" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="FilterBox" PlaceholderText="Filter by number, title or words" TextChanged="Filter_TextChanged"
+                         AutomationProperties.Name="Filter songs" KeyDown="FilterBox_KeyDown" />
+                <ComboBox x:Name="TopicBox" Grid.Column="1" PlaceholderText="Any topic" MinWidth="170" SelectionChanged="Topic_SelectionChanged"
+                          AutomationProperties.Name="Topic" />
+                <AutoSuggestBox x:Name="PersonBox" Grid.Column="2" PlaceholderText="Any author or composer" MinWidth="220"
+                                TextChanged="Person_TextChanged" QuerySubmitted="Person_QuerySubmitted" AutomationProperties.Name="Author or composer" />
+                <Button x:Name="ClearFilters" Grid.Column="3" Content="Clear" Click="ClearFilters_Click" Visibility="Collapsed" />
+            </Grid>
+        </StackPanel>
+
+        <!-- Songs -->
+        <ListView x:Name="SongList" Grid.Row="2" Padding="16,0,16,24"
+                  ItemsSource="{Binding Source={StaticResource GroupedSongs}}"
+                  SelectionMode="None" IsItemClickEnabled="True" ItemClick="SongList_ItemClick"
+                  KeyDown="SongList_KeyDown" AutomationProperties.Name="Songs">
+            <ListView.GroupStyle>
+                <GroupStyle HidesIfEmpty="True">
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate x:DataType="vm:SongGroup">
+                            <TextBlock Text="{x:Bind Key}" Style="{StaticResource SectionHeaderStyle}" Margin="4,16,0,4"
+                                       Visibility="{x:Bind HasKey}" AutomationProperties.HeadingLevel="Level2" />
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ListView.GroupStyle>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="Padding" Value="8,0" />
+                    <Setter Property="MinHeight" Value="52" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SongRow">
+                    <Grid ColumnSpacing="16" Padding="0,6" Background="Transparent"
+                          AutomationProperties.Name="{x:Bind AutomationName}" ContextRequested="Row_ContextRequested">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="52" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind Number}" Style="{StaticResource SongNumberStyle}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind Title}" Style="{StaticResource SongRowTitleStyle}" />
+                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DescriptionStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                       Visibility="{x:Bind HasDetail}" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Style="{StaticResource SubtleButtonStyle}" Width="36" Height="36" Padding="0"
+                                Click="Favorite_Click" Tag="{x:Bind}" ToolTipService.ToolTip="Favorite"
+                                AutomationProperties.Name="Favorite">
+                            <FontIcon Glyph="{x:Bind FavoriteGlyph, Mode=OneWay}" FontSize="15" Foreground="{ThemeResource FavoriteBrush}" />
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Visibility="{x:Bind Vm.IsEmpty, Mode=OneWay}" MaxWidth="440" Margin="32,48" Spacing="16" HorizontalAlignment="Left">
+            <TextBlock Text="{x:Bind Vm.EmptyText, Mode=OneWay}" Style="{StaticResource BodyStyle}" Foreground="{ThemeResource TextSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Typed number -->
+        <Border x:Name="NumberHint" Grid.Row="2" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"
+                Style="{StaticResource CardStyle}" Padding="24,12">
+            <Border.Shadow><ThemeShadow /></Border.Shadow>
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="NumberHintText" FontFamily="{StaticResource SerifFont}" FontSize="28" HorizontalAlignment="Center" />
+                <TextBlock x:Name="NumberHintTitle" Style="{StaticResource DescriptionStyle}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="DropHint" Grid.RowSpan="3" Visibility="Collapsed" Background="{ThemeResource SmokeFillColorDefaultBrush}">
+            <Border Style="{StaticResource CardStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32,24">
+                <TextBlock Text="Drop music files to add them to My music" Style="{StaticResource BodyStyle}" />
+            </Border>
+        </Border>
+    </Grid>
+</Page>

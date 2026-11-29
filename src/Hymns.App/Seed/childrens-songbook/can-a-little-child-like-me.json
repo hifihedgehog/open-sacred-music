@@ -1,0 +1,40 @@
+{
+    "data":  {
+                 "title":  "Can a Little Child like Me?",
+                 "slug":  "can-a-little-child-like-me",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580000\" data-pid=\"1\"\u003eCan a little child like me\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580001\" data-pid=\"2\"\u003eThank the Father fittingly?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580002\" data-pid=\"3\"\u003eYes, oh yes! Be good and true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580003\" data-pid=\"4\"\u003ePatient, kind in all you do!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580004\" data-pid=\"5\"\u003eLove the Lord and do your part;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6580005\" data-pid=\"6\"\u003eLearn to say with all your heart:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6600000\" data-pid=\"1\"\u003eFather, we thank thee!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6600001\" data-pid=\"2\"\u003eFather, we thank thee!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6600002\" data-pid=\"3\"\u003eFather in Heaven, we thank thee!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680000\" data-pid=\"1\"\u003eFor the fruit upon the tree,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680001\" data-pid=\"2\"\u003eFor the birds that sing of thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680002\" data-pid=\"3\"\u003eFor the sunshine warm and bright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680003\" data-pid=\"4\"\u003eFor the day and for the night,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680004\" data-pid=\"5\"\u003eFor the joyful work and true\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6680005\" data-pid=\"6\"\u003eThat a little child may do,\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6700000\" data-pid=\"1\"\u003eFather, we thank thee!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6700001\" data-pid=\"2\"\u003eFather, we thank thee!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6700002\" data-pid=\"3\"\u003eFather in Heaven, we thank thee!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 59:7"
+                                    },
+                                    {
+                                        "linkText":  "1 Thessalonians 2:13"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 100:4"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a8b240000\" data-pid=\"p_hc2PC\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mary M. Dodge, about 1831–1905\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a8b240001\" data-pid=\"p_neQIs\"\u003e\u003ci\u003eMusic:\u003c/i\u003e W. K. Bassford, 1839–1902\u003c/p\u003e"
+             }
+}

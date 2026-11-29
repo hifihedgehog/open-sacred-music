@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Anytime, Anywhere",
+                 "slug":  "anytime-anywhere",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3ec0000\" data-pid=\"1\"\u003eI can pray to my Heav’nly Father \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3ec0001\" data-pid=\"2\"\u003eAnytime, anywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3ec0002\" data-pid=\"3\"\u003eFor He always cares, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3ec0003\" data-pid=\"4\"\u003eAnd He hears my prayers— \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3ec0004\" data-pid=\"5\"\u003eAnytime, anywhere.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3f40000\" data-pid=\"1\"\u003eI can listen for heav’nly guidance \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3f40001\" data-pid=\"2\"\u003eAnytime, anywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3f40002\" data-pid=\"3\"\u003eThe Spirit will guide \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3f40003\" data-pid=\"4\"\u003eAs I seek His light— \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfd3f40004\" data-pid=\"5\"\u003eAnytime, anywhere.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf2de40000\" data-pid=\"1\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1012-anytime-anywhere?lang=eng\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Alma 33:4–11"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 32:5"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bf7140000\" data-pid=\"p_szFSG\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Angie Killian, 2019\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bf7140001\" data-pid=\"p_nZUjR\"\u003e© 2019 Angie Killian. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bf7140002\" data-pid=\"p_pYiAr\"\u003e\u003ca href=\"https://assets.churchofjesuschrist.org/qj/kg/qjkgxrf9pswkwc729sl61oxpbaooa0snu33zg4cd/anytime_anywhere.pdf\"\u003eGuitar Capo Sheet Music\u003c/a\u003e\u003c/p\u003e"
+             }
+}

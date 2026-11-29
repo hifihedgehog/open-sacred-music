@@ -1,0 +1,29 @@
+{
+    "data":  {
+                 "title":  "Before I Take the Sacrament",
+                 "slug":  "before-i-take-the-sacrament",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb3a0000\" data-pid=\"1\"\u003eBefore I take the sacrament, I sit so quietly.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb3a0001\" data-pid=\"2\"\u003eI know that Jesus came to earth and died for me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb420000\" data-pid=\"1\"\u003eI think of all the boys and girls whom Jesus used to know,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb420001\" data-pid=\"2\"\u003eThe days he walked upon the earth, so long ago.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb490000\" data-pid=\"1\"\u003eI take the water and the bread and try so hard to be\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb490001\" data-pid=\"2\"\u003eThe kind of child that Jesus loved in Galilee.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 26:26–28"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1af43f0000\" data-pid=\"p_uj9i3\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1af43f0001\" data-pid=\"p_pnEzT\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Gladys Ericksen Seely, 1899–1985. © 1969 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "There Was Starlight on the Hillside",
+                 "slug":  "there-was-starlight-on-the-hillside",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8960000\" data-pid=\"1\"\u003eThere was starlight on the hillside,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8960001\" data-pid=\"2\"\u003eAnd one star bent very low\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8960002\" data-pid=\"3\"\u003eTill it passed above a stable\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8960003\" data-pid=\"4\"\u003eOn that night so long ago.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f89d0000\" data-pid=\"1\"\u003eThere were shepherds on the hillside\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f89d0001\" data-pid=\"2\"\u003eOn that night in Bethlehem.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f89d0002\" data-pid=\"3\"\u003eHeav’nly hosts appeared, proclaiming\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f89d0003\" data-pid=\"4\"\u003eJoyous tidings unto them.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8a50000\" data-pid=\"1\"\u003eThere was Jesus in the manger,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8a50001\" data-pid=\"2\"\u003eBorn that night in Bethlehem.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8a50002\" data-pid=\"3\"\u003eAnd the shepherds left the hillside,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f8a50003\" data-pid=\"4\"\u003eAnd they came to worship him.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:4–16"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ac0d60000\" data-pid=\"p_khC1d\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1973 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ac0d60001\" data-pid=\"p_rLE3D\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Michael Finlinson Moody, b. 1941. © 1973 IRI\u003c/p\u003e"
+             }
+}

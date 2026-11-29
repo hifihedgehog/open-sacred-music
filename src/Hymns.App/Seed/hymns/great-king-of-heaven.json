@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Great King of Heaven",
+                 "slug":  "great-king-of-heaven",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753490000\" data-pid=\"1\"\u003eGreat King of heav’n, our hearts we raise\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753490001\" data-pid=\"2\"\u003eTo thee in prayer, to thee in praise.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753490002\" data-pid=\"3\"\u003eThe vales exult, the hills acclaim,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753490003\" data-pid=\"4\"\u003eAnd all thy works revere thy name.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753510000\" data-pid=\"1\"\u003eO Israel’s God! Thine arm is strong.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753510001\" data-pid=\"2\"\u003eTo thee all earth and skies belong,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753510002\" data-pid=\"3\"\u003eAnd with one voice in one glad chord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753510003\" data-pid=\"4\"\u003eWith myriad echoes, praise the Lord.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 145:10"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 128:23"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12256b0000\" data-pid=\"p_fDR9a\"\u003e\u003ci\u003eText:\u003c/i\u003e Carrie Stockdale Thomas, 1848–1931. © 1948 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12256b0001\" data-pid=\"p_kvTn3\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Leroy J. Robertson, 1896–1971. © 1948 IRI\u003c/p\u003e"
+             }
+}

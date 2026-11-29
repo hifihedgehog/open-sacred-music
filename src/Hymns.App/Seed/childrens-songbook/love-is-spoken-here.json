@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Love Is Spoken Here",
+                 "slug":  "love-is-spoken-here",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fb9e0000\" data-pid=\"1\"\u003e\u003ci\u003eSing parts separately, then combined using third ending.\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b80000\" data-pid=\"1\"\u003e\u003ci\u003e(Girls)\u003c/i\u003e I see my mother kneeling with our family each day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b80001\" data-pid=\"2\"\u003eI hear the words she whispers as she bows her head to pray.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b80002\" data-pid=\"3\"\u003eHer plea to the Father quiets all my fears,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b80003\" data-pid=\"4\"\u003eAnd I am thankful love is spoken here.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702c00000\" data-pid=\"1\"\u003e\u003ci\u003e(Boys)\u003c/i\u003e Mine is a home where ev’ry hour is blessed by the strength of priesthood pow’r,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702c00001\" data-pid=\"2\"\u003eWith father and mother leading the way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702c00002\" data-pid=\"3\"\u003eTeaching me how to trust and obey;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702c00003\" data-pid=\"4\"\u003eAnd the things they teach are crystal clear,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702c00004\" data-pid=\"5\"\u003eFor love is spoken here.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b00000\" data-pid=\"1\"\u003e\u003ci\u003e(3rd ending)\u003c/i\u003e I can often feel the Savior near\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702b00001\" data-pid=\"2\"\u003eWhen love is spoken here.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Mosiah 4:15"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 68:28"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b99130000\" data-pid=\"p_oTyzT\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Janice Kapp Perry, b. 1938\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b99130001\" data-pid=\"p_oVo0b\"\u003e© 1980 by Janice Kapp Perry. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

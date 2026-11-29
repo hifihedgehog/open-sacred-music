@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "That Easter Morn",
+                 "slug":  "that-easter-morn",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764eb0000\" data-pid=\"1\"\u003eThat Easter morn, a grave that burst\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764eb0001\" data-pid=\"2\"\u003eProclaimed to man that “Last and First”\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764eb0002\" data-pid=\"3\"\u003eHad ris’n again\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764eb0003\" data-pid=\"4\"\u003eAnd conquered pain.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764f30000\" data-pid=\"1\"\u003eThis morn renews for us that day\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764f30001\" data-pid=\"2\"\u003eWhen Jesus cast the bonds away,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764f30002\" data-pid=\"3\"\u003eTook living breath\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764f30003\" data-pid=\"4\"\u003eAnd conquered death.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764fb0000\" data-pid=\"1\"\u003eThus we in gratitude recall\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764fb0001\" data-pid=\"2\"\u003eAnd give our love and pledge our all,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764fb0002\" data-pid=\"3\"\u003eShed grateful tear\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b764fb0003\" data-pid=\"4\"\u003eAnd conquer fear.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Revelation 1:17–18"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 6:36–37"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1319ce0000\" data-pid=\"p_uA8Cq\"\u003e\u003ci\u003eText:\u003c/i\u003e Marion D. Hanks, b. 1921. © 1975 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1319ce0001\" data-pid=\"p_k8WJr\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Robert Cundick, b. 1926. © 1975 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,35 @@
+{
+    "data":  {
+                 "title":  "Tell Me the Stories of Jesus",
+                 "slug":  "tell-me-the-stories-of-jesus",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa2e0000\" data-pid=\"1\"\u003eTell me the stories of Jesus I love to hear,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa2e0001\" data-pid=\"2\"\u003eThings I would ask him to tell me if he were here.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa2e0002\" data-pid=\"3\"\u003eScenes by the wayside, tales of the sea,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa2e0003\" data-pid=\"4\"\u003eStories of Jesus, tell them to me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa360000\" data-pid=\"1\"\u003eOh, let me hear how the children stood round his knee.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa360001\" data-pid=\"2\"\u003eI shall imagine his blessings resting on me;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa360002\" data-pid=\"3\"\u003eWords full of kindness, deeds full of grace,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa360003\" data-pid=\"4\"\u003eAll in the love-light of Jesus’ face.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa3e0000\" data-pid=\"1\"\u003eTell me, in accents of wonder, how rolled the sea,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa3e0001\" data-pid=\"2\"\u003eTossing the boat in a tempest on Galilee!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa3e0002\" data-pid=\"3\"\u003eAnd how the Master, ready and kind,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa3e0003\" data-pid=\"4\"\u003eChided the billows and hushed the wind.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 4:23–24"
+                                    },
+                                    {
+                                        "linkText":  "Mark 10:13–16"
+                                    },
+                                    {
+                                        "linkText":  "Luke 8:22–25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad9d50000\" data-pid=\"p_u2GB8\"\u003e\u003ci\u003eWords:\u003c/i\u003e W. H. Parker, 1845–1929\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad9d50001\" data-pid=\"p_u7BGd\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Frederic A. Challinor, 1866–1952\u003c/p\u003e"
+             }
+}

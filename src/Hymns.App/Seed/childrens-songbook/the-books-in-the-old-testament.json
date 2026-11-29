@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "The Books in the Old Testament",
+                 "slug":  "the-books-in-the-old-testament",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0000\" data-pid=\"1\"\u003eGenesis, Exodus, Leviticus, Numbers,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0001\" data-pid=\"2\"\u003eDeuteronomy, Joshua, Judges, Ruth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0002\" data-pid=\"3\"\u003eSamuel, Samuel, Kings, Kings, Chronicles,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0003\" data-pid=\"4\"\u003eChronicles, Ezra, Nehemiah, and Esther,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0004\" data-pid=\"5\"\u003eJob, Psalms, and Proverbs, and Ecclesiastes,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0005\" data-pid=\"6\"\u003eSong of Solomon, Isaiah, Jeremiah,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0006\" data-pid=\"7\"\u003eLamentations, Ezekiel, Daniel,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0007\" data-pid=\"8\"\u003eHosea, Joel, Amos, Obadiah,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0008\" data-pid=\"9\"\u003eJonah and Micah and Nahum, Habakkuk,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c0009\" data-pid=\"10\"\u003eZephaniah, Haggai,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c000a\" data-pid=\"11\"\u003eZechariah, Malachi—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe6c000b\" data-pid=\"12\"\u003eThese are the books of the Old Testament.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Articles of Faith 1:8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b374f0000\" data-pid=\"p_tu1u5\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon. © 1978 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b374f0001\" data-pid=\"p_aMtKg\"\u003e\u003ci\u003eMusic:\u003c/i\u003e George Kiallmark, 1781–1835 (tune of “Do What is Right”); adapted\u003c/p\u003e"
+             }
+}

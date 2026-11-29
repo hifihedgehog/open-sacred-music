@@ -1,0 +1,40 @@
+{
+    "data":  {
+                 "title":  "Search, Ponder, and Pray",
+                 "slug":  "search-ponder-and-pray",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdb80000\" data-pid=\"1\"\u003eI love to read the holy scriptures,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdb80001\" data-pid=\"2\"\u003eAnd, ev’ry time I do,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdb80002\" data-pid=\"3\"\u003eI feel the Spirit start to grow within my heart-\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdb80003\" data-pid=\"4\"\u003eA testimony that they’re true.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc00000\" data-pid=\"1\"\u003eSearch, ponder, and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc00001\" data-pid=\"2\"\u003eAre the things that I must do.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc00002\" data-pid=\"3\"\u003eThe Spirit will guide, and, deep inside,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc00003\" data-pid=\"4\"\u003eI’ll know the scriptures are true.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc80000\" data-pid=\"1\"\u003eSo, prayerfully I’ll read the scriptures\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc80001\" data-pid=\"2\"\u003eEach day my whole life through.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc80002\" data-pid=\"3\"\u003eI’ll come to understand.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc80003\" data-pid=\"4\"\u003eI’ll heed the Lord’s command\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdc80004\" data-pid=\"5\"\u003eAnd live as he would have me do.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdd00000\" data-pid=\"1\"\u003eSearch, ponder, and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdd00001\" data-pid=\"2\"\u003eAre the things that I must do.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdd00002\" data-pid=\"3\"\u003eThe Spirit will guide, and, deep inside,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fdd00003\" data-pid=\"4\"\u003eI’ll know the scriptures are true.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 4:15"
+                                    },
+                                    {
+                                        "linkText":  "Mosiah 1:6–7"
+                                    },
+                                    {
+                                        "linkText":  "Moroni 10:4–5"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b30f60000\" data-pid=\"p_qB1ph\"\u003e\u003ci\u003eWords:\u003c/i\u003e Jaclyn Thomas Milne, b. 1949. © 1986 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b30f60001\" data-pid=\"p_bozH6\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Carol Baker Black, b. 1951. © 1986 IRI\u003c/p\u003e"
+             }
+}

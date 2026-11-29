@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "A Happy Family",
+                 "slug":  "a-happy-family",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7032a0000\" data-pid=\"1\"\u003eI love mother*; she loves me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7032a0001\" data-pid=\"2\"\u003eWe love daddy*, yes sirree;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7032a0002\" data-pid=\"3\"\u003eHe loves us, and so you see,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7032a0003\" data-pid=\"4\"\u003eWe are a happy family.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703320000\" data-pid=\"1\"\u003eI love sister*; she loves me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703320001\" data-pid=\"2\"\u003eWe love brother*, yes sirree;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703320002\" data-pid=\"3\"\u003eHe loves us, and so you see,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703320003\" data-pid=\"4\"\u003eWe are a happy family.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7033a0000\" data-pid=\"1\"\u003e*Alternate words: \u003ci\u003egrandma, grandpa;\u003c/i\u003e names of boys and girls\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba6a70000\" data-pid=\"p_ijyjl\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Moiselle Renstrom, 1889–1956\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba6a70002\" data-pid=\"p_neRcm\"\u003eFrom \u003ccite\u003eMerrily We Sing,\u003c/cite\u003e © 1948, 1975 by Pioneer Music Press, Inc. (Jackman Music Corporation). Used by permission. Arr. © 1989 IRI. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

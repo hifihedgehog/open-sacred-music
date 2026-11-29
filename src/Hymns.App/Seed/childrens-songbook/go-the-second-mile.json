@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Go the Second Mile",
+                 "slug":  "go-the-second-mile",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7015a0000\" data-pid=\"1\"\u003eWhen there is a task to do, do it with a smile.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7015a0001\" data-pid=\"2\"\u003eDo more than you are asked to do and go the second mile.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701620000\" data-pid=\"1\"\u003eIn your work and in your play, try it for a while.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701620001\" data-pid=\"2\"\u003eYou’ll find that you’ll be happy when you go the second mile.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 5:41"
+                                    },
+                                    {
+                                        "linkText":  "3 Nephi 12:41"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b82710000\" data-pid=\"p_mrYoE\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Ruth Muir Gardner, 1927–1999. © 1981 IRI\u003c/p\u003e"
+             }
+}

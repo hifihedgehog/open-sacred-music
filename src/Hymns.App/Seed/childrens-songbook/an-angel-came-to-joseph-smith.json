@@ -1,0 +1,43 @@
+{
+    "data":  {
+                 "title":  "An Angel Came to Joseph Smith",
+                 "slug":  "an-angel-came-to-joseph-smith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc340000\" data-pid=\"1\"\u003eAn angel came to Joseph Smith,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc340001\" data-pid=\"2\"\u003eAnd from the ground he took\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc340002\" data-pid=\"3\"\u003eA sacred record hidden there,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc340003\" data-pid=\"4\"\u003eA precious, holy book.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc3c0000\" data-pid=\"1\"\u003eIt tells of people long ago,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc3c0001\" data-pid=\"2\"\u003eLed by the Lord’s own hand,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc3c0002\" data-pid=\"3\"\u003eWho left their homes and crossed the sea\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc3c0003\" data-pid=\"4\"\u003eTo reach a favored land.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc440000\" data-pid=\"1\"\u003eThe Nephites and the Lamanites,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc440001\" data-pid=\"2\"\u003eAnd all who came to dwell,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc440002\" data-pid=\"3\"\u003eHad peace when they obeyed the Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc440003\" data-pid=\"4\"\u003eThe sacred records tell.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc4d0000\" data-pid=\"1\"\u003eAnd now I’ll read the sacred book,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc4d0001\" data-pid=\"2\"\u003eAnd then I’ll understand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc4d0002\" data-pid=\"3\"\u003eThat Heav’nly Father loves us all\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc4d0003\" data-pid=\"4\"\u003eIn each and ev’ry land.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Joseph Smith—History 1:59"
+                                    },
+                                    {
+                                        "linkText":  "1 Nephi 18:22–23"
+                                    },
+                                    {
+                                        "linkText":  "4 Nephi 1:15–18"
+                                    },
+                                    {
+                                        "linkText":  "Moroni 10:3"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b05aa0000\" data-pid=\"p_etcyN\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anna Johnson, 1892–1979. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b05aa0001\" data-pid=\"p_hylag\"\u003e\u003ci\u003eMusic:\u003c/i\u003e A. Laurence Lyon, 1934–2006. © 1969, 1989 IRI\u003c/p\u003e"
+             }
+}

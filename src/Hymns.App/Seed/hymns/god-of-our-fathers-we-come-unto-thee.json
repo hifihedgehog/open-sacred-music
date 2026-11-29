@@ -1,0 +1,57 @@
+{
+    "data":  {
+                 "title":  "God of Our Fathers, We Come unto Thee",
+                 "slug":  "god-of-our-fathers-we-come-unto-thee",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755050000\" data-pid=\"1\"\u003eGod of our fathers, we come unto thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755050001\" data-pid=\"2\"\u003eChildren of those whom thy truth has made free.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755050002\" data-pid=\"3\"\u003eGrant us the joy of thy presence today;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755050003\" data-pid=\"4\"\u003eNever from thee let us stray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7550c0000\" data-pid=\"1\"\u003eNever! Never!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7550c0001\" data-pid=\"2\"\u003eNever from thee let us stray!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7550c0002\" data-pid=\"3\"\u003eEver! Ever!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7550c0003\" data-pid=\"4\"\u003eEver to thee will we pray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755140000\" data-pid=\"1\"\u003eGrateful for all that thy bounty imparts,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755140001\" data-pid=\"2\"\u003ePraises we offer with voices and hearts.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755140002\" data-pid=\"3\"\u003eLife of our being, and sun of our day,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755140003\" data-pid=\"4\"\u003eNever from thee let us stray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7551c0000\" data-pid=\"1\"\u003eNever! Never!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7551c0001\" data-pid=\"2\"\u003eNever from thee let us stray!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7551c0002\" data-pid=\"3\"\u003eEver! Ever!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7551c0003\" data-pid=\"4\"\u003eEver to thee will we pray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755240000\" data-pid=\"1\"\u003eBlest with the gifts of the gospel of peace,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755240001\" data-pid=\"2\"\u003eDwelling in Zion, whose light shall increase,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755240002\" data-pid=\"3\"\u003eLed by the priesthood along the bright way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755240003\" data-pid=\"4\"\u003eNever from thee will we stray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7552b0000\" data-pid=\"1\"\u003eNever! Never!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7552b0001\" data-pid=\"2\"\u003eNever from thee let us stray!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7552b0002\" data-pid=\"3\"\u003eEver! Ever!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7552b0003\" data-pid=\"4\"\u003eEver to thee will we pray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755330000\" data-pid=\"1\"\u003eStrengthened by thee for the conflict with sin,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755330001\" data-pid=\"2\"\u003eOnward we’ll press till life’s battle we’ll win;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755330002\" data-pid=\"3\"\u003eThen in thy glory forever we’ll stay;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755330003\" data-pid=\"4\"\u003eNever from thee will we stray!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7553b0000\" data-pid=\"1\"\u003eNever! Never!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7553b0001\" data-pid=\"2\"\u003eNever from thee let us stray!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7553b0002\" data-pid=\"3\"\u003eEver! Ever!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7553b0003\" data-pid=\"4\"\u003eEver to thee will we pray!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 119:10"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 14:7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed123ae90000\" data-pid=\"p_j4ELI\"\u003e\u003ci\u003eText:\u003c/i\u003e Charles W. Penrose, 1832–1925\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed123ae90001\" data-pid=\"p_oQ5z7\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Ebenezer Beesley, 1840–1906\u003c/p\u003e"
+             }
+}

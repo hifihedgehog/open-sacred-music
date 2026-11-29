@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "Hear Thou Our Hymn, O Lord",
+                 "slug":  "hear-thou-our-hymn-o-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7680e0000\" data-pid=\"1\"\u003eHear thou our hymn, O Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7680e0001\" data-pid=\"2\"\u003eWith thankful hearts we pray.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7680e0002\" data-pid=\"3\"\u003eHelp us thy will to follow now,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7680e0003\" data-pid=\"4\"\u003eAnd walk the narrow way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b768160000\" data-pid=\"1\"\u003eKeep thou our hearts aglow\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b768160001\" data-pid=\"2\"\u003eWith thy eternal word.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b768160002\" data-pid=\"3\"\u003eGive us thy Spirit ev’ry hour,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b768160003\" data-pid=\"4\"\u003eWe ask thee, gracious Lord.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 86:6, 11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1348230000\" data-pid=\"p_n0gcJ\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Frank W. Asper, 1892–1973. © 1948 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "I’ll Go Where You Want Me to Go",
+                 "slug":  "ill-go-where-you-want-me-to-go",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860000\" data-pid=\"1\"\u003eIt may not be on the mountain height\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860001\" data-pid=\"2\"\u003eOr over the stormy sea,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860002\" data-pid=\"3\"\u003eIt may not be at the battle’s front\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860003\" data-pid=\"4\"\u003eMy Lord will have need of me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860004\" data-pid=\"5\"\u003eBut if, by a still, small voice he calls\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860005\" data-pid=\"6\"\u003eTo paths that I do not know,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860006\" data-pid=\"7\"\u003eI’ll answer, dear Lord, with my hand in thine:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f860007\" data-pid=\"8\"\u003eI’ll go where you want me to go.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f8e0000\" data-pid=\"1\"\u003eI’ll go where you want me to go, dear Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f8e0001\" data-pid=\"2\"\u003eOver mountain or plain or sea;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f8e0002\" data-pid=\"3\"\u003eI’ll say what you want me to say, dear Lord;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f8e0003\" data-pid=\"4\"\u003eI’ll be what you want me to be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950000\" data-pid=\"1\"\u003ePerhaps today there are loving words\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950001\" data-pid=\"2\"\u003eWhich Jesus would have me speak;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950002\" data-pid=\"3\"\u003eThere may be now in the paths of sin\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950003\" data-pid=\"4\"\u003eSome wand’rer whom I should seek.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950004\" data-pid=\"5\"\u003eO Savior, if thou wilt be my guide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950005\" data-pid=\"6\"\u003eTho dark and rugged the way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950006\" data-pid=\"7\"\u003eMy voice shall echo the message sweet:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f950007\" data-pid=\"8\"\u003eI’ll say what you want me to say.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f9e0000\" data-pid=\"1\"\u003eI’ll go where you want me to go, dear Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f9e0001\" data-pid=\"2\"\u003eOver mountain or plain or sea;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f9e0002\" data-pid=\"3\"\u003eI’ll say what you want me to say, dear Lord;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76f9e0003\" data-pid=\"4\"\u003eI’ll be what you want me to be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60000\" data-pid=\"1\"\u003eThere’s surely somewhere a lowly place\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60001\" data-pid=\"2\"\u003eIn earth’s harvest fields so wide\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60002\" data-pid=\"3\"\u003eWhere I may labor through life’s short day\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60003\" data-pid=\"4\"\u003eFor Jesus, the Crucified.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60004\" data-pid=\"5\"\u003eSo trusting my all to thy tender care,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60005\" data-pid=\"6\"\u003eAnd knowing thou lovest me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60006\" data-pid=\"7\"\u003eI’ll do thy will with a heart sincere:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fa60007\" data-pid=\"8\"\u003eI’ll be what you want me to be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fae0000\" data-pid=\"1\"\u003eI’ll go where you want me to go, dear Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fae0001\" data-pid=\"2\"\u003eOver mountain or plain or sea;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fae0002\" data-pid=\"3\"\u003eI’ll say what you want me to say, dear Lord;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76fae0003\" data-pid=\"4\"\u003eI’ll be what you want me to be.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Nephi 3:7"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 4:2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed139c180001\" data-pid=\"p_gBt6F\"\u003e\u003ci\u003eText:\u003c/i\u003e Mary Brown, 1856–1918\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed139c180002\" data-pid=\"p_zTF0C\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Carrie E. Rounsefell, 1861–1930\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "A Smile Is like the Sunshine",
+                 "slug":  "a-smile-is-like-the-sunshine",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708980000\" data-pid=\"1\"\u003eA smile is like the sunshine;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708980001\" data-pid=\"2\"\u003eIt brightens up the day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708980002\" data-pid=\"3\"\u003eIt gives the eye a twinkle\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708980003\" data-pid=\"4\"\u003eAnd chases frowns away.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708a00000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e03f10000\" data-pid=\"p_w3S4K\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anna Johnson, 1892–1979. © 1977 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e03f10001\" data-pid=\"p_wSUSw\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Grietje Terburg Rowley, 1927–2015. © 1989 IRI\u003c/p\u003e"
+             }
+}

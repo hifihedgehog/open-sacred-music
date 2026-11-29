@@ -1,0 +1,57 @@
+{
+    "data":  {
+                 "title":  "Go Tell It on the Mountain",
+                 "slug":  "go-tell-it-on-the-mountain",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4260000\" data-pid=\"p_ufOaA\"\u003eGo tell it on the mountain, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4260001\" data-pid=\"p_mqllF\"\u003eOver the hills and ev’rywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4260002\" data-pid=\"p_rCOcp\"\u003eGo tell it on the mountain \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4260003\" data-pid=\"p_smk9R\"\u003eThat Jesus Christ is born!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb42f0000\" data-pid=\"p_oDymL\"\u003eWhile shepherds kept their watching \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb42f0001\" data-pid=\"p_q1iSB\"\u003eO’er silent flocks by night, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb42f0002\" data-pid=\"p_zKwNA\"\u003eBehold, throughout the heavens \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb42f0003\" data-pid=\"p_tpX3M\"\u003eThere shone a holy light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4360000\" data-pid=\"p_wS2yJ\"\u003eGo tell it on the mountain, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4360001\" data-pid=\"p_wrlZQ\"\u003eOver the hills and ev’rywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4360002\" data-pid=\"p_wpmZd\"\u003eGo tell it on the mountain \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4360003\" data-pid=\"p_bUTqb\"\u003eThat Jesus Christ is born!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb43d0000\" data-pid=\"p_isHMu\"\u003eThe shepherds feared and trembled \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb43d0001\" data-pid=\"p_biOOf\"\u003eWhen lo! above the earth \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb43d0002\" data-pid=\"p_fwHMt\"\u003eRang out the angel chorus \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb43d0003\" data-pid=\"p_b9blg\"\u003eThat hailed our Savior’s birth.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4440000\" data-pid=\"p_pzXK2\"\u003eGo tell it on the mountain, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4440001\" data-pid=\"p_hKHHZ\"\u003eOver the hills and ev’rywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4440002\" data-pid=\"p_uWVSq\"\u003eGo tell it on the mountain \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4440003\" data-pid=\"p_cPdBH\"\u003eThat Jesus Christ is born!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb44d0000\" data-pid=\"p_iF4js\"\u003eDown in a lowly manger\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb44d0001\" data-pid=\"p_x8Uk9\"\u003eThe humble Christ was born, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb44d0002\" data-pid=\"p_rESpo\"\u003eAnd God sent us salvation \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb44d0003\" data-pid=\"p_jkYWA\"\u003eThat blessed Christmas morn.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4530000\" data-pid=\"p_bxIsP\"\u003eGo tell it on the mountain, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4530001\" data-pid=\"p_yCZfj\"\u003eOver the hills and ev’rywhere. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4530002\" data-pid=\"p_ig2KP\"\u003eGo tell it on the mountain \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdb4530003\" data-pid=\"p_bfqti\"\u003eThat Jesus Christ is born!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdbeaf0000\" data-pid=\"p_onfD3\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1208-go-tell-it-on-the-mountain\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:7–20"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 2:6–8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b08c00000\" data-pid=\"p_uGzsL\"\u003e\u003ci\u003eText:\u003c/i\u003e African American spiritual, 19th century; vv. 1–3, John W. Work II, 1940\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b08c00001\" data-pid=\"p_ozKcB\"\u003e\u003ci\u003eMusic:\u003c/i\u003e African American spiritual, 19th century; arr. 2025 | \u003csmall\u003eGO TELL IT\u003c/small\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b08c10000\" data-pid=\"p_hK5lE\"\u003eMusic arr. © 2025 by Intellectual Reserve, Inc. All rights reserved. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b08c10001\" data-pid=\"p_vWuON\"\u003e\u003ca href=\"https://assets.churchofjesuschrist.org/i9/h2/i9h2mr3gtawtmlmeqse56pln5ojb15i99fqq84mf/go_tell_it_on_the_mountain.pdf\"\u003eGuitar Capo Sheet Music\u003c/a\u003e\u003c/p\u003e"
+             }
+}

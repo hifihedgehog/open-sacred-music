@@ -1,0 +1,45 @@
+{
+    "data":  {
+                 "title":  "Mary’s Lullaby",
+                 "slug":  "marys-lullaby",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190000\" data-pid=\"1\"\u003eLullaby, lullaby, my little one.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190001\" data-pid=\"2\"\u003eLullaby, my child so dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190002\" data-pid=\"3\"\u003eThy precious life has just begun;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190003\" data-pid=\"4\"\u003eThy mother holds thee near.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190004\" data-pid=\"5\"\u003eWhile Joseph watches through the night,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9190005\" data-pid=\"6\"\u003eA star reflects thy radiant light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9220000\" data-pid=\"1\"\u003eLullaby, lullaby, my little one.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9220001\" data-pid=\"2\"\u003eLullaby, my child so dear.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0000\" data-pid=\"1\"\u003eThy gentle head shall wear a crown,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0001\" data-pid=\"2\"\u003eFor thy Father is the King.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0002\" data-pid=\"3\"\u003eThy tender hands, so tiny now,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0003\" data-pid=\"4\"\u003eHave blessings great to bring.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0004\" data-pid=\"5\"\u003eLet all creation join my song,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f92a0005\" data-pid=\"6\"\u003eFor peace and love this night are born.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9330000\" data-pid=\"1\"\u003eLullaby, lullaby, my little one.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9330001\" data-pid=\"2\"\u003eLullaby, my child so dear.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9ae0000\" data-pid=\"1\"\u003e\u003ci\u003eOptional descant (verse 1)\u003c/i\u003e\u003cbr\u003eWhile Joseph watches through the night,\u003cbr\u003eA star reflects thy light.\u003cbr\u003eLullaby, lullaby, my little one.\u003cbr\u003eLullaby, my child so dear.\u003cbr\u003e\u003ci\u003eOptional descant (verse 2)\u003c/i\u003e\u003cbr\u003eLet all creation join my song,\u003cbr\u003eFor peace and love are born.\u003cbr\u003eLullaby, lullaby, my little one.\u003cbr\u003eLullaby, my child so dear.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Isaiah 9:6"
+                                    },
+                                    {
+                                        "linkText":  "Luke 2:7–19"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ac79f0000\" data-pid=\"p_sJxHz\"\u003e\u003ci\u003eWords:\u003c/i\u003e Jan Underwood Pinborough, b. 1954. © 1989 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ac79f0001\" data-pid=\"p_afvrF\"\u003e\u003ci\u003eMusic:\u003c/i\u003e German folk tune; arr. by Darwin Wolford, b. 1936. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

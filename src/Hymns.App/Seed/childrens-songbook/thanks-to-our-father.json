@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Thanks to Our Father",
+                 "slug":  "thanks-to-our-father",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6de0000\" data-pid=\"1\"\u003eThanks to our Father we will bring,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6de0001\" data-pid=\"2\"\u003eFor he gives us ev’rything.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6e60000\" data-pid=\"1\"\u003eEyes and ears and hands and feet,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6e60001\" data-pid=\"2\"\u003eClothes to wear, and food to eat;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ef0000\" data-pid=\"1\"\u003eFather, mother, baby small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6ef0001\" data-pid=\"2\"\u003eHeav’nly Father gives us all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6f60000\" data-pid=\"1\"\u003eThanks to our Father we will bring,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6f60001\" data-pid=\"2\"\u003eFor he gives us ev’rything.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 92:1"
+                                    },
+                                    {
+                                        "linkText":  "1 Thessalonians 5:18"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9b060000\" data-pid=\"p_pNR64\"\u003e\u003ci\u003eWords:\u003c/i\u003e Robert Louis Stevenson, 1850–1894\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9b060001\" data-pid=\"p_t929a\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Franz Joseph Haydn, 1732–1809\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,40 @@
+{
+    "data":  {
+                 "title":  "Choose the Right Way",
+                 "slug":  "choose-the-right-way",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701110000\" data-pid=\"1\"\u003eThere’s a right way to live and be happy;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701110001\" data-pid=\"2\"\u003eIt is choosing the right ev’ry day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701110002\" data-pid=\"3\"\u003eI am learning the teachings of Jesus;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701110003\" data-pid=\"4\"\u003eThey will help me and show me the way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701190000\" data-pid=\"1\"\u003eChoose the right way and be happy.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701190001\" data-pid=\"2\"\u003eI must always choose the right.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701210000\" data-pid=\"1\"\u003eThrough the gospel I learn to be prayerful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701210001\" data-pid=\"2\"\u003eTo have faith, to repent, to obey,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701210002\" data-pid=\"3\"\u003eAnd I know if I live by his teachings,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701210003\" data-pid=\"4\"\u003eI will truly be happy each day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701290000\" data-pid=\"1\"\u003eChoose the right way and be happy.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701290001\" data-pid=\"2\"\u003eI must always choose the right.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "John 13:17"
+                                    },
+                                    {
+                                        "linkText":  "Moses 6:33"
+                                    },
+                                    {
+                                        "linkText":  "Proverbs 29:18"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b765a0000\" data-pid=\"p_oqOjI\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Clara W. McMaster, 1904–1997. © 1981 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "The Books in the New Testament",
+                 "slug":  "the-books-in-the-new-testament",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730000\" data-pid=\"1\"\u003eMatthew, Mark, Luke, John, the Acts and Romans,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730001\" data-pid=\"2\"\u003eFirst and Second Corinthians,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730002\" data-pid=\"3\"\u003eGalatians, Ephesians, Philippians, Colossians,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730003\" data-pid=\"4\"\u003eFirst and Second Thessalonians,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730004\" data-pid=\"5\"\u003eTimothy, Timothy, Titus, Philemon, \u003ci\u003e(fie-lee-mawn,)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730005\" data-pid=\"6\"\u003eThen to the Hebrews, Epistle of James,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730006\" data-pid=\"7\"\u003ePeter, Peter, John, John, John, Jude, Revelation\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fe730007\" data-pid=\"8\"\u003eThese are the books of the New Testament.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "John 5:39"
+                                    },
+                                    {
+                                        "linkText":  "Articles of Faith 1:8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b38490000\" data-pid=\"p_a1Ssr\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon. © 1978 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b38490001\" data-pid=\"p_lavMh\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Scottish folk song\u003c/p\u003e"
+             }
+}

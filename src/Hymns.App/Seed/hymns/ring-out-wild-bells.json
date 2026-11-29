@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Ring Out, Wild Bells",
+                 "slug":  "ring-out-wild-bells",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370000\" data-pid=\"1\"\u003eRing out, wild bells, to the wild sky,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370001\" data-pid=\"2\"\u003eThe flying cloud, the frosty light.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370002\" data-pid=\"3\"\u003eThe year is dying in the night;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370003\" data-pid=\"4\"\u003eRing out, wild bells, and let him die.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370004\" data-pid=\"5\"\u003eThe year is dying in the night;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767370005\" data-pid=\"6\"\u003eRing out, wild bells, and let him die.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0000\" data-pid=\"1\"\u003eRing out the old; ring in the new.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0001\" data-pid=\"2\"\u003eRing, happy bells, across the snow.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0002\" data-pid=\"3\"\u003eThe year is going; let him go.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0003\" data-pid=\"4\"\u003eRing out the false; ring in the true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0004\" data-pid=\"5\"\u003eThe year is going; let him go.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7673f0005\" data-pid=\"6\"\u003eRing out the false; ring in the true.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470000\" data-pid=\"1\"\u003eRing in the valiant men and free,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470001\" data-pid=\"2\"\u003eThe larger heart, the kindlier hand.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470002\" data-pid=\"3\"\u003eRing out the darkness of the land;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470003\" data-pid=\"4\"\u003eRing in the Christ that is to be.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470004\" data-pid=\"5\"\u003eRing out the darkness of the land;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767470005\" data-pid=\"6\"\u003eRing in the Christ that is to be.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 2:27–28"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 50:23–25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed133d110000\" data-pid=\"p_cLZ6w\"\u003e\u003ci\u003eText:\u003c/i\u003e Alfred Tennyson, 1809–1892\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed133d110001\" data-pid=\"p_d54M7\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Crawford Gates, 1921–2018. © 1948 IRI\u003c/p\u003e"
+             }
+}

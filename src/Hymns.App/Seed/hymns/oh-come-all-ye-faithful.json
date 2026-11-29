@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "Oh, Come, All Ye Faithful",
+                 "slug":  "oh-come-all-ye-faithful",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765520000\" data-pid=\"1\"\u003eOh, come, all ye faithful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765520001\" data-pid=\"2\"\u003eJoyful and triumphant!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765520002\" data-pid=\"3\"\u003eOh, come ye, oh come ye to Bethlehem.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765520003\" data-pid=\"4\"\u003eCome and behold him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765520004\" data-pid=\"5\"\u003eBorn the King of angels;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7655b0000\" data-pid=\"1\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7655b0001\" data-pid=\"2\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7655b0002\" data-pid=\"3\"\u003eOh, come, let us adore him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7655b0003\" data-pid=\"4\"\u003eChrist, the Lord.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765630000\" data-pid=\"1\"\u003eSing, choirs of angels,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765630001\" data-pid=\"2\"\u003eSing in exultation;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765630002\" data-pid=\"3\"\u003eSing, all ye citizens of heav’n above!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765630003\" data-pid=\"4\"\u003eGlory to God,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765630004\" data-pid=\"5\"\u003eGlory in the highest;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7656c0000\" data-pid=\"1\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7656c0001\" data-pid=\"2\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7656c0002\" data-pid=\"3\"\u003eOh, come, let us adore him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7656c0003\" data-pid=\"4\"\u003eChrist, the Lord.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765740000\" data-pid=\"1\"\u003eYea, Lord, we greet thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765740001\" data-pid=\"2\"\u003eBorn this happy morning;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765740002\" data-pid=\"3\"\u003eJesus, to thee be all glory giv’n.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765740003\" data-pid=\"4\"\u003eSon of the Father,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b765740004\" data-pid=\"5\"\u003eNow in flesh appearing;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7657c0000\" data-pid=\"1\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7657c0001\" data-pid=\"2\"\u003eOh, come, let us adore him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7657c0002\" data-pid=\"3\"\u003eOh, come, let us adore him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7657c0003\" data-pid=\"4\"\u003eChrist, the Lord.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:8–20"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 95:6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1322ed0000\" data-pid=\"p_z5feQ\"\u003e\u003ci\u003eText:\u003c/i\u003e Attr. to John F. Wade, ca. 1711–1786; trans. by Frederick Oakeley, 1802–1880\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1322ed0001\" data-pid=\"p_pPGjH\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Attr. to John F. Wade\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Quickly I’ll Obey",
+                 "slug":  "quickly-ill-obey",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703120000\" data-pid=\"1\"\u003eWhen my mother calls me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703120001\" data-pid=\"2\"\u003eQuickly I’ll obey.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703120002\" data-pid=\"3\"\u003eI want to do just what is best\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703120003\" data-pid=\"4\"\u003eEach and ev’ry day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703190000\" data-pid=\"1\"\u003eWhen my father calls me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703190001\" data-pid=\"2\"\u003eQuickly I’ll obey.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703190002\" data-pid=\"3\"\u003eI want to do just what is best\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703190003\" data-pid=\"4\"\u003eEach and ev’ry day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703210000\" data-pid=\"1\"\u003eHeav’nly Father loves me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703210001\" data-pid=\"2\"\u003eBlesses me each day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703210002\" data-pid=\"3\"\u003eI want to do just what is best\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703210003\" data-pid=\"4\"\u003eEach and ev’ry day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9df0000\" data-pid=\"1\"\u003e\u003ci\u003eOptional ostinato\u003c/i\u003e\u003cbr\u003eQuickly I’ll obey. Quickly I’ll obey. \u003ci\u003e(etc.)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Colossians 3:20"
+                                    },
+                                    {
+                                        "linkText":  "Alma 37:35"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba5100000\" data-pid=\"p_z9j5M\"\u003e\u003ci\u003eWords:\u003c/i\u003e Thelma J. Harrison, 1906–1991\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba5100001\" data-pid=\"p_yFDGP\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Russian folk tune.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba5100002\" data-pid=\"p_z2T5s\"\u003e\u003ci\u003eOstinato:\u003c/i\u003e Patricia Haglund Nielsen, 1936–2009\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba5100003\" data-pid=\"p_uGbLw\"\u003eWords © 1969 IRI. Ostinato © 1986 by Sonos Music Resource. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "The Nativity Song",
+                 "slug":  "the-nativity-song",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c80000\" data-pid=\"1\"\u003eThis is the season beloved of the year.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c80001\" data-pid=\"2\"\u003eSing a rhyme; Christmastime soon will be here.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c80002\" data-pid=\"3\"\u003eTell the true story of Jesus’ birth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9c80003\" data-pid=\"4\"\u003eWhen, as a baby, he came to the earth.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d00000\" data-pid=\"1\"\u003eThis is the new star, shining so bright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d00001\" data-pid=\"2\"\u003eLighting the world on that first Christmas night.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d00002\" data-pid=\"3\"\u003eThis is the angel proclaiming the birth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d00003\" data-pid=\"4\"\u003eSinging “Hosanna!” and “Peace on the earth!”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d80000\" data-pid=\"1\"\u003eThis is the stable, shelter so bare;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d80001\" data-pid=\"2\"\u003eCattle and oxen first welcomed him there.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d80002\" data-pid=\"3\"\u003eThis is the manger, sweet hay for a bed,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9d80003\" data-pid=\"4\"\u003eWaiting for Jesus to cradle his head.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9df0000\" data-pid=\"1\"\u003eThese are the shepherds, humble and mild,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9df0001\" data-pid=\"2\"\u003eHast’ning to worship the heavenly child.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9df0002\" data-pid=\"3\"\u003eThese are the wise men who followed the star,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9df0003\" data-pid=\"4\"\u003eFrankincense, gold, and myrrh brought from afar.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  5,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9e70000\" data-pid=\"1\"\u003eSee the sweet mother, Mary so fair,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9e70001\" data-pid=\"2\"\u003eJoseph, who guided the donkey with care.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9e70002\" data-pid=\"3\"\u003eSee the dear baby of Bethlehem,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9e70003\" data-pid=\"4\"\u003eLittle Lord Jesus, the Savior of men.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9ef0000\" data-pid=\"1\"\u003ePictures or figures for each verse may be put in place during the four-measure introduction.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:1–16"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad1bc0000\" data-pid=\"p_wC3Re\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Patricia Kelsey Graham, b. 1940. © 1980 IRI. Adapted from the poem “The Nativity Story” by Avon Allen Compton.\u003c/p\u003e"
+             }
+}

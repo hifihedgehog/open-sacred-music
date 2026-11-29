@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "My Heavenly Father Loves Me",
+                 "slug":  "my-heavenly-father-loves-me",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890000\" data-pid=\"1\"\u003eWhenever I hear the song of a bird\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890001\" data-pid=\"2\"\u003eOr look at the blue, blue sky,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890002\" data-pid=\"3\"\u003eWhenever I feel the rain on my face\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890003\" data-pid=\"4\"\u003eOr the wind as it rushes by,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890004\" data-pid=\"5\"\u003eWhenever I touch a velvet rose\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890005\" data-pid=\"6\"\u003eOr walk by our lilac tree,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890006\" data-pid=\"7\"\u003eI’m glad that I live in this beautiful world\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705890007\" data-pid=\"8\"\u003eHeav’nly Father created for me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900000\" data-pid=\"1\"\u003eHe gave me my eyes that I might see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900001\" data-pid=\"2\"\u003eThe color of butterfly wings.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900002\" data-pid=\"3\"\u003eHe gave me my ears that I might hear\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900003\" data-pid=\"4\"\u003eThe magical sound of things.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900004\" data-pid=\"5\"\u003eHe gave me my life, my mind, my heart:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900005\" data-pid=\"6\"\u003eI thank him rev’rently\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900006\" data-pid=\"7\"\u003eFor all his creations, of which I’m a part.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705900007\" data-pid=\"8\"\u003eYes, I know Heav’nly Father loves me.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Genesis 1"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bcc8a0000\" data-pid=\"p_bBaJ1\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Clara W. McMaster, 1904–1997. © 1961 IRI. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

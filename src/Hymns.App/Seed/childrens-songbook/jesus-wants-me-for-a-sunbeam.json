@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "Jesus Wants Me for a Sunbeam",
+                 "slug":  "jesus-wants-me-for-a-sunbeam",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa750000\" data-pid=\"1\"\u003eJesus wants me for a sunbeam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa750001\" data-pid=\"2\"\u003eTo shine for him each day;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa750002\" data-pid=\"3\"\u003eIn ev’ry way try to please him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa750003\" data-pid=\"4\"\u003eAt home, at school, at play.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa7d0000\" data-pid=\"1\"\u003eA sunbeam, a sunbeam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa7d0001\" data-pid=\"2\"\u003eJesus wants me for a sunbeam.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa7d0002\" data-pid=\"3\"\u003eA sunbeam, a sunbeam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa7d0003\" data-pid=\"4\"\u003eI’ll be a sunbeam for him.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa850000\" data-pid=\"1\"\u003eJesus wants me to be loving\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa850001\" data-pid=\"2\"\u003eAnd kind to all I see,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa850002\" data-pid=\"3\"\u003eShowing how pleasant and happy\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa850003\" data-pid=\"4\"\u003eHis little one can be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa8d0000\" data-pid=\"1\"\u003eA sunbeam, a sunbeam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa8d0001\" data-pid=\"2\"\u003eJesus wants me for a sunbeam.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa8d0002\" data-pid=\"3\"\u003eA sunbeam, a sunbeam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa8d0003\" data-pid=\"4\"\u003eI’ll be a sunbeam for him.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 5:16"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1adfdb0000\" data-pid=\"p_gbOM1\"\u003e\u003ci\u003eWords:\u003c/i\u003e Nellie Talbot\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1adfdb0001\" data-pid=\"p_tHoHI\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Edwin O. Excell, 1851–1921\u003c/p\u003e"
+             }
+}

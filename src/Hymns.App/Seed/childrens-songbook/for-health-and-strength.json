@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "For Health and Strength",
+                 "slug":  "for-health-and-strength",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6fe0000\" data-pid=\"1\"\u003e① For health and strength\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6fe0001\" data-pid=\"2\"\u003e② and daily food\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6fe0002\" data-pid=\"3\"\u003e③ we praise thy name,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6fe0003\" data-pid=\"4\"\u003e④ O Lord.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7060000\" data-pid=\"1\"\u003eTo sing this song as a round, divide into groups. Begin with a new group at each number. Round may be sung with or without the accompaniment.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 136:28"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9d1f0000\" data-pid=\"p_r5VLU\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Anon.\u003c/p\u003e"
+             }
+}

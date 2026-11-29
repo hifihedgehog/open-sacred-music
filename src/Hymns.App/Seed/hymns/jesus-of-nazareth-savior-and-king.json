@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Jesus of Nazareth, Savior and King",
+                 "slug":  "jesus-of-nazareth-savior-and-king",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630000\" data-pid=\"1\"\u003eJesus of Nazareth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630001\" data-pid=\"2\"\u003eSavior and King!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630002\" data-pid=\"3\"\u003eTriumphant over death,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630003\" data-pid=\"4\"\u003eLife thou didst bring,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630004\" data-pid=\"5\"\u003eLeaving thy Father’s throne,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630005\" data-pid=\"6\"\u003eOn earth to live,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630006\" data-pid=\"7\"\u003eThy work to do alone,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762630007\" data-pid=\"8\"\u003eThy life to give.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0000\" data-pid=\"1\"\u003eWhile of this broken bread\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0001\" data-pid=\"2\"\u003eHumbly we eat,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0002\" data-pid=\"3\"\u003eOur thoughts to thee are led\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0003\" data-pid=\"4\"\u003eIn rev’rence sweet.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0004\" data-pid=\"5\"\u003eBruised, broken, torn for us\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0005\" data-pid=\"6\"\u003eOn Calvary’s hill—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0006\" data-pid=\"7\"\u003eThy suff’ring borne for us\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7626c0007\" data-pid=\"8\"\u003eLives with us still.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740000\" data-pid=\"1\"\u003eAs to our lips the cup\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740001\" data-pid=\"2\"\u003eGently we press,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740002\" data-pid=\"3\"\u003eOur hearts are lifted up;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740003\" data-pid=\"4\"\u003eThy name we bless!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740004\" data-pid=\"5\"\u003eGuide us where’er we go,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740005\" data-pid=\"6\"\u003eTill in the end\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740006\" data-pid=\"7\"\u003eLife evermore we’ll know\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b762740007\" data-pid=\"8\"\u003eThrough thee, our Friend.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "John 6:38–40"
+                                    },
+                                    {
+                                        "linkText":  "John 15:13"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12f8410000\" data-pid=\"p_hROFV\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Hugh W. Dougall, 1872–1963\u003c/p\u003e"
+             }
+}

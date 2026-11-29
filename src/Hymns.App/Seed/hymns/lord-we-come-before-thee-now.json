@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Lord, We Come before Thee Now",
+                 "slug":  "lord-we-come-before-thee-now",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75ff90000\" data-pid=\"1\"\u003eLord, we come before thee now;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75ff90001\" data-pid=\"2\"\u003eAt thy feet we humbly bow.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75ff90002\" data-pid=\"3\"\u003eDo not thou our suit disdain;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75ff90003\" data-pid=\"4\"\u003eShall we seek thee, Lord, in vain?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760000000\" data-pid=\"1\"\u003eIn thine own appointed way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760000001\" data-pid=\"2\"\u003eNow we seek thee; here we stay.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760000002\" data-pid=\"3\"\u003eLord, from hence we would not go,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760000003\" data-pid=\"4\"\u003eTill a blessing thou bestow.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760080000\" data-pid=\"1\"\u003eSend some message from thy word\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760080001\" data-pid=\"2\"\u003eThat may joy and peace afford.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760080002\" data-pid=\"3\"\u003eComfort those who weep and mourn;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760080003\" data-pid=\"4\"\u003eLet the time of love return.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760100000\" data-pid=\"1\"\u003eGrant we all may seek and find\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760100001\" data-pid=\"2\"\u003eThee, our gracious God, and kind.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760100002\" data-pid=\"3\"\u003eHeal the sick; the captive free.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760100003\" data-pid=\"4\"\u003eLet us all rejoice in thee.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Ether 3:2"
+                                    },
+                                    {
+                                        "linkText":  "Deuteronomy 4:29"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12d7330000\" data-pid=\"p_eEQIs\"\u003e\u003ci\u003eText:\u003c/i\u003e William Hammond, 1719–1783\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12d7330001\" data-pid=\"p_zFaio\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Harry A. Dean, 1892–1987. © 1948 IRI\u003c/p\u003e"
+             }
+}

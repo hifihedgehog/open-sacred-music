@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "Teach Me to Walk in the Light",
+                 "slug":  "teach-me-to-walk-in-the-light-wolford",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b9-d977-abf6-f7b93c830000\" data-pid=\"1\"\u003e\u003ci\u003eOptional obbligato (with verse 3) for flute or violin\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7021f0000\" data-pid=\"1\"\u003e\u003ci\u003e(Child)\u003c/i\u003e Teach me to walk in the light of his love;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7021f0001\" data-pid=\"2\"\u003eTeach me to pray to my Father above;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7021f0002\" data-pid=\"3\"\u003eTeach me to know of the things that are right;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7021f0003\" data-pid=\"4\"\u003eTeach me, teach me to walk in the light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702280000\" data-pid=\"1\"\u003e\u003ci\u003e(Parent)\u003c/i\u003e Come, little child, and together we’ll learn\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702280001\" data-pid=\"2\"\u003eOf his commandments, that we may return\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702280002\" data-pid=\"3\"\u003eHome to his presence, to live in his sight\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702280003\" data-pid=\"4\"\u003eAlways, always to walk in the light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702300000\" data-pid=\"1\"\u003e\u003ci\u003e(Both)\u003c/i\u003e Father in Heaven, we thank thee this day\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702300001\" data-pid=\"2\"\u003eFor loving guidance to show us the way.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702300002\" data-pid=\"3\"\u003eGrateful, we praise thee with songs of delight!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702300003\" data-pid=\"4\"\u003eGladly, gladly we’ll walk in the light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fbc10000\" data-pid=\"1\"\u003eSee also \u003ci\u003eHymns,\u003c/i\u003e no. 304.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Isaiah 2:5"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 5:8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b8f830000\" data-pid=\"p_vONsw\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Clara W. McMaster, 1904–1997. © 1958 IRI.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b8f830001\" data-pid=\"p_qMlwz\"\u003eObbligato by Darwin Wolford, b. 1936. © 1989 IRI\u003c/p\u003e"
+             }
+}

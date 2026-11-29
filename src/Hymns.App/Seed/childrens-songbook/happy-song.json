@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Happy Song",
+                 "slug":  "happy-song",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7084a0000\" data-pid=\"1\"\u003eDucks in the pond quack a happy song.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7084a0001\" data-pid=\"2\"\u003eMother hens cackle the whole day long.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7084a0002\" data-pid=\"3\"\u003eBirds in their nests and wind in the treetops\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708520000\" data-pid=\"1\"\u003eAll join in singing a happy song.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7085a0000\" data-pid=\"1\"\u003eChildren are singing a happy song,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7085a0001\" data-pid=\"2\"\u003eSinging together the whole day long.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7085a0002\" data-pid=\"3\"\u003eDon’t mind the weather; let’s sing together,\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708610000\" data-pid=\"1\"\u003eAll join in singing a happy song.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bfe750000\" data-pid=\"p_nALRj\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bfe750001\" data-pid=\"p_iPPsL\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Czech folk song\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bfe750002\" data-pid=\"p_lOxOW\"\u003eFrom \u003ccite\u003eMusic for Young Americans,\u003c/cite\u003e Book 2, by Berg, Burns, Hooley, Pace, and Wolverton. © 1963 by D. C. Heath and Company. Reprinted by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

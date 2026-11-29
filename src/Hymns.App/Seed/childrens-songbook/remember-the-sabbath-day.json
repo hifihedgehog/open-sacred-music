@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "Remember the Sabbath Day",
+                 "slug":  "remember-the-sabbath-day",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c10000\" data-pid=\"1\"\u003eRemember the Sabbath day,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c10001\" data-pid=\"2\"\u003eTo always keep it holy.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c10002\" data-pid=\"3\"\u003eThe Lord blessed and hallowed it,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c10003\" data-pid=\"4\"\u003eThat we might worship him.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Exodus 20:8–11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b6d5d0000\" data-pid=\"p_hvayk\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Clara W. McMaster, 1904–1997. © 1967 IRI\u003c/p\u003e"
+             }
+}

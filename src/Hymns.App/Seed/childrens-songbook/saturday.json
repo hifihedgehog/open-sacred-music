@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "Saturday",
+                 "slug":  "saturday",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90000\" data-pid=\"1\"\u003eSaturday is a special day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90001\" data-pid=\"2\"\u003eIt’s the day we get ready for Sunday:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90002\" data-pid=\"3\"\u003eWe clean the house, and we shop at the store,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90003\" data-pid=\"4\"\u003eSo we won’t have to work until Monday.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90004\" data-pid=\"5\"\u003eWe brush our clothes, and we shine our shoes,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90005\" data-pid=\"6\"\u003eAnd we call it our get-the-work-done day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90006\" data-pid=\"7\"\u003eThen we trim our nails, and we shampoo our hair,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702f90007\" data-pid=\"8\"\u003eSo we can be ready for Sunday.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Exodus 20:10–11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba2680000\" data-pid=\"p_zSoTZ\"\u003e\u003ci\u003eWords:\u003c/i\u003e Rita S. Robinson, 1920–2011\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba2680001\" data-pid=\"p_hGKeK\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Rita S. Robinson, 1920–2011; arr. by Chester W. Hill, 1912–1997\u003c/p\u003e"
+             }
+}

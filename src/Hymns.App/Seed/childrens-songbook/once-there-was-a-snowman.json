@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Once There Was a Snowman",
+                 "slug":  "once-there-was-a-snowman",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7076d0000\" data-pid=\"1\"\u003eOnce there was a snowman, snowman, snowman,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7076d0001\" data-pid=\"2\"\u003eOnce there was a snowman, tall, tall, tall.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7076d0002\" data-pid=\"3\"\u003eIn the sun he melted, melted, melted.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7076d0003\" data-pid=\"4\"\u003eIn the sun he melted, small, small, small.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707740000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bea8d0000\" data-pid=\"p_pEiPW\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Moiselle Renstrom, 1889–1956\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bea8d0001\" data-pid=\"p_pajGE\"\u003eFrom \u003ccite\u003eTune Time,\u003c/cite\u003e © 1955, 1981 by Pioneer Music Press, Inc. (Jackman Music Corporation). Used by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

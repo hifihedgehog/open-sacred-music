@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "Sing Your Way Home",
+                 "slug":  "sing-your-way-home",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e10000\" data-pid=\"1\"\u003eSing your way home at the close of the day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e10001\" data-pid=\"2\"\u003eSing your way home; drive the shadows away.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e10002\" data-pid=\"3\"\u003eSmile ev’ry mile, for wherever you roam\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e10003\" data-pid=\"4\"\u003eIt will brighten your road, it will lighten your load\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e10004\" data-pid=\"5\"\u003eIf you sing your way home.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b9d0e0000\" data-pid=\"p_rBXcH\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Traditional song. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

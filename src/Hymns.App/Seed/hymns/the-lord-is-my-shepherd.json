@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "The Lord Is My Shepherd",
+                 "slug":  "the-lord-is-my-shepherd",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759a20000\" data-pid=\"1\"\u003eThe Lord is my Shepherd; no want shall I know.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759a20001\" data-pid=\"2\"\u003eI feed in green pastures; safe-folded I rest.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759a20002\" data-pid=\"3\"\u003eHe leadeth my soul where the still waters flow,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759a20003\" data-pid=\"4\"\u003eRestores me when wand’ring, redeems when oppressed,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759a20004\" data-pid=\"5\"\u003eRestores me when wand’ring, redeems when oppressed.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759aa0000\" data-pid=\"1\"\u003eThru the valley and shadow of death though I stray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759aa0001\" data-pid=\"2\"\u003eSince thou art my Guardian, no evil I fear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759aa0002\" data-pid=\"3\"\u003eThy rod shall defend me, thy staff be my stay.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759aa0003\" data-pid=\"4\"\u003eNo harm can befall with my Comforter near.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759aa0004\" data-pid=\"5\"\u003eNo harm can befall with my Comforter near.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759b30000\" data-pid=\"1\"\u003eIn the midst of affliction my table is spread.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759b30001\" data-pid=\"2\"\u003eWith blessings unmeasured my cup runneth o’er.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759b30002\" data-pid=\"3\"\u003eWith perfume and oil thou anointest my head.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759b30003\" data-pid=\"4\"\u003eOh, what shall I ask of thy providence more?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759b30004\" data-pid=\"5\"\u003eOh, what shall I ask of thy providence more?\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 23"
+                                    },
+                                    {
+                                        "linkText":  "Isaiah 26:3–4"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1273d60000\" data-pid=\"p_a6wcf\"\u003e\u003ci\u003eText:\u003c/i\u003e James Montgomery, 1771–1854; based on \u003ca href=\"../../../../../../../scriptures/ot/ps/23\"\u003ePsalm 23\u003c/a\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1273d60001\" data-pid=\"p_nYiF3\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Thomas Koschat, 1845–1914\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "Choose the Right",
+                 "slug":  "choose-the-right",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a710000\" data-pid=\"1\"\u003eChoose the right when a choice is placed before you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a710001\" data-pid=\"2\"\u003eIn the right the Holy Spirit guides;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a710002\" data-pid=\"3\"\u003eAnd its light is forever shining o’er you,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a710003\" data-pid=\"4\"\u003eWhen in the right your heart confides.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a790000\" data-pid=\"1\"\u003eChoose the right! Choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a790001\" data-pid=\"2\"\u003eLet wisdom mark the way before.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a790002\" data-pid=\"3\"\u003eIn its light, choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a790003\" data-pid=\"4\"\u003eAnd God will bless you evermore.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a810000\" data-pid=\"1\"\u003eChoose the right! Let no spirit of digression\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a810001\" data-pid=\"2\"\u003eOvercome you in the evil hour.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a810002\" data-pid=\"3\"\u003eThere’s the right and the wrong to ev’ry question;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a810003\" data-pid=\"4\"\u003eBe safe thru inspiration’s pow’r.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a890000\" data-pid=\"1\"\u003eChoose the right! Choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a890001\" data-pid=\"2\"\u003eLet wisdom mark the way before.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a890002\" data-pid=\"3\"\u003eIn its light, choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a890003\" data-pid=\"4\"\u003eAnd God will bless you evermore.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a910000\" data-pid=\"1\"\u003eChoose the right! There is peace in righteous doing.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a910001\" data-pid=\"2\"\u003eChoose the right! There’s safety for the soul.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a910002\" data-pid=\"3\"\u003eChoose the right in all labors you’re pursuing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a910003\" data-pid=\"4\"\u003eLet God and heaven be your goal.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a990000\" data-pid=\"1\"\u003eChoose the right! Choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a990001\" data-pid=\"2\"\u003eLet wisdom mark the way before.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a990002\" data-pid=\"3\"\u003eIn its light, choose the right!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76a990003\" data-pid=\"4\"\u003eAnd God will bless you evermore.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Moroni 7:16–17"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 2:27–28"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1363100000\" data-pid=\"p_uxrwO\"\u003e\u003ci\u003eText:\u003c/i\u003e Joseph L. Townsend, 1849–1942\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed1363100001\" data-pid=\"p_qhHi4\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Henry A. Tuckett, 1852–1918\u003c/p\u003e"
+             }
+}

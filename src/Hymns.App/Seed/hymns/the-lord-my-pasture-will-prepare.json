@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "The Lord My Pasture Will Prepare",
+                 "slug":  "the-lord-my-pasture-will-prepare",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0000\" data-pid=\"1\"\u003eThe Lord my pasture will prepare\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0001\" data-pid=\"2\"\u003eAnd feed me with a shepherd’s care.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0002\" data-pid=\"3\"\u003eHis presence will my want supply\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0003\" data-pid=\"4\"\u003eAnd guard me with a watchful eye.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0004\" data-pid=\"5\"\u003eMy noonday walks he will attend\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759bb0005\" data-pid=\"6\"\u003eAnd all my silent midnight hours defend.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30000\" data-pid=\"1\"\u003eWhen in the sultry glebe I faint,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30001\" data-pid=\"2\"\u003eOr on the thirsty mountain pant,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30002\" data-pid=\"3\"\u003eTo fertile vales and dewy meads\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30003\" data-pid=\"4\"\u003eMy weary, wand’ring steps he leads,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30004\" data-pid=\"5\"\u003eWhere peaceful rivers, soft and slow,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759c30005\" data-pid=\"6\"\u003eAmid the cooling verdant landscape flow.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 23"
+                                    },
+                                    {
+                                        "linkText":  "Isaiah 40:11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1276110000\" data-pid=\"p_mXoYV\"\u003e\u003ci\u003eText:\u003c/i\u003e Joseph Addison, 1672–1719\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1276110001\" data-pid=\"p_pxGFZ\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Dmitri Bortniansky, 1751–1825\u003c/p\u003e"
+             }
+}

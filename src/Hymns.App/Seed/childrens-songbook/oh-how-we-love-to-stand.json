@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Oh, How We Love to Stand",
+                 "slug":  "oh-how-we-love-to-stand",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709970000\" data-pid=\"1\"\u003eOh, how we love* to stand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709970001\" data-pid=\"2\"\u003eAnd turn ourselves* around,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709970002\" data-pid=\"3\"\u003eShake† the left and shake the right,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709970003\" data-pid=\"4\"\u003eBut, best of all, sit down.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7099e0000\" data-pid=\"1\"\u003eOh, how we love* to stand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7099e0001\" data-pid=\"2\"\u003eTo smile and not to frown,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7099e0002\" data-pid=\"3\"\u003eLift† the left and lift the right,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7099e0003\" data-pid=\"4\"\u003eBut, best of all, sit down.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709a60000\" data-pid=\"1\"\u003e*You may substitute a child’s name (\u003ci\u003eJenny Lou loves,\u003c/i\u003e for example) and \u003ci\u003eherself\u003c/i\u003e or \u003ci\u003ehimself.\u003c/i\u003e\u003cbr\u003e†Actions:\u003cbr\u003eshake (arm)\u003cbr\u003elift (knee)\u003cbr\u003eAlternate words and actions:\u003cbr\u003e\u003ci\u003ewave\u003c/i\u003e (hand)\u003cbr\u003e\u003ci\u003epoint\u003c/i\u003e (toe)\u003cbr\u003e\u003ci\u003ebend\u003c/i\u003e (waist)\u003cbr\u003e\u003ci\u003ebow\u003c/i\u003e (head)\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e13a40000\" data-pid=\"p_i6R5N\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Olga Carlson Brown, 1894–1987. © 1962 IRI\u003c/p\u003e"
+             }
+}

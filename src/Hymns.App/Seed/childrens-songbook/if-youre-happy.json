@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "If You’re Happy",
+                 "slug":  "if-youre-happy",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7086a0000\" data-pid=\"1\"\u003eIf you’re happy and you know it, clap your hands.* \u003ci\u003e(clap, clap)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7086a0001\" data-pid=\"2\"\u003eIf you’re happy and you know it, clap your hands. \u003ci\u003e(clap, clap)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7086a0002\" data-pid=\"3\"\u003eIf you’re happy and you know it,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7086a0003\" data-pid=\"4\"\u003eThen your face will surely show it.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7086a0004\" data-pid=\"5\"\u003eIf you’re happy and you know it, clap your hands. \u003ci\u003e(clap, clap)\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708720000\" data-pid=\"1\"\u003e*Alternate phrases:\u003cbr\u003etap your toes. \u003ci\u003e(tap, tap)\u003c/i\u003e\u003cbr\u003eblink your eyes. \u003ci\u003e(blink, blink)\u003c/i\u003e\u003cbr\u003esnap your fingers. \u003ci\u003e(snap, snap)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e00b20000\" data-pid=\"p_ck5QD\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Anon.\u003c/p\u003e"
+             }
+}

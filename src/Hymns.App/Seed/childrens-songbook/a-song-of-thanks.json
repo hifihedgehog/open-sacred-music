@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "A Song of Thanks",
+                 "slug":  "a-song-of-thanks",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6d60000\" data-pid=\"1\"\u003eThank thee for the world so sweet;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6d60001\" data-pid=\"2\"\u003eThank thee for the food we eat;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6d60002\" data-pid=\"3\"\u003eThank thee for the birds that sing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6d60003\" data-pid=\"4\"\u003eThank thee, God, for ev’rything!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 59:7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9a090000\" data-pid=\"p_ce3W3\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9a090001\" data-pid=\"p_uuXUf\"\u003e\u003ci\u003eMusic:\u003c/i\u003e J. Battishill, 1708–1801\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a9a090002\" data-pid=\"p_fKnO8\"\u003eFrom \u003ccite\u003eFirst Year Music\u003c/cite\u003e by Hollis and Dann. © 1957 by D. C. Heath and Company. Reprinted by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

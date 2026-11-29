@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Jesus, the Very Thought of Thee",
+                 "slug":  "jesus-the-very-thought-of-thee",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d5e0000\" data-pid=\"1\"\u003eJesus, the very thought of thee\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d5e0001\" data-pid=\"2\"\u003eWith sweetness fills my breast;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d5e0002\" data-pid=\"3\"\u003eBut sweeter far thy face to see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d5e0003\" data-pid=\"4\"\u003eAnd in thy presence rest.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d660000\" data-pid=\"1\"\u003eNor voice can sing, nor heart can frame,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d660001\" data-pid=\"2\"\u003eNor can the mem’ry find\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d660002\" data-pid=\"3\"\u003eA sweeter sound than thy blest name,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d660003\" data-pid=\"4\"\u003eO Savior of mankind!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d6d0000\" data-pid=\"1\"\u003eO hope of ev’ry contrite heart,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d6d0001\" data-pid=\"2\"\u003eO joy of all the meek,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d6d0002\" data-pid=\"3\"\u003eTo those who fall, how kind thou art!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d6d0003\" data-pid=\"4\"\u003eHow good to those who seek!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d750000\" data-pid=\"1\"\u003eJesus, our only joy be thou,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d750001\" data-pid=\"2\"\u003eAs thou our prize wilt be;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d750002\" data-pid=\"3\"\u003eJesus, be thou our glory now,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75d750003\" data-pid=\"4\"\u003eAnd thru eternity.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 104:34"
+                                    },
+                                    {
+                                        "linkText":  "Enos 1:27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12b1320000\" data-pid=\"p_e1U2z\"\u003e\u003ci\u003eText:\u003c/i\u003e Attr. to Bernard of Clairvaux, ca. 1091–1153; trans. by Edward Caswall, 1814–1878\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12b1320001\" data-pid=\"p_hhxP2\"\u003e\u003ci\u003eMusic:\u003c/i\u003e John B. Dykes, 1823–1876\u003c/p\u003e"
+             }
+}

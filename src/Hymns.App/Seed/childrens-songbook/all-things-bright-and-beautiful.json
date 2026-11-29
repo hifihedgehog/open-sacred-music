@@ -1,0 +1,67 @@
+{
+    "data":  {
+                 "title":  "All Things Bright and Beautiful",
+                 "slug":  "all-things-bright-and-beautiful",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705ba0000\" data-pid=\"1\"\u003eAll things bright and beautiful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705ba0001\" data-pid=\"2\"\u003eAll creatures great and small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705ba0002\" data-pid=\"3\"\u003eAll things wise and wonderful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705ba0003\" data-pid=\"4\"\u003eThe Lord God made them all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c10000\" data-pid=\"1\"\u003eEach little flow’r that opens,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c10001\" data-pid=\"2\"\u003eEach little bird that sings,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c10002\" data-pid=\"3\"\u003eHe made their glowing colors\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c10003\" data-pid=\"4\"\u003eHe made their tiny wings:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c90000\" data-pid=\"1\"\u003eAll things bright and beautiful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c90001\" data-pid=\"2\"\u003eAll creatures great and small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c90002\" data-pid=\"3\"\u003eAll things wise and wonderful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705c90003\" data-pid=\"4\"\u003eThe Lord God made them all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d10000\" data-pid=\"1\"\u003eThe purple-headed mountain,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d10001\" data-pid=\"2\"\u003eThe river running by,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d10002\" data-pid=\"3\"\u003eThe sunset and the morning\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d10003\" data-pid=\"4\"\u003eThat brighten up the sky:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d90000\" data-pid=\"1\"\u003eAll things bright and beautiful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d90001\" data-pid=\"2\"\u003eAll creatures great and small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d90002\" data-pid=\"3\"\u003eAll things wise and wonderful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705d90003\" data-pid=\"4\"\u003eThe Lord God made them all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e00000\" data-pid=\"1\"\u003eThe cold wind in the winter,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e00001\" data-pid=\"2\"\u003eThe pleasant summer sun,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e00002\" data-pid=\"3\"\u003eThe ripe fruits in the garden,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e00003\" data-pid=\"4\"\u003eHe made them ev’ry one:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e80000\" data-pid=\"1\"\u003eAll things bright and beautiful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e80001\" data-pid=\"2\"\u003eAll creatures great and small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e80002\" data-pid=\"3\"\u003eAll things wise and wonderful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705e80003\" data-pid=\"4\"\u003eThe Lord God made them all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f00000\" data-pid=\"1\"\u003eThe tall trees in the greenwood,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f00001\" data-pid=\"2\"\u003eThe meadows where we play,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f00002\" data-pid=\"3\"\u003eThe rushes by the water\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f00003\" data-pid=\"4\"\u003eWe gather ev’ry day:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fa000000\" data-pid=\"1\"\u003eAll things bright and beautiful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fa000001\" data-pid=\"2\"\u003eAll creatures great and small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fa000002\" data-pid=\"3\"\u003eAll things wise and wonderful,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fa000003\" data-pid=\"4\"\u003eThe Lord God made them all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fbda0000\" data-pid=\"1\"\u003eFor a shortened version, sing the refrain at the beginning and end only.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 2:14"
+                                    },
+                                    {
+                                        "linkText":  "Genesis 1:1, 31"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd1020000\" data-pid=\"p_fFafJ\"\u003e\u003ci\u003eWords:\u003c/i\u003e Cecil Frances Alexander, 1818–1895\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd1020001\" data-pid=\"p_wSfM5\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Old English tune. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

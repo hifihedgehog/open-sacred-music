@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Baptism",
+                 "slug":  "baptism",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd1f0000\" data-pid=\"1\"\u003eJesus came to John the Baptist,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd1f0001\" data-pid=\"2\"\u003eIn Judea long ago,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd1f0002\" data-pid=\"3\"\u003eAnd was baptized by immersion\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd1f0003\" data-pid=\"4\"\u003eIn the River Jordan’s flow.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd270000\" data-pid=\"1\"\u003e“To fulfill the law,” said Jesus,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd270001\" data-pid=\"2\"\u003eWhen the Baptist questioned why,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd270002\" data-pid=\"3\"\u003e“And to enter with my Father\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd270003\" data-pid=\"4\"\u003eIn the kingdom up on high.”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd2e0000\" data-pid=\"1\"\u003eNow we know that we must also\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd2e0001\" data-pid=\"2\"\u003eWitness faith in Jesus’ word,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd2e0002\" data-pid=\"3\"\u003eBe baptized to show obedience,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd2e0003\" data-pid=\"4\"\u003eAs was Jesus Christ, our Lord.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 3:13–16"
+                                    },
+                                    {
+                                        "linkText":  "Articles of Faith 1:4"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b20f70000\" data-pid=\"p_bHvIZ\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b20f70001\" data-pid=\"p_v4gwL\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Crawford Gates, 1921–2018. © 1969 IRI. Arr. © 1981, 1989 IRI\u003c/p\u003e"
+             }
+}

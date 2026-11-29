@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "We Welcome You",
+                 "slug":  "we-welcome-you",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90000\" data-pid=\"1\"\u003eWe welcome you today to Primary\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90001\" data-pid=\"2\"\u003eAnd sing this song for you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90002\" data-pid=\"3\"\u003eWe like to be in Primary;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90003\" data-pid=\"4\"\u003eWe’re happy that you came too.*\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90004\" data-pid=\"5\"\u003eWhen Primary first had its start,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90005\" data-pid=\"6\"\u003eEach child was taught to do his part,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90006\" data-pid=\"7\"\u003eTo use good manners, be polite,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90007\" data-pid=\"8\"\u003eTo love the Lord and choose the right.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90008\" data-pid=\"9\"\u003eNow ev’ry week in Primary,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c90009\" data-pid=\"10\"\u003eChildren gather rev’rently\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000a\" data-pid=\"11\"\u003eTo learn the gospel, sing and pray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000b\" data-pid=\"12\"\u003eAnd share with all who come that day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000c\" data-pid=\"13\"\u003eSo we welcome you today to Primary\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000d\" data-pid=\"14\"\u003eAnd sing this song for you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000e\" data-pid=\"15\"\u003eWe like to be in Primary;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707c9000f\" data-pid=\"16\"\u003eWe’re happy that you came too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707d10000\" data-pid=\"1\"\u003e*Alternate words (for celebrating the organization of the Primary, 25 August 1878):\u003cbr\u003e“A happy birthday to the Primary!”\u003cbr\u003eWe sing with love and cheer,\u003cbr\u003eFor Primary is going to be\u003cbr\u003eOne hundred _____________ this year.\u003cbr\u003eUse the appropriate number (subtract 1878 from the current year). You might, for example, fill the blank with \u003ci\u003eand ten\u003c/i\u003e or \u003ci\u003esixteen.\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf46d0000\" data-pid=\"p_hw0B6\"\u003e\u003ci\u003eWords:\u003c/i\u003e Ruth Muir Gardner, 1927–1999, and Lois Coombs Sprunt, b. 1930. © 1978, 1987 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf46d0001\" data-pid=\"p_xLAGF\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Marjorie Castleton Kjar, 1927–2019. © 1978 IRI\u003c/p\u003e"
+             }
+}

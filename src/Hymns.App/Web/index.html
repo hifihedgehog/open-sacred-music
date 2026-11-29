@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://app.hymns https://files.hymns https://seed.hymns; img-src 'self' data: blob: https://app.hymns; media-src https://files.hymns https://seed.hymns blob:; frame-src https://files.hymns https://seed.hymns; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Hymns</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="paper-light">
+  <main id="stage" tabindex="-1" aria-label="Song">
+    <article id="page">
+      <header id="head">
+        <h1 id="title"></h1>
+        <div id="number" aria-label="Number"></div>
+      </header>
+      <div id="status" role="status" hidden></div>
+      <div id="music" aria-label="Sheet music"></div>
+      <div id="words" hidden></div>
+      <footer id="foot">
+        <div id="credits"></div>
+        <div id="scriptures"></div>
+      </footer>
+      <svg id="ink" aria-hidden="true"></svg>
+    </article>
+    <iframe id="pdf" title="Sheet music (PDF)" hidden></iframe>
+  </main>
+  <div id="black" hidden></div>
+  <button id="inkRestore" class="chip" hidden>Show pen marks</button>
+  <audio id="recording" preload="auto" hidden></audio>
+  <script src="lib/opensheetmusicdisplay.min.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Stand for the Right",
+                 "slug":  "stand-for-the-right",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090000\" data-pid=\"1\"\u003eOur prophet has some words for you,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090001\" data-pid=\"2\"\u003eAnd these are the words:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090002\" data-pid=\"3\"\u003e“Be true, be true.”\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090003\" data-pid=\"4\"\u003eAt work or at play,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090004\" data-pid=\"5\"\u003eIn darkness or light,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090005\" data-pid=\"6\"\u003eBe true, be true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701090006\" data-pid=\"7\"\u003eAnd stand for the right.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Deuteronomy 6:18"
+                                    },
+                                    {
+                                        "linkText":  "Alma 53:20–21"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b73d50000\" data-pid=\"p_cbO6r\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Joseph Ballantyne, 1868–1944\u003c/p\u003e"
+             }
+}

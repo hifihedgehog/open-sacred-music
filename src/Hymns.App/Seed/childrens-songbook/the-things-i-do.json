@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "The Things I Do",
+                 "slug":  "the-things-i-do",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7019c0000\" data-pid=\"1\"\u003eI’m much too young to go abroad\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7019c0001\" data-pid=\"2\"\u003eTo teach and preach the word of God,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7019c0002\" data-pid=\"3\"\u003eBut I can show I know it’s true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7019c0003\" data-pid=\"4\"\u003eQuite simply, by the things I do.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701a40000\" data-pid=\"1\"\u003eThe people in my neighborhood\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701a40001\" data-pid=\"2\"\u003eWill judge the gospel bad or good\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701a40002\" data-pid=\"3\"\u003eBy how I act at work and play,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701a40003\" data-pid=\"4\"\u003eAnd not just on the Sabbath day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701ac0000\" data-pid=\"1\"\u003eI’ll take my friends to church with me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701ac0001\" data-pid=\"2\"\u003eWhere I will act with dignity.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701ac0002\" data-pid=\"3\"\u003eMy rev’rence and my happy face\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701ac0003\" data-pid=\"4\"\u003eWill tell them it’s a sacred place.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701b40000\" data-pid=\"1\"\u003eIn ev’rything I do they’ll see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701b40001\" data-pid=\"2\"\u003eI am what I profess to be.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701b40002\" data-pid=\"3\"\u003eThen when the elders find their door,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b701b40003\" data-pid=\"4\"\u003ethey’ll say, “Come in and tell us more.”\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Timothy 4:12"
+                                    },
+                                    {
+                                        "linkText":  "Proverbs 20:11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b880f0000\" data-pid=\"p_zNBHu\"\u003e\u003ci\u003eWords:\u003c/i\u003e L. Clair Likes, 1908–1998. © 1975 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b880f0001\" data-pid=\"p_c2XZI\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1975 IRI\u003c/p\u003e"
+             }
+}

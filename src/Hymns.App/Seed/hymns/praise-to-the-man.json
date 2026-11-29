@@ -1,0 +1,57 @@
+{
+    "data":  {
+                 "title":  "Praise to the Man",
+                 "slug":  "praise-to-the-man",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e520000\" data-pid=\"1\"\u003ePraise to the man who communed with Jehovah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e520001\" data-pid=\"2\"\u003eJesus anointed that Prophet and Seer.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e520002\" data-pid=\"3\"\u003eBlessed to open the last dispensation,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e520003\" data-pid=\"4\"\u003eKings shall extol him, and nations revere.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e5a0000\" data-pid=\"1\"\u003eHail to the Prophet, ascended to heaven!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e5a0001\" data-pid=\"2\"\u003eTraitors and tyrants now fight him in vain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e5a0002\" data-pid=\"3\"\u003eMingling with Gods, he can plan for his brethren;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e5a0003\" data-pid=\"4\"\u003eDeath cannot conquer the hero again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e620000\" data-pid=\"1\"\u003ePraise to his mem’ry, he died as a martyr;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e620001\" data-pid=\"2\"\u003eHonored and blest be his ever great name!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e620002\" data-pid=\"3\"\u003eLong shall his blood, which was shed by assassins,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e620003\" data-pid=\"4\"\u003ePlead unto heav’n while the earth lauds his fame.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e6a0000\" data-pid=\"1\"\u003eHail to the Prophet, ascended to heaven!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e6a0001\" data-pid=\"2\"\u003eTraitors and tyrants now fight him in vain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e6a0002\" data-pid=\"3\"\u003eMingling with Gods, he can plan for his brethren;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e6a0003\" data-pid=\"4\"\u003eDeath cannot conquer the hero again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e710000\" data-pid=\"1\"\u003eGreat is his glory and endless his priesthood.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e710001\" data-pid=\"2\"\u003eEver and ever the keys he will hold.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e710002\" data-pid=\"3\"\u003eFaithful and true, he will enter his kingdom,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e710003\" data-pid=\"4\"\u003eCrowned in the midst of the prophets of old.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e790000\" data-pid=\"1\"\u003eHail to the Prophet, ascended to heaven!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e790001\" data-pid=\"2\"\u003eTraitors and tyrants now fight him in vain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e790002\" data-pid=\"3\"\u003eMingling with Gods, he can plan for his brethren;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e790003\" data-pid=\"4\"\u003eDeath cannot conquer the hero again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e810000\" data-pid=\"1\"\u003eSacrifice brings forth the blessings of heaven;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e810001\" data-pid=\"2\"\u003eEarth must atone for the blood of that man.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e810002\" data-pid=\"3\"\u003eWake up the world for the conflict of justice.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e810003\" data-pid=\"4\"\u003eMillions shall know “Brother Joseph” again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e890000\" data-pid=\"1\"\u003eHail to the Prophet, ascended to heaven!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e890001\" data-pid=\"2\"\u003eTraitors and tyrants now fight him in vain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e890002\" data-pid=\"3\"\u003eMingling with Gods, he can plan for his brethren;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74e890003\" data-pid=\"4\"\u003eDeath cannot conquer the hero again.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 135"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 3:14–15"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13ee780000\" data-pid=\"p_gucK5\"\u003e\u003ci\u003eText:\u003c/i\u003e William W. Phelps, 1792–1872\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13ee780001\" data-pid=\"p_fnMKw\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Scottish folk song\u003c/p\u003e"
+             }
+}

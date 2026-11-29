@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Do as I’m Doing",
+                 "slug":  "do-as-im-doing",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690000\" data-pid=\"1\"\u003eDo as I’m doing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690001\" data-pid=\"2\"\u003eFollow, follow me!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690002\" data-pid=\"3\"\u003eDo as I’m doing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690003\" data-pid=\"4\"\u003eFollow, follow me!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690004\" data-pid=\"5\"\u003eIf I do it high or low,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690005\" data-pid=\"6\"\u003eIf I do it fast or slow,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690006\" data-pid=\"7\"\u003eDo as I’m doing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690007\" data-pid=\"8\"\u003eFollow, follow me!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690008\" data-pid=\"9\"\u003eDo as I’m doing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709690009\" data-pid=\"10\"\u003eFollow, follow me!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709710000\" data-pid=\"1\"\u003eSuggested actions: roll arms, nod head, clap, sweep, etc.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0f610000\" data-pid=\"p_pVgHI\"\u003e\u003ci\u003eWords:\u003c/i\u003e Anon.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0f610001\" data-pid=\"p_cyG9q\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Folk style\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0f610002\" data-pid=\"p_oDnUp\"\u003e© 1963 by D. C. Heath and Company. Reprinted by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

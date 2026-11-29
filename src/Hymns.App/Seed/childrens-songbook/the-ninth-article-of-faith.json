@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "The Ninth Article of Faith",
+                 "slug":  "the-ninth-article-of-faith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff810000\" data-pid=\"1\"\u003eWe believe all that God has revealed,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff810001\" data-pid=\"2\"\u003eall that He does now reveal,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff810002\" data-pid=\"3\"\u003eand we believe that He will yet reveal\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff810003\" data-pid=\"4\"\u003emany great and important things\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff810004\" data-pid=\"5\"\u003epertaining to the Kingdom of God.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 121:26–27"
+                                    },
+                                    {
+                                        "linkText":  "Amos 3:7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b48ec0000\" data-pid=\"p_i5xho\"\u003e\u003ci\u003eWords:\u003c/i\u003e Joseph Smith, 1805–1844\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b48ec0001\" data-pid=\"p_fEZ1H\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1978 IRI\u003c/p\u003e"
+             }
+}

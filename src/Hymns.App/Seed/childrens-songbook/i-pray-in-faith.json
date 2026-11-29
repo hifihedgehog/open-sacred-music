@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "I Pray in Faith",
+                 "slug":  "i-pray-in-faith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7fb870000\" data-pid=\"1\"\u003e\u003ci\u003eSing parts separately, then combined.\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f69b0000\" data-pid=\"1\"\u003eI kneel to pray ev’ry day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f69b0001\" data-pid=\"2\"\u003eI speak to Heav’nly Father.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f69b0002\" data-pid=\"3\"\u003eHe hears and answers me\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f69b0003\" data-pid=\"4\"\u003eWhen I pray in faith.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6a30000\" data-pid=\"1\"\u003eI begin by saying “Dear Heavenly Father”;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6a30001\" data-pid=\"2\"\u003eI thank him for blessings he sends;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6a30002\" data-pid=\"3\"\u003eThen humbly I ask him for things that I need,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6a30003\" data-pid=\"4\"\u003eIn the name of Jesus Christ, Amen.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 55:17"
+                                    },
+                                    {
+                                        "linkText":  "James 1:5–6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a923b0000\" data-pid=\"p_yGlhr\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Janice Kapp Perry, b. 1938\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a923b0001\" data-pid=\"p_j5OPQ\"\u003e© 1987 by Janice Kapp Perry. This song may be copied for incidental, noncommercial or home use.\u003c/p\u003e"
+             }
+}

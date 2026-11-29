@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "I Want to Be Reverent",
+                 "slug":  "i-want-to-be-reverent",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7930000\" data-pid=\"1\"\u003eI want to be rev’rent,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7930001\" data-pid=\"2\"\u003eTo show my love for thee.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7930002\" data-pid=\"3\"\u003eI will quietly listen,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7930003\" data-pid=\"4\"\u003eFor rev’rence begins with me.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Leviticus 19:30"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aace10000\" data-pid=\"p_m1kxf\"\u003e\u003ci\u003eWords:\u003c/i\u003e Primary Committee. © 1973 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aace10001\" data-pid=\"p_pXi59\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1973 IRI\u003c/p\u003e"
+             }
+}

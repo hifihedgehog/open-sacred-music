@@ -1,0 +1,197 @@
+using Hymns.Core;
+using Hymns.Core.Data;
+using Hymns.Core.Services;
+using Hymns.Core.Text;
+using Xunit;
+
+namespace Hymns.Tests;
+
+/// <summary>One library built from the real bundled songs, shared by the tests in this class.</summary>
+public sealed class LibraryFixture : IDisposable
+{
+    public string Folder { get; } = Path.Combine(Path.GetTempPath(), "hymns-tests-" + Guid.NewGuid().ToString("N"));
+    public LibraryDb Db { get; }
+    public bool Imported { get; }
+
+    public LibraryFixture()
+    {
+        Db = new LibraryDb(new LibraryPaths(TestData.SeedFolder, Folder));
+        Imported = Db.EnsureSeed();
+    }
+
+    public void Dispose()
+    {
+        Db.Dispose();
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        try { Directory.Delete(Folder, true); } catch { }
+    }
+}
+
+public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
+{
+    readonly LibraryDb db = f.Db;
+
+    [Fact]
+    public void ImportsTheBundledSongsOnce()
+    {
+        Assert.True(f.Imported);
+        Assert.False(db.EnsureSeed());
+        var colls = db.GetCollections();
+        Assert.Equal(["hymns", "hymns-for-home-and-church", "childrens-songbook", "mine"], colls.Select(c => c.Slug));
+        Assert.Equal("Hymns—For Home and Church", colls[1].Title);
+        Assert.Equal(341, db.GetSongs("hymns").Count);
+        Assert.Equal(90, db.GetSongs("hymns-for-home-and-church").Count);
+        Assert.Equal(268, db.GetSongs("childrens-songbook").Count);
+    }
+
+    [Fact]
+    public void FindsByNumberTitleWordsAndPeople()
+    {
+        Assert.Equal("I Am a Child of God", db.FindByNumber("hymns", "301")!.Title);
+        Assert.Equal("hymns/the-morning-breaks", db.Search("morning breaks")[0].Id);
+        Assert.Equal("1001", db.Search("1001")[0].Number);
+        Assert.Contains(db.Search("shadows flee"), s => s.Id == "hymns/the-morning-breaks");                // words of verse 1
+        Assert.Contains(db.Search("\"Zion's standard\""), s => s.Id == "hymns/the-morning-breaks");        // phrase
+        Assert.Contains(db.Search("Parley Pratt"), s => s.Id == "hymns/the-morning-breaks");                // author
+        Assert.All(db.Search("child", new LibraryDb.SearchFilter(Collection: "childrens-songbook")), s => Assert.Equal("childrens-songbook", s.Collection));
+        Assert.Empty(db.Search("zzzqqq"));
+    }
+
+    [Fact]
+    public void FiltersByTopicAndPerson()
+    {
+        Assert.NotEmpty(db.AllTags());
+        var bySacrament = db.Search("", new LibraryDb.SearchFilter(Tag: "sacrament"));
+        Assert.NotEmpty(bySacrament);
+        Assert.All(bySacrament, s => Assert.Contains("sacrament", s.Tags));
+        var byPratt = db.Search("", new LibraryDb.SearchFilter(Person: "Parley P. Pratt"));
+        Assert.Contains(byPratt, s => s.Id == "hymns/the-morning-breaks");
+    }
+
+    [Fact]
+    public void LoadsWordsAndCredits()
+    {
+        var t = db.GetText("hymns/the-morning-breaks");
+        Assert.Equal(5, t.Verses.Count);
+        Assert.Equal("The morning breaks, the shadows flee;", t.Verses[0].Lines[0]);
+        Assert.Contains(t.Credits, c => c.Label == "Text:" && c.Text.StartsWith("Parley P. Pratt"));
+        Assert.Contains("Isaiah 60:1–3", t.Scriptures);
+    }
+
+    [Fact]
+    public void KeepsFavouritesRecentsNotesAndPrefs()
+    {
+        const string id = "hymns/the-spirit-of-god";
+        db.SetFavorite(id, true);
+        Assert.True(db.IsFavorite(id));
+        Assert.Contains(db.GetFavorites(), s => s.Id == id);
+        db.Touch(id);
+        Assert.Equal(id, db.GetRecents()[0].Id);
+        db.SetNote(id, "Sing with energy", 5);
+        Assert.Equal(("Sing with energy", 5), db.GetNote(id));
+        db.SavePrefs(id, new SongPrefs { Transpose = -2, Verses = [0, 3], Parts = "A" });
+        var p = db.GetPrefs(id);
+        Assert.Equal(-2, p.Transpose);
+        Assert.Equal([0, 3], p.Verses!);
+        db.SaveInk(id, "v1", "[{\"p\":[1,2]}]");
+        Assert.Equal("[{\"p\":[1,2]}]", db.GetInk(id, "v1"));
+        db.SetUserTags(id, ["Ward choir", "ward choir", "Easter"]);
+        Assert.Equal(["Easter", "Ward choir"], db.GetUserTags(id));
+        db.SetFavorite(id, false);
+        Assert.False(db.IsFavorite(id));
+    }
+
+    [Fact]
+    public void SetlistsRoundTripThroughFiles()
+    {
+        var s = new Setlist
+        {
+            Name = "Sacrament meeting", Date = new DateTime(2026, 12, 6),
+            Items =
+            [
+                new SetlistItem { SongId = "hymns/the-morning-breaks", Role = ProgramRole.OpeningHymn },
+                new SetlistItem { SongId = "hymns/i-stand-all-amazed", Role = ProgramRole.SacramentHymn, Verses = [0, 1, 2] },
+                new SetlistItem { SongId = "hymns-for-home-and-church/come-thou-fount-of-every-blessing", Role = ProgramRole.ClosingHymn },
+            ],
+        };
+        long id = db.SaveSetlist(s);
+        var loaded = db.GetSetlist(id)!;
+        Assert.Equal(3, loaded.Items.Count);
+        Assert.Equal([0, 1, 2], loaded.Items[1].Verses!);
+
+        string json = SetlistFiles.Export(loaded, db);
+        var (back, unmatched) = SetlistFiles.Import(json, db);
+        Assert.Equal(0, unmatched);
+        Assert.Equal(loaded.Items.Select(i => i.SongId), back.Items.Select(i => i.SongId));
+
+        string text = SetlistFiles.ProgramText(loaded, db);
+        Assert.Contains("Opening hymn: “The Morning Breaks,” Hymns, no. 1", text);
+        Assert.Contains("(verses 1, 2, 3)", text);
+        Assert.Contains("<h1>Sacrament meeting</h1>", SetlistFiles.ProgramHtml(loaded, db));
+        db.DeleteSetlist(id);
+        Assert.Null(db.GetSetlist(id));
+    }
+
+    [Fact]
+    public void ImportsAndRemovesUserMusic()
+    {
+        string file = Path.Combine(f.Folder, "My Test Song.musicxml");
+        File.WriteAllText(file, TestData.Satb);
+        var result = new ImportService(db).Import([file, Path.Combine(f.Folder, "missing.pdf")]);
+        var song = Assert.Single(result.Added);
+        Assert.Equal("Test Hymn", song.Title);
+        Assert.Single(result.Skipped);
+        Assert.Contains(db.GetSongs(Collection.Mine), s => s.Id == song.Id);
+        Assert.Contains(db.Search("Praise God"), s => s.Id == song.Id);
+        db.RemoveUserSong(song.Id);
+        Assert.Null(db.GetSong(song.Id));
+    }
+
+    [Fact]
+    public void BackupContainsTheLibrary()
+    {
+        string zip = Path.Combine(f.Folder, "backup.zip");
+        BackupService.Create(db, zip, null);
+        string restoreTo = Path.Combine(f.Folder, "restore-test");
+        Directory.CreateDirectory(restoreTo);
+        BackupService.Stage(zip, restoreTo);
+        Assert.True(BackupService.ApplyPending(restoreTo));
+        Assert.True(File.Exists(Path.Combine(restoreTo, "library.db")));
+    }
+}
+
+public class TextTests
+{
+    [Fact]
+    public void ParsesVerseHtml()
+    {
+        var lines = SongTextParser.Lines("<p data-aid=\"1\">The Spirit of God like a fire is burning!</p><br><br><p>The latter&#8209;day glory</p>");
+        Assert.Equal(2, lines.Count);
+        Assert.Equal("The Spirit of God like a fire is burning!", lines[0]);
+    }
+
+    [Fact]
+    public void ParsesCredits()
+    {
+        var c = SongTextParser.Credits("<p><i>Text:</i> Parley P. Pratt, 1807–1857</p><p><i>Music:</i> George Careless, 1839–1932</p><p>© 1985 IRI</p>");
+        Assert.Equal(3, c.Count);
+        Assert.Equal(new Credit("Text:", "Parley P. Pratt, 1807–1857"), c[0]);
+        Assert.Equal(new Credit("", "© 1985 IRI"), c[2]);
+    }
+
+    [Fact]
+    public void CitesInChurchStyle()
+    {
+        var hymn = new Song { Collection = "hymns", Slug = "x", Number = "301", Title = "I Am a Child of God" };
+        Assert.Equal("“I Am a Child of God,” Hymns, no. 301", Citation.For(hymn, "Hymns"));
+        var cs = new Song { Collection = "childrens-songbook", Slug = "y", Number = "12", Title = "A Child’s Prayer" };
+        Assert.Equal("“A Child’s Prayer,” Children’s Songbook, 12", Citation.For(cs, "Children’s Songbook"));
+    }
+
+    [Theory]
+    [InlineData("morning breaks", "\"morning\"* AND \"breaks\"*")]
+    [InlineData("\"shadows flee\"", "\"shadows flee\"")]
+    [InlineData("Zion’s", "\"Zion's\"*")]
+    [InlineData("  ", "")]
+    public void BuildsSearchQueries(string input, string expected) => Assert.Equal(expected, LibraryDb.FtsQuery(input));
+}

@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "My Mother Dear",
+                 "slug":  "my-mother-dear",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703a40000\" data-pid=\"1\"\u003eLike sunshine in the morning that wakens day from night,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703a40001\" data-pid=\"2\"\u003eLike flowers in the springtime so colorful and bright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703a40002\" data-pid=\"3\"\u003eLike happy songs of bluebirds that fill the air with cheer,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703a40003\" data-pid=\"4\"\u003eA person bright and lovely is my mother dear.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bb06c0000\" data-pid=\"p_jjEbI\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Becky-Lee Hill Reynolds, b. 1944. © 1969 IRI\u003c/p\u003e"
+             }
+}

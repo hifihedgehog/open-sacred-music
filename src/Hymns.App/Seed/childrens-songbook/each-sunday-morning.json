@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "Each Sunday Morning",
+                 "slug":  "each-sunday-morning",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a560000\" data-pid=\"1\"\u003e\u003ci\u003e(Piano only)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e208d0000\" data-pid=\"p_gv4GU\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Grietje Terburg Rowley, 1927–2015\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e208d0001\" data-pid=\"p_dM1nZ\"\u003eMusic from PEACEFUL MOMENTS, © 1986 by Grietje Terburg Rowley. All rights reserved. This music may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

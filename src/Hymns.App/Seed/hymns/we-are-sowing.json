@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "We Are Sowing",
+                 "slug":  "we-are-sowing",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0000\" data-pid=\"1\"\u003eWe are sowing, daily sowing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0001\" data-pid=\"2\"\u003eCountless seeds of good and ill,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0002\" data-pid=\"3\"\u003eScattered on the level lowland,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0003\" data-pid=\"4\"\u003eCast upon the windy hill;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0004\" data-pid=\"5\"\u003eSeeds that sink in rich, brown furrows,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0005\" data-pid=\"6\"\u003eSoft with heaven’s gracious rain;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0006\" data-pid=\"7\"\u003eSeeds that rest upon the surface\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7674f0007\" data-pid=\"8\"\u003eOf the dry, unyielding plain;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570000\" data-pid=\"1\"\u003eSeeds that fall amid the stillness\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570001\" data-pid=\"2\"\u003eOf the lonely mountain glen;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570002\" data-pid=\"3\"\u003eSeeds cast out in crowded places,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570003\" data-pid=\"4\"\u003eTrodden under foot of men;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570004\" data-pid=\"5\"\u003eSeeds by idle hearts forgotten,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570005\" data-pid=\"6\"\u003eFlung at random on the air;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570006\" data-pid=\"7\"\u003eSeeds by faithful souls remembered,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767570007\" data-pid=\"8\"\u003eSown in tears and love and prayer;\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0000\" data-pid=\"1\"\u003eSeeds that lie unchanged, unquickened,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0001\" data-pid=\"2\"\u003eLifeless on the teeming mold;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0002\" data-pid=\"3\"\u003eSeeds that live and grow and flourish\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0003\" data-pid=\"4\"\u003eWhen the sower’s hand is cold.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0004\" data-pid=\"5\"\u003eBy a whisper sow we blessings;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0005\" data-pid=\"6\"\u003eBy a breath we scatter strife.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0006\" data-pid=\"7\"\u003eIn our words and thoughts and actions\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7675f0007\" data-pid=\"8\"\u003eLie the seeds of death and life.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690000\" data-pid=\"1\"\u003eThou who knowest all our weakness,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690001\" data-pid=\"2\"\u003eLeave us not to sow alone!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690002\" data-pid=\"3\"\u003eBid thine angels guard the furrows\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690003\" data-pid=\"4\"\u003eWhere the precious grain is sown,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690004\" data-pid=\"5\"\u003eTill the fields are crown’d with glory,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690005\" data-pid=\"6\"\u003eFilled with mellow, ripened ears,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690006\" data-pid=\"7\"\u003eFilled with fruit of life eternal\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b767690007\" data-pid=\"8\"\u003eFrom the seed we sowed in tears.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 6:33"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 126:5–6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed133e5f0000\" data-pid=\"p_zu8SI\"\u003e\u003ci\u003eText:\u003c/i\u003e Anon., \u003ccite\u003ePure Diamonds,\u003c/cite\u003e Cleveland, 1872\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed133e5f0001\" data-pid=\"p_xA9AE\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Henry A. Tuckett, 1852–1918\u003c/p\u003e"
+             }
+}

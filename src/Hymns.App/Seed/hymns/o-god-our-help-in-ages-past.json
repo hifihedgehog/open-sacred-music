@@ -1,0 +1,40 @@
+{
+    "data":  {
+                 "title":  "O God, Our Help in Ages Past",
+                 "slug":  "o-god-our-help-in-ages-past",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f170000\" data-pid=\"1\"\u003eO God, our help in ages past,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f170001\" data-pid=\"2\"\u003eOur hope for years to come,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f170002\" data-pid=\"3\"\u003eOur shelter from the stormy blast,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f170003\" data-pid=\"4\"\u003eAnd our eternal home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f1f0000\" data-pid=\"1\"\u003eWithin the shadow of thy throne,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f1f0001\" data-pid=\"2\"\u003eStill may we dwell secure.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f1f0002\" data-pid=\"3\"\u003eSufficient is thine arm alone,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f1f0003\" data-pid=\"4\"\u003eAnd our defense is sure.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f270000\" data-pid=\"1\"\u003eBefore the hills in order stood,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f270001\" data-pid=\"2\"\u003eOr earth received her frame,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f270002\" data-pid=\"3\"\u003eFrom everlasting thou art God,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f270003\" data-pid=\"4\"\u003eTo endless years the same.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f2f0000\" data-pid=\"1\"\u003eO God, our help in ages past,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f2f0001\" data-pid=\"2\"\u003eOur hope for years to come,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f2f0002\" data-pid=\"3\"\u003eBe thou our guide while life shall last\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74f2f0003\" data-pid=\"4\"\u003eAnd our eternal home.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 90:1–2"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 91:1–2"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 48:14"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13f6e00000\" data-pid=\"p_yWXLQ\"\u003e\u003ci\u003eText:\u003c/i\u003e Isaac Watts, 1674–1748\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13f6e00001\" data-pid=\"p_nL7kd\"\u003e\u003ci\u003eMusic:\u003c/i\u003e William Croft, 1677–1727\u003c/p\u003e"
+             }
+}

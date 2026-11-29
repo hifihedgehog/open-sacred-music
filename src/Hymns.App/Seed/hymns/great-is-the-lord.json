@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Great Is the Lord",
+                 "slug":  "great-is-the-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755430000\" data-pid=\"1\"\u003eGreat is the Lord; ’tis good to praise\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755430001\" data-pid=\"2\"\u003eHis high and holy name.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755430002\" data-pid=\"3\"\u003eWell may the Saints in latter days\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755430003\" data-pid=\"4\"\u003eHis wondrous love proclaim.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7554b0000\" data-pid=\"1\"\u003eThe Comforter is sent again,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7554b0001\" data-pid=\"2\"\u003eHis pow’r the Church attends,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7554b0002\" data-pid=\"3\"\u003eAnd with the faithful will remain\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7554b0003\" data-pid=\"4\"\u003eTill Jesus Christ descends.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755530000\" data-pid=\"1\"\u003eWe’ll praise him for a prophet’s voice,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755530001\" data-pid=\"2\"\u003eHis people’s steps to guide;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755530002\" data-pid=\"3\"\u003eIn this we do and will rejoice,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b755530003\" data-pid=\"4\"\u003eTho all the world deride.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7555a0000\" data-pid=\"1\"\u003eTo praise him let us all engage,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7555a0001\" data-pid=\"2\"\u003eFor unto us is giv’n\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7555a0002\" data-pid=\"3\"\u003eTo live in this momentous age\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7555a0003\" data-pid=\"4\"\u003eAnd share the light of heav’n.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 147:1, 5"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 128:19"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed123c370000\" data-pid=\"p_o37nj\"\u003e\u003ci\u003eText:\u003c/i\u003e Eliza R. Snow, 1804–1887\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed123c370001\" data-pid=\"p_s9yIL\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Ebenezer Beesley, 1840–1906\u003c/p\u003e"
+             }
+}

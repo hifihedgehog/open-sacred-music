@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "Reverence",
+                 "slug":  "reverence",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f77b0000\" data-pid=\"1\"\u003eToday, dear Father I will show\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f77b0001\" data-pid=\"2\"\u003ehow quiet I can be,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f77b0002\" data-pid=\"3\"\u003eTo thank thee for the many things\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f77b0003\" data-pid=\"4\"\u003eThat thou hast given me.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aaad10000\" data-pid=\"p_iVHmt\"\u003e\u003ci\u003eWords:\u003c/i\u003e Ruth H. Chadwick, 1900–1973\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aaad10001\" data-pid=\"p_sOFK6\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Leah Ashton Lloyd, 1894–1965\u003c/p\u003e"
+             }
+}

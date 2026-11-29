@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "The Books in the Book of Mormon",
+                 "slug":  "the-books-in-the-book-of-mormon",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff020000\" data-pid=\"1\"\u003eFirst and second books of Nephi,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff020001\" data-pid=\"2\"\u003eJacob, Enos, Jarom, Omni,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff020002\" data-pid=\"3\"\u003eWords of Mormon, and Mosiah\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff020003\" data-pid=\"4\"\u003eIn the Book of Mormon.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff0a0000\" data-pid=\"1\"\u003eAlma, Helaman, Third, Fourth Nephi,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff0a0001\" data-pid=\"2\"\u003eMormon, Ether, and Moroni;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff0a0002\" data-pid=\"3\"\u003eLearn the teachings of the prophets\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff0a0003\" data-pid=\"4\"\u003eIn the Book of Mormon.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 4:15"
+                                    },
+                                    {
+                                        "linkText":  "Articles of Faith 1:8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b3b850000\" data-pid=\"p_q71yx\"\u003e\u003ci\u003eWords:\u003c/i\u003e Daphne Matthews, 1917–2014; adapted. © 1978 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b3b850001\" data-pid=\"p_kXKmW\"\u003e\u003ci\u003eMusic:\u003c/i\u003e “Ten Little Indians”; adapted\u003c/p\u003e"
+             }
+}

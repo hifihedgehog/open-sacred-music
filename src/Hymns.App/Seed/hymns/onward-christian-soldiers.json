@@ -1,0 +1,57 @@
+{
+    "data":  {
+                 "title":  "Onward, Christian Soldiers",
+                 "slug":  "onward-christian-soldiers",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10000\" data-pid=\"1\"\u003eOnward, Christian soldiers!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10001\" data-pid=\"2\"\u003eMarching as to war,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10002\" data-pid=\"3\"\u003eWith the cross of Jesus\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10003\" data-pid=\"4\"\u003eGoing on before.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10004\" data-pid=\"5\"\u003eChrist, the royal Master,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10005\" data-pid=\"6\"\u003eLeads against the foe;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10006\" data-pid=\"7\"\u003eForward into battle,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd10007\" data-pid=\"8\"\u003eSee his banners go!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd80000\" data-pid=\"1\"\u003eOnward, Christian soldiers!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd80001\" data-pid=\"2\"\u003eMarching as to war,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd80002\" data-pid=\"3\"\u003eWith the cross of Jesus\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bd80003\" data-pid=\"4\"\u003eGoing on before.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00000\" data-pid=\"1\"\u003eAt the sign of triumph\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00001\" data-pid=\"2\"\u003eSatan’s host doth flee;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00002\" data-pid=\"3\"\u003eOn, then, Christian soldiers,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00003\" data-pid=\"4\"\u003eOn to victory.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00004\" data-pid=\"5\"\u003eHell’s foundations quiver\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00005\" data-pid=\"6\"\u003eAt the shout of praise;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00006\" data-pid=\"7\"\u003eBrothers, lift your voices,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be00007\" data-pid=\"8\"\u003eLoud your anthems raise.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be80000\" data-pid=\"1\"\u003eOnward, Christian soldiers!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be80001\" data-pid=\"2\"\u003eMarching as to war,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be80002\" data-pid=\"3\"\u003eWith the cross of Jesus\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76be80003\" data-pid=\"4\"\u003eGoing on before.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00000\" data-pid=\"1\"\u003eLike a mighty army\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00001\" data-pid=\"2\"\u003eMoves the Church of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00002\" data-pid=\"3\"\u003eBrothers, we are treading\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00003\" data-pid=\"4\"\u003eWhere the Saints have trod.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00004\" data-pid=\"5\"\u003eWe are not divided;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00005\" data-pid=\"6\"\u003eAll one body we:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00006\" data-pid=\"7\"\u003eOne in hope and doctrine,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf00007\" data-pid=\"8\"\u003eOne in charity.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf80000\" data-pid=\"1\"\u003eOnward, Christian soldiers!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf80001\" data-pid=\"2\"\u003eMarching as to war,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf80002\" data-pid=\"3\"\u003eWith the cross of Jesus\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bf80003\" data-pid=\"4\"\u003eGoing on before.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0000\" data-pid=\"1\"\u003eOnward, then, ye people;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0001\" data-pid=\"2\"\u003eJoin our happy throng.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0002\" data-pid=\"3\"\u003eBlend with ours your voices\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0003\" data-pid=\"4\"\u003eIn the triumph song:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0004\" data-pid=\"5\"\u003eGlory, laud, and honor\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0005\" data-pid=\"6\"\u003eUnto Christ, the King.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0006\" data-pid=\"7\"\u003eThis through countless ages\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76bff0007\" data-pid=\"8\"\u003eMen and angels sing.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76c070000\" data-pid=\"1\"\u003eOnward, Christian soldiers!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76c070001\" data-pid=\"2\"\u003eMarching as to war,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76c070002\" data-pid=\"3\"\u003eWith the cross of Jesus\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76c070003\" data-pid=\"4\"\u003eGoing on before.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Deuteronomy 31:6"
+                                    },
+                                    {
+                                        "linkText":  "2 Timothy 2:3"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13702d0000\" data-pid=\"p_pmM4C\"\u003e\u003ci\u003eText:\u003c/i\u003e Sabine Baring-Gould, 1834–1924\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13702d0001\" data-pid=\"p_enTDl\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Arthur S. Sullivan, 1842–1900\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Great God, to Thee My Evening Song",
+                 "slug":  "great-god-to-thee-my-evening-song",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760280000\" data-pid=\"1\"\u003eGreat God, to thee my evening song\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760280001\" data-pid=\"2\"\u003eWith humble gratitude I raise;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760280002\" data-pid=\"3\"\u003eOh, let thy mercy tune my tongue\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760280003\" data-pid=\"4\"\u003eAnd fill my heart with lively praise.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7602f0000\" data-pid=\"1\"\u003eMy days, unclouded as they pass,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7602f0001\" data-pid=\"2\"\u003eAnd ev’ry onward rolling hour\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7602f0002\" data-pid=\"3\"\u003eAre monuments of wondrous grace\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7602f0003\" data-pid=\"4\"\u003eAnd witness to thy love and pow’r.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760370000\" data-pid=\"1\"\u003eWith hope in thee mine eyelids close;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760370001\" data-pid=\"2\"\u003eWith sleep refresh my feeble frame.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760370002\" data-pid=\"3\"\u003eSafe in thy care may I repose\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b760370003\" data-pid=\"4\"\u003eAnd wake with praises to thy name.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 100:4–5"
+                                    },
+                                    {
+                                        "linkText":  "Alma 37:37"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12d9fd0000\" data-pid=\"p_hKKLl\"\u003e\u003ci\u003eText:\u003c/i\u003e Anne Steele, 1716–1778\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12d9fd0001\" data-pid=\"p_netD7\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Edward P. Kimball, 1882–1937\u003c/p\u003e"
+             }
+}

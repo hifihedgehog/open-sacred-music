@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Come, Thou Fount of Every Blessing",
+                 "slug":  "come-thou-fount-of-every-blessing",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170000\" data-pid=\"1\"\u003eCome, Thou Fount of ev’ry blessing;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170001\" data-pid=\"2\"\u003eTune my heart to sing Thy grace.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170002\" data-pid=\"3\"\u003eStreams of mercy, never ceasing,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170003\" data-pid=\"4\"\u003eCall for songs of loudest praise.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170004\" data-pid=\"5\"\u003eTeach me some melodious sonnet,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170005\" data-pid=\"6\"\u003eSung by flaming tongues above.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170006\" data-pid=\"7\"\u003ePraise the mount; I’m fixed upon it:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f170007\" data-pid=\"8\"\u003eMount of Thy redeeming love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200000\" data-pid=\"1\"\u003eHere I raise my Ebenezer;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200001\" data-pid=\"2\"\u003eHither by Thy help I’m come.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200002\" data-pid=\"3\"\u003eAnd I hope, by Thy good pleasure,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200003\" data-pid=\"4\"\u003eSafely to arrive at home.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200004\" data-pid=\"5\"\u003eJesus sought me when a stranger,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200005\" data-pid=\"6\"\u003eWand’ring from the fold of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200006\" data-pid=\"7\"\u003eHe, to rescue me from danger,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f200007\" data-pid=\"8\"\u003eInterposed His precious blood.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280000\" data-pid=\"1\"\u003eOh, to grace how great a debtor\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280001\" data-pid=\"2\"\u003eDaily I’m constrained to be!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280002\" data-pid=\"3\"\u003eLet Thy goodness, like a fetter,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280003\" data-pid=\"4\"\u003eBind my wand’ring heart to Thee.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280004\" data-pid=\"5\"\u003eProne to wander, Lord, I feel it,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280005\" data-pid=\"6\"\u003eProne to leave the God I love.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280006\" data-pid=\"7\"\u003eHere’s my heart, O take and seal it;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9f280007\" data-pid=\"8\"\u003eSeal it for Thy courts above.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfa1690000\" data-pid=\"1\"\u003eThe prophet Samuel set up a great stone as a memorial to remind his people that God had saved them in battle. He called the stone “Eben-ezer,” or “stone of help.” (See \u003ca href=\"https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/7.10-12\"\u003e1 Samuel 7:10–12\u003c/a\u003e.)\u003cbr\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1001-come-thou-fount-of-every-blessing?lang=eng\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Samuel 7:7–12"
+                                    },
+                                    {
+                                        "linkText":  "Alma 5:26–27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bb7380000\" data-pid=\"p_jveXx\"\u003e\u003ci\u003eText:\u003c/i\u003e Robert Robinson, 1758; alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bb7380001\" data-pid=\"p_eDK3b\"\u003e\u003ci\u003eMusic:\u003c/i\u003e American folk tune; \u003ccite\u003eWyeth’s Repository of Sacred Music, Part Second\u003c/cite\u003e, 1813; alt.; arr. 2024 | \u003csmall\u003eNETTLETON\u003c/small\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bb7380002\" data-pid=\"p_emHjn\"\u003eMusic arr. © 2024 by Intellectual Reserve, Inc. All rights reserved. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e"
+             }
+}

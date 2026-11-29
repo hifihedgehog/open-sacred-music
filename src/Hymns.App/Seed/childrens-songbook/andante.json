@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "Andante",
+                 "slug":  "andante",
+                 "verses":  [
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b70a7d0000\" data-pid=\"1\"\u003e\u003ci\u003e(Piano only)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e25e90000\" data-pid=\"p_d8IIy\"\u003e\u003ci\u003eWords:\u003c/i\u003e None\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e25e90001\" data-pid=\"p_rC6Gp\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Franz Schubert, 1797–1828. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

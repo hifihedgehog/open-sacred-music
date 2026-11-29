@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "We’re All Together Again",
+                 "slug":  "were-all-together-again",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707e10000\" data-pid=\"1\"\u003eWe’re all together again. We’re here, we’re here!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707e10001\" data-pid=\"2\"\u003eWe’re all together again. We’re here, we’re here!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707e10002\" data-pid=\"3\"\u003eHere we are singing all together again,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707e10003\" data-pid=\"4\"\u003eSinging all together again. We’re here, we’re here!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf7060000\" data-pid=\"p_aF6d3\"\u003e\u003ci\u003eWords:\u003c/i\u003e Traditional; adapted\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf7060001\" data-pid=\"p_iO3lw\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Satis N. Coleman, 1878–1961\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bf7060002\" data-pid=\"p_rFjc7\"\u003eFrom \u003ccite\u003eMusic for Young Americans,\u003c/cite\u003e Book 6, by Berg, Hooley, Wolverton, and Burns. © 1963 by D. C. Heath and Company. Reprinted by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

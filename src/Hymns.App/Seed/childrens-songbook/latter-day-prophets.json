@@ -1,0 +1,33 @@
+{
+    "data":  {
+                 "title":  "Latter-day Prophets",
+                 "slug":  "latter-day-prophets",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80000\" data-pid=\"1\"\u003eLatter-day prophets are: number one,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80001\" data-pid=\"2\"\u003eJoseph Smith; then Brigham Young;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80002\" data-pid=\"3\"\u003eJohn Taylor came third, we know;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80003\" data-pid=\"4\"\u003eThen Wilford Woodruff; Lorenzo Snow;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80004\" data-pid=\"5\"\u003eJoseph F. Smith (remember the \u003ci\u003eF\u003c/i\u003e);\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80005\" data-pid=\"6\"\u003eHeber J. Grant; and George Albert Smith;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80006\" data-pid=\"7\"\u003eDavid O. McKay was followed by Joseph Fielding Smith,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80007\" data-pid=\"8\"\u003eThen Harold B. Lee, Spencer W. Kimball,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80008\" data-pid=\"9\"\u003eEzra Taft Benson, Howard W. Hunter.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa80009\" data-pid=\"10\"\u003e*Gordon B. Hinckley, Thomas S. Monson.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffa8000a\" data-pid=\"11\"\u003eNow we have Russell M. Nelson.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ffb10000\" data-pid=\"1\"\u003e*Succeeding Presidents’ names may be substituted on this line.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Amos 3:7"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 4:11–12"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 1:38"
+                                    },
+                                    {
+                                        "linkText":  "Articles of Faith 1:6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b4e480000\" data-pid=\"p_oiDRq\"\u003e\u003ci\u003eWords:\u003c/i\u003e Cynthia Lord Pace, b. 1955. © 1980, 1986 IRI; revised 2018\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b4e480001\" data-pid=\"p_fY3Jw\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1980, 1986 IRI\u003c/p\u003e"
+             }
+}

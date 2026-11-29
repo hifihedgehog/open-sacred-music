@@ -1,0 +1,17 @@
+{
+    "data":  {
+                 "title":  "The Family",
+                 "slug":  "the-family",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e80000\" data-pid=\"1\"\u003eWhen the fam’ly gets together, after evening work is done,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e80001\" data-pid=\"2\"\u003eThen we learn to know each other, popping corn and having fun.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e80002\" data-pid=\"3\"\u003eThen our father tells a story, mother leads us in a song,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702e80003\" data-pid=\"4\"\u003eAnd it seems that nothing in this world could possibly go wrong.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b9f310000\" data-pid=\"p_lrWzU\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b9f310001\" data-pid=\"p_qDV4I\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Richard Clinger, b. 1946. © 1969 IRI\u003c/p\u003e"
+             }
+}

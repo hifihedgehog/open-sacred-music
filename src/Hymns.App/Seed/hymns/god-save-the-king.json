@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "God Save the King",
+                 "slug":  "god-save-the-king",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870000\" data-pid=\"1\"\u003eGod save our gracious king!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870001\" data-pid=\"2\"\u003eLong live our noble king!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870002\" data-pid=\"3\"\u003eGod save the king!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870003\" data-pid=\"4\"\u003eSend him victorious,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870004\" data-pid=\"5\"\u003eHappy and glorious,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870005\" data-pid=\"6\"\u003eLong to reign over us;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779870006\" data-pid=\"7\"\u003eGod save the king!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0000\" data-pid=\"1\"\u003eThy choicest gifts in store\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0001\" data-pid=\"2\"\u003eOn him be pleased to pour;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0002\" data-pid=\"3\"\u003eLong may he reign!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0003\" data-pid=\"4\"\u003eMay he defend our laws,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0004\" data-pid=\"5\"\u003eAnd ever give us cause\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0005\" data-pid=\"6\"\u003eTo sing with heart and voice,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7798f0006\" data-pid=\"7\"\u003eGod save the king!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Articles of Faith 1:12"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 33:12"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c14-d8d2-adb8-ed1610d90000\" data-pid=\"p_pysOm\"\u003e\u003ci\u003eText:\u003c/i\u003e Anon., 18th century\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c14-d8d2-adb8-ed1610d90001\" data-pid=\"p_kQiM6\"\u003e\u003ci\u003eMusic:\u003c/i\u003e From \u003ccite\u003eThesaurus Musicus,\u003c/cite\u003e London, 1744\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,28 @@
+{
+    "data":  {
+                 "title":  "The Tenth Article of Faith",
+                 "slug":  "the-tenth-article-of-faith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890000\" data-pid=\"1\"\u003eWe believe in the literal gathering of Israel\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890001\" data-pid=\"2\"\u003eand in the restoration of the Ten Tribes;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890002\" data-pid=\"3\"\u003ethat Zion (the New Jerusalem) will be built upon\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890003\" data-pid=\"4\"\u003ethe American continent;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890004\" data-pid=\"5\"\u003ethat Christ will reign personally upon the earth;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890005\" data-pid=\"6\"\u003eand that the earth will be renewed\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff890006\" data-pid=\"7\"\u003eand receive its paradisiacal glory.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Nephi 19:16"
+                                    },
+                                    {
+                                        "linkText":  "Ether 13:6"
+                                    },
+                                    {
+                                        "linkText":  "Jeremiah 23:8"
+                                    },
+                                    {
+                                        "linkText":  "Micah 4:6–7"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b49ec0000\" data-pid=\"p_qn2dT\"\u003e\u003ci\u003eWords:\u003c/i\u003e Joseph Smith, 1805–1844\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b49ec0001\" data-pid=\"p_b0Ld4\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1978 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "Battle Hymn of the Republic",
+                 "slug":  "battle-hymn-of-the-republic",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7530d0000\" data-pid=\"1\"\u003eMine eyes have seen the glory of the coming of the Lord;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7530d0001\" data-pid=\"2\"\u003eHe is trampling out the vintage where the grapes of wrath are stored.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7530d0002\" data-pid=\"3\"\u003eHe hath loosed the fateful lightning of his terrible, swift sword;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7530d0003\" data-pid=\"4\"\u003eHis truth is marching on.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753140000\" data-pid=\"1\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753140001\" data-pid=\"2\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753140002\" data-pid=\"3\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753140003\" data-pid=\"4\"\u003eHis truth is marching on.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7531b0000\" data-pid=\"1\"\u003eHe has sounded forth the trumpet that shall never call retreat;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7531b0001\" data-pid=\"2\"\u003eHe is sifting out the hearts of men before his judgment seat.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7531b0002\" data-pid=\"3\"\u003eOh, be swift, my soul, to answer him; be jubilant my feet!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7531b0003\" data-pid=\"4\"\u003eOur God is marching on.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753230000\" data-pid=\"1\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753230001\" data-pid=\"2\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753230002\" data-pid=\"3\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753230003\" data-pid=\"4\"\u003eHis truth is marching on.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7532a0000\" data-pid=\"1\"\u003eIn the beauty of the lilies, Christ was born across the sea,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7532a0001\" data-pid=\"2\"\u003eWith a glory in his bosom that transfigures you and me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7532a0002\" data-pid=\"3\"\u003eAs he died to make men holy, let us live to make men free,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7532a0003\" data-pid=\"4\"\u003eWhile God is marching on.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753320000\" data-pid=\"1\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753320001\" data-pid=\"2\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753320002\" data-pid=\"3\"\u003eGlory, glory, hallelujah!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b753320003\" data-pid=\"4\"\u003eHis truth is marching on.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Alma 5:50"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 65:1–6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1220af0000\" data-pid=\"p_g27O6\"\u003e\u003ci\u003eText:\u003c/i\u003e Julia Ward Howe, 1819–1910\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1220af0001\" data-pid=\"p_aVpzj\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Anon., ca. 1861\u003c/p\u003e"
+             }
+}

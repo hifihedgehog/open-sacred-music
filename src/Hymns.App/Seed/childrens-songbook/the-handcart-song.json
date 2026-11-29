@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "The Handcart Song",
+                 "slug":  "the-handcart-song",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0000\" data-pid=\"1\"\u003eWhen pioneers moved to the West,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0001\" data-pid=\"2\"\u003eWith courage strong they met the test.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0002\" data-pid=\"3\"\u003eThey pushed their handcarts all day long,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0003\" data-pid=\"4\"\u003eAnd as they pushed they sang this song:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0004\" data-pid=\"5\"\u003eFor some must push and some must pull,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0005\" data-pid=\"6\"\u003eAs we go marching up the hill;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0006\" data-pid=\"7\"\u003eSo merrily on our way we go\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704bf0007\" data-pid=\"8\"\u003eUntil we reach the Valley-o.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704c70000\" data-pid=\"1\"\u003e\u003ci\u003eOptional descant\u003c/i\u003e\u003cbr\u003ePush and pull\u003cbr\u003eAs we go up the hill;\u003cbr\u003eSo on our way\u003cbr\u003eUntil we reach the Valley-o.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc6130000\" data-pid=\"p_xi2Sr\"\u003e\u003ci\u003eWords:\u003c/i\u003e Original text by John Daniel Thompson McAllister, 1827–1910. New verse by Lucile Cardon Reading, 1909–1982. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc6130001\" data-pid=\"p_ryVKi\"\u003e\u003ci\u003eMusic:\u003c/i\u003e John Daniel Thompson McAllister, 1827–1910. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

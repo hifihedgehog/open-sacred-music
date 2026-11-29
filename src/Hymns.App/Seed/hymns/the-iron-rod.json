@@ -1,0 +1,70 @@
+{
+    "data":  {
+                 "title":  "The Iron Rod",
+                 "slug":  "the-iron-rod",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7707d0000\" data-pid=\"1\"\u003eTo Nephi, seer of olden time,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7707d0001\" data-pid=\"2\"\u003eA vision came from God,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7707d0002\" data-pid=\"3\"\u003eWherein the holy word sublime\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7707d0003\" data-pid=\"4\"\u003eWas shown an iron rod.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770860000\" data-pid=\"1\"\u003eHold to the rod, the iron rod;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770860001\" data-pid=\"2\"\u003e’Tis strong, and bright, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770860002\" data-pid=\"3\"\u003eThe iron rod is the word of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770860003\" data-pid=\"4\"\u003e’Twill safely guide us through.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7708e0000\" data-pid=\"1\"\u003eWhile on our journey here below,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7708e0001\" data-pid=\"2\"\u003eBeneath temptation’s pow’r,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7708e0002\" data-pid=\"3\"\u003eThrough mists of darkness we must go,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7708e0003\" data-pid=\"4\"\u003eIn peril ev’ry hour.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770960000\" data-pid=\"1\"\u003eHold to the rod, the iron rod;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770960001\" data-pid=\"2\"\u003e’Tis strong, and bright, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770960002\" data-pid=\"3\"\u003eThe iron rod is the word of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770960003\" data-pid=\"4\"\u003e’Twill safely guide us through.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7709e0000\" data-pid=\"1\"\u003eAnd when temptation’s pow’r is nigh,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7709e0001\" data-pid=\"2\"\u003eOur pathway clouded o’er,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7709e0002\" data-pid=\"3\"\u003eUpon the rod we can rely,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7709e0003\" data-pid=\"4\"\u003eAnd heaven’s aid implore.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770a60000\" data-pid=\"1\"\u003eHold to the rod, the iron rod;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770a60001\" data-pid=\"2\"\u003e’Tis strong, and bright, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770a60002\" data-pid=\"3\"\u003eThe iron rod is the word of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770a60003\" data-pid=\"4\"\u003e’Twill safely guide us through.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770ae0000\" data-pid=\"1\"\u003eAnd, hand o’er hand, the rod along,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770ae0001\" data-pid=\"2\"\u003eThrough each succeeding day,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770ae0002\" data-pid=\"3\"\u003eWith earnest prayer and hopeful song,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770ae0003\" data-pid=\"4\"\u003eWe’ll still pursue our way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770b70000\" data-pid=\"1\"\u003eHold to the rod, the iron rod;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770b70001\" data-pid=\"2\"\u003e’Tis strong, and bright, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770b70002\" data-pid=\"3\"\u003eThe iron rod is the word of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770b70003\" data-pid=\"4\"\u003e’Twill safely guide us through.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  5,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770bf0000\" data-pid=\"1\"\u003eAfar we see the golden rest\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770bf0001\" data-pid=\"2\"\u003eTo which the rod will guide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770bf0002\" data-pid=\"3\"\u003eWhere, with the angels bright and blest,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770bf0003\" data-pid=\"4\"\u003eForever we’ll abide.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770c70000\" data-pid=\"1\"\u003eHold to the rod, the iron rod;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770c70001\" data-pid=\"2\"\u003e’Tis strong, and bright, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770c70002\" data-pid=\"3\"\u003eThe iron rod is the word of God;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b770c70003\" data-pid=\"4\"\u003e’Twill safely guide us through.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Nephi 15:23–25"
+                                    },
+                                    {
+                                        "linkText":  "1 Nephi 8"
+                                    },
+                                    {
+                                        "linkText":  "1 Nephi 12:17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13a5240000\" data-pid=\"p_f5jgQ\"\u003e\u003ci\u003eText:\u003c/i\u003e Joseph L. Townsend, 1849–1942\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13a5250000\" data-pid=\"p_sV2Ek\"\u003e\u003ci\u003eMusic:\u003c/i\u003e William Clayson, 1840–1887\u003c/p\u003e"
+             }
+}

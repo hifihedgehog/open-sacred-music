@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Beauty Everywhere",
+                 "slug":  "beauty-everywhere",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90000\" data-pid=\"1\"\u003eSkies are fair above us;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90001\" data-pid=\"2\"\u003eLeaves are on the trees.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90002\" data-pid=\"3\"\u003eFlower buds are nodding,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90003\" data-pid=\"4\"\u003eSwayed by gentle breeze.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90004\" data-pid=\"5\"\u003eLoving hearts are happy\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90005\" data-pid=\"6\"\u003eWhile we work and play.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90006\" data-pid=\"7\"\u003eGod is in the heaven;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705f90007\" data-pid=\"8\"\u003eJoyous is our day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706010000\" data-pid=\"1\"\u003eIn sky and land and river wide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706010001\" data-pid=\"2\"\u003eThe work of God I see;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706010002\" data-pid=\"3\"\u003eOh, may my heart be full of thanks\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706010003\" data-pid=\"4\"\u003eFor all he gives to me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090000\" data-pid=\"1\"\u003eBirds are in the treetops;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090001\" data-pid=\"2\"\u003eBees go humming by.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090002\" data-pid=\"3\"\u003eSongs of joy, ascending,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090003\" data-pid=\"4\"\u003eEcho in the sky.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090004\" data-pid=\"5\"\u003eEv’rywhere is beauty;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090005\" data-pid=\"6\"\u003eLife is at its morn.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090006\" data-pid=\"7\"\u003ePraise to God we offer\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706090007\" data-pid=\"8\"\u003eFor the new day born.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706120000\" data-pid=\"1\"\u003eIn sky and land and river wide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706120001\" data-pid=\"2\"\u003eThe work of God I see;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706120002\" data-pid=\"3\"\u003eOh, may my heart be full of thanks\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706120003\" data-pid=\"4\"\u003eFor all he gives to me.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 98:1"
+                                    },
+                                    {
+                                        "linkText":  "Alma 37:37"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd29d0000\" data-pid=\"p_wFLfR\"\u003e\u003ci\u003eWords:\u003c/i\u003e Matilda Watts Cahoon, 1881–1973\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd29d0001\" data-pid=\"p_ePHdY\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Mildred Tanner Pettit, 1895–1977. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

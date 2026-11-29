@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "America the Beautiful",
+                 "slug":  "america-the-beautiful",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0000\" data-pid=\"1\"\u003eOh, beautiful for spacious skies,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0001\" data-pid=\"2\"\u003eFor amber waves of grain,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0002\" data-pid=\"3\"\u003eFor purple mountain majesties\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0003\" data-pid=\"4\"\u003eAbove the fruited plain!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0004\" data-pid=\"5\"\u003eAmerica! America!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0005\" data-pid=\"6\"\u003eGod shed his grace on thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0006\" data-pid=\"7\"\u003eAnd crown thy good with brotherhood\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7792f0007\" data-pid=\"8\"\u003eFrom sea to shining sea.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370000\" data-pid=\"1\"\u003eOh, beautiful for pilgrim feet,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370001\" data-pid=\"2\"\u003eWhose stern, impassioned stress\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370002\" data-pid=\"3\"\u003eA thoroughfare of freedom beat\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370003\" data-pid=\"4\"\u003eAcross the wilderness!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370004\" data-pid=\"5\"\u003eAmerica! America!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370005\" data-pid=\"6\"\u003eGod mend thine ev’ry flaw,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370006\" data-pid=\"7\"\u003eConfirm thy soul in self-control,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779370007\" data-pid=\"8\"\u003eThy liberty in law.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0000\" data-pid=\"1\"\u003eOh, beautiful for heroes proved\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0001\" data-pid=\"2\"\u003eIn liberating strife,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0002\" data-pid=\"3\"\u003eWho more than self their country loved,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0003\" data-pid=\"4\"\u003eAnd mercy more than life!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0004\" data-pid=\"5\"\u003eAmerica! America!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0005\" data-pid=\"6\"\u003eMay God thy gold refine,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0006\" data-pid=\"7\"\u003eTill all success be nobleness,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7793f0007\" data-pid=\"8\"\u003eAnd ev’ry gain divine.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480000\" data-pid=\"1\"\u003eOh, beautiful for patriot dream\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480001\" data-pid=\"2\"\u003eThat sees beyond the years\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480002\" data-pid=\"3\"\u003eThine alabaster cities gleam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480003\" data-pid=\"4\"\u003eUndimmed by human tears!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480004\" data-pid=\"5\"\u003eAmerica! America!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480005\" data-pid=\"6\"\u003eGod shed his grace on thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480006\" data-pid=\"7\"\u003eAnd crown thy good with brotherhood\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b779480007\" data-pid=\"8\"\u003eFrom sea to shining sea.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 1:5–7"
+                                    },
+                                    {
+                                        "linkText":  "1 Nephi 13:12–16"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c14-d8d2-adb8-ed160d520000\" data-pid=\"p_atTXd\"\u003e\u003ci\u003eText:\u003c/i\u003e Katherine Lee Bates, 1859–1929\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c14-d8d2-adb8-ed160d520001\" data-pid=\"p_qU4Oy\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Samuel A. Ward, 1848–1903\u003c/p\u003e"
+             }
+}

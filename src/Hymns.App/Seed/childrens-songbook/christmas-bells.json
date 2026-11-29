@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Christmas Bells",
+                 "slug":  "christmas-bells",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9f70000\" data-pid=\"1\"\u003eChristmas bells are ringing.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9f70001\" data-pid=\"2\"\u003eHear what they say to you:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9f70002\" data-pid=\"3\"\u003eJesus is born in Bethlehem, in Bethlehem.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafda4c0000\" data-pid=\"p_oPjcs\"\u003eChristmas bells are ringing.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafda4c0001\" data-pid=\"p_ec9pN\"\u003eHear what they say to you:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafda4c0002\" data-pid=\"p_segJx\"\u003eJesus is born in Bethlehem, in Bethlehem.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"000001a0-448f-dd8f-abaa-4cafd89f0000\" data-pid=\"p_hBr3f\"\u003e\u003ci\u003e(Optional descant for voice or instrument)\u003c/i\u003e\u003cbr\u003eChristmas bells, ringing, singing:\u003cbr\u003eJesus is born, is born in Bethlehem, born in Bethlehem.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:10–12"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad41f0002\" data-pid=\"p_wKGAW\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e A. Laurence Lyon, 1934–2006. © 1962 IRI\u003c/p\u003e"
+             }
+}

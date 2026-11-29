@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Think a Sacred Song",
+                 "slug":  "think-a-sacred-song",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9ff70000\" data-pid=\"1\"\u003eThink a sacred song; the words will give you pow’r.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9ff70001\" data-pid=\"2\"\u003eThink the melody, and in that very hour\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9ff70002\" data-pid=\"3\"\u003eYour heart and mind will open to let the Spirit in,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bf9ff70003\" data-pid=\"4\"\u003eAnd you will feel His comfort again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfa0010000\" data-pid=\"1\"\u003eThink a sacred song when scared or feeling bad.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfa0010001\" data-pid=\"2\"\u003eHum the quiet tune whenever you are sad.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfa0010002\" data-pid=\"3\"\u003eYour heart and mind will open to let the Spirit in,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5be-d977-abf6-f7bfa0010003\" data-pid=\"4\"\u003eAnd you will feel His comfort again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf2dc50000\" data-pid=\"1\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1006-think-a-sacred-song?lang=eng\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 25:11–12"
+                                    },
+                                    {
+                                        "linkText":  "John 14:16–18, 27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bc09b0000\" data-pid=\"p_xgCE0\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Marlene Summers Merkling, 2013\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bc09b0001\" data-pid=\"p_dPcOa\"\u003e© 2014 by Intellectual Reserve, Inc. All rights reserved. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c49-d8d2-adb8-ed5bc09b0002\" data-pid=\"p_cxqnW\"\u003e\u003ca href=\"https://assets.churchofjesuschrist.org/40/ae/40aeffa6f90411eeb7caeeeeac1e863d4e80d7f7/think_a_sacred_song.pdf\"\u003eGuitar Capo Sheet Music\u003c/a\u003e\u003c/p\u003e"
+             }
+}

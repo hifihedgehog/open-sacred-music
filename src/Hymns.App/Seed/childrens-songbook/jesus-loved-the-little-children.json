@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "Jesus Loved the Little Children",
+                 "slug":  "jesus-loved-the-little-children",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa640000\" data-pid=\"1\"\u003eJesus loved the little children,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa640001\" data-pid=\"2\"\u003eLittle ones like me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa640002\" data-pid=\"3\"\u003eHe would bless and help them\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa640003\" data-pid=\"4\"\u003eAnd take them on his knee.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa6d0000\" data-pid=\"1\"\u003eMany lovely things he taught them,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa6d0001\" data-pid=\"2\"\u003eThings we all should do:\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa6d0002\" data-pid=\"3\"\u003eLove and help each other,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa6d0003\" data-pid=\"4\"\u003eBe honest, kind, and true.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "3 Nephi 17:21–24"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aded10000\" data-pid=\"p_blrdQ\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Moiselle Renstrom, 1889–1956\u003c/p\u003e"
+             }
+}

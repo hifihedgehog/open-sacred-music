@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "I Need My Heavenly Father",
+                 "slug":  "i-need-my-heavenly-father",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50000\" data-pid=\"1\"\u003eI need my Heav’nly Father\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50001\" data-pid=\"2\"\u003eTo help me ev’ry day.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50002\" data-pid=\"3\"\u003eHe wants me to be happy\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50003\" data-pid=\"4\"\u003eAnd choose the righteous way.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50004\" data-pid=\"5\"\u003eHe wants me to be happy\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6c50005\" data-pid=\"6\"\u003eAnd choose the righteous way.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Alma 30:8"
+                                    },
+                                    {
+                                        "linkText":  "Mormon 9:27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a97540000\" data-pid=\"p_ctFFP\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Judith Wirthlin Parker, 1919–2000. © 1962 IRI\u003c/p\u003e"
+             }
+}

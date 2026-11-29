@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "I Know My Father Lives",
+                 "slug":  "i-know-my-father-lives",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774930000\" data-pid=\"1\"\u003eI know my Father lives and loves me too.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774930001\" data-pid=\"2\"\u003eThe Spirit whispers this to me and tells me it is true,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b774930002\" data-pid=\"3\"\u003eAnd tells me it is true.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7749b0000\" data-pid=\"1\"\u003eHe sent me here to earth, by faith to live his plan.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7749b0001\" data-pid=\"2\"\u003eThe Spirit whispers this to me and tells me that I can,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7749b0002\" data-pid=\"3\"\u003eAnd tells me that I can.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b79c410000\" data-pid=\"1\"\u003eWhen played on organ, use manuals only (no pedals).\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Moroni 10:5"
+                                    },
+                                    {
+                                        "linkText":  "Abraham 3:22–28"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13d7270000\" data-pid=\"p_vzJdf\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Reid N. Nibley, b. 1923. © 1969 IRI\u003c/p\u003e"
+             }
+}

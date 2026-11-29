@@ -1,0 +1,40 @@
+{
+    "data":  {
+                 "title":  "Help Me, Dear Father",
+                 "slug":  "help-me-dear-father",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd000000\" data-pid=\"1\"\u003eHelp me, dear Father, to freely forgive\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd000001\" data-pid=\"2\"\u003eAll who may seem unkind to me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd080000\" data-pid=\"1\"\u003eHelp me each day, Father, I pray;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd080001\" data-pid=\"2\"\u003eHelp me live nearer, nearer to thee.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd100000\" data-pid=\"1\"\u003eHelp me, dear Father, to truly repent,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd100001\" data-pid=\"2\"\u003eMaking things right, and changing my ways.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd170000\" data-pid=\"1\"\u003eHelp me each day, Father, I pray;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fd170001\" data-pid=\"2\"\u003eHelp me live nearer, nearer to thee.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 23:34"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 4:32"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 6:14–15"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b1ec40000\" data-pid=\"p_tmPzU\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Frances K. Taylor, 1870–1952\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b1ec40001\" data-pid=\"p_fU8kg\"\u003eAdded text (verse 2) © 1989 IRI\u003c/p\u003e"
+             }
+}

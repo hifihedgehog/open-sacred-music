@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Cast Thy Burden upon the Lord",
+                 "slug":  "cast-thy-burden-upon-the-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0000\" data-pid=\"1\"\u003eCast thy burden upon the Lord,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0001\" data-pid=\"2\"\u003eAnd he shall sustain thee.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0002\" data-pid=\"3\"\u003eHe never will suffer the righteous to fall.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0003\" data-pid=\"4\"\u003eHe is at thy right hand.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0004\" data-pid=\"5\"\u003eThy mercy, Lord, is great\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0005\" data-pid=\"6\"\u003eAnd far above the heav’ns.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0006\" data-pid=\"7\"\u003eLet none be made ashamed\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b759cc0007\" data-pid=\"8\"\u003eThat wait upon thee.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 55:22"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 25:3"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1277a30000\" data-pid=\"p_oLZLR\"\u003e\u003ci\u003eText:\u003c/i\u003e Julius Schubring, 1806–1889; adapted from the Psalms\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1277a30001\" data-pid=\"p_x8993\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Felix Mendelssohn, 1809–1847\u003c/p\u003e"
+             }
+}

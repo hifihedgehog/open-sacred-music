@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Tell Me, Dear Lord",
+                 "slug":  "tell-me-dear-lord",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7020f0000\" data-pid=\"1\"\u003eTell me, dear Lord, in thine own way I pray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7020f0001\" data-pid=\"2\"\u003eWhat thou would’st have me say and do today.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7020f0002\" data-pid=\"3\"\u003eTeach me to know and love thy will, O Lord;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7020f0003\" data-pid=\"4\"\u003eHelp me to understand thy loving word.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702170000\" data-pid=\"1\"\u003eI would be guided by thy loving hand;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702170001\" data-pid=\"2\"\u003eWould hear thy voice, obey thy blest command.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702170002\" data-pid=\"3\"\u003eEach moment just to know that thou art near\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702170003\" data-pid=\"4\"\u003eWill strength impart and banish ev’ry fear.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 76:10"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 112:10"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b8dcf0000\" data-pid=\"p_ldUBD\"\u003e\u003ci\u003eWords:\u003c/i\u003e M. E. P.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b8dcf0001\" data-pid=\"p_ueiiv\"\u003e\u003ci\u003eMusic:\u003c/i\u003e C. Harold Lowden\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Friends Are Fun",
+                 "slug":  "friends-are-fun",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708090000\" data-pid=\"1\"\u003eIt is fun to have a friend who will play with you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708090001\" data-pid=\"2\"\u003eIt is fun to have a friend who can stay with you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708090002\" data-pid=\"3\"\u003eIt is fun to make a friend for your whole life through.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708090003\" data-pid=\"4\"\u003eBut to have a friend, you must be a friend, too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708140000\" data-pid=\"1\"\u003eIf you want to play a game, you should play it fair.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708140001\" data-pid=\"2\"\u003eIf you have a piece of cake, you must learn to share.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708140002\" data-pid=\"3\"\u003eThen if you should need a friend, you would have one there.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708140003\" data-pid=\"4\"\u003eIf you want a friend, you must show that you care.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bfb450000\" data-pid=\"p_rkoF3\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Glenn Gordon, b. 1956. © 1981 IRI\u003c/p\u003e"
+             }
+}

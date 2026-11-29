@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "I Have Two Ears",
+                 "slug":  "i-have-two-ears",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708b80000\" data-pid=\"1\"\u003eI have two ears to hear the truth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708b80001\" data-pid=\"2\"\u003eTwo eyes to see the good.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708b80002\" data-pid=\"3\"\u003eI have two feet to carry me\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708b80003\" data-pid=\"4\"\u003eTo places where they should.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c00000\" data-pid=\"1\"\u003eI’ll try to use them wisely\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c00001\" data-pid=\"2\"\u003eIn my work and play.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c00002\" data-pid=\"3\"\u003eI thank my Heav’nly Father\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c00003\" data-pid=\"4\"\u003eFor making me this way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c80000\" data-pid=\"1\"\u003eI have two lips to speak kind words,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c80001\" data-pid=\"2\"\u003eTwo hands to work for me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c80002\" data-pid=\"3\"\u003eAll these loving helpers\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708c80003\" data-pid=\"4\"\u003eHeav’nly Father gave to me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708cf0000\" data-pid=\"1\"\u003eI’ll try to use them wisely\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708cf0001\" data-pid=\"2\"\u003eIn my work and play.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708cf0002\" data-pid=\"3\"\u003eI thank my Heav’nly Father\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708cf0003\" data-pid=\"4\"\u003eFor making me this way.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708d70000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e05e80000\" data-pid=\"p_izV2D\"\u003e\u003ci\u003eWords:\u003c/i\u003e Georgia Maeser, 1893–1972. © 1977 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e05e80001\" data-pid=\"p_uEFQf\"\u003e\u003ci\u003eMusic:\u003c/i\u003e A. Laurence Lyon, 1934–2006. © 1977 IRI\u003c/p\u003e"
+             }
+}

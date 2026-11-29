@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Thank Thee for Everything",
+                 "slug":  "thank-thee-for-everything",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780000\" data-pid=\"1\"\u003eFather, please hear us sing.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780001\" data-pid=\"2\"\u003ePraises to thee we bring.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780002\" data-pid=\"3\"\u003eThank thee for ev’rything\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780003\" data-pid=\"4\"\u003eIn thy good world.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780004\" data-pid=\"5\"\u003eSkies may be gray or fair;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780005\" data-pid=\"6\"\u003eTrees may be green or bare.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780006\" data-pid=\"7\"\u003eBeauty is ev’rywhere\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780007\" data-pid=\"8\"\u003eIn thy good world,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6780008\" data-pid=\"9\"\u003eIn thy good world.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Genesis 1:31"
+                                    },
+                                    {
+                                        "linkText":  "Psalm 147:7–8"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a8cf10000\" data-pid=\"p_qGKTq\"\u003e\u003ci\u003eWords:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1982 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a8cf10001\" data-pid=\"p_uvnj4\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Wilford A. Beesley Jr., b. 1927. © 1982 IRI\u003c/p\u003e"
+             }
+}

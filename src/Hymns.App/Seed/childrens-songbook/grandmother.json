@@ -1,0 +1,47 @@
+{
+    "data":  {
+                 "title":  "Grandmother",
+                 "slug":  "grandmother",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703730000\" data-pid=\"1\"\u003eYou give me a kiss.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703730001\" data-pid=\"2\"\u003eYou give me a hug.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703730002\" data-pid=\"3\"\u003eYou smile when you see me too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb33340000\" data-pid=\"1\"\u003eI wish ev’ry child in the whole wide world\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb33340001\" data-pid=\"2\"\u003eHad a grandmother* just like you.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7037c0000\" data-pid=\"1\"\u003eYou read me a book.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7037c0001\" data-pid=\"2\"\u003eYou sing me a song.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7037c0002\" data-pid=\"3\"\u003eYou whisper you love me too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb333c0000\" data-pid=\"1\"\u003eI wish ev’ry child in the whole wide world\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb333c0001\" data-pid=\"2\"\u003eHad a grandmother* just like you.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703840000\" data-pid=\"1\"\u003eI’ll try to be good;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703840001\" data-pid=\"2\"\u003eI’ll do as I should.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703840002\" data-pid=\"3\"\u003eI’ll whisper, “I love you too.”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb33430000\" data-pid=\"1\"\u003eI wish ev’ry child in the whole wide world\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bb-d977-abf6-f7bb33430001\" data-pid=\"2\"\u003eHad a grandmother* just like you.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7038d0000\" data-pid=\"1\"\u003e*Alternate word: \u003ci\u003egrandfather\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bab630000\" data-pid=\"p_bCUZx\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Nonie Nelson Sorensen, b. 1925. © 1989 IRI\u003c/p\u003e"
+             }
+}

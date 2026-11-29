@@ -1,0 +1,52 @@
+{
+    "data":  {
+                 "title":  "Oh, Hush Thee, My Baby",
+                 "slug":  "oh-hush-thee-my-baby",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f95c0000\" data-pid=\"1\"\u003eOh, hush thee, my baby; a story I’ll tell,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f95c0001\" data-pid=\"2\"\u003eHow little Lord Jesus on earth came to dwell;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f95c0002\" data-pid=\"3\"\u003eHow in a far country, ’way over the sea,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f95c0003\" data-pid=\"4\"\u003eWas born a wee baby, my dear one, like thee.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9640000\" data-pid=\"1\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9640001\" data-pid=\"2\"\u003eSleep, little baby; have nothing to fear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9640002\" data-pid=\"3\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9640003\" data-pid=\"4\"\u003eJesus will care for his little one here.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f96e0000\" data-pid=\"1\"\u003eThe story was told by the angels so bright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f96e0001\" data-pid=\"2\"\u003eAs round them was shining a heavenly light.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f96e0002\" data-pid=\"3\"\u003eThe stars shone out brightly, but one led the way\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f96e0003\" data-pid=\"4\"\u003eAnd stood o’er the place where the dear baby lay.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9760000\" data-pid=\"1\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9760001\" data-pid=\"2\"\u003eSleep, little baby; have nothing to fear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9760002\" data-pid=\"3\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9760003\" data-pid=\"4\"\u003eJesus will care for his little one here.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f97f0000\" data-pid=\"1\"\u003eThe shepherds here found him, as angels had said,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f97f0001\" data-pid=\"2\"\u003eThe poor little stranger, no crib for a bed.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f97f0002\" data-pid=\"3\"\u003eDown low in a manger so quiet he lay.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f97f0003\" data-pid=\"4\"\u003eThis little child Jesus, asleep on the hay.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9870000\" data-pid=\"1\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9870001\" data-pid=\"2\"\u003eSleep, little baby; have nothing to fear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9870002\" data-pid=\"3\"\u003eLullaby, baby, lullaby, dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9870003\" data-pid=\"4\"\u003eJesus will care for his little one here.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9d80000\" data-pid=\"1\"\u003e\u003ci\u003eOptional ostinato may be sung with the verse.\u003c/i\u003e\u003cbr\u003eHush thee, my baby, Oh, hush \u003ci\u003e(etc.)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:7–16"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1acd7b0000\" data-pid=\"p_dfJg8\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Joseph Ballantyne, 1868–1944\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1acd7b0001\" data-pid=\"p_mMcN0\"\u003e\u003ci\u003eOstinato:\u003c/i\u003e Patricia Haglund Nielsen, 1936–2009. © 1989 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "My Hands",
+                 "slug":  "my-hands",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150000\" data-pid=\"1\"\u003eMy hands upon my head I’ll place,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150001\" data-pid=\"2\"\u003eUpon my shoulders, on my face,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150002\" data-pid=\"3\"\u003eAt my waist, and by my side,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150003\" data-pid=\"4\"\u003eAnd then behind me they will hide.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150004\" data-pid=\"5\"\u003eThen I will raise them way up high\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150005\" data-pid=\"6\"\u003eAnd let my fingers fly, fly, fly.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150006\" data-pid=\"7\"\u003eThen clap, clap, clap, and one, two, three—\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709150007\" data-pid=\"8\"\u003eJust see how quiet they can be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7091d0000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0ac00000\" data-pid=\"p_b4rqx\"\u003e\u003ci\u003eWords:\u003c/i\u003e Louise B. Scott, b. 1914\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0ac00001\" data-pid=\"p_kWIrj\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Lucille F. Wood, 1915–1986\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e0ac00002\" data-pid=\"p_lAVkF\"\u003eCopyright © 1954 by Bowmar Noble. Copyright renewed 1982. Reprinted by permission of CPP/Belwin, Inc., Miami, FL. All rights reserved. MAKING COPIES OF THIS MATERIAL IS PROHIBITED.\u003c/p\u003e"
+             }
+}

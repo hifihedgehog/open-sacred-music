@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Be Thou Humble",
+                 "slug":  "be-thou-humble",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c150000\" data-pid=\"1\"\u003eBe thou humble in thy weakness, and the Lord thy God shall lead thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c150001\" data-pid=\"2\"\u003eShall lead thee by the hand and give thee answer to thy prayers.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c150002\" data-pid=\"3\"\u003eBe thou humble in thy pleading, and the Lord thy God shall bless thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c150003\" data-pid=\"4\"\u003eShall bless thee with a sweet and calm assurance that he cares.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c1d0000\" data-pid=\"1\"\u003eBe thou humble in thy calling, and the Lord thy God shall teach thee\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c1d0001\" data-pid=\"2\"\u003eTo serve his children gladly with a pure and gentle love.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c1d0002\" data-pid=\"3\"\u003eBe thou humble in thy longing, and the Lord thy God shall take thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c1d0003\" data-pid=\"4\"\u003eShall take thee home at last to ever dwell with him above.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 112:10"
+                                    },
+                                    {
+                                        "linkText":  "Ether 12:27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed1299730000\" data-pid=\"p_i5vhf\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Grietje Terburg Rowley, 1927–2015. © 1985 IRI\u003c/p\u003e"
+             }
+}

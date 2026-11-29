@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Two Happy Feet",
+                 "slug":  "two-happy-feet",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0000\" data-pid=\"1\"\u003eI have two happy little feet\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0001\" data-pid=\"2\"\u003eTo take me where I go.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0002\" data-pid=\"3\"\u003eThey hop me and they skip me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0003\" data-pid=\"4\"\u003eAnd make a noise, I know.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0004\" data-pid=\"5\"\u003eBut in my Heav’nly Father’s house\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0005\" data-pid=\"6\"\u003eSo softly do they fall\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0006\" data-pid=\"7\"\u003eThat, though I walk, you cannot hear\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708df0007\" data-pid=\"8\"\u003eMy little feet at all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b708e70000\" data-pid=\"1\"\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e07140000\" data-pid=\"p_e5USB\"\u003e\u003ci\u003eWords:\u003c/i\u003e Norma Madsen Thomas, 1908–1988\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e07140001\" data-pid=\"p_p4Twb\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Barbara Boyer Obray, b. 1927\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "Jesus Once Was a Little Child",
+                 "slug":  "jesus-once-was-a-little-child",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9ff0000\" data-pid=\"1\"\u003e— Jesus once was a little child,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9ff0001\" data-pid=\"2\"\u003eA little child like me;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9ff0002\" data-pid=\"3\"\u003eAnd he was pure and meek and mild,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9ff0003\" data-pid=\"4\"\u003eAs a little child should be.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa060000\" data-pid=\"1\"\u003eSo, little children,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa060001\" data-pid=\"2\"\u003eLet’s you and I\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa060002\" data-pid=\"3\"\u003eTry to be like him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa060003\" data-pid=\"4\"\u003eTry, try, try.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa0e0000\" data-pid=\"1\"\u003eHe played as little children play\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa0e0001\" data-pid=\"2\"\u003eThe pleasant games of youth;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa0e0002\" data-pid=\"3\"\u003eBut he never got vexed if the game went wrong,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa0e0003\" data-pid=\"4\"\u003eAnd he always spoke the truth.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa160000\" data-pid=\"1\"\u003eSo, little children,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa160001\" data-pid=\"2\"\u003eLet’s you and I\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa160002\" data-pid=\"3\"\u003eTry to be like him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fa160003\" data-pid=\"4\"\u003eTry, try, try.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:40"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad53b0000\" data-pid=\"p_pPVd9\"\u003e\u003ci\u003eWords:\u003c/i\u003e James R. Murray, 1841–1905\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1ad53b0001\" data-pid=\"p_vJSE1\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Joseph Ballantyne, 1868–1944\u003c/p\u003e"
+             }
+}

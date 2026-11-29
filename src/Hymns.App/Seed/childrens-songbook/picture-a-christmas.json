@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Picture a Christmas",
+                 "slug":  "picture-a-christmas",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9900000\" data-pid=\"1\"\u003ePicture a stable in Judea.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9900001\" data-pid=\"2\"\u003ePicture a sacred, silent night.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9900002\" data-pid=\"3\"\u003eAnd can you hear\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9900003\" data-pid=\"4\"\u003eThe angels near\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9900004\" data-pid=\"5\"\u003eAnd see the star so bright?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9980000\" data-pid=\"1\"\u003ePicture the little baby Jesus.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9980001\" data-pid=\"2\"\u003eThink of his life and words so dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9980002\" data-pid=\"3\"\u003eSing praise to him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9980003\" data-pid=\"4\"\u003eRemember him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9980004\" data-pid=\"5\"\u003eAs you picture Christmas this year.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f99f0000\" data-pid=\"1\"\u003ePicture the kind and gentle Joseph.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f99f0001\" data-pid=\"2\"\u003ePicture the mother, Mary, fair.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f99f0002\" data-pid=\"3\"\u003eAnd can you see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f99f0003\" data-pid=\"4\"\u003eSo rev’rently\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f99f0004\" data-pid=\"5\"\u003eThe shepherds kneeling there?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9a80000\" data-pid=\"1\"\u003ePicture the little baby Jesus.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9a80001\" data-pid=\"2\"\u003eThink of his life and words so dear.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9a80002\" data-pid=\"3\"\u003eSing praise to him;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9a80003\" data-pid=\"4\"\u003eRemember him,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f9a80004\" data-pid=\"5\"\u003eAs you picture Christmas this year.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:4–16"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 2:1–2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1acf4a0000\" data-pid=\"p_uKDc2\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Patricia Kelsey Graham, b. 1940. © 1983 IRI\u003c/p\u003e"
+             }
+}

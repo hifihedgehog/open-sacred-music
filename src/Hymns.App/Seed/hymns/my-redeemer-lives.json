@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "My Redeemer Lives",
+                 "slug":  "my-redeemer-lives",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c850000\" data-pid=\"1\"\u003eI know that my Redeemer lives,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c850001\" data-pid=\"2\"\u003eTriumphant Savior, Son of God,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c850002\" data-pid=\"3\"\u003eVictorious over pain and death,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c850003\" data-pid=\"4\"\u003eMy King, my Leader, and my Lord.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c8d0000\" data-pid=\"1\"\u003eHe lives, my one sure rock of faith,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c8d0001\" data-pid=\"2\"\u003eThe one bright hope of men on earth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c8d0002\" data-pid=\"3\"\u003eThe beacon to a better way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c8d0003\" data-pid=\"4\"\u003eThe light beyond the veil of death.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c950000\" data-pid=\"1\"\u003eOh, give me thy sweet Spirit still,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c950001\" data-pid=\"2\"\u003eThe peace that comes alone from thee,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c950002\" data-pid=\"3\"\u003eThe faith to walk the lonely road\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b75c950003\" data-pid=\"4\"\u003eThat leads to thine eternity.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 76:22–24, 41–42"
+                                    },
+                                    {
+                                        "linkText":  "Job 19:25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12a37c0000\" data-pid=\"p_sa6in\"\u003e\u003ci\u003eText:\u003c/i\u003e Gordon B. Hinckley, 1910–2008. © 1985 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c12-d8d2-adb8-ed12a37c0001\" data-pid=\"p_pvCST\"\u003e\u003ci\u003eMusic:\u003c/i\u003e G. Homer Durham, 1911–1985. © 1985 IRI\u003c/p\u003e"
+             }
+}

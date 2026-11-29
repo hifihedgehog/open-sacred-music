@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Praise God, from Whom All Blessings Flow",
+                 "slug":  "praise-god-from-whom-all-blessings-flow",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76b4c0000\" data-pid=\"1\"\u003ePraise God, from whom all blessings flow;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76b4c0001\" data-pid=\"2\"\u003ePraise him, all creatures here below;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76b4c0002\" data-pid=\"3\"\u003ePraise him above, ye heav’nly host;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b76b4c0003\" data-pid=\"4\"\u003ePraise Father, Son, and Holy Ghost.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 148:1–2, 10–14"
+                                    },
+                                    {
+                                        "linkText":  "Ephesians 1:3"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13693d0000\" data-pid=\"p_eTpeD\"\u003e\u003ci\u003eText:\u003c/i\u003e Thomas Ken, 1637–1711\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13693d0001\" data-pid=\"p_uKaOu\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Louis Bourgeois, ca. 1510–1561. From \u003ccite\u003eGenfer Psalter,\u003c/cite\u003e 16th century.\u003c/p\u003e"
+             }
+}

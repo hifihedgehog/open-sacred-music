@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "Read the Book of Mormon and Pray",
+                 "slug":  "read-the-book-of-mormon-and-pray",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff739f0000\" data-pid=\"1\"\u003eI want to learn to choose the right\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff739f0001\" data-pid=\"2\"\u003eAnd follow in the Savior’s light.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff739f0002\" data-pid=\"3\"\u003eAnd I want to know the gospel’s true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff739f0003\" data-pid=\"4\"\u003eWith faith in Christ, here’s something I can do:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70000\" data-pid=\"1\"\u003eRead the Book of Mormon and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70001\" data-pid=\"2\"\u003eEv’ry day, ev’ry day, ev’ry day!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70002\" data-pid=\"3\"\u003eGod will bless me with His pow’r,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70003\" data-pid=\"4\"\u003eTeach and guide me hour by hour\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70004\" data-pid=\"5\"\u003eWhen I read the Book of Mormon and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73a70005\" data-pid=\"6\"\u003eEv’ry day, ev’ry day, ev’ry day!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73ae0000\" data-pid=\"1\"\u003eThe Book of Mormon helps me see\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73ae0001\" data-pid=\"2\"\u003eThe ways of Christ, His love for me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73ae0002\" data-pid=\"3\"\u003eWhen I have a question or a choice,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73ae0003\" data-pid=\"4\"\u003eI read this book and listen to His voice.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60000\" data-pid=\"1\"\u003eRead the Book of Mormon and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60001\" data-pid=\"2\"\u003eEv’ry day, ev’ry day, ev’ry day!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60002\" data-pid=\"3\"\u003eGod will bless me with His pow’r,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60003\" data-pid=\"4\"\u003eTeach and guide me hour by hour\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60004\" data-pid=\"5\"\u003eWhen I read the Book of Mormon and pray\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000197-18df-d1c6-a9d7-dfff73b60005\" data-pid=\"6\"\u003eEv’ry day, ev’ry day, ev’ry day!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfd7f120000\" data-pid=\"p_d6ZW5\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1036-read-the-book-of-mormon-and-pray\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "2 Nephi 33:10"
+                                    },
+                                    {
+                                        "linkText":  "Moroni 10:3–5"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c4a-d8d2-adb8-ed5ab6840000\" data-pid=\"p_fiVt9\"\u003e\u003ci\u003eText:\u003c/i\u003e Teresa Toone Barlow, 2017; alt. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4a-d8d2-adb8-ed5ab6840001\" data-pid=\"p_d1ihh\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Teresa Toone Barlow, 2017\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4a-d8d2-adb8-ed5ab6840002\" data-pid=\"p_syFzD\"\u003e© 2018, 2025 Intellectual Reserve, Inc. All rights reserved. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e"
+             }
+}

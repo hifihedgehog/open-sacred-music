@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "When We’re Helping",
+                 "slug":  "when-were-helping",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703420000\" data-pid=\"1\"\u003eWhen we’re helping, we’re happy,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703420001\" data-pid=\"2\"\u003eAnd we sing as we go;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703420002\" data-pid=\"3\"\u003eAnd we like to help mother*,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703420003\" data-pid=\"4\"\u003eFor we all love her so.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7034a0000\" data-pid=\"1\"\u003eTra la la la la la la,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7034a0001\" data-pid=\"2\"\u003eTra la la la la la,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7034a0002\" data-pid=\"3\"\u003eTra la la la la la la,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7034a0003\" data-pid=\"4\"\u003eTra la la la la la.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b703530000\" data-pid=\"1\"\u003e*Alternate words: \u003ci\u003efather, grandma, grandpa\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba8a70000\" data-pid=\"p_hCEXW\"\u003e\u003ci\u003eWords:\u003c/i\u003e Wallace F. Bennett, 1898–1993\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1ba8a70001\" data-pid=\"p_aKn9b\"\u003e\u003ci\u003eMusic:\u003c/i\u003e German folk song\u003c/p\u003e"
+             }
+}

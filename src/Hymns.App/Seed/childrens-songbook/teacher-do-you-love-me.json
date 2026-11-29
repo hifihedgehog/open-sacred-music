@@ -1,0 +1,55 @@
+{
+    "data":  {
+                 "title":  "Teacher, Do You Love Me?",
+                 "slug":  "teacher-do-you-love-me",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702390000\" data-pid=\"1\"\u003e\u003ci\u003e(Child)\u003c/i\u003e Teacher*, do you love me?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702390001\" data-pid=\"2\"\u003eTeacher*, will you care for me?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702390002\" data-pid=\"3\"\u003eEven if I turn away, or disobey, or go astray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702390003\" data-pid=\"4\"\u003eThen will you love me still?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9860000\" data-pid=\"1\"\u003e\u003ci\u003e(Child)\u003c/i\u003e Teacher*, will you teach me?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9860001\" data-pid=\"2\"\u003eTeacher*, help me choose the right.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9860002\" data-pid=\"3\"\u003eWhen I do not understand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9860003\" data-pid=\"4\"\u003ethe Lord’s command, please take my hand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9860004\" data-pid=\"5\"\u003eAnd lead me safely with his light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f96f0000\" data-pid=\"1\"\u003e\u003ci\u003e(First time child only.)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f96f0001\" data-pid=\"2\"\u003eI need your love, I need your light\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f96f0002\" data-pid=\"3\"\u003eTo show me how to be like Jesus.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f96f0003\" data-pid=\"4\"\u003eThe Savior’s love will light the path\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f96f0004\" data-pid=\"5\"\u003eTo lead me safely home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f97e0000\" data-pid=\"1\"\u003e\u003ci\u003e(Teacher)\u003c/i\u003e Oh yes, my child, I love you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f97e0001\" data-pid=\"2\"\u003eMy child, I’ll always care for you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f97e0002\" data-pid=\"3\"\u003eAnd with the Savior as our guide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f97e0003\" data-pid=\"4\"\u003eI’ll share the light I feel inside,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f97e0004\" data-pid=\"5\"\u003eAnd you will feel his love for you.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  4,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9760000\" data-pid=\"1\"\u003e\u003ci\u003e(Teacher)\u003c/i\u003e Oh, yes, my child, I’ll teach you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9760001\" data-pid=\"2\"\u003eMy child, I’ll help you choose the right.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9760002\" data-pid=\"3\"\u003eAnd when you do not understand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9760003\" data-pid=\"4\"\u003eThe Lord’s command, I’ll take your hand,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9760004\" data-pid=\"5\"\u003eAnd he will lead us with his light.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f98e0000\" data-pid=\"1\"\u003e\u003ci\u003e(Second time duet.)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f98e0001\" data-pid=\"2\"\u003eI need your love, I need your light\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f98e0002\" data-pid=\"3\"\u003eTo show me how to be like Jesus.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f98e0003\" data-pid=\"4\"\u003eThe Savior’s love will light the path\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f98e0004\" data-pid=\"5\"\u003eTo lead us safely home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b702410000\" data-pid=\"1\"\u003e* Alternate words: Mother, Father\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "3 Nephi 22:13"
+                                    },
+                                    {
+                                        "linkText":  "Mosiah 4:15"
+                                    },
+                                    {
+                                        "linkText":  "Proverbs 22:6"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b914d0000\" data-pid=\"p_epVO0\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Michael Finlinson Moody, b. 1941. © 1986 IRI\u003c/p\u003e"
+             }
+}

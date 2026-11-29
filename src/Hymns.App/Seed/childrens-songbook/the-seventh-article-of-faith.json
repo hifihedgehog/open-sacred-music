@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "The Seventh Article of Faith",
+                 "slug":  "the-seventh-article-of-faith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff700000\" data-pid=\"1\"\u003eWe believe in the gift of tongues,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff700001\" data-pid=\"2\"\u003eprophecy, revelation,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff700002\" data-pid=\"3\"\u003evisions, healing, interpretation of tongues,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff700003\" data-pid=\"4\"\u003eand so forth.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Corinthians 12:7–10"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b467a0000\" data-pid=\"p_yD7OS\"\u003e\u003ci\u003eWords:\u003c/i\u003e Joseph Smith, 1805–1844\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b467a0001\" data-pid=\"p_qqRr2\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1978 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "Easter Hosanna",
+                 "slug":  "easter-hosanna",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fae50000\" data-pid=\"1\"\u003eThe prophecies of long ago were now at last fulfilled,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fae50001\" data-pid=\"2\"\u003eWhen Jesus, risen from the dead, to man Himself revealed.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fae50002\" data-pid=\"3\"\u003eAs he came down from heav’n above, white-robed and glorified,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fae50003\" data-pid=\"4\"\u003eThe people of the promised land received their Lord and cried:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faed0000\" data-pid=\"1\"\u003e“Hosanna! Blessed be the name of the Most High God!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faed0001\" data-pid=\"2\"\u003eHosanna! Blessed be the name of the Most High God!”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faf50000\" data-pid=\"1\"\u003eWhen Jesus Christ appeared to Nephites in the promised land,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faf50001\" data-pid=\"2\"\u003eThe righteous people saw his wounds and came to understand\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faf50002\" data-pid=\"3\"\u003eThat he, once dead, was risen up as Savior, Lord, and King.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5faf50003\" data-pid=\"4\"\u003eAs they rejoiced, now we rejoice, and joyfully we sing:\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fafc0000\" data-pid=\"1\"\u003e“Hosanna! Blessed be the name of the Most High God!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fafc0001\" data-pid=\"2\"\u003eHosanna! Blessed be the name of the Most High God!”\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "3 Nephi 11:8–17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aed030000\" data-pid=\"p_ywa2d\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1982 IRI\u003c/p\u003e"
+             }
+}

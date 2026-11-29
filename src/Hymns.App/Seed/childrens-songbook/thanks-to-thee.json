@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "Thanks to Thee",
+                 "slug":  "thanks-to-thee",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390000\" data-pid=\"1\"\u003eWhen I’m home or far away,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390001\" data-pid=\"2\"\u003eHeav’nly Father, hear me pray.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390002\" data-pid=\"3\"\u003eKeep me safely in thy sight;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390003\" data-pid=\"4\"\u003eHelp me choose and do what’s right.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390004\" data-pid=\"5\"\u003eThanks for home and fam’ly too,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390005\" data-pid=\"6\"\u003eMany things to love and do.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390006\" data-pid=\"7\"\u003eThou art very good to me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f6390007\" data-pid=\"8\"\u003eHeav’nly Father, thanks to thee.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Alma 34:19–27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a862d0000\" data-pid=\"p_mDzFK\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mary R. Jack, 1896–1985. © 1965 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1a862d0001\" data-pid=\"p_oVFOG\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Darwin Wolford, b. 1936. Based on a melody by Norman Carl Ahern Jr., b. 1925. © 1965 IRI\u003c/p\u003e"
+             }
+}

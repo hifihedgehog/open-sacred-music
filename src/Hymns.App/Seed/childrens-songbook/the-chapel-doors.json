@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "The Chapel Doors",
+                 "slug":  "the-chapel-doors",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90000\" data-pid=\"1\"\u003eThe chapel doors seem to say to me,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90001\" data-pid=\"2\"\u003e“Sh, be still.”\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90002\" data-pid=\"3\"\u003eFor this is a reverent place to be,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90003\" data-pid=\"4\"\u003e“Sh, be still.”\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90004\" data-pid=\"5\"\u003eWe gather here on the Sabbath day\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90005\" data-pid=\"6\"\u003eTo learn of Jesus, to sing and pray.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90006\" data-pid=\"7\"\u003eSo when we come through the chapel doors,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b700c90007\" data-pid=\"8\"\u003e“Sh, be still.”\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Leviticus 26:2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b6ea30000\" data-pid=\"p_xaPnP\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Dorothy Little Read, b. 1920. © 1969 IRI\u003c/p\u003e"
+             }
+}

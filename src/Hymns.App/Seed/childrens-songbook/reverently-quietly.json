@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "Reverently, Quietly",
+                 "slug":  "reverently-quietly",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7720000\" data-pid=\"1\"\u003eRev’rently, quietly, lovingly we think of thee;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7720001\" data-pid=\"2\"\u003eRev’rently, quietly, softly sing our melody.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7720002\" data-pid=\"3\"\u003eRev’rently, quietly, humbly now we pray,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5f7720003\" data-pid=\"4\"\u003eLet thy Holy Spirit dwell in our hearts today.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 19:23"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1aa8630000\" data-pid=\"p_uJD1j\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Clara W. McMaster, 1904–1997. © 1959 IRI.\u003c/p\u003e"
+             }
+}

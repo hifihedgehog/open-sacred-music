@@ -1,0 +1,38 @@
+{
+    "data":  {
+                 "title":  "On a Golden Springtime",
+                 "slug":  "on-a-golden-springtime",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790000\" data-pid=\"1\"\u003eOn a golden springtime, underneath the ground,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790001\" data-pid=\"2\"\u003eA tiny seedling lay asleep until the sun shone down.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790002\" data-pid=\"3\"\u003eAwake, awake, O little seed!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790003\" data-pid=\"4\"\u003ePush upward to the light!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790004\" data-pid=\"5\"\u003eThe day is bright. With all your might,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc790005\" data-pid=\"6\"\u003epush upward to the light!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840000\" data-pid=\"1\"\u003eOn a golden springtime, Jesus Christ awoke\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840001\" data-pid=\"2\"\u003eAnd left the tomb where he had lain; the bands of death he broke.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840002\" data-pid=\"3\"\u003eAwake, awake, O sleeping world!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840003\" data-pid=\"4\"\u003eLook upward to the light,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840004\" data-pid=\"5\"\u003eFor now all men may live again.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc840005\" data-pid=\"6\"\u003eLook upward to the light!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0000\" data-pid=\"1\"\u003eOn a golden springtime, in a forest glade,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0001\" data-pid=\"2\"\u003eThe Father and the Son appeared as Joseph knelt and prayed.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0002\" data-pid=\"3\"\u003eAwake, awake, O nations all!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0003\" data-pid=\"4\"\u003eReceive the gospel light!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0004\" data-pid=\"5\"\u003eThe gospel true is here for you.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fc8d0005\" data-pid=\"6\"\u003eReceive its glorious light!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Alma 32:28"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 88:7"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 28:5–6"
+                                    },
+                                    {
+                                        "linkText":  "Joseph Smith—History 1:17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b0c400000\" data-pid=\"p_aC6zJ\"\u003e\u003ci\u003eWords:\u003c/i\u003e Virginia Maughan Kammeyer, 1925–1999. © 1989 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b0c400001\" data-pid=\"p_xdOPz\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Crawford Gates, 1921–2018. © 1989 IRI\u003c/p\u003e"
+             }
+}

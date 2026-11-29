@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "It’s Autumntime",
+                 "slug":  "its-autumntime",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7074d0000\" data-pid=\"1\"\u003eIt’s autumntime. It’s autumntime.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7074d0001\" data-pid=\"2\"\u003eThe leaves are falling down.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7074d0002\" data-pid=\"3\"\u003eIt’s autumntime. It’s autumntime.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7074d0003\" data-pid=\"4\"\u003eIt’s all around the town.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707550000\" data-pid=\"1\"\u003eIt’s autumntime. It’s autumntime.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707550001\" data-pid=\"2\"\u003eThere’s yellow, red, and brown.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707550002\" data-pid=\"3\"\u003eIt’s autumntime. It’s autumntime.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707550003\" data-pid=\"4\"\u003eBright colors can be found.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be6f00000\" data-pid=\"p_qBChq\"\u003e\u003ci\u003eWords:\u003c/i\u003e Rita Mae Olsen, b. 1932. © 1966 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be6f00001\" data-pid=\"p_oJVyA\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Rita Mae Olsen, b. 1932; arr. by Vanja Y. Watkins, b. 1938. © 1966, 1989 IRI\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,28 @@
+{
+    "data":  {
+                 "title":  "The First Article of Faith",
+                 "slug":  "the-first-article-of-faith",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff410000\" data-pid=\"1\"\u003eWe believe in God, the Eternal Father,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff410001\" data-pid=\"2\"\u003eand in His Son, Jesus Christ,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5ff410002\" data-pid=\"3\"\u003eand in the Holy Ghost.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 76:11–14, 20"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 130:22"
+                                    },
+                                    {
+                                        "linkText":  "Matthew 3:16–17"
+                                    },
+                                    {
+                                        "linkText":  "Joseph Smith—History 1:17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b3fd30000\" data-pid=\"p_cNejK\"\u003e\u003ci\u003eWords:\u003c/i\u003e Joseph Smith, 1805–1844\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1b3fd30001\" data-pid=\"p_akfd3\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Vanja Y. Watkins, b. 1938. © 1978 IRI\u003c/p\u003e"
+             }
+}

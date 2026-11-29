@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "To Think about Jesus",
+                 "slug":  "to-think-about-jesus",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb0c0000\" data-pid=\"1\"\u003eIt shouldn’t be hard to sit very still\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb0c0001\" data-pid=\"2\"\u003eAnd think about Jesus, his cross on the hill,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb0c0002\" data-pid=\"3\"\u003eAnd all that he suffered and did for me;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb0c0003\" data-pid=\"4\"\u003eIt shouldn’t be hard to sit quietly.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb140000\" data-pid=\"1\"\u003eIt shouldn’t be hard, even though I am small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb140001\" data-pid=\"2\"\u003eTo think about Jesus, not hard at all.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb1b0000\" data-pid=\"1\"\u003eI think of the miles he walked in the dust,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb1b0001\" data-pid=\"2\"\u003eAnd children he helped to love and to trust;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb1b0002\" data-pid=\"3\"\u003eIt shouldn’t be hard to sit tall in my seat,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb1b0003\" data-pid=\"4\"\u003eTo listen politely, to quiet my feet.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb230000\" data-pid=\"1\"\u003eIt shouldn’t be hard, even though I am small,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fb230001\" data-pid=\"2\"\u003eTo think about Jesus, not hard at all.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 19:23–24"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1af0d60000\" data-pid=\"p_gjKqp\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1969 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1af0d60001\" data-pid=\"p_pv1qh\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Robert Cundick, b. 1926. © 1969 IRI\u003c/p\u003e"
+             }
+}

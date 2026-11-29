@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Feliz Cumpleaños",
+                 "slug":  "feliz-cumpleanos",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50000\" data-pid=\"1\"\u003e“Feliz Cumpleaños,” \u003ci\u003e(fay-lees coom-play-ahn-yos)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50001\" data-pid=\"2\"\u003eThat’s how they say it in Spain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50002\" data-pid=\"3\"\u003e“Fröhlicher Geburtstag,” \u003ci\u003e(frer-li-sher guh-burts-tahk)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50003\" data-pid=\"4\"\u003eIn German it means the same.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50004\" data-pid=\"5\"\u003e“Gratulerer med dagen,” \u003ci\u003e(grah-too-lay-rare med dog-en)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709e50005\" data-pid=\"6\"\u003eNorwegians say it too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709ed0000\" data-pid=\"1\"\u003eBut any way you say it,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709ed0001\" data-pid=\"2\"\u003eIt means “Happy Birthday to you!”\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50000\" data-pid=\"1\"\u003eThey say in Samoa,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50001\" data-pid=\"2\"\u003e“Manuia lou aso fanau.” \u003ci\u003e(mah-noo-ee-yah low ah-so fah-now)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50002\" data-pid=\"3\"\u003e“Tanjōbi omedetō,” \u003ci\u003e(tahn-joe-bee oh-meh-deh-toe)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50003\" data-pid=\"4\"\u003eThe Japanese say, and bow.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50004\" data-pid=\"5\"\u003e“Sængilul ch’ukhahamnida,” \u003ci\u003e(săng-ill-oŏl chewk-ha-hahm-nee-dah)\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709f50005\" data-pid=\"6\"\u003eKoreans say it too.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709fd0000\" data-pid=\"1\"\u003eBut any way you say it,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b709fd0001\" data-pid=\"2\"\u003eIt means “Happy Birthday to you!”\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0c-d8d2-adb8-ed1e18620000\" data-pid=\"p_c9QP9\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Maurine Benson Ozment, 1932–2015. © 1969, 1989 IRI\u003c/p\u003e"
+             }
+}

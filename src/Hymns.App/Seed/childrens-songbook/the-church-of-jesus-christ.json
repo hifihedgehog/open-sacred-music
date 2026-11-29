@@ -1,0 +1,19 @@
+{
+    "data":  {
+                 "title":  "The Church of Jesus Christ",
+                 "slug":  "the-church-of-jesus-christ",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10000\" data-pid=\"1\"\u003eI belong to The Church of Jesus Christ of Latter-day Saints.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10001\" data-pid=\"2\"\u003eI know who I am.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10002\" data-pid=\"3\"\u003eI know God’s plan.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10003\" data-pid=\"4\"\u003eI’ll follow him in faith.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10004\" data-pid=\"5\"\u003eI believe in the Savior, Jesus Christ.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10005\" data-pid=\"6\"\u003eI’ll honor his name.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10006\" data-pid=\"7\"\u003eI’ll do what is right;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10007\" data-pid=\"8\"\u003eI’ll follow his light.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b5-d977-abf6-f7b5fbe10008\" data-pid=\"9\"\u003eHis truth I will proclaim.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 115:4–5"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0a-d8d2-adb8-ed1afb800000\" data-pid=\"p_z2HS1\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Janice Kapp Perry, b. 1938. © 1989 IRI\u003c/p\u003e"
+             }
+}

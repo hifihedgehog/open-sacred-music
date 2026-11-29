@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Our Father, by Whose Name",
+                 "slug":  "our-father-by-whose-name",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773e90000\" data-pid=\"1\"\u003eOur Father, by whose name all fatherhood is known,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773e90001\" data-pid=\"2\"\u003eWho dost in love proclaim each family thine own,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773e90002\" data-pid=\"3\"\u003eBless thou all parents, guarding well,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773e90003\" data-pid=\"4\"\u003eWith constant love as sentinel,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773e90004\" data-pid=\"5\"\u003eThe homes in which thy people dwell.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773f10000\" data-pid=\"1\"\u003eAs thou thy Child didst fill with wisdom, love, and might,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773f10001\" data-pid=\"2\"\u003eTo know and do thy will and teach thy ways aright,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773f10002\" data-pid=\"3\"\u003eOur children bless, in ev’ry place,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773f10003\" data-pid=\"4\"\u003eThat they may all behold thy face,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773f10004\" data-pid=\"5\"\u003eAnd, knowing thee, may grow in grace.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773fa0000\" data-pid=\"1\"\u003eMay thy strong Spirit bind our hearts in unity,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773fa0001\" data-pid=\"2\"\u003eAnd help us each to find the love from self set free.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773fa0002\" data-pid=\"3\"\u003eIn all our hearts such love increase,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773fa0003\" data-pid=\"4\"\u003eThat ev’ry home, by this release,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b773fa0004\" data-pid=\"5\"\u003eMay be the dwelling place of peace.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "3 Nephi 18:21"
+                                    },
+                                    {
+                                        "linkText":  "Alma 7:27"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13cb190000\" data-pid=\"p_ro56P\"\u003e\u003ci\u003eText:\u003c/i\u003e F. Bland Tucker, 1895–1984, alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13cb190001\" data-pid=\"p_tr76K\"\u003e\u003ci\u003eMusic:\u003c/i\u003e John David Edwards, 1806–1885 From \u003ccite\u003eThe Hymnal\u003c/cite\u003e 1982. Text © The Church Pension Fund. Used by permission. Making copies without written permission of the copyright owner is prohibited.\u003c/p\u003e"
+             }
+}

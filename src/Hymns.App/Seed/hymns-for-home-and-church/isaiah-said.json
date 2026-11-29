@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "Isaiah Said",
+                 "slug":  "isaiah-said",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a3b0000\" data-pid=\"p_j71EZ\"\u003eIsaiah said our Savior\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a3b0001\" data-pid=\"p_dbteF\"\u003eHas borne our pains and sorrows. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a3b0002\" data-pid=\"p_t4rU1\"\u003eHe will raise us; \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a3b0003\" data-pid=\"p_tAY8K\"\u003eHe will save us through His love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a450000\" data-pid=\"p_ySfoo\"\u003eIsaiah said our Savior\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a450001\" data-pid=\"p_f7mcn\"\u003eWas wounded for our sins.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a450002\" data-pid=\"p_ch8Ve\"\u003eHe will heal us; \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a450003\" data-pid=\"p_dromI\"\u003eHe will seal us through His love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a4a0000\" data-pid=\"p_cEaJh\"\u003eIsaiah said our Savior\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a4a0001\" data-pid=\"p_ndGA8\"\u003eCan wash our sins away. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a4a0002\" data-pid=\"p_cAGLE\"\u003eHe will cleanse us; \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb1a4a0003\" data-pid=\"p_tlTqI\"\u003eHe will claim us through His love.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb20440000\" data-pid=\"p_u2BA4\"\u003eIsaiah was a prophet in the Old Testament who lived before Jesus was born. He taught that Jesus Christ would come to earth to be our Savior—that He would suﬀer for our sins so that we can repent and be forgiven.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-d81e-dcbf-a59f-f85efa330000\" data-pid=\"p_jx4Fk\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1065-isaiah-said?lang=eng\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Isaiah 53:4–5"
+                                    },
+                                    {
+                                        "linkText":  "Isaiah 1:16–18"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c4c-d8d2-adb8-ed5e60e70000\" data-pid=\"p_ewTht\"\u003e\u003ci\u003eText:\u003c/i\u003e Penelope Moody Allen, 1996; alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4c-d8d2-adb8-ed5e60e70001\" data-pid=\"p_mNZuc\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Kenneth Jones, 1997; alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4c-d8d2-adb8-ed5e60e70002\" data-pid=\"p_gcuZx\"\u003e© 1998, 2026 by Intellectual Reserve, Inc. All rights reserved.\u003c/p\u003e"
+             }
+}

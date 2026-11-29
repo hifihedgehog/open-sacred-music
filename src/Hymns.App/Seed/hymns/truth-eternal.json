@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Truth Eternal",
+                 "slug":  "truth-eternal",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74ba40000\" data-pid=\"1\"\u003eTruth eternal, truth divine,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74ba40001\" data-pid=\"2\"\u003eIn thine ancient fulness shine!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74ba40002\" data-pid=\"3\"\u003eBurst the fetters of the mind\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74ba40003\" data-pid=\"4\"\u003eFrom the millions of mankind!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bac0000\" data-pid=\"1\"\u003eTruth again restored to earth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bac0001\" data-pid=\"2\"\u003eOpened with a prophet’s birth.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bac0002\" data-pid=\"3\"\u003ePriests of heaven’s royal line\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bac0003\" data-pid=\"4\"\u003eBear the keys of truth divine!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bb40000\" data-pid=\"1\"\u003eTruth shall triumph as the light\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bb40001\" data-pid=\"2\"\u003eChases far the misty night.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bb40002\" data-pid=\"3\"\u003eEndless ages own its sway,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b74bb40003\" data-pid=\"4\"\u003eClad in everlasting day.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "John 8:32"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 50:24–25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13c5590000\" data-pid=\"p_nsrIl\"\u003e\u003ci\u003eText:\u003c/i\u003e Parley P. Pratt, 1807–1857\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c11-d8d2-adb8-ed13c5590001\" data-pid=\"p_qlZmM\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Alexander Schreiner, 1901–1987\u003c/p\u003e"
+             }
+}

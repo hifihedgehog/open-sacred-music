@@ -1,0 +1,32 @@
+{
+    "data":  {
+                 "title":  "Jesus Is My Shepherd",
+                 "slug":  "jesus-is-my-shepherd",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe960000\" data-pid=\"p_fnb02\"\u003eJesus is my Shepherd. I’m His precious lamb.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe960001\" data-pid=\"p_cvOch\"\u003eTenderly He guides me with His gentle hand.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe960002\" data-pid=\"p_es0VE\"\u003eCalm are waters where He leads.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe960003\" data-pid=\"p_dB3Pq\"\u003eGreen are pastures where He feeds me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe960004\" data-pid=\"p_w5B4W\"\u003eJesus is my Shepherd. He loves me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0000\" data-pid=\"p_hPYE4\"\u003eJesus is my Shepherd. Jesus knows my name. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0001\" data-pid=\"p_plD52\"\u003eAll His sheep are numbered; each He loves the same.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0002\" data-pid=\"p_kNQAj\"\u003eIf my feet should ever roam,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0003\" data-pid=\"p_mV8It\"\u003eHe would seek to bring me home.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0004\" data-pid=\"p_tchLh\"\u003eJesus is my Shepherd. He loves me.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019f-8be9-dfef-a5bf-efe9fe9c0005\" data-pid=\"p_kHybG\"\u003eHe loves me.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb097c0000\" data-pid=\"p_atj46\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1057-jesus-is-my-shepherd\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Psalm 23:1–3"
+                                    },
+                                    {
+                                        "linkText":  "1 Nephi 22:25"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a1-87fd-dcfe-a1fb-97fd8d050000\" data-pid=\"p_uNrQG\"\u003e\u003ci\u003eText: \u003c/i\u003eTammy Simister Robinson, 2001; inspired by \u003ca href=\"../../../scriptures/ot/ps/23\"\u003ePsalm 23\u003c/a\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a1-87fd-dcfe-a1fb-97fd8d050001\" data-pid=\"p_hmt63\"\u003e\u003ci\u003eMusic: \u003c/i\u003eTammy Simister Robinson, 2001; alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a1-87fd-dcfe-a1fb-97fd8d050002\" data-pid=\"p_z2RYG\"\u003e© 2001 Tammy Simister Robinson\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a1-87fd-dcfe-a1fb-97fd8d050003\" data-pid=\"p_nnIL2\"\u003e\u003ca href=\"https://assets.churchofjesuschrist.org/b6/od/b6odwcxqmz6y7u2kh2qxyi765ldeezq2a8z9p0p5/jesus_is_my_shepherd.pdf\"\u003eGuitar Capo Sheet Music\u003c/a\u003e\u003c/p\u003e"
+             }
+}

@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "When I Am Baptized",
+                 "slug":  "when-i-am-baptized",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5350000\" data-pid=\"p_mHzl1\"\u003eI like to look for rainbows whenever there is rain\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5350001\" data-pid=\"p_bmHW5\"\u003eAnd ponder on the beauty of the earth made clean again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd53c0000\" data-pid=\"p_gdTUV\"\u003eI want my life to be as clean as earth right after rain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd53c0001\" data-pid=\"p_m722e\"\u003eI want to be the best I can and live with God again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5420000\" data-pid=\"p_bE8pi\"\u003eI know when I am baptized I choose the Savior’s way,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5420001\" data-pid=\"p_jj5DW\"\u003eAnd I will be forgiven as I turn to Him each day.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5490000\" data-pid=\"p_nzoS5\"\u003eI want my life to be as clean as earth right after rain.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"0000019e-99e4-db67-adde-bbfdd5490001\" data-pid=\"p_xS4QA\"\u003eI want to be the best I can and live with God again.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"0000019f-8bea-dfef-a5bf-efeb09720000\" data-pid=\"p_ovLFX\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1054-when-i-am-baptized\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Genesis 9:8–17"
+                                    },
+                                    {
+                                        "linkText":  "2 Nephi 31:17"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b39110000\" data-pid=\"p_usl4E\"\u003e\u003ci\u003eText:\u003c/i\u003e Nita Dale Milner, 1987; alt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b39110001\" data-pid=\"p_eVaPZ\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Nita Dale Milner, 1987\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b39110002\" data-pid=\"p_haOQm\"\u003eText © 1989, 2025 by Intellectual Reserve, Inc. All rights reserved. Music © 1989 by Intellectual Reserve, Inc. All rights reserved.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4b-d8d2-adb8-ed5b39110003\" data-pid=\"p_dlZ48\"\u003e\u003ca href=\"https://assets.churchofjesuschrist.org/o0/yk/o0yku3u06y1nex5tvl6zj2gdghrsclimp836078b/when_i_am_baptized.pdf\"\u003eGuitar Capo Sheet Music\u003c/a\u003e\u003c/p\u003e"
+             }
+}

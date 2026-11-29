@@ -1,0 +1,27 @@
+{
+    "data":  {
+                 "title":  "Birds in the Tree",
+                 "slug":  "birds-in-the-tree",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b00000\" data-pid=\"1\"\u003eWe will find a little \u003ci\u003enest\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b00001\" data-pid=\"2\"\u003eIn the branches of a \u003ci\u003etree.\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b00002\" data-pid=\"3\"\u003eLet us count the eggs inside;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b00003\" data-pid=\"4\"\u003eThere are \u003ci\u003eone, two, three.\u003c/i\u003e\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b90000\" data-pid=\"1\"\u003eMother bird \u003ci\u003esits on the nest\u003c/i\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b90001\" data-pid=\"2\"\u003eTo hatch the eggs, all three.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b90002\" data-pid=\"3\"\u003eFather bird \u003ci\u003eflies\u003c/i\u003e round and round\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706b90003\" data-pid=\"4\"\u003eTo guard his family.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706c00000\" data-pid=\"1\"\u003eActions:\u003cbr\u003e\u003ci\u003eNest:\u003c/i\u003e Cup hands together.\u003cbr\u003e\u003ci\u003eTree:\u003c/i\u003e Hold arms up rounded over head.\u003cbr\u003e\u003ci\u003eOne, two, three:\u003c/i\u003e Hold up one, two, and three fingers.\u003cbr\u003e\u003ci\u003eSits on the nest:\u003c/i\u003e Cup left hand; place right hand on top.\u003cbr\u003e\u003ci\u003eFlies:\u003c/i\u003e Move arms in flying motion.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bde380000\" data-pid=\"p_uFYNA\"\u003e\u003ci\u003eWords:\u003c/i\u003e Glenna Tate Holbrook, b. 1925. © 1977 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bde380001\" data-pid=\"p_nUnGX\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Marjorie Castleton Kjar, 1927–2019. © 1977 IRI\u003c/p\u003e"
+             }
+}

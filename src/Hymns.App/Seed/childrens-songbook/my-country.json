@@ -1,0 +1,24 @@
+{
+    "data":  {
+                 "title":  "My Country",
+                 "slug":  "my-country",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7056f0000\" data-pid=\"1\"\u003eThis is my country! I sing it with pride\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7056f0001\" data-pid=\"2\"\u003eWhether it’s desert sand duned and wide,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7056f0002\" data-pid=\"3\"\u003eMountains with pine trees, land iceberg bound.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7056f0003\" data-pid=\"4\"\u003eIt’s here where my home and my loved ones are found.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705770001\" data-pid=\"1\"\u003eThis is my country, and all that I do\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705770002\" data-pid=\"2\"\u003eShould make it mighty, noble, and true.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705770003\" data-pid=\"3\"\u003eI love my country. Long may it be\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b705770004\" data-pid=\"4\"\u003eA land where my people are honest and free.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Articles of Faith 1:12"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bca250000\" data-pid=\"p_maxZ0\"\u003e\u003ci\u003eWords:\u003c/i\u003e Mabel Jones Gabbott, 1910–2004. © 1974 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bca250001\" data-pid=\"p_cUMUz\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Newel Kay Brown, b. 1932. © 1989 IRI\u003c/p\u003e"
+             }
+}

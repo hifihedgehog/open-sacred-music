@@ -1,0 +1,42 @@
+{
+    "data":  {
+                 "title":  "Oh, What Do You Do in the Summertime?",
+                 "slug":  "oh-what-do-you-do-in-the-summertime",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7071f0000\" data-pid=\"1\"\u003eOh, what do you do in the summertime, when all the world is green?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7071f0001\" data-pid=\"2\"\u003eDo you fish in a stream, or lazily dream on the banks as the clouds go by?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707260000\" data-pid=\"1\"\u003eIs that what you do? So do I!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7072e0000\" data-pid=\"1\"\u003eOh, what do you do in the summertime, when all the world is green?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7072e0001\" data-pid=\"2\"\u003eDo you swim in a pool, to keep yourself cool, or swing in a tree up high?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707360000\" data-pid=\"1\"\u003eIs that what you do? So do I!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7073d0000\" data-pid=\"1\"\u003eOh, what do you do in the summertime, when all the world is green?\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7073d0001\" data-pid=\"2\"\u003eDo you march in parades, or drink lemonades, or count all the stars in the sky?\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707450000\" data-pid=\"1\"\u003eIs that what you do? So do I!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be5410000\" data-pid=\"p_bznbp\"\u003e\u003ci\u003eWords and music:\u003c/i\u003e Dorothy S. Andersen, 1927–2020\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1be5410001\" data-pid=\"p_lrP6o\"\u003e© 1964 by Dorothy S. Andersen. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

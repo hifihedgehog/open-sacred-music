@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "The World Is So Big",
+                 "slug":  "the-world-is-so-big",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7063a0000\" data-pid=\"1\"\u003eThe world is so big and, oh, so round,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7063a0001\" data-pid=\"2\"\u003eAnd in it God’s creations are found;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7063a0002\" data-pid=\"3\"\u003eMountains and valleys and trees so tall,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7063a0003\" data-pid=\"4\"\u003eAnimals big and animals small.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706420000\" data-pid=\"1\"\u003eThe world is so big and, oh, so round.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706420001\" data-pid=\"2\"\u003eGod loves us all; our blessings abound.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706490000\" data-pid=\"1\"\u003eThe world is so big and, oh, so round,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706490001\" data-pid=\"2\"\u003eAnd in it God’s creations are found;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706490002\" data-pid=\"3\"\u003eStars shining brightly through all the night,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706490003\" data-pid=\"4\"\u003eSun in the day so warm and so bright.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706510000\" data-pid=\"1\"\u003eThe world is so big and, oh, so round.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b706510001\" data-pid=\"2\"\u003eGod loves us all; our blessings abound.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "1 Nephi 17:36"
+                                    },
+                                    {
+                                        "linkText":  "Genesis 1"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd66b0000\" data-pid=\"p_lYVZA\"\u003e\u003ci\u003eWords:\u003c/i\u003e Beverly Searle Spencer, 1921–1999. © 1977 IRI\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bd66b0001\" data-pid=\"p_bA639\"\u003e\u003ci\u003eMusic:\u003c/i\u003e K. Newell Dayley, b. 1939. © 1977 IRI. Arr. © 1989 IRI\u003c/p\u003e"
+             }
+}

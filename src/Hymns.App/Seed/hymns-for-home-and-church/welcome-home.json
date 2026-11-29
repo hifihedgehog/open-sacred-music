@@ -1,0 +1,52 @@
+{
+    "data":  {
+                 "title":  "Welcome Home",
+                 "slug":  "welcome-home",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20730000\" data-pid=\"1\"\u003eAn open door, a warm embrace \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20730001\" data-pid=\"2\"\u003eCall us to worship and share God’s grace. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20730002\" data-pid=\"3\"\u003eAll can gather safely here, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20730003\" data-pid=\"4\"\u003ePartake of emblems, feel Jesus near.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf207b0000\" data-pid=\"1\"\u003eAs weary trav’lers on life’s road, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf207b0001\" data-pid=\"2\"\u003eWhen the world is dark and cold, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf207b0002\" data-pid=\"3\"\u003eWhere’er we wander, where’er we roam, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf207b0003\" data-pid=\"4\"\u003eWe’re always welcome, welcome home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20830000\" data-pid=\"1\"\u003eThe temple doors invite each guest \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20830001\" data-pid=\"2\"\u003eTo feel God’s presence and in Him rest. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20830002\" data-pid=\"3\"\u003eHumble souls at altars kneel, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20830003\" data-pid=\"4\"\u003eMake cov’nants sweet, bring hearts to heal.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf208a0000\" data-pid=\"1\"\u003eAs weary trav’lers on life’s road, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf208a0001\" data-pid=\"2\"\u003eWhen the world is dark and cold, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf208a0002\" data-pid=\"3\"\u003eWhere’er we wander, where’er we roam, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf208a0003\" data-pid=\"4\"\u003eWe’re always welcome, welcome home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20920000\" data-pid=\"1\"\u003eThe gates of heaven blaze with light.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20920001\" data-pid=\"2\"\u003eThe Savior beckons in robes of white— \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20920002\" data-pid=\"3\"\u003eArms outstretched, His table spread. \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf20920003\" data-pid=\"4\"\u003eCome to His feast; with love be fed.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf209b0000\" data-pid=\"1\"\u003eAs weary trav’lers on life’s road, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf209b0001\" data-pid=\"2\"\u003eWhen the world is dark and cold, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf209b0002\" data-pid=\"3\"\u003eWhere’er we wander, where’er we roam, \u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf209b0003\" data-pid=\"4\"\u003eWe’re always welcome, welcome home.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5bf-d977-abf6-f7bf2fec0000\" data-pid=\"1\"\u003e\u003ca href=\"https://www.churchofjesuschrist.org/study/manual/sacred-music-gospel-study-resource-pilot/1027-welcome-home?lang=eng\"\u003eAbout this hymn\u003c/a\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Matthew 22:1–10"
+                                    },
+                                    {
+                                        "linkText":  "Doctrine and Covenants 109:12–13"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c4a-d8d2-adb8-ed5a5fc20000\" data-pid=\"p_mc2ln\"\u003e\u003ci\u003eText and music:\u003c/i\u003e Andrea Christensen Brett, 2017 | \u003csmall\u003eDEMETRIUS WADE \u003c/small\u003e\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c4a-d8d2-adb8-ed5a5fc20001\" data-pid=\"p_oloB9\"\u003e© 2017 Andrea Christensen Brett. This song may be copied for incidental, noncommercial Church or home use.\u003c/p\u003e"
+             }
+}

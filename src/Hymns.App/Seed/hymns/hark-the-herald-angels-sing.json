@@ -1,0 +1,37 @@
+{
+    "data":  {
+                 "title":  "Hark! The Herald Angels Sing",
+                 "slug":  "hark-the-herald-angels-sing",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310000\" data-pid=\"1\"\u003eHark! the herald angels sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310001\" data-pid=\"2\"\u003eGlory to the newborn King!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310002\" data-pid=\"3\"\u003ePeace on earth and mercy mild,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310003\" data-pid=\"4\"\u003eGod and sinners reconciled!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310004\" data-pid=\"5\"\u003eJoyful, all ye nations, rise;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310005\" data-pid=\"6\"\u003eJoin the triumph of the skies;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310006\" data-pid=\"7\"\u003eWith th’angelic host proclaim\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766310007\" data-pid=\"8\"\u003eChrist is born in Bethlehem!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766390000\" data-pid=\"1\"\u003eHark! the herald angels sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766390001\" data-pid=\"2\"\u003eGlory to the newborn King!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410000\" data-pid=\"1\"\u003eHail the heav’n-born Prince of Peace!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410001\" data-pid=\"2\"\u003eHail the Son of Righteousness!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410002\" data-pid=\"3\"\u003eLight and life to all he brings,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410003\" data-pid=\"4\"\u003eRis’n with healing in his wings.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410004\" data-pid=\"5\"\u003eMild he lays his glory by,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410005\" data-pid=\"6\"\u003eBorn that man no more may die;\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410006\" data-pid=\"7\"\u003eBorn to raise the sons of earth,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b766410007\" data-pid=\"8\"\u003eBorn to give them second birth.\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Chorus",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7664a0000\" data-pid=\"1\"\u003eHark! the herald angels sing\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7664a0001\" data-pid=\"2\"\u003eGlory to the newborn King!\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Luke 2:8–14"
+                                    },
+                                    {
+                                        "linkText":  "3 Nephi 25:2"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13317d0000\" data-pid=\"p_eeQGE\"\u003e\u003ci\u003eText:\u003c/i\u003e Charles Wesley, 1707–1788\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c13-d8d2-adb8-ed13317d0001\" data-pid=\"p_v52ND\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Felix Mendelssohn, 1809–1847\u003c/p\u003e"
+             }
+}

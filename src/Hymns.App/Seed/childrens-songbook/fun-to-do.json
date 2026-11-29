@@ -1,0 +1,22 @@
+{
+    "data":  {
+                 "title":  "Fun to Do",
+                 "slug":  "fun-to-do",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707930000\" data-pid=\"1\"\u003eSinging a song* is fun to do,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707930001\" data-pid=\"2\"\u003eFun to do, to do, to do!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707930002\" data-pid=\"3\"\u003eSinging a song is fun to do,\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b707930003\" data-pid=\"4\"\u003eTo do, to do, to do!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7079b0000\" data-pid=\"1\"\u003e*Children could think of other things that are fun to do, such as:\u003cbr\u003eSharing my toys\u003cbr\u003eCleaning my room\u003cbr\u003eHelping a friend\u003cbr\u003eReading a book\u003cbr\u003eDoing a dance\u003cbr\u003ePlaying a drum\u003cbr\u003eRiding a bike\u003cbr\u003ePainting a picture\u003cbr\u003eImprovise actions as suggested by the words.\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1beedc0000\" data-pid=\"p_rP8dr\"\u003e\u003ci\u003eWords:\u003c/i\u003e Rebecca Stevens\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1beedc0001\" data-pid=\"p_ar82r\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Cecilia Johns\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e \u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1beedc0002\" data-pid=\"p_qWObf\"\u003e© 1963 by D. C. Heath and Company. Reprinted by permission. This song may be copied for incidental, noncommercial church or home use.\u003c/p\u003e"
+             }
+}

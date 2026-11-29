@@ -1,0 +1,34 @@
+{
+    "data":  {
+                 "title":  "Westward Ho!",
+                 "slug":  "westward-ho",
+                 "verses":  [
+                                {
+                                    "verseNumber":  1,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7048f0000\" data-pid=\"1\"\u003eOver the winding trail forward we go.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7048f0001\" data-pid=\"2\"\u003eWestward ho, Westward ho!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7048f0002\" data-pid=\"3\"\u003eThe dangers are many; the wagons are slow.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b7048f0003\" data-pid=\"4\"\u003eWestward ho, Westward ho!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  2,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704980000\" data-pid=\"1\"\u003eOften we’re weary and laden with woe.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704980001\" data-pid=\"2\"\u003eWestward ho, Westward ho!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704980002\" data-pid=\"3\"\u003eAnd what we shall find ahead we do not know.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704980003\" data-pid=\"4\"\u003eWestward ho, Westward ho!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  3,
+                                    "verseType":  "Verse",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704a00000\" data-pid=\"1\"\u003eOver high mountains and prairies we go.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704a00001\" data-pid=\"2\"\u003eWestward ho, Westward ho!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704a00002\" data-pid=\"3\"\u003eTo lands of new promise with hearts all aglow.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"00000196-c5b6-d977-abf6-f7b704a00003\" data-pid=\"4\"\u003eWestward ho, Westward ho!\u003c/p\u003e"
+                                },
+                                {
+                                    "verseNumber":  0,
+                                    "verseType":  "Instructions",
+                                    "verseBody":  "\u003cp data-aid=\"00000196-c5b7-d977-abf6-f7b7f9e70000\" data-pid=\"1\"\u003e\u003ci\u003eOptional ostinato\u003c/i\u003e\u003cbr\u003eWestward ho! Westward ho! Westward ho! Westward ho! \u003ci\u003e(etc.)\u003c/i\u003e\u003c/p\u003e"
+                                }
+                            ],
+                 "scriptures":  [
+                                    {
+                                        "linkText":  "Doctrine and Covenants 136:1–11"
+                                    }
+                                ],
+                 "fullCreditsText":  "\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc1710000\" data-pid=\"p_w04rU\"\u003e\u003ci\u003eWords:\u003c/i\u003e Miriam H. Kirkell\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc1710001\" data-pid=\"p_wbJIW\"\u003e\u003ci\u003eMusic:\u003c/i\u003e Marcia Davidson\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cp data-aid=\"000001a0-8c0b-d8d2-adb8-ed1bc1710002\" data-pid=\"p_vZ6Nq\"\u003eFrom \u003ccite\u003eArt and Music,\u003c/cite\u003e Volume 13 of \u003ccite\u003eChildcraft.\u003c/cite\u003e © 1949 Field Enterprises, Inc., by permission of World Book, Inc. MAKING COPIES OF THIS MATERIAL IS PROHIBITED.\u003c/p\u003e"
+             }
+}
