@@ -63,7 +63,7 @@ if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 $packages = @()
 foreach ($p in $Platforms) {
   $rid = "win-$($p.ToLowerInvariant())"
-  Write-Host "  $p…"
+  Write-Host "  $p..."
   dotnet publish $proj -c Release -p:Platform=$p -p:RuntimeIdentifier=$rid -p:GenerateAppxPackageOnBuild=true `
     -p:AppxPackageDir="$work\$p\" -p:AppxSymbolPackageEnabled=false -nologo -v:minimal
   if ($LASTEXITCODE -ne 0) { throw "Build failed for $p" }
