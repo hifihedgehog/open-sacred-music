@@ -295,6 +295,32 @@ public sealed partial class SettingsPage : Page
     static long FolderSize(string folder) =>
         Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
 
+    /// <summary>Shows how much each kind of download takes, and disables what there's none of.</summary>
+    void OfflineRemoveMenu_Opening(object sender, object e)
+    {
+        long rec = FolderSize(db.Paths.AudioCacheFolder), mus = FolderSize(db.Paths.DownloadsFolder);
+        RemoveRecordingsItem.Text = rec > 0 ? $"Remove downloaded recordings ({Size(rec)})…" : "No downloaded recordings";
+        RemoveMusicItem.Text = mus > 0 ? $"Remove downloaded music and words ({Size(mus)})…" : "No downloaded music and words";
+        RemoveAllItem.Text = rec + mus > 0 ? $"Remove all downloads ({Size(rec + mus)})…" : "Nothing downloaded yet";
+        RemoveRecordingsItem.IsEnabled = rec > 0; RemoveMusicItem.IsEnabled = mus > 0; RemoveAllItem.IsEnabled = rec + mus > 0;
+        BuiltInItem.Text = $"About the built-in music and words ({Size(FolderSize(db.Paths.SeedFolder))})…";
+    }
+
+    /// <summary>The bundled songs are part of the installed app (read-only, managed by Windows).</summary>
+    async void BuiltIn_Click(object sender, RoutedEventArgs e)
+    {
+        long size = FolderSize(db.Paths.SeedFolder);
+        await new ContentDialog
+        {
+            XamlRoot = XamlRoot, Title = "Built-in music and words",
+            Content = $"The music, words and printed pages of every song in the three books ({Size(size)}) come with the app, "
+                + "so they're always available, even with no Internet. They're part of the app's installation, which Windows keeps "
+                + "read-only, so they can't be removed separately; uninstalling the app removes them. "
+                + "Only what's downloaded later (recordings, and newly released songs) can be removed here.",
+            CloseButtonText = "OK",
+        }.ShowAsync();
+    }
+
     /// <summary>Removes downloaded recordings, downloaded music and words, or both. Built-in songs and the
     /// user's own music are never touched.</summary>
     async void OfflineRemove_Click(object sender, RoutedEventArgs e)
@@ -304,7 +330,7 @@ public sealed partial class SettingsPage : Page
         bool recordings = what is "recordings" or "all", music = what is "music" or "all";
         long size = (recordings ? FolderSize(db.Paths.AudioCacheFolder) : 0) + (music ? FolderSize(db.Paths.DownloadsFolder) : 0);
         int songs = music ? db.CountDownloadedSongs() : 0;
-        if (size == 0) { App.Window!.Notify("There's nothing downloaded to remove."); return; }
+        if (size == 0) { BuiltIn_Click(sender, e); return; }
         string detail = what switch
         {
             "music" => $"Music and words for {MainWindow.Plural(songs, "song")} added since the app was installed are removed; they download again when opened.",

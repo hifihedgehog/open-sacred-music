@@ -165,10 +165,12 @@
                         <Button x:Name="OfflineCancel" Content="Stop" Click="OfflineCancel_Click" Visibility="Collapsed" />
                         <DropDownButton x:Name="OfflineRemove" Content="Remove downloads" AutomationProperties.Name="Remove downloads">
                             <DropDownButton.Flyout>
-                                <MenuFlyout Placement="Bottom">
-                                    <MenuFlyoutItem Text="Remove downloaded recordings…" Tag="recordings" Click="OfflineRemove_Click" />
-                                    <MenuFlyoutItem Text="Remove downloaded music and words…" Tag="music" Click="OfflineRemove_Click" />
-                                    <MenuFlyoutItem Text="Remove all downloads…" Tag="all" Click="OfflineRemove_Click" />
+                                <MenuFlyout Placement="Bottom" Opening="OfflineRemoveMenu_Opening">
+                                    <MenuFlyoutItem x:Name="RemoveRecordingsItem" Text="Remove downloaded recordings…" Tag="recordings" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutItem x:Name="RemoveMusicItem" Text="Remove downloaded music and words…" Tag="music" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutItem x:Name="RemoveAllItem" Text="Remove all downloads…" Tag="all" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem x:Name="BuiltInItem" Text="About the built-in music and words…" Tag="builtin" Click="BuiltIn_Click" />
                                 </MenuFlyout>
                             </DropDownButton.Flyout>
                         </DropDownButton>
