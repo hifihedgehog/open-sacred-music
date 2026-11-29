@@ -52,6 +52,8 @@ public sealed partial class SettingsPage : Page
         UpdateLocation();
         VersionText.Text = $"Hymns {env.Version}" + (env.IsPackaged ? "" : " (development build)");
         BuildOfflineScopes();
+        OfflineConcurrency.Value = Math.Clamp(s.OfflineConcurrency, 1, 8);
+        downloader.Concurrency = OfflineConcurrency.Value is var cv ? (int)cv : 6;
         loading = false;
         UpdateOffline();
         downloader.Changed += UpdateOffline;
@@ -230,10 +232,20 @@ public sealed partial class SettingsPage : Page
     OfflineService.Plan? CurrentPlan()
     {
         if (OfflineScope.SelectedItem is not Scope scope) return null;
-        return downloader.PlanFor(scope.Songs(), OfflineAccompaniment.IsChecked == true, OfflineVocal.IsChecked == true);
+        return downloader.PlanFor(scope.Songs(), OfflineAccompaniment.IsChecked == true, OfflineVocal.IsChecked == true, OfflineMusic.IsChecked == true);
     }
 
     void OfflineOptions_Changed(object sender, object e) { if (!loading) UpdateOffline(); }
+
+    void OfflineConcurrency_Changed(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        if (OfflineConcurrencyText == null) return;
+        int n = (int)e.NewValue;
+        OfflineConcurrencyText.Text = n == 1 ? "1 file at a time" : $"{n} files at a time, each in 3 parts";
+        if (loading) return;
+        s.OfflineConcurrency = n;
+        downloader.Concurrency = n;
+    }
 
     void UpdateOffline()
     {
@@ -241,19 +253,24 @@ public sealed partial class SettingsPage : Page
         OfflineStart.Visibility = running ? Visibility.Collapsed : Visibility.Visible;
         OfflineCancel.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
         OfflineProgressPanel.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
-        OfflineScope.IsEnabled = OfflineAccompaniment.IsEnabled = OfflineVocal.IsEnabled = !running;
-        if (running && downloader.Last is { } s)
+        OfflineScope.IsEnabled = OfflineMusic.IsEnabled = OfflineAccompaniment.IsEnabled = OfflineVocal.IsEnabled = OfflineConcurrency.IsEnabled = !running;
+        if (running && downloader.Last is { } st)
         {
-            OfflineProgress.Value = s.Total == 0 ? 0 : (double)s.Done / s.Total;
-            OfflineProgressText.Text = $"{downloader.Scope}: {s.Done} of {s.Total}" + (s.Failed > 0 ? $" ({s.Failed} failed)" : "") + (s.Current.Length > 0 ? $" · {s.Current}" : "");
+            OfflineProgress.Value = st.Total == 0 ? 0 : (double)st.Done / st.Total;
+            string speed = st.BytesPerSecond > 0 ? $" · {st.BytesPerSecond / 1e6:0.0} MB/s" : "";
+            string left = st.Remaining is { } r ? (r.TotalMinutes >= 1 ? $" · about {Math.Ceiling(r.TotalMinutes)} min left" : " · less than a minute left") : "";
+            OfflineProgressText.Text = $"{downloader.Scope}: {st.Done} of {st.Total} files · {Size(st.Bytes)}{speed}{left}"
+                + (st.Failed > 0 ? $" · {st.Failed} failed" : "") + (st.Current.Length > 0 ? $"{Environment.NewLine}Now: {st.Current}" : "");
             return;
         }
         var plan = CurrentPlan();
         if (plan == null) return;
         string ready = plan.AlreadyOffline > 0 ? $" {MainWindow.Plural(plan.AlreadyOffline, "recording")} already on this PC." : "";
+        string builtIn = OfflineMusic.IsChecked == true && !plan.Items.Any(i => i.Kind == OfflineService.Kind.Music)
+            ? " Music and words for these songs are built in." : "";
         OfflineEstimate.Text = plan.IsEmpty
-            ? "Everything here is already on this PC." + ready
-            : $"About {Size(plan.EstimatedBytes)} to download ({MainWindow.Plural(plan.Items.Count, "file")}).{ready} Free space on this drive: {Size(FreeSpace())}.";
+            ? "Everything chosen is already on this PC." + builtIn + ready
+            : $"About {Size(plan.EstimatedBytes)} to download ({MainWindow.Plural(plan.Items.Count, "file")}).{builtIn}{ready} Free space on this drive: {Size(FreeSpace())}.";
         OfflineStart.IsEnabled = !plan.IsEmpty;
     }
 
@@ -268,25 +285,50 @@ public sealed partial class SettingsPage : Page
     {
         var plan = CurrentPlan();
         if (plan == null || plan.IsEmpty) return;
-        if (plan.EstimatedBytes > FreeSpace() && FreeSpace() > 0) { App.Window!.Notify("There isn't enough free space on this drive for these recordings.", isError: true); return; }
+        if (plan.EstimatedBytes > FreeSpace() && FreeSpace() > 0) { App.Window!.Notify("There isn't enough free space on this drive for these downloads.", isError: true); return; }
+        downloader.Concurrency = s.OfflineConcurrency;
         downloader.Start(plan, (OfflineScope.SelectedItem as Scope)?.Name.Replace("Setlist: ", "") ?? "Your songs");
     }
 
     void OfflineCancel_Click(object sender, RoutedEventArgs e) => downloader.Cancel();
 
+    static long FolderSize(string folder) =>
+        Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
+
+    /// <summary>Removes downloaded recordings, downloaded music and words, or both. Built-in songs and the
+    /// user's own music are never touched.</summary>
     async void OfflineRemove_Click(object sender, RoutedEventArgs e)
     {
-        string folder = db.Paths.AudioCacheFolder;
-        long size = Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
-        if (size == 0) { App.Window!.Notify("There are no downloaded recordings."); return; }
+        if (downloader.IsRunning) { App.Window!.Notify("Stop the download first."); return; }
+        string what = (sender as FrameworkElement)?.Tag as string ?? "recordings";
+        bool recordings = what is "recordings" or "all", music = what is "music" or "all";
+        long size = (recordings ? FolderSize(db.Paths.AudioCacheFolder) : 0) + (music ? FolderSize(db.Paths.DownloadsFolder) : 0);
+        int songs = music ? db.CountDownloadedSongs() : 0;
+        if (size == 0) { App.Window!.Notify("There's nothing downloaded to remove."); return; }
+        string detail = what switch
+        {
+            "music" => $"Music and words for {MainWindow.Plural(songs, "song")} added since the app was installed are removed; they download again when opened.",
+            "all" => "Recordings, and music and words for songs added since the app was installed, are removed. They download again when used.",
+            _ => "Recordings play from the Internet again (or can be downloaded again).",
+        };
         var d = new ContentDialog
         {
-            XamlRoot = XamlRoot, Title = "Remove downloaded recordings?",
-            Content = $"This frees {Size(size)}. Recordings play from the Internet again (or can be downloaded again). Music, words and your own files aren't affected.",
+            XamlRoot = XamlRoot, Title = what switch { "music" => "Remove downloaded music and words?", "all" => "Remove all downloads?", _ => "Remove downloaded recordings?" },
+            Content = $"This frees {Size(size)}. {detail} The songs built into the app, and the music you've added, aren't affected.",
             PrimaryButtonText = "Remove", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
         };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
-        try { Directory.Delete(folder, true); } catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
+        try
+        {
+            if (recordings && Directory.Exists(db.Paths.AudioCacheFolder)) Directory.Delete(db.Paths.AudioCacheFolder, true);
+            if (music)
+            {
+                db.ForgetDownloadedSongs();
+                if (Directory.Exists(db.Paths.DownloadsFolder)) Directory.Delete(db.Paths.DownloadsFolder, true);
+            }
+            App.Window!.Notify($"Removed {Size(size)} of downloads.");
+        }
+        catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
         UpdateOffline();
     }
 }

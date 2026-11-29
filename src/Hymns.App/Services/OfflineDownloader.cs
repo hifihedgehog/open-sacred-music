@@ -15,7 +15,10 @@ public sealed class OfflineDownloader(OfflineService offline)
     /// <summary>Raised on the UI thread when a download finishes or is cancelled.</summary>
     public event Action<OfflineService.Result>? Finished;
 
-    public OfflineService.Plan PlanFor(IEnumerable<Hymns.Core.Song> songs, bool accompaniment, bool vocal) => offline.PlanFor(songs, accompaniment, vocal);
+    public OfflineService.Plan PlanFor(IEnumerable<Hymns.Core.Song> songs, bool accompaniment, bool vocal, bool music = true) => offline.PlanFor(songs, accompaniment, vocal, music);
+
+    /// <summary>Files downloaded at the same time (1–8).</summary>
+    public int Concurrency { get; set; } = 6;
 
     /// <summary>Starts downloading (call on the UI thread). Returns false if a download is already running.</summary>
     public bool Start(OfflineService.Plan plan, string scope)
@@ -34,7 +37,7 @@ public sealed class OfflineDownloader(OfflineService offline)
         async Task Run()
         {
             OfflineService.Result result;
-            try { result = await offline.RunAsync(plan, progress, cts.Token); }
+            try { result = await offline.RunAsync(plan, progress, cts.Token, Concurrency, parts: 3); }
             catch (Exception) { result = new OfflineService.Result(0, plan.Items.Count, false, []); }
             IsRunning = false;
             KeepAwake.Set("download", false);

@@ -16,7 +16,11 @@ public sealed class OfflineService(SongService songs)
         public bool IsEmpty => Items.Count == 0;
     }
 
-    public sealed record Status(int Done, int Total, int Failed, string Current);
+    /// <summary>Progress: files done of total, failures, bytes so far, current speed (bytes/second) and what's downloading.</summary>
+    public sealed record Status(int Done, int Total, int Failed, string Current, long Bytes = 0, double BytesPerSecond = 0, long EstimatedBytes = 0)
+    {
+        public TimeSpan? Remaining => BytesPerSecond > 1000 && EstimatedBytes > Bytes ? TimeSpan.FromSeconds((EstimatedBytes - Bytes) / BytesPerSecond) : null;
+    }
 
     public sealed record Result(int Downloaded, int Failed, bool Cancelled, IReadOnlyList<string> FailedTitles);
 
@@ -24,14 +28,14 @@ public sealed class OfflineService(SongService songs)
     const long RecordingBytes = 5_000_000, MusicBytes = 150_000;
 
     /// <summary>What still needs downloading for <paramref name="scope"/>.</summary>
-    public Plan PlanFor(IEnumerable<Song> scope, bool accompaniment, bool vocal)
+    public Plan PlanFor(IEnumerable<Song> scope, bool accompaniment, bool vocal, bool music = true)
     {
         var items = new List<Item>();
         int already = 0;
         long bytes = 0;
         foreach (var s in scope.DistinctBy(s => s.Id))
         {
-            if (songs.NeedsDownload(s)) { items.Add(new Item(s, Kind.Music)); bytes += MusicBytes; }
+            if (music && songs.NeedsDownload(s)) { items.Add(new Item(s, Kind.Music)); bytes += MusicBytes; }
             if (accompaniment && !string.IsNullOrEmpty(s.AccompanimentUrl))
             {
                 if (songs.HasRecording(s, false)) already++;
@@ -46,42 +50,64 @@ public sealed class OfflineService(SongService songs)
         return new Plan(items, already, bytes);
     }
 
-    /// <summary>Downloads the plan's items in order. Failed items are tried three times, then skipped.</summary>
-    public async Task<Result> RunAsync(Plan plan, IProgress<Status>? progress = null, CancellationToken ct = default, TimeSpan? pause = null)
+    /// <summary>Downloads the plan: <paramref name="concurrency"/> files at once, each large file in
+    /// <paramref name="parts"/> pieces at once. A file that fails is tried three times, then skipped.
+    /// Files already stored were left out of the plan, so a stopped download continues where it was.</summary>
+    public async Task<Result> RunAsync(Plan plan, IProgress<Status>? progress = null, CancellationToken ct = default, int concurrency = 6, int parts = 3)
     {
-        var gap = pause ?? TimeSpan.FromMilliseconds(400);
         int done = 0, failed = 0, downloaded = 0;
-        var failedTitles = new List<string>();
-        foreach (var item in plan.Items)
+        long bytes = 0;
+        var failedTitles = new System.Collections.Concurrent.ConcurrentBag<string>();
+        var active = new System.Collections.Concurrent.ConcurrentDictionary<Item, string>();
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        // Speed over the last few seconds.
+        var samples = new Queue<(double t, long b)>();
+        object sampleGate = new();
+        double Speed()
         {
-            if (ct.IsCancellationRequested) return new Result(downloaded, failed, true, failedTitles);
-            string what = item.Kind switch { Kind.Music => "music", Kind.Vocal => "recording with voices", _ => "recording" };
-            progress?.Report(new Status(done, plan.Items.Count, failed, $"{item.Song.Title} ({what})"));
-            bool ok = false;
-            for (int attempt = 1; attempt <= 3 && !ok; attempt++)
+            lock (sampleGate)
             {
-                try
-                {
-                    switch (item.Kind)
-                    {
-                        case Kind.Music: await songs.DownloadSongAsync(item.Song, ct); break;
-                        case Kind.Accompaniment: await songs.GetRecordingAsync(item.Song, vocal: false, ct); break;
-                        case Kind.Vocal: await songs.GetRecordingAsync(item.Song, vocal: true, ct); break;
-                    }
-                    ok = true;
-                }
-                catch (OperationCanceledException) when (ct.IsCancellationRequested) { return new Result(downloaded, failed, true, failedTitles); }
-                catch (Exception) when (attempt < 3)
-                {
-                    try { await Task.Delay(TimeSpan.FromSeconds(attempt * 3), ct); } catch (OperationCanceledException) { return new Result(downloaded, failed, true, failedTitles); }
-                }
-                catch (Exception) { }
+                double now = clock.Elapsed.TotalSeconds;
+                samples.Enqueue((now, Interlocked.Read(ref bytes)));
+                while (samples.Count > 2 && now - samples.Peek().t > 5) samples.Dequeue();
+                var first = samples.Peek();
+                return now - first.t > 0.3 ? (Interlocked.Read(ref bytes) - first.b) / (now - first.t) : 0;
             }
-            if (ok) downloaded++; else { failed++; failedTitles.Add(item.Song.Title); }
-            done++;
-            progress?.Report(new Status(done, plan.Items.Count, failed, ""));
-            try { await Task.Delay(gap, ct); } catch (OperationCanceledException) { return new Result(downloaded, failed, true, failedTitles); }
         }
-        return new Result(downloaded, failed, false, failedTitles);
+        void Report() => progress?.Report(new Status(done, plan.Items.Count, failed, string.Join(", ", active.Values.Take(3)), Interlocked.Read(ref bytes), Speed(), plan.EstimatedBytes));
+
+        using var ticker = new Timer(_ => Report(), null, 500, 500);
+        Report();
+        try
+        {
+            await Parallel.ForEachAsync(plan.Items, new ParallelOptions { MaxDegreeOfParallelism = Math.Clamp(concurrency, 1, 16), CancellationToken = ct }, async (item, token) =>
+            {
+                active[item] = item.Song.Title;
+                bool ok = false;
+                for (int attempt = 1; attempt <= 3 && !ok; attempt++)
+                {
+                    try
+                    {
+                        switch (item.Kind)
+                        {
+                            case Kind.Music: await songs.DownloadSongAsync(item.Song, token); break;
+                            case Kind.Accompaniment: await songs.GetRecordingAsync(item.Song, vocal: false, token, parts, n => Interlocked.Add(ref bytes, n)); break;
+                            case Kind.Vocal: await songs.GetRecordingAsync(item.Song, vocal: true, token, parts, n => Interlocked.Add(ref bytes, n)); break;
+                        }
+                        ok = true;
+                    }
+                    catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+                    catch (Exception) when (attempt < 3) { await Task.Delay(TimeSpan.FromSeconds(attempt * 2), token); }
+                    catch (Exception) { }
+                }
+                active.TryRemove(item, out _);
+                if (ok) Interlocked.Increment(ref downloaded);
+                else { Interlocked.Increment(ref failed); failedTitles.Add(item.Song.Title); }
+                Interlocked.Increment(ref done);
+            });
+        }
+        catch (OperationCanceledException) { Report(); return new Result(downloaded, failed, true, failedTitles.ToList()); }
+        Report();
+        return new Result(downloaded, failed, false, failedTitles.ToList());
     }
 }

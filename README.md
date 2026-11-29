@@ -56,7 +56,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 
 **Offline (for weak or no Internet)**
 - Every bundled song's music, words and printed page, and all the instruments, are always on the PC.
-- **Download all for offline** (Library, or Settings › Offline) gets the Church's recordings for all three books, one book, your favorites or a setlist, with a size estimate first. It runs in the background, can be stopped, and continues where it left off. A setlist's **…** menu has *Download for offline* for just its songs.
+- **Download all for offline** (Library, or Settings › Offline) gets the Church's recordings for all three books, one book, your favorites or a setlist, with a size estimate first. It downloads up to 8 files at once, each large file in 3 parts at once, shows speed and time left, runs in the background, can be stopped, and continues where it left off. Choose music and words, accompaniment recordings and recordings with voices separately; *Remove downloads* frees the space again (songs built into the app are never removed). A setlist's **…** menu has *Download for offline* for just its songs.
 
 **Sharing and output**
 - Share a picture of the song or a link to it with the Windows share sheet; copy a picture, the words

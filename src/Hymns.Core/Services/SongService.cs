@@ -98,12 +98,12 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     }
 
     /// <summary>Downloads (once) and returns the local path of a song's recorded accompaniment or vocal track.</summary>
-    public async Task<string> GetRecordingAsync(Song song, bool vocal, CancellationToken ct = default)
+    public async Task<string> GetRecordingAsync(Song song, bool vocal, CancellationToken ct = default, int parts = 1, Action<long>? onBytes = null)
     {
         string? url = vocal ? song.VocalUrl : song.AccompanimentUrl;
         if (string.IsNullOrEmpty(url)) throw new FileNotFoundException("There's no recording for this song.");
         string path = RecordingPath(song, vocal);
-        if (!File.Exists(path)) await library.DownloadAsync(url, path, ct);
+        if (!File.Exists(path)) await library.DownloadAsync(url, path, ct, parts, onBytes);
         return path;
     }
 }

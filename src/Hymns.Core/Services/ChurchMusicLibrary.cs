@@ -13,7 +13,7 @@ public sealed class ChurchMusicLibrary(HttpClient http)
 
     public static HttpClient CreateHttp()
     {
-        var h = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All }) { Timeout = TimeSpan.FromSeconds(45) };
+        var h = new HttpClient(new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All, MaxConnectionsPerServer = 32, PooledConnectionLifetime = TimeSpan.FromMinutes(5) }) { Timeout = TimeSpan.FromMinutes(5) };
         h.DefaultRequestHeaders.UserAgent.ParseAdd("HymnsApp/2.0 (personal use)");
         return h;
     }
@@ -71,14 +71,70 @@ public sealed class ChurchMusicLibrary(HttpClient http)
         return await r.Content.ReadAsByteArrayAsync(ct);
     }
 
-    /// <summary>Downloads a file to <paramref name="path"/> (written to a temporary file first).</summary>
-    public async Task DownloadAsync(string url, string path, CancellationToken ct = default)
+    /// <summary>Downloads a file to <paramref name="path"/> (written to a temporary file first). Files over
+    /// 2 MB from servers that allow it are fetched as <paramref name="parts"/> pieces at once.
+    /// <paramref name="onBytes"/> is told how many bytes arrived (from any thread).</summary>
+    public async Task DownloadAsync(string url, string path, CancellationToken ct = default, int parts = 1, Action<long>? onBytes = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         string tmp = path + ".part";
-        using (var r = await SendAsync(url, ct))
-        await using (var f = File.Create(tmp))
-            await r.Content.CopyToAsync(f, ct);
+        long length = 0;
+        bool ranges = false;
+        if (parts > 1)
+        {
+            try
+            {
+                using var head = new HttpRequestMessage(HttpMethod.Head, url);
+                using var hr = await http.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, ct);
+                if (hr.IsSuccessStatusCode)
+                {
+                    length = hr.Content.Headers.ContentLength ?? 0;
+                    ranges = hr.Headers.AcceptRanges.Contains("bytes");
+                }
+            }
+            catch (HttpRequestException) { /* fall back to one piece */ }
+        }
+
+        if (ranges && length > 2_000_000)
+        {
+            await using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.ReadWrite)) f.SetLength(length);
+            long size = (length + parts - 1) / parts;
+            await Task.WhenAll(Enumerable.Range(0, parts).Select(async i =>
+            {
+                long from = i * size, to = Math.Min(length, from + size) - 1;
+                if (from > to) return;
+                using var req = new HttpRequestMessage(HttpMethod.Get, url);
+                req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(from, to);
+                using var r = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+                if (r.StatusCode != HttpStatusCode.PartialContent) throw new IOException($"The Church music library didn't send part of the file ({(int)r.StatusCode}).");
+                await using var src = await r.Content.ReadAsStreamAsync(ct);
+                await using var dst = new FileStream(tmp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+                dst.Position = from;
+                var buffer = new byte[81920];
+                long want = to - from + 1;
+                int n;
+                while (want > 0 && (n = await src.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, want)), ct)) > 0)
+                {
+                    await dst.WriteAsync(buffer.AsMemory(0, n), ct);
+                    want -= n;
+                    onBytes?.Invoke(n);
+                }
+                if (want != 0) throw new IOException("A download was cut short.");
+            }));
+        }
+        else
+        {
+            using var r = await SendAsync(url, ct);
+            await using var src = await r.Content.ReadAsStreamAsync(ct);
+            await using var f = File.Create(tmp);
+            var buffer = new byte[81920];
+            int n;
+            while ((n = await src.ReadAsync(buffer, ct)) > 0)
+            {
+                await f.WriteAsync(buffer.AsMemory(0, n), ct);
+                onBytes?.Invoke(n);
+            }
+        }
         File.Move(tmp, path, overwrite: true);
     }
 

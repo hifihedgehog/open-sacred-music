@@ -262,6 +262,23 @@ public sealed class LibraryDb : IDisposable
         InsertSong(updated, m, p, t, a, text);
     }
 
+    /// <summary>How many songs have music, words or printed pages downloaded (not built in).</summary>
+    public int CountDownloadedSongs() =>
+        (int)Scalar<long>("SELECT COUNT(*) FROM songs WHERE music_file LIKE 'data:Downloads/%' OR pdf_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%'");
+
+    /// <summary>Forgets downloaded music, words and printed pages (the files are deleted separately);
+    /// those songs are fetched again when next opened. Built-in songs aren't affected.</summary>
+    public void ForgetDownloadedSongs()
+    {
+        Exec("""
+            UPDATE songs SET has_music = CASE WHEN music_file LIKE 'data:Downloads/%' THEN 0 ELSE has_music END,
+                             has_pdf = CASE WHEN pdf_file LIKE 'data:Downloads/%' THEN 0 ELSE has_pdf END,
+                             music_file = CASE WHEN music_file LIKE 'data:Downloads/%' THEN NULL ELSE music_file END,
+                             pdf_file = CASE WHEN pdf_file LIKE 'data:Downloads/%' THEN NULL ELSE pdf_file END,
+                             text_file = CASE WHEN text_file LIKE 'data:Downloads/%' THEN NULL ELSE text_file END
+            WHERE music_file LIKE 'data:Downloads/%' OR pdf_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%'
+            """);
+    }
     // ---------------- imported music ("My music") ----------------
     public Song AddUserSong(string title, SongKind kind, string? musicPath, string? pdfPath, string? audioPath, SongText? text = null, string? number = null)
     {

@@ -65,7 +65,7 @@ public sealed partial class MainWindow : Window
         {
             ActivityButton.Visibility = dl.IsRunning ? Visibility.Visible : Visibility.Collapsed;
             ActivityRing.IsActive = dl.IsRunning;
-            if (dl.Last is { } s) ActivityText.Text = $"Downloading for offline: {s.Done} of {s.Total}";
+            if (dl.Last is { } s) ActivityText.Text = $"Downloading for offline: {s.Done} of {s.Total}" + (s.BytesPerSecond > 0 ? $" · {s.BytesPerSecond / 1e6:0.0} MB/s" : "");
             UpdateDragRegions();
         };
         dl.Finished += r =>
