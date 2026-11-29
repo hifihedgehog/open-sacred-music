@@ -1,0 +1,127 @@
+# Hymns
+
+A personal Windows app for finding, displaying, practicing, playing, presenting and sharing hymns and
+other sheet music. It runs on x86, x64 and ARM64 PCs.
+
+> Hymns is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus
+> Christ of Latter-day Saints. Songs, words and recordings come from the Church's music library and are
+> for noncommercial church and home use; copyright notices shown with a song stay on every copy.
+
+## What it does
+
+**Library**
+- *Hymns* (1985, 341 songs), *Hymns—For Home and Church* (90) and the *Children's Songbook* (268) are
+  bundled with the app, so they work offline. *Check for new songs* adds newly released hymns, which are
+  downloaded the first time you open them.
+- Search by number, title, first line, any line of any verse, topic, author, composer or scripture.
+- Type a number and press Enter to open that song, from the library or while viewing a song.
+- Favorites, recently opened songs, ratings, notes and your own tags.
+- **My music**: add MusicXML (`.mxl`, `.musicxml`), PDF, MIDI or MP3 files by dragging them in, with
+  *Add music*, by opening them from File Explorer, or by watching a folder.
+
+**Display**
+- Music that reflows to fit the window, words only, or the printed page (PDF).
+- Choose verses; the music shows only those words.
+- Fit to the screen, or set the size (Ctrl + mouse wheel). Large print. White, sepia or dark paper.
+- Change the key to any of the 12 keys (accidentals and chord symbols respelled), up or down an octave.
+- Melody and words only, or highlight soprano, alto, tenor or bass.
+- Write on the music with a pen (or mouse); marks are kept for each song and layout.
+- **Presenter**: a second window, full screen on a projector or TV, showing words (or music). The main
+  window steps through verses and songs; B blacks the screen.
+
+**Playback and practice**
+- Plays from the music with organ or piano sound and a moving cursor.
+- Plays the introduction marked in the hymnbook.
+- Tempo, count-in, metronome, repeat (the whole song or chosen measures).
+- Mute or solo soprano, alto, tenor or bass to practice one part.
+- Plays the Church's recorded accompaniment or vocal track when one exists, at any tempo (pitch kept).
+- Plays an MP3 or MIDI file you attach to a song.
+
+**Setlists**
+- Plan a meeting: opening, sacrament, intermediate, rest and closing hymns (or any label), with verses
+  and notes. Drag to reorder.
+- Present a setlist in order; Ctrl + ← / → moves between its songs.
+- Print a program, save it as PDF, share or copy it. Export and import setlist files (`.hymnset`).
+
+**Sharing and output**
+- Share a picture of the song or a link to it with the Windows share sheet; copy a picture, the words
+  or a citation (“I Am a Child of God,” *Hymns*, no. 301). Save a PNG or PDF, or print.
+- Credits and copyright lines are included on every picture, print and PDF.
+- Back up and restore your whole library (`.zip`). Keep the library in a OneDrive folder to share it
+  between your PCs.
+
+## Keyboard shortcuts
+
+| Keys | Action |
+|---|---|
+| Number, then Enter | Open that song |
+| ← → or Page Up / Page Down | Previous or next verse |
+| A or Home | All verses |
+| M / W | Music / words |
+| F | Fit to the screen |
+| Ctrl + = / Ctrl + − / Ctrl + 0 | Bigger, smaller, actual size |
+| Ctrl + ↑ / Ctrl + ↓ | Key up or down a semitone |
+| Space | Play or pause |
+| I | Play the introduction |
+| L | Repeat on or off |
+| P | Pen on or off (Ctrl + Z undoes a mark) |
+| F5 | Present on a second screen |
+| B | Black screen while presenting |
+| Ctrl + ← / Ctrl + → | Previous or next song in a setlist |
+| Ctrl + P / Ctrl + S | Print / save as PDF |
+| Ctrl + Shift + C | Copy a picture of the song |
+| Ctrl + E | Search |
+| F11 | Full screen |
+| Alt + ← | Back |
+
+## Installing
+
+1. Build (below) or download a build from GitHub Actions.
+2. In the publish folder, right-click **Install-Hymns.ps1 › Run with PowerShell**. The first time on a
+   PC it asks for administrator permission once, to trust the app's signing certificate.
+3. Hymns installs with the Windows App Runtime it needs. When the publish folder is on OneDrive or a
+   network share, the app checks it for updates each time it starts (`Hymns.appinstaller`).
+
+## Building
+
+Requirements: Windows 10 19041 or later, the .NET 10 SDK and the Windows SDK (Visual Studio Build
+Tools, or the SDK on its own).
+
+```powershell
+dotnet test --project tests\Hymns.Tests\Hymns.Tests.csproj   # unit tests
+.\build.ps1                                                   # signed bundle in artifacts\publish
+.\build.ps1 -Version 2.1.0.0 -PublishDir "$env:OneDrive\Apps\Hymns"
+```
+
+For quick development runs without installing:
+
+```powershell
+dotnet build src\Hymns.App\Hymns.App.csproj -p:Platform=ARM64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -p:EnableMsixTooling=false -o artifacts\dev-arm64
+artifacts\dev-arm64\Hymns.exe
+```
+
+GitHub Actions (`.github/workflows/build.yml`) runs the tests and builds the bundle on every push. Add
+the repository secrets `HYMNS_SIGNING_PFX` (the signing certificate as base64) and
+`HYMNS_SIGNING_PASSWORD` to sign it; pushing a tag such as `v2.1.0` creates a release.
+
+## How it's built
+
+| Part | What it does |
+|---|---|
+| `src/Hymns.Core` | MusicXML reading, transposition, verse filtering, melody-only and part focus; playback analysis (repeats, ties, SATB parts, the hymnbook's introduction marks); MIDI reading; the SQLite library with FTS5 search; setlists, import, backup; the Church music library client. |
+| `src/Hymns.App` | WinUI 3 app (Windows App SDK 2.7, .NET 10, MVVM with CommunityToolkit.Mvvm, Microsoft.Extensions.Hosting). Native XAML for all controls. |
+| `src/Hymns.App/Web` | The score viewer inside WebView2: OpenSheetMusicDisplay draws the music; Web Audio plays it; pen marks; picture export. The app owns all data and sends the viewer what to draw. |
+| `src/Hymns.App/Seed` | Bundled songs: `catalog.json` plus each song's words (`.json`), music (`.mxl`) and printed page (`.pdf`). |
+| `tests/Hymns.Tests` | xUnit tests for parsing, transposition, verse filtering, part analysis, search, setlists and backup. |
+| `tools/` | `Build-Seed.ps1` (rebuilds the bundled songs), `Make-Icons.ps1` (draws the icons), UI test helpers. |
+
+### Design
+
+The look follows the Church's web design language as practiced on churchofjesuschrist.org, expressed
+with native Windows controls: accent blue `#006184` (light) / `#49CCE6` (dark), text `#212225`, square
+2-pixel corners, 1-pixel `#E0E2E2` dividers, a formal serif (Georgia) for titles and words, sentence-case
+labels, and the Church's citation style for hymns. The app uses no Church symbol, logotype or name mark.
+
+### Licenses
+
+OpenSheetMusicDisplay is used under the BSD 3-Clause License (`src/Hymns.App/Web/lib/OSMD-LICENSE.txt`).

@@ -19,6 +19,8 @@ public sealed partial class SongRow : ObservableObject
     public string FavoriteGlyph => IsFavorite ? "" : "";
     partial void OnIsFavoriteChanged(bool value) => OnPropertyChanged(nameof(FavoriteGlyph));
     public string AutomationName => string.IsNullOrEmpty(Number) ? Title : $"{Number}, {Title}";
+    /// <summary>What screen readers announce for the list item.</summary>
+    public override string ToString() => AutomationName;
 }
 
 public sealed class SongGroup(string key, IEnumerable<SongRow> rows) : List<SongRow>(rows)

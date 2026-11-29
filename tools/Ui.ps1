@@ -70,7 +70,13 @@ switch ($Action) {
   'type' {
     $e = Find-El
     $p = $null
-    if ($e.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$p)) { $p.SetValue($Text) } else { $e.SetFocus(); [Windows.Forms.SendKeys]::SendWait($Text) }
+    if (-not $e.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$p)) {
+      # e.g. a search box: type into the text field inside it
+      $edit = $e.FindFirst([Windows.Automation.TreeScope]::Descendants, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)))
+      if ($edit) { $e = $edit; [void]$e.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$p) }
+    }
+    $e.SetFocus()
+    if ($p) { $p.SetValue($Text) } else { [Windows.Forms.SendKeys]::SendWait($Text) }
     "typed into $($e.Current.Name)"
   }
   'keys' { [Windows.Forms.SendKeys]::SendWait($Text); "sent $Text" }

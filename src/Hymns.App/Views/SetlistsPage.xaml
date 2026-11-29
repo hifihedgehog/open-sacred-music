@@ -21,10 +21,10 @@
             </Grid.RowDefinitions>
             <TextBlock Text="Setlists" Style="{StaticResource PageTitleStyle}" Margin="24,20,24,4" AutomationProperties.HeadingLevel="Level1" />
             <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="24,4,24,12">
-                <Button Style="{StaticResource AccentButtonStyle}" Click="New_Click">
+                <Button Style="{StaticResource AccentButtonStyle}" Click="New_Click" AutomationProperties.Name="New setlist">
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="14" /><TextBlock Text="New setlist" /></StackPanel>
                 </Button>
-                <Button Click="Import_Click" ToolTipService.ToolTip="Open a setlist file (.hymnset)">
+                <Button Click="Import_Click" ToolTipService.ToolTip="Open a setlist file (.hymnset)" AutomationProperties.Name="Import setlist">
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE8E5;" FontSize="14" /><TextBlock Text="Import" /></StackPanel>
                 </Button>
             </StackPanel>
@@ -60,7 +60,7 @@
                 <CalendarDatePicker x:Name="DateBox" Grid.Column="1" PlaceholderText="Date" DateChanged="Date_DateChanged" AutomationProperties.Name="Date" VerticalAlignment="Center" />
             </Grid>
             <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Padding="32,0,32,12">
-                <Button x:Name="PresentButton" Style="{StaticResource AccentButtonStyle}" Click="Present_Click" ToolTipService.ToolTip="Open the first song and present the setlist in order">
+                <Button x:Name="PresentButton" Style="{StaticResource AccentButtonStyle}" Click="Present_Click" AutomationProperties.Name="Present setlist" ToolTipService.ToolTip="Open the first song and present the setlist in order">
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE7F4;" FontSize="14" /><TextBlock Text="Present" /></StackPanel>
                 </Button>
                 <Button Click="OpenFirst_Click" Content="Open first song" />
@@ -108,7 +108,7 @@
                             <FontIcon Glyph="&#xE76F;" FontSize="14" Foreground="{ThemeResource TextTertiaryBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Drag to reorder" />
                             <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
                                 <ComboBox ItemsSource="{x:Bind Roles}" SelectedItem="{x:Bind Role, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.Name="Role" />
-                                <TextBox Text="{x:Bind Label, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Label (for Other)" FontSize="12" AutomationProperties.Name="Label" />
+                                <TextBox Text="{x:Bind Label, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Label, e.g. Choir" FontSize="12" AutomationProperties.Name="Label" Visibility="{x:Bind IsOther, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <HyperlinkButton Click="OpenItem_Click" Tag="{x:Bind}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="4,2"

@@ -38,7 +38,7 @@
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Paper" Style="{StaticResource CardTitle}" /><TextBlock Text="The colour behind the music and words." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="Paper" Style="{StaticResource CardTitle}" /><TextBlock Text="The color behind the music and words." Style="{StaticResource DescriptionStyle}" /></StackPanel>
                 <ComboBox x:Name="PaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Paper_Changed" AutomationProperties.Name="Paper">
                     <ComboBoxItem Content="Match app theme" Tag="auto" /><ComboBoxItem Content="White" Tag="light" /><ComboBoxItem Content="Sepia" Tag="sepia" /><ComboBoxItem Content="Dark" Tag="dark" />
                 </ComboBox>
@@ -97,8 +97,8 @@
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Presenter colours" Style="{StaticResource CardTitle}" /><TextBlock Text="Light text on black suits darker rooms." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="PresenterPaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterPaper_Changed" AutomationProperties.Name="Presenter colours">
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="Presenter colors" Style="{StaticResource CardTitle}" /><TextBlock Text="Light text on black suits darker rooms." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="PresenterPaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterPaper_Changed" AutomationProperties.Name="Presenter colors">
                     <ComboBoxItem Content="Light on black" Tag="dark" /><ComboBoxItem Content="Dark on white" Tag="light" /><ComboBoxItem Content="Sepia" Tag="sepia" />
                 </ComboBox>
             </Grid>

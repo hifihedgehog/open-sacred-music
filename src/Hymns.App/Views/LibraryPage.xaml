@@ -30,11 +30,11 @@
                 <TextBlock Text="{x:Bind Vm.Summary, Mode=OneWay}" Style="{StaticResource DescriptionStyle}" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
-                <Button x:Name="AddMusicButton" Click="AddMusic_Click" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed"
+                <Button x:Name="AddMusicButton" Click="AddMusic_Click" AutomationProperties.Name="Add music" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed"
                         ToolTipService.ToolTip="Add MusicXML, PDF, MIDI or MP3 files">
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="14" /><TextBlock Text="Add music" /></StackPanel>
                 </Button>
-                <Button x:Name="UpdateListButton" Click="UpdateList_Click" Visibility="Collapsed"
+                <Button x:Name="UpdateListButton" Click="UpdateList_Click" AutomationProperties.Name="Check for new songs" Visibility="Collapsed"
                         ToolTipService.ToolTip="Check the Church music library for new songs">
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE72C;" FontSize="14" /><TextBlock Text="Check for new songs" /></StackPanel>
                 </Button>
@@ -47,7 +47,7 @@
             <SelectorBar x:Name="Books" SelectionChanged="Books_SelectionChanged" Visibility="Collapsed" AutomationProperties.Name="Books" />
             <Grid x:Name="FilterRow" ColumnSpacing="8" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" MaxWidth="360" />
+                    <ColumnDefinition x:Name="FilterColumn" Width="*" MaxWidth="360" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />

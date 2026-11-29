@@ -1,4 +1,4 @@
-/* Score viewer. Type, colour and spacing follow the Church's web design language
+/* Score viewer. Type, color and spacing follow the Church's web design language
    (formal serif for words, #212225 text, square corners, 8px spacing steps). */
 :root {
   --s: 1;

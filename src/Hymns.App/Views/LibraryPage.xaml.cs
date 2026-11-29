@@ -35,7 +35,7 @@ public sealed partial class LibraryPage : Page
         loading = true;
         if (e.NavigationMode == NavigationMode.Back && Vm.Mode == (param.StartsWith("search:") ? "search" : param))
         {
-            Vm.Reload();   // favourites may have changed
+            Vm.Reload();   // favorites may have changed
         }
         else
         {
@@ -50,6 +50,8 @@ public sealed partial class LibraryPage : Page
         Books.Visibility = Vm.ShowsCollections ? Visibility.Visible : Visibility.Collapsed;
         FilterRow.Visibility = Vm.ShowsFilters ? Visibility.Visible : Visibility.Collapsed;
         FilterBox.Visibility = Vm.Mode == "library" ? Visibility.Visible : Visibility.Collapsed;
+        FilterColumn.Width = Vm.Mode == "library" ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        FilterColumn.MaxWidth = Vm.Mode == "library" ? 360 : 0;
         AddMusicButton.Visibility = Vm.IsMine ? Visibility.Visible : Visibility.Collapsed;
         UpdateListButton.Visibility = Vm.Mode == "library" ? Visibility.Visible : Visibility.Collapsed;
         ClearRecentButton.Visibility = Vm.Mode == "recent" && !Vm.IsEmpty ? Visibility.Visible : Visibility.Collapsed;

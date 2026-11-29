@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Unit tests
+        run: dotnet test --project tests/Hymns.Tests/Hymns.Tests.csproj
+
+  package:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Signing certificate
+        id: cert
+        shell: pwsh
+        env:
+          PFX: ${{ secrets.HYMNS_SIGNING_PFX }}
+        run: |
+          if ($env:PFX) {
+            $path = Join-Path $env:RUNNER_TEMP 'hymns.pfx'
+            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:PFX))
+            "path=$path" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host '::warning::HYMNS_SIGNING_PFX is not set; the package will be unsigned.'
+          }
+
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          [xml]$m = Get-Content src/Hymns.App/Package.appxmanifest -Raw
+          $v = [version]$m.Package.Identity.Version
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $t = [version]($env:GITHUB_REF_NAME.TrimStart('v')); $ver = "$($t.Major).$($t.Minor).$([Math]::Max(0,$t.Build)).0" }
+          else { $ver = "$($v.Major).$($v.Minor).$($v.Build).$($env:GITHUB_RUN_NUMBER % 65535)" }
+          "version=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Build x86, x64 and ARM64 bundle
+        shell: pwsh
+        env:
+          PFX_PASSWORD: ${{ secrets.HYMNS_SIGNING_PASSWORD }}
+        run: |
+          $sign = @{}
+          if ('${{ steps.cert.outputs.path }}') { $sign = @{ PfxPath = '${{ steps.cert.outputs.path }}'; PfxPassword = $env:PFX_PASSWORD } } else { $sign = @{ NoSign = $true } }
+          ./build.ps1 -Version '${{ steps.ver.outputs.version }}' -PublishDir artifacts/publish @sign
+
+      - name: Remove certificate
+        if: always()
+        shell: pwsh
+        run: Remove-Item (Join-Path $env:RUNNER_TEMP 'hymns.pfx') -ErrorAction SilentlyContinue
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hymns-${{ steps.ver.outputs.version }}
+          path: artifacts/publish
+          retention-days: 30
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path artifacts/publish/* -DestinationPath "Hymns-${{ steps.ver.outputs.version }}.zip"
+          gh release create $env:GITHUB_REF_NAME "Hymns-${{ steps.ver.outputs.version }}.zip" artifacts/publish/Hymns.msixbundle --title "Hymns ${{ steps.ver.outputs.version }}" --generate-notes

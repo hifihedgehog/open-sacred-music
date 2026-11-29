@@ -195,6 +195,7 @@ public sealed partial class SongPage : Page
     void UpdatePresenterButtons()
     {
         PresentText.Text = presenter.IsOpen ? "Stop presenting" : "Present";
+        AutomationProperties.SetName(PresentButton, PresentText.Text);
         BlackButton.Visibility = presenter.IsOpen ? Visibility.Visible : Visibility.Collapsed;
         BlackButton.IsChecked = presenter.IsBlack;
     }

@@ -71,13 +71,13 @@
                     <FontIcon x:Name="NotesIcon" Glyph="&#xE70B;" FontSize="15" />
                 </Button>
                     <Rectangle Style="{StaticResource ToolDivider}" />
-                    <Button x:Name="PresentButton" Style="{StaticResource ToolButton}" Click="Present_Click" ToolTipService.ToolTip="Present on a second screen (F5)">
+                    <Button x:Name="PresentButton" Style="{StaticResource ToolButton}" Click="Present_Click" AutomationProperties.Name="Present" ToolTipService.ToolTip="Present on a second screen (F5)">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE7F4;" FontSize="14" /><TextBlock x:Name="PresentText" Text="Present" /></StackPanel>
                     </Button>
                     <ToggleButton x:Name="BlackButton" Style="{StaticResource ToolToggle}" Click="Black_Click" Visibility="Collapsed"
                                   ToolTipService.ToolTip="Black screen on the presenter (B)" Content="Black screen" />
 
-                    <DropDownButton x:Name="ShareButton" Height="32" AutomationProperties.Name="Share">
+                    <DropDownButton x:Name="ShareButton" Height="32" AutomationProperties.Name="Share" ToolTipService.ToolTip="Share, copy, save or print">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE72D;" FontSize="14" /><TextBlock Text="Share" /></StackPanel>
                         <DropDownButton.Flyout>
                             <MenuFlyout Placement="Bottom">
@@ -217,7 +217,7 @@
                 <Button Style="{StaticResource ToolButton}" Height="36" Click="Stop_Click" ToolTipService.ToolTip="Stop and go back to the start" AutomationProperties.Name="Stop">
                     <FontIcon Glyph="&#xE71A;" FontSize="14" />
                 </Button>
-                <Button x:Name="IntroButton" Style="{StaticResource ToolButton}" Height="36" Click="Intro_Click" ToolTipService.ToolTip="Play the introduction marked in the hymnbook (I)">
+                <Button x:Name="IntroButton" Style="{StaticResource ToolButton}" Height="36" Click="Intro_Click" AutomationProperties.Name="Play the introduction" ToolTipService.ToolTip="Play the introduction marked in the hymnbook (I)">
                     <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8D6;" FontSize="14" /><TextBlock Text="Introduction" /></StackPanel>
                 </Button>
             </StackPanel>
@@ -234,7 +234,7 @@
                             <Flyout Placement="Top"><StackPanel x:Name="MixPanel" Spacing="8" MinWidth="240" /></Flyout>
                         </DropDownButton.Flyout>
                     </DropDownButton>
-                    <ToggleButton x:Name="LoopButton" Style="{StaticResource ToolToggle}" Height="34" Click="Loop_Click" ToolTipService.ToolTip="Repeat (L)">
+                    <ToggleButton x:Name="LoopButton" Style="{StaticResource ToolToggle}" Height="34" Click="Loop_Click" AutomationProperties.Name="Repeat" ToolTipService.ToolTip="Repeat (L)">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8EE;" FontSize="14" /><TextBlock x:Name="LoopText" Text="Repeat" /></StackPanel>
                     </ToggleButton>
                     <Button x:Name="LoopRangeButton" Style="{StaticResource ToolButton}" Height="34" ToolTipService.ToolTip="Repeat only some measures" AutomationProperties.Name="Repeat measures">

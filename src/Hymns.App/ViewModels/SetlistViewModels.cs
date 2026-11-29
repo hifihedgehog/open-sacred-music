@@ -33,8 +33,9 @@ public sealed partial class SetlistItemRow : ObservableObject
     public RoleChoice Role
     {
         get => RoleChoice.All.First(r => r.Role == Item.Role);
-        set { if (value != null && value.Role != Item.Role) { Item.Role = value.Role; OnPropertyChanged(); Changed?.Invoke(); } }
+        set { if (value != null && value.Role != Item.Role) { Item.Role = value.Role; OnPropertyChanged(); OnPropertyChanged(nameof(IsOther)); Changed?.Invoke(); } }
     }
+    public bool IsOther => Item.Role == ProgramRole.Other;
     public string Label { get => Item.Label; set { if (value != Item.Label) { Item.Label = value; Changed?.Invoke(); } } }
     public string Note { get => Item.Note; set { if (value != Item.Note) { Item.Note = value; Changed?.Invoke(); } } }
     public string Verses

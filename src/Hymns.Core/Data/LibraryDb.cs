@@ -364,7 +364,7 @@ public sealed class LibraryDb : IDisposable
     public IReadOnlyList<string> AllPeople() =>
         Query("SELECT DISTINCT value FROM songs, json_each(songs.authors) UNION SELECT DISTINCT value FROM songs, json_each(songs.composers) ORDER BY 1 COLLATE NOCASE", r => r.GetString(0));
 
-    // ---------------- favourites, recents, notes, tags ----------------
+    // ---------------- favorites, recents, notes, tags ----------------
     public bool IsFavorite(string id) => Scalar<long>("SELECT COUNT(*) FROM favorites WHERE song_id=$id", ("$id", id)) > 0;
 
     public void SetFavorite(string id, bool on)
