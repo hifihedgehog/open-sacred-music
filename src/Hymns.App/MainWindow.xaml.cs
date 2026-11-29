@@ -60,6 +60,21 @@ public sealed partial class MainWindow : Window
             if (p.IsXButton1Pressed) { GoBack(); e.Handled = true; }
         };
 
+        var dl = App.Get<OfflineDownloader>();
+        dl.Changed += () =>
+        {
+            ActivityButton.Visibility = dl.IsRunning ? Visibility.Visible : Visibility.Collapsed;
+            ActivityRing.IsActive = dl.IsRunning;
+            if (dl.Last is { } s) ActivityText.Text = $"Downloading for offline: {s.Done} of {s.Total}";
+            UpdateDragRegions();
+        };
+        dl.Finished += r =>
+        {
+            string msg = r.Cancelled ? $"Download for offline stopped after {MainWindow.Plural(r.Downloaded, "file")}. Start it again to continue where it left off."
+                : r.Failed == 0 ? $"{dl.Scope} is ready to use offline ({MainWindow.Plural(r.Downloaded, "file")} downloaded)."
+                : $"{dl.Scope}: {MainWindow.Plural(r.Downloaded, "file")} downloaded; {r.Failed} couldn't be. Try again when the connection is better.";
+            Notify(msg, isError: r.Failed > 0 && !r.Cancelled);
+        };
         App.Get<FolderWatcher>().Imported += r =>
         {
             if (r.Added.Count > 0) Notify($"Added {Plural(r.Added.Count, "song")} from your watched folder to My music.");
@@ -128,6 +143,8 @@ public sealed partial class MainWindow : Window
     }
 
     void Back_Click(object sender, RoutedEventArgs e) => GoBack();
+
+    void Activity_Click(object sender, RoutedEventArgs e) => Navigate("settings", "offline");
 
     void ContentFrame_Navigated(object sender, NavigationEventArgs e)
     {
@@ -289,7 +306,7 @@ public sealed partial class MainWindow : Window
         // Everything in the title bar drags except the back button and search box.
         var src = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
         var rects = new List<RectInt32>();
-        foreach (FrameworkElement e in new FrameworkElement[] { BackButton, SearchBox })
+        foreach (FrameworkElement e in new FrameworkElement[] { BackButton, SearchBox, ActivityButton })
         {
             if (e.ActualWidth == 0) continue;
             var t = e.TransformToVisual(null).TransformBounds(new Windows.Foundation.Rect(0, 0, e.ActualWidth, e.ActualHeight));

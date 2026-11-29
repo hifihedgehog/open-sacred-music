@@ -128,6 +128,37 @@
                 </StackPanel>
             </Grid>
 
+            <!-- Offline -->
+            <TextBlock x:Name="OfflineHeader" Text="Offline" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <Border x:Name="OfflineCard" Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource BodyStyle}" Text="For chapels and homes with weak or no Internet." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="The music, words and printed pages of every bundled song, and all the instruments, are always on this PC. Download the Church's recordings (and any newly released hymns) here so they play without a connection too." />
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="Songs" VerticalAlignment="Center" />
+                        <ComboBox x:Name="OfflineScope" Grid.Column="1" MinWidth="320" SelectionChanged="OfflineOptions_Changed" AutomationProperties.Name="Songs to download" />
+                        <TextBlock Grid.Row="1" Text="Recordings" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="16">
+                            <CheckBox x:Name="OfflineAccompaniment" Content="Accompaniment" IsChecked="True" Click="OfflineOptions_Changed" />
+                            <CheckBox x:Name="OfflineVocal" Content="With voices" Click="OfflineOptions_Changed" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="OfflineEstimate" Style="{StaticResource DescriptionStyle}" AutomationProperties.LiveSetting="Polite" />
+                    <StackPanel x:Name="OfflineProgressPanel" Spacing="4" Visibility="Collapsed">
+                        <ProgressBar x:Name="OfflineProgress" Maximum="1" />
+                        <TextBlock x:Name="OfflineProgressText" Style="{StaticResource DescriptionStyle}" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="OfflineStart" Style="{StaticResource AccentButtonStyle}" Click="OfflineStart_Click" AutomationProperties.Name="Download for offline">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE896;" FontSize="14" /><TextBlock Text="Download for offline" /></StackPanel>
+                        </Button>
+                        <Button x:Name="OfflineCancel" Content="Stop" Click="OfflineCancel_Click" Visibility="Collapsed" />
+                        <Button x:Name="OfflineRemove" Content="Remove downloaded recordings…" Click="OfflineRemove_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
             <!-- About -->
             <TextBlock Text="About" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Border Style="{StaticResource CardStyle}">

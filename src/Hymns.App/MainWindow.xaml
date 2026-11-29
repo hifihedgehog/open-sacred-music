@@ -32,6 +32,13 @@
                 <TextBlock Text="Hymns" FontSize="13" VerticalAlignment="Center" Foreground="{ThemeResource TextPrimaryBrush}" />
             </StackPanel>
             <Border x:Name="DragLeft" Grid.Column="3" Background="Transparent" />
+            <Button x:Name="ActivityButton" Grid.Column="3" HorizontalAlignment="Left" Margin="16,0,0,0" Height="32" Visibility="Collapsed"
+                    Style="{StaticResource SubtleButtonStyle}" Click="Activity_Click" AutomationProperties.Name="Download for offline: progress">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ProgressRing x:Name="ActivityRing" Width="14" Height="14" IsActive="False" />
+                    <TextBlock x:Name="ActivityText" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextSecondaryBrush}" />
+                </StackPanel>
+            </Button>
             <AutoSuggestBox x:Name="SearchBox" Grid.Column="4" Width="420" VerticalAlignment="Center"
                             PlaceholderText="Search by number, title, words, topic or person"
                             QueryIcon="Find" AutomationProperties.Name="Search songs"

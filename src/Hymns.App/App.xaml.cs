@@ -48,6 +48,8 @@ public partial class App : Application
         builder.Services.AddSingleton<FolderWatcher>();
         builder.Services.AddSingleton<SoundEngine>();
         builder.Services.AddSingleton<MediaKeys>();
+        builder.Services.AddSingleton<OfflineService>();
+        builder.Services.AddSingleton<OfflineDownloader>();
         host = builder.Build();
 
         Window = new MainWindow();

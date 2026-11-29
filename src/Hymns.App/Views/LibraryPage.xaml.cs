@@ -54,6 +54,7 @@ public sealed partial class LibraryPage : Page
         FilterColumn.MaxWidth = Vm.Mode == "library" ? 360 : 0;
         AddMusicButton.Visibility = Vm.IsMine ? Visibility.Visible : Visibility.Collapsed;
         UpdateListButton.Visibility = Vm.Mode == "library" ? Visibility.Visible : Visibility.Collapsed;
+        OfflineButton.Visibility = Vm.Mode == "library" ? Visibility.Visible : Visibility.Collapsed;
         ClearRecentButton.Visibility = Vm.Mode == "recent" && !Vm.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
         loading = false;
         DispatcherQueue.TryEnqueue(() => SongList.Focus(FocusState.Programmatic));
@@ -217,6 +218,9 @@ public sealed partial class LibraryPage : Page
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
         finally { UpdateListButton.IsEnabled = true; }
     }
+
+    /// <summary>Opens the Offline settings with all three books chosen (size shown before anything downloads).</summary>
+    void Offline_Click(object sender, RoutedEventArgs e) => App.Window!.Navigate("settings", "offline");
 
     void ClearRecent_Click(object sender, RoutedEventArgs e)
     {

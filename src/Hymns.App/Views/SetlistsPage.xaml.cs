@@ -262,6 +262,18 @@ public sealed partial class SetlistsPage : Page
         App.Window!.OpenSong(first.Song!.Id, editor.Setlist.Id, editor.Items.IndexOf(first));
     }
 
+    /// <summary>Gets this setlist's recordings (and any songs not stored yet) for a chapel without Internet.</summary>
+    void Offline_Click(object sender, RoutedEventArgs e)
+    {
+        if (editor == null) return;
+        SaveNow();
+        var dl = App.Get<OfflineDownloader>();
+        var songs = editor.Items.Where(i => i.Song != null).Select(i => i.Song!).ToList();
+        var plan = dl.PlanFor(songs, accompaniment: true, vocal: true);
+        if (plan.IsEmpty) { App.Window!.Notify($"“{editor.Setlist.Name}” is ready to use offline."); return; }
+        if (!dl.Start(plan, $"“{editor.Setlist.Name}”")) { App.Window!.Notify("Another download for offline is still running. It's shown at the top of the window."); return; }
+        App.Window!.Notify($"Downloading {MainWindow.Plural(plan.Items.Count, "file")} for “{editor.Setlist.Name}”. You can keep working.");
+    }
     void Prelude_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;

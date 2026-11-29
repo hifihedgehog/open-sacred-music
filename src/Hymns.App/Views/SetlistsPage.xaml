@@ -81,6 +81,7 @@
                     <FontIcon Glyph="&#xE712;" FontSize="14" />
                     <DropDownButton.Flyout>
                         <MenuFlyout Placement="Bottom">
+                            <MenuFlyoutItem Text="Download for offline" Click="Offline_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE896;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
                             <MenuFlyoutItem Text="Export setlist file…" Click="Export_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEDE1;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
                             <MenuFlyoutItem Text="Duplicate" Click="Duplicate_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8C8;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
                             <MenuFlyoutSeparator />

@@ -176,7 +176,7 @@ public sealed class LibraryDb : IDisposable
         Query($"SELECT {SongCols} FROM songs WHERE collection=$c ORDER BY position, title COLLATE NOCASE", ReadSong, ("$c", collection));
 
     public IReadOnlyList<Song> GetAllSongs() =>
-        Query($"SELECT {SongCols} FROM songs s JOIN collections c ON c.slug = s.collection ORDER BY c.sort, s.position", ReadSong);
+        Query($"SELECT {Prefix("s")} FROM songs s JOIN collections c ON c.slug = s.collection ORDER BY c.sort, s.position", ReadSong);
 
     public Song? GetSong(string id) =>
         Query($"SELECT {SongCols} FROM songs WHERE id=$id", ReadSong, ("$id", id)).FirstOrDefault();

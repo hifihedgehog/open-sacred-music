@@ -42,6 +42,9 @@ public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
         Assert.Equal(341, db.GetSongs("hymns").Count);
         Assert.Equal(90, db.GetSongs("hymns-for-home-and-church").Count);
         Assert.Equal(268, db.GetSongs("childrens-songbook").Count);
+        var all = db.GetAllSongs();
+        Assert.Equal(699, all.Count(s => s.Collection != Collection.Mine));
+        Assert.Equal("hymns/the-morning-breaks", all[0].Id);
     }
 
     [Fact]
@@ -145,6 +148,38 @@ public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
         Assert.Contains(db.Search("Praise God"), s => s.Id == song.Id);
         db.RemoveUserSong(song.Id);
         Assert.Null(db.GetSong(song.Id));
+    }
+
+    [Fact]
+    public async Task PlansOfflineDownloads()
+    {
+        var songs = new SongService(db, new ChurchMusicLibrary(new HttpClient()));
+        var offline = new OfflineService(songs);
+        var hymns = db.GetSongs("hymns");
+        int withRecordings = hymns.Count(s => !string.IsNullOrEmpty(s.AccompanimentUrl));
+        Assert.True(withRecordings > 300);
+
+        // Bundled songs need no music download; every recording is needed at first.
+        var plan = offline.PlanFor(hymns, accompaniment: true, vocal: false);
+        Assert.DoesNotContain(plan.Items, i => i.Kind == OfflineService.Kind.Music);
+        Assert.Equal(withRecordings, plan.Items.Count);
+        Assert.True(plan.EstimatedBytes > 1_000_000_000);
+
+        // A recording already stored is skipped, so a stopped download picks up where it left off.
+        var first = hymns.First(s => !string.IsNullOrEmpty(s.AccompanimentUrl));
+        string path = songs.RecordingPath(first, vocal: false);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        await File.WriteAllBytesAsync(path, [1, 2, 3]);
+        var again = offline.PlanFor(hymns, accompaniment: true, vocal: false);
+        Assert.Equal(1, again.AlreadyOffline);
+        Assert.Equal(withRecordings - 1, again.Items.Count);
+
+        // Cancelling stops before anything is fetched.
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+        var result = await offline.RunAsync(again, ct: cts.Token);
+        Assert.True(result.Cancelled);
+        Assert.Equal(0, result.Downloaded);
     }
 
     [Fact]

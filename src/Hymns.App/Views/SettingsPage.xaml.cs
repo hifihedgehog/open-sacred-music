@@ -16,7 +16,15 @@ public sealed partial class SettingsPage : Page
     readonly WindowsShell shell = App.Get<WindowsShell>();
     bool loading;
 
+    readonly OfflineDownloader downloader = App.Get<OfflineDownloader>();
+
     public SettingsPage() => InitializeComponent();
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        base.OnNavigatedFrom(e);
+        downloader.Changed -= UpdateOffline;
+    }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -25,8 +33,10 @@ public sealed partial class SettingsPage : Page
         Select(ThemeBox, s.AppTheme);
         Select(PaperBox, s.Paper);
         Select(DefaultViewBox, s.DefaultView);
-        InstrumentBox.ItemsSource = Hymns.Core.Music.Instruments.Ensembles.Select(e => new ComboBoxItem { Content = e.Name, Tag = e.Id }).Append(new ComboBoxItem { Content = "Your choice of instruments", Tag = "custom" }).ToList();
-        InstrumentBox.SelectedItem = InstrumentBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == s.Instrument) ?? InstrumentBox.Items.OfType<ComboBoxItem>().FirstOrDefault();
+        InstrumentBox.Items.Clear();
+        foreach (var en in Hymns.Core.Music.Instruments.Ensembles) InstrumentBox.Items.Add(new ComboBoxItem { Content = en.Name, Tag = en.Id });
+        InstrumentBox.Items.Add(new ComboBoxItem { Content = "Your choice of instruments", Tag = "custom" });
+        Select(InstrumentBox, s.Instrument);
         Select(PresenterContentBox, s.PresenterContent);
         Select(PresenterPaperBox, s.PresenterPaper);
         LargePrintSwitch.IsOn = s.LargePrint;
@@ -41,7 +51,19 @@ public sealed partial class SettingsPage : Page
         UpdateWatch();
         UpdateLocation();
         VersionText.Text = $"Hymns {env.Version}" + (env.IsPackaged ? "" : " (development build)");
+        BuildOfflineScopes();
         loading = false;
+        UpdateOffline();
+        downloader.Changed += UpdateOffline;
+        if (e.Parameter as string == "offline")
+        {
+            void Scroll(object sender, RoutedEventArgs args)
+            {
+                Loaded -= Scroll;
+                DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => OfflineHeader.StartBringIntoView(new BringIntoViewOptions { VerticalAlignmentRatio = 0, AnimationDesired = true }));
+            }
+            if (IsLoaded) Scroll(this, null!); else Loaded += Scroll;
+        }
     }
 
     static void Select(ComboBox box, string tag) =>
@@ -187,5 +209,84 @@ public sealed partial class SettingsPage : Page
             AppInstance.Restart("");
         }
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
+    }
+
+    // ---------------- offline ----------------
+    sealed record Scope(string Name, Func<IEnumerable<Hymns.Core.Song>> Songs)
+    {
+        public override string ToString() => Name;
+    }
+
+    void BuildOfflineScopes()
+    {
+        var scopes = new List<Scope> { new("All three books", () => db.GetAllSongs().Where(s => s.Collection != Hymns.Core.Collection.Mine)) };
+        foreach (var c in db.GetCollections().Where(c => !c.IsMine)) { var slug = c.Slug; scopes.Add(new(c.Title, () => db.GetSongs(slug))); }
+        scopes.Add(new("Favorites", () => db.GetFavorites()));
+        foreach (var s in db.GetSetlists().Take(20)) { var id = s.Id; scopes.Add(new("Setlist: " + s.Name, () => db.GetSongs(db.GetSetlist(id)?.Items.Select(i => i.SongId) ?? []))); }
+        OfflineScope.ItemsSource = scopes;
+        OfflineScope.SelectedIndex = 0;
+    }
+
+    OfflineService.Plan? CurrentPlan()
+    {
+        if (OfflineScope.SelectedItem is not Scope scope) return null;
+        return downloader.PlanFor(scope.Songs(), OfflineAccompaniment.IsChecked == true, OfflineVocal.IsChecked == true);
+    }
+
+    void OfflineOptions_Changed(object sender, object e) { if (!loading) UpdateOffline(); }
+
+    void UpdateOffline()
+    {
+        bool running = downloader.IsRunning;
+        OfflineStart.Visibility = running ? Visibility.Collapsed : Visibility.Visible;
+        OfflineCancel.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
+        OfflineProgressPanel.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
+        OfflineScope.IsEnabled = OfflineAccompaniment.IsEnabled = OfflineVocal.IsEnabled = !running;
+        if (running && downloader.Last is { } s)
+        {
+            OfflineProgress.Value = s.Total == 0 ? 0 : (double)s.Done / s.Total;
+            OfflineProgressText.Text = $"{downloader.Scope}: {s.Done} of {s.Total}" + (s.Failed > 0 ? $" ({s.Failed} failed)" : "") + (s.Current.Length > 0 ? $" · {s.Current}" : "");
+            return;
+        }
+        var plan = CurrentPlan();
+        if (plan == null) return;
+        string ready = plan.AlreadyOffline > 0 ? $" {MainWindow.Plural(plan.AlreadyOffline, "recording")} already on this PC." : "";
+        OfflineEstimate.Text = plan.IsEmpty
+            ? "Everything here is already on this PC." + ready
+            : $"About {Size(plan.EstimatedBytes)} to download ({MainWindow.Plural(plan.Items.Count, "file")}).{ready} Free space on this drive: {Size(FreeSpace())}.";
+        OfflineStart.IsEnabled = !plan.IsEmpty;
+    }
+
+    long FreeSpace()
+    {
+        try { return new DriveInfo(Path.GetPathRoot(env.DataFolder)!).AvailableFreeSpace; } catch { return 0; }
+    }
+
+    static string Size(long bytes) => bytes >= 1_000_000_000 ? $"{bytes / 1e9:0.0} GB" : $"{Math.Max(1, bytes / 1_000_000)} MB";
+
+    void OfflineStart_Click(object sender, RoutedEventArgs e)
+    {
+        var plan = CurrentPlan();
+        if (plan == null || plan.IsEmpty) return;
+        if (plan.EstimatedBytes > FreeSpace() && FreeSpace() > 0) { App.Window!.Notify("There isn't enough free space on this drive for these recordings.", isError: true); return; }
+        downloader.Start(plan, (OfflineScope.SelectedItem as Scope)?.Name.Replace("Setlist: ", "") ?? "Your songs");
+    }
+
+    void OfflineCancel_Click(object sender, RoutedEventArgs e) => downloader.Cancel();
+
+    async void OfflineRemove_Click(object sender, RoutedEventArgs e)
+    {
+        string folder = db.Paths.AudioCacheFolder;
+        long size = Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
+        if (size == 0) { App.Window!.Notify("There are no downloaded recordings."); return; }
+        var d = new ContentDialog
+        {
+            XamlRoot = XamlRoot, Title = "Remove downloaded recordings?",
+            Content = $"This frees {Size(size)}. Recordings play from the Internet again (or can be downloaded again). Music, words and your own files aren't affected.",
+            PrimaryButtonText = "Remove", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
+        };
+        if (await d.ShowAsync() != ContentDialogResult.Primary) return;
+        try { Directory.Delete(folder, true); } catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
+        UpdateOffline();
     }
 }

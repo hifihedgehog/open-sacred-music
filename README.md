@@ -54,6 +54,10 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - **Play as prelude**: every song in a setlist once through, softly, one after another, until you stop.
 - Print a program, save it as PDF, share or copy it. Export and import setlist files (`.hymnset`).
 
+**Offline (for weak or no Internet)**
+- Every bundled song's music, words and printed page, and all the instruments, are always on the PC.
+- **Download all for offline** (Library, or Settings › Offline) gets the Church's recordings for all three books, one book, your favorites or a setlist, with a size estimate first. It runs in the background, can be stopped, and continues where it left off. A setlist's **…** menu has *Download for offline* for just its songs.
+
 **Sharing and output**
 - Share a picture of the song or a link to it with the Windows share sheet; copy a picture, the words
   or a citation (“I Am a Child of God,” *Hymns*, no. 301). Save a PNG or PDF, or print.

@@ -54,6 +54,23 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         };
     }
 
+    /// <summary>Where a Church recording of a song is kept once downloaded.</summary>
+    public string RecordingPath(Song song, bool vocal) =>
+        Path.Combine(db.Paths.AudioCacheFolder, song.Collection, song.Slug + (vocal ? ".vocal.mp3" : ".mp3"));
+
+    public bool HasRecording(Song song, bool vocal) => File.Exists(RecordingPath(song, vocal));
+
+    /// <summary>True when the song's music isn't stored yet (a new release, fetched on first open).</summary>
+    public bool NeedsDownload(Song song)
+    {
+        if (song.Collection == Collection.Mine) return false;
+        var (music, pdf, _, audio) = db.GetFiles(song.Id);
+        return !(music != null && File.Exists(music)) && !(pdf != null && File.Exists(pdf)) && !(audio != null && File.Exists(audio));
+    }
+
+    /// <summary>Fetches a song's words and music from the Church music library and stores them.</summary>
+    public Task DownloadSongAsync(Song song, CancellationToken ct = default) => DownloadAsync(song, ct);
+
     async Task DownloadAsync(Song song, CancellationToken ct)
     {
         var dl = await library.GetSongAsync(song.Slug, ct);
@@ -85,7 +102,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     {
         string? url = vocal ? song.VocalUrl : song.AccompanimentUrl;
         if (string.IsNullOrEmpty(url)) throw new FileNotFoundException("There's no recording for this song.");
-        string path = Path.Combine(db.Paths.AudioCacheFolder, song.Collection, song.Slug + (vocal ? ".vocal.mp3" : ".mp3"));
+        string path = RecordingPath(song, vocal);
         if (!File.Exists(path)) await library.DownloadAsync(url, path, ct);
         return path;
     }
