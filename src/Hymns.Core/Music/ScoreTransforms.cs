@@ -177,6 +177,21 @@ public static class ScoreTransforms
         bool Kept(XElement n) => n.Element("rest") == null && (noteParts.TryGetValue(n, out var p) ? (p & keep) != 0 : n.Element("cue") != null || n.Element("grace") != null);
         var root = doc.Root!;
 
+        // Words on notes about to go (often on the women's staff, which may be its own part) move to a kept
+        // note sounding at the same moment, so men's parts still have every verse under them.
+        var lostWords = new Dictionary<(int Measure, double At), List<XElement>>();
+        foreach (var part in root.Elements("part"))
+        {
+            int mi = 0;
+            foreach (var measure in part.Elements("measure"))
+            {
+                foreach (var (n, at) in Onsets(measure))
+                    if (n.Elements("lyric").Any() && !Kept(n))
+                        lostWords.TryAdd((mi, at), n.Elements("lyric").Select(l => new XElement(l)).ToList());
+                mi++;
+            }
+        }
+
         // Parts with nothing to keep go entirely.
         foreach (var part in root.Elements("part").ToList())
         {
@@ -192,8 +207,10 @@ public static class ScoreTransforms
             // A part with several staves keeps only the staves that have kept notes.
             var keptStaves = part.Descendants("note").Where(Kept).Select(n => (int)MusicXml.ParseDouble(n.Element("staff")?.Value, 1)).ToHashSet();
             double partDivisions = 1;
+            int measureIndex = -1;
             foreach (var measure in part.Elements("measure"))
             {
+                measureIndex++;
                 if (measure.Element("attributes")?.Element("divisions") is { } pdv) partDivisions = Math.Max(1, MusicXml.ParseDouble(pdv.Value, 1));
                 double lengthBefore = MeasureLength(measure);
                 // Runs (voices) separated by <backup>.
@@ -202,25 +219,7 @@ public static class ScoreTransforms
                 {
                     if (c.Name.LocalName == "backup") runs.Add([c]); else runs[^1].Add(c);
                 }
-                // Words on notes about to go are moved to a kept note sounding at the same moment.
-                var wordsAt = new Dictionary<double, List<XElement>>();
-                double t = 0, last = 0, div = 1;
-                var startOf = new Dictionary<XElement, double>();
-                foreach (var e in measure.Elements())
-                {
-                    switch (e.Name.LocalName)
-                    {
-                        case "attributes": if (e.Element("divisions") is { } dv) div = Math.Max(1, MusicXml.ParseDouble(dv.Value, 1)); break;
-                        case "backup": t -= MusicXml.ParseDouble(e.Element("duration")?.Value) / div; break;
-                        case "forward": t += MusicXml.ParseDouble(e.Element("duration")?.Value) / div; break;
-                        case "note":
-                            if (e.Element("grace") != null) break;
-                            double s = e.Element("chord") != null ? last : t;
-                            if (e.Element("chord") == null) { last = s; t += MusicXml.ParseDouble(e.Element("duration")?.Value) / div; }
-                            startOf[e] = Math.Round(s, 4);
-                            break;
-                    }
-                }
+                var startOf = Onsets(measure);
 
                 var keepRuns = runs.Where(r => r.Any(e => e.Name.LocalName == "note" && Kept(e)
                                                      && keptStaves.Contains((int)MusicXml.ParseDouble(e.Element("staff")?.Value, 1)))).ToList();
@@ -235,8 +234,6 @@ public static class ScoreTransforms
                     bool keepRun = keepRuns.Contains(run);
                     foreach (var e in run)
                     {
-                        if (e.Name.LocalName == "note" && e.Elements("lyric").Any() && !Kept(e) && startOf.TryGetValue(e, out double at))
-                            wordsAt.TryAdd(at, e.Elements("lyric").ToList());
                         if (!keepRun && e.Name.LocalName is "note" or "forward" or "direction" or "harmony" or "figured-bass" or "backup") e.Remove();
                     }
                 }
@@ -274,7 +271,9 @@ public static class ScoreTransforms
                         foreach (var ly in head.Elements("lyric").ToList()) { ly.Remove(); top.Add(ly); }
                         foreach (var bm in head.Elements("beam").ToList()) { bm.Remove(); (top.Element("notations") ?? top.Elements().Last()).AddBeforeSelf(bm); }
                         top.Element("chord")?.Remove();
-                        head.AddBeforeSelf(new XElement(top));
+                        var moved = new XElement(top);
+                        if (startOf.TryGetValue(head, out double headAt)) startOf[moved] = headAt;
+                        head.AddBeforeSelf(moved);
                         top.Remove();
                         foreach (var n in group.Where(n => n != head && n != top && !kept.Contains(n))) n.Remove();
                         head.Remove();
@@ -283,8 +282,8 @@ public static class ScoreTransforms
                 }
                 // Words from removed notes go to the kept note at the same moment, if it has none.
                 foreach (var n in measure.Elements("note").Where(n => n.Element("rest") == null && !n.Elements("lyric").Any() && n.Element("chord") == null))
-                    if (startOf.TryGetValue(n, out double at) && wordsAt.Remove(at, out var lyrics))
-                        foreach (var ly in lyrics) n.Add(new XElement(ly));
+                    if (startOf.TryGetValue(n, out double at) && lostWords.Remove((measureIndex, at), out var lyrics))
+                        AddLyrics(n, lyrics);
                 // Never lose time: pad a measure that came out shorter (e.g. a part written across two voices).
                 double lengthAfter = MeasureLength(measure);
                 if (lengthAfter < lengthBefore - 1e-6)
@@ -307,6 +306,44 @@ public static class ScoreTransforms
                     foreach (var e in at.Elements().Where(e => e.Name.LocalName is "clef" or "staff-details")) e.Attribute("number")?.Remove();
                 }
             if (keptStaves.Count == 1) foreach (var n in part.Descendants("note")) n.Element("staff")?.Remove();
+        }
+    }
+
+    /// <summary>When each note in a measure starts, in quarter notes from the barline (grace notes left out).</summary>
+    static Dictionary<XElement, double> Onsets(XElement measure)
+    {
+        double t = 0, last = 0, div = 1;
+        var startOf = new Dictionary<XElement, double>();
+        // Divisions carry over from earlier measures; find the latest one at or before this measure.
+        for (var m = measure; m != null; m = m.ElementsBeforeSelf("measure").LastOrDefault())
+            if (m.Element("attributes")?.Element("divisions") is { } d0) { div = Math.Max(1, MusicXml.ParseDouble(d0.Value, 1)); break; }
+        foreach (var e in measure.Elements())
+        {
+            switch (e.Name.LocalName)
+            {
+                case "attributes": if (e.Element("divisions") is { } dv) div = Math.Max(1, MusicXml.ParseDouble(dv.Value, 1)); break;
+                case "backup": t -= MusicXml.ParseDouble(e.Element("duration")?.Value) / div; break;
+                case "forward": t += MusicXml.ParseDouble(e.Element("duration")?.Value) / div; break;
+                case "note":
+                    if (e.Element("grace") != null) break;
+                    double s = e.Element("chord") != null ? last : t;
+                    if (e.Element("chord") == null) { last = s; t += MusicXml.ParseDouble(e.Element("duration")?.Value) / div; }
+                    startOf[e] = Math.Round(s, 4);
+                    break;
+            }
+        }
+        return startOf;
+    }
+
+    /// <summary>Adds lyrics to a note, before its notations-free tail as MusicXML orders them.</summary>
+    static void AddLyrics(XElement note, List<XElement> lyrics)
+    {
+        // <lyric> follows <notations> and comes before <play>/<listen>.
+        var before = note.Elements().FirstOrDefault(x => x.Name.LocalName is "play" or "listen");
+        foreach (var ly in lyrics)
+        {
+            var copy = new XElement(ly);
+            if (before != null) before.AddBeforeSelf(copy); else note.Add(copy);
         }
     }
 

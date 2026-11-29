@@ -179,6 +179,28 @@ public class TransformTests
     }
 
     [Fact]
+    public void MensPartsKeepEveryVerseWhenWordsAreOnTheWomensStaff()
+    {
+        // The Morning Breaks: treble (words) and bass are separate parts.
+        var written = ScoreBuilder.Prepare(TestData.SeedXml("hymns", "the-morning-breaks"), new SongPrefs());
+        var men = ScoreBuilder.Prepare(TestData.SeedXml("hymns", "the-morning-breaks"), new SongPrefs { Parts = "only:TB" });
+        static List<string> Words(string xml, int verse) => System.Xml.Linq.XDocument.Parse(xml).Descendants("lyric")
+            .Where(l => (l.Attribute("number")?.Value ?? "1") == verse.ToString())
+            .Select(l => l.Element("text")?.Value ?? "").ToList();
+        for (int v = 1; v <= 5; v++)
+        {
+            var all = Words(written.Xml, v);
+            var kept = Words(men.Xml, v);
+            Assert.NotEmpty(all);
+            // Every syllable the men sing survives; only the women's "The dawning of a brighter day"
+            // (8 syllables, sung while the men rest) goes, since the men have their own echo of it.
+            Assert.True(kept.Count == all.Count - 8, $"verse {v}: {kept.Count} of {all.Count} syllables: {string.Join(" ", kept)}");
+        }
+        Assert.Contains("morn", Words(men.Xml, 1));
+        Assert.Contains("world.", Words(men.Xml, 1));
+    }
+
+    [Fact]
     public void FocusAltoGreysOtherParts()
     {
         var d = Doc();
