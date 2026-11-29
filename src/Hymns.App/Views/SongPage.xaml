@@ -77,6 +77,9 @@
                     <ToggleButton x:Name="BlackButton" Style="{StaticResource ToolToggle}" Click="Black_Click" Visibility="Collapsed"
                                   ToolTipService.ToolTip="Black screen on the presenter (B)" Content="Black screen" />
 
+                    <Button x:Name="PrintButton" Style="{StaticResource ToolButton}" Click="Print_Click" AutomationProperties.Name="Print" ToolTipService.ToolTip="Print or save as PDF, the way it looks now: key, verses, parts and size (Ctrl+P)">
+                        <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE749;" FontSize="14" /><TextBlock Text="Print" /></StackPanel>
+                    </Button>
                     <DropDownButton x:Name="ShareButton" Height="32" AutomationProperties.Name="Share" ToolTipService.ToolTip="Share, copy, save or print">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE72D;" FontSize="14" /><TextBlock Text="Share" /></StackPanel>
                         <DropDownButton.Flyout>
@@ -197,6 +200,7 @@
         <!-- The score -->
         <Border Grid.Row="2" BorderBrush="{ThemeResource DividerBrush}" BorderThickness="0,1,0,1">
             <Grid>
+                <controls:WebView2 x:Name="PrintViewer" Width="800" Height="600" Opacity="0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw" />
                 <controls:WebView2 x:Name="Viewer" AutomationProperties.Name="Song" DefaultBackgroundColor="Transparent" />
                 <StackPanel x:Name="Busy" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Visibility="Collapsed">
                     <ProgressRing IsActive="True" />

@@ -24,7 +24,9 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - Choose verses; the music shows only those words.
 - Fit to the screen, or set the size (Ctrl + mouse wheel). Large print. White, sepia or dark paper.
 - Change the key to any of the 12 keys (accidentals and chord symbols respelled), up or down an octave.
-- Melody and words only, or highlight soprano, alto, tenor or bass.
+- Melody and words only, show only some parts (women, men, or one voice), or highlight soprano, alto, tenor or bass.
+- **Print** or save as PDF exactly what you've set up (key, verses, parts) at any size, or fit on one page,
+  on Letter or A4 paper.
 - Write on the music with a pen (or mouse); marks are kept for each song and layout.
 - **Presenter**: a second window, full screen on a projector or TV, showing words (or music). The main
   window steps through verses and songs; B blacks the screen.

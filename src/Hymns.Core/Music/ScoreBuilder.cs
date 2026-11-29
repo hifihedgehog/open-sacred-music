@@ -26,6 +26,7 @@ public static class ScoreBuilder
         }
         if (prefs.Transpose != 0 || prefs.TransposeOctave != 0) ScoreTransforms.Transpose(doc, prefs.Transpose, prefs.TransposeOctave);
         if (prefs.Parts == "melody") ScoreTransforms.MelodyOnly(doc);
+        else if (prefs.Parts.StartsWith("only:", StringComparison.Ordinal)) ScoreTransforms.KeepParts(doc, ScoreTransforms.ParseOnly(prefs.Parts[5..]));
         else if (ScoreTransforms.ParsePart(prefs.Parts) is var focus and not VoicePart.None) ScoreTransforms.FocusPart(doc, focus);
 
         var info = ScoreAnalyzer.Analyze(doc);

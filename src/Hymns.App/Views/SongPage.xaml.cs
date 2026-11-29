@@ -546,21 +546,42 @@ public sealed partial class SongPage : Page
         PartsMenu.Items.Clear();
         if (vm.Score == null) return;
         bool satb = vm.Score.Written.Layout == "satb";
-        var options = new List<(string id, string name)> { ("all", "All parts"), ("melody", "Melody and words only") };
-        if (satb) options.AddRange([("S", "Highlight soprano"), ("A", "Highlight alto"), ("T", "Highlight tenor"), ("B", "Highlight bass")]);
-        foreach (var (id, name) in options)
+        void Add(string id, string name)
         {
             var item = new RadioMenuFlyoutItem { Text = name, GroupName = "parts", IsChecked = vm.Prefs.Parts == id };
-            string pid = id;
-            item.Click += async (_, _) => { vm.Prefs.Parts = pid; await ApplyScoreChange(); };
+            item.Click += async (_, _) => { vm.Prefs.Parts = id; await ApplyScoreChange(); };
             PartsMenu.Items.Add(item);
-            if (id == "melody" && satb) PartsMenu.Items.Add(new MenuFlyoutSeparator());
         }
-        PartsButton.Content = vm.Prefs.Parts switch
+        Add("all", "All parts");
+        Add("melody", "Melody and words only");
+        if (satb)
         {
-            "melody" => "Melody only", "S" => "Soprano", "A" => "Alto", "T" => "Tenor", "B" => "Bass", _ => "All parts",
-        };
+            PartsMenu.Items.Add(new MenuFlyoutSeparator());
+            PartsMenu.Items.Add(new MenuFlyoutItem { Text = "Show only", IsEnabled = false });
+            Add("only:SA", "Women's parts (soprano and alto)");
+            Add("only:TB", "Men's parts (tenor and bass)");
+            Add("only:S", "Soprano");
+            Add("only:A", "Alto");
+            Add("only:T", "Tenor");
+            Add("only:B", "Bass");
+            PartsMenu.Items.Add(new MenuFlyoutSeparator());
+            PartsMenu.Items.Add(new MenuFlyoutItem { Text = "Highlight one part", IsEnabled = false });
+            Add("S", "Soprano");
+            Add("A", "Alto");
+            Add("T", "Tenor");
+            Add("B", "Bass");
+        }
+        PartsButton.Content = PartsLabel(vm.Prefs.Parts);
     }
+
+    static string PartsLabel(string parts) => parts switch
+    {
+        "melody" => "Melody only",
+        "only:SA" => "Women's parts", "only:TB" => "Men's parts",
+        "only:S" => "Soprano only", "only:A" => "Alto only", "only:T" => "Tenor only", "only:B" => "Bass only",
+        "S" => "Soprano highlighted", "A" => "Alto highlighted", "T" => "Tenor highlighted", "B" => "Bass highlighted",
+        _ => "All parts",
+    };
 
     // ---------------------------------------------------------------- playback
     // Music is played by the SoundEngine (sampled instruments); the viewer shows the cursor.
@@ -1184,40 +1205,155 @@ public sealed partial class SongPage : Page
         App.Window!.Notify("Saved " + Path.GetFileName(path));
     }
 
-    async void SavePdf_Click(object sender, RoutedEventArgs e)
-    {
-        if (host?.Core == null || vm.Opened == null) return;
-        var path = await shell.PickSaveFileAsync(vm.FileBaseName, "PDF document", ".pdf");
-        if (path == null) return;
-        try
-        {
-            if (vm.Prefs.View == "pdf" && vm.Opened.PdfPath != null) File.Copy(vm.Opened.PdfPath, path, overwrite: true);
-            else
-            {
-                var ps = host.Core.Environment.CreatePrintSettings();
-                ps.ShouldPrintHeaderAndFooter = false;
-                ps.ShouldPrintBackgrounds = true;
-                ps.MarginTop = ps.MarginBottom = ps.MarginLeft = ps.MarginRight = 0.4;
-                if (!await host.Core.PrintToPdfAsync(path, ps)) throw new IOException("The PDF couldn't be written.");
-            }
-            App.Window!.Notify("Saved " + Path.GetFileName(path));
-        }
-        catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
-    }
+    void SavePdf_Click(object sender, RoutedEventArgs e) => ShowPrintDialog(pdf: true);
+    void Print_Click(object sender, RoutedEventArgs e) => ShowPrintDialog(pdf: false);
 
-    async void Print_Click(object sender, RoutedEventArgs e)
+    ViewerHost? printHost;
+    Task? printReady;
+
+    /// <summary>Print or save as PDF what's on screen (key, verses, parts) at a chosen size, laid out for paper.</summary>
+    async void ShowPrintDialog(bool pdf)
     {
-        if (host?.Core == null) return;
-        if (vm.Prefs.View == "pdf" && vm.Opened?.PdfPath != null)
+        if (vm.Opened == null) return;
+        if (vm.Prefs.View == "pdf" || vm.Score == null)
         {
-            // The printed page prints best from the PDF reader.
-            var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(vm.Opened.PdfPath);
-            await Launcher.LaunchFileAsync(file);
+            // The Church's printed page: print it from the PDF reader, or save a copy.
+            if (vm.Opened.PdfPath == null) { App.Window!.Notify("This song has no music to print."); return; }
+            if (pdf)
+            {
+                var copyTo = await shell.PickSaveFileAsync(vm.FileBaseName, "PDF document", ".pdf");
+                if (copyTo != null) { File.Copy(vm.Opened.PdfPath, copyTo, overwrite: true); App.Window!.Notify("Saved " + Path.GetFileName(copyTo)); }
+            }
+            else await Launcher.LaunchFileAsync(await Windows.Storage.StorageFile.GetFileFromPathAsync(vm.Opened.PdfPath));
             return;
         }
-        host.Core.ShowPrintUI(CoreWebView2PrintDialogKind.Browser);
+
+        var res = Application.Current.Resources;
+        var panel = new StackPanel { Spacing = 14, MinWidth = 420 };
+        string verses = vm.Prefs.Verses is { Length: > 0 } v ? "Verses " + string.Join(", ", v.Select(i => i + 1)) : (vm.VerseCount > 1 ? "All verses" : "");
+        panel.Children.Add(new TextBlock
+        {
+            Text = string.Join("  ·  ", new[] { vm.Score!.Info.KeyName, verses }.Where(s => s.Length > 0)) + ". Change the key or verses on the song page first if you need to.",
+            Style = (Style)res["DescriptionStyle"],
+        });
+        var what = new RadioButtons { Header = "Print", MaxColumns = 2 };
+        what.Items.Add("Music"); what.Items.Add("Words only");
+        what.SelectedIndex = vm.Prefs.View == "words" ? 1 : 0;
+        panel.Children.Add(what);
+        var parts = new ComboBox { Header = "Parts", HorizontalAlignment = HorizontalAlignment.Stretch };
+        var partChoices = new List<(string id, string name)> { (vm.Prefs.Parts, "As shown: " + PartsLabel(vm.Prefs.Parts)) };
+        if (vm.Score.Written.Layout == "satb")
+        {
+            foreach (var p in new[] { "all", "only:SA", "only:TB", "only:S", "only:A", "only:T", "only:B", "melody" })
+                if (p != vm.Prefs.Parts) partChoices.Add((p, p == "all" ? "All parts" : PartsLabel(p)));
+        }
+        else
+        {
+            if (vm.Prefs.Parts != "all") partChoices.Add(("all", "All parts"));
+            if (vm.Prefs.Parts != "melody") partChoices.Add(("melody", "Melody only"));
+        }
+        foreach (var (_, name) in partChoices) parts.Items.Add(name);
+        parts.SelectedIndex = 0;
+        panel.Children.Add(parts);
+        var sizeLabel = new TextBlock { Style = (Style)res["DescriptionStyle"] };
+        var size = new Slider { Header = "Size of the music", Minimum = 60, Maximum = 170, StepFrequency = 5, Value = 100 };
+        void SizeText() => sizeLabel.Text = size.Value < 90 ? $"{size.Value:0}%: smaller notes, more on a page" : size.Value > 110 ? $"{size.Value:0}%: larger notes, easier to read" : $"{size.Value:0}%: hymnbook size";
+        size.ValueChanged += (_, _) => SizeText();
+        SizeText();
+        panel.Children.Add(size); panel.Children.Add(sizeLabel);
+        var fitPage = new CheckBox { Content = "Fit on one page (as large as it can be)" };
+        fitPage.Checked += (_, _) => { size.IsEnabled = false; sizeLabel.Opacity = 0.5; };
+        fitPage.Unchecked += (_, _) => { size.IsEnabled = true; sizeLabel.Opacity = 1; };
+        panel.Children.Add(fitPage);
+        var paper = new RadioButtons { Header = "Paper", MaxColumns = 2 };
+        paper.Items.Add("Letter (8½ × 11 in)"); paper.Items.Add("A4");
+        paper.SelectedIndex = System.Globalization.RegionInfo.CurrentRegion.IsMetric ? 1 : 0;
+        panel.Children.Add(paper);
+        var d = new ContentDialog
+        {
+            XamlRoot = XamlRoot, Title = "Print “" + vm.Title + "”", Content = new ScrollViewer { Content = panel, MaxHeight = 560 },
+            PrimaryButtonText = "Print…", SecondaryButtonText = "Save as PDF…", CloseButtonText = "Cancel",
+            DefaultButton = pdf ? ContentDialogButton.Secondary : ContentDialogButton.Primary,
+        };
+        var choice = await d.ShowAsync();
+        if (choice == ContentDialogResult.None) return;
+
+        bool a4 = paper.SelectedIndex == 1;
+        string partsId = partChoices[Math.Max(0, parts.SelectedIndex)].id;
+        string? savePath = null;
+        if (choice == ContentDialogResult.Secondary)
+        {
+            string suffix = partsId.StartsWith("only:") ? $" ({PartsLabel(partsId).ToLowerInvariant()})" : "";
+            savePath = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, "PDF document", ".pdf");
+            if (savePath == null) return;
+        }
+        try
+        {
+            BusyText.Text = "Laying out the page…";
+            Busy.Visibility = Visibility.Visible;
+            var core = await LayoutForPrintAsync(what.SelectedIndex == 1 ? "words" : "music", partsId, size.Value / 100, a4, fitPage.IsChecked == true);
+            var ps = core.Environment.CreatePrintSettings();
+            ps.ShouldPrintHeaderAndFooter = false;
+            ps.ShouldPrintBackgrounds = false;
+            ps.PageWidth = a4 ? 8.27 : 8.5; ps.PageHeight = a4 ? 11.69 : 11;
+            ps.MarginTop = ps.MarginBottom = ps.MarginLeft = ps.MarginRight = 0.5;
+            ps.ScaleFactor = 1;
+            if (savePath != null)
+            {
+                if (!await core.PrintToPdfAsync(savePath, ps)) throw new IOException("The PDF couldn't be written.");
+                App.Window!.Notify("Saved " + Path.GetFileName(savePath));
+            }
+            else core.ShowPrintUI(CoreWebView2PrintDialogKind.Browser);
+        }
+        catch (Exception ex) { App.Window!.Notify("Printing didn't work: " + ex.Message, isError: true); }
+        finally { Busy.Visibility = Visibility.Collapsed; }
     }
 
+    /// <summary>Lays the song out in the hidden print viewer at the paper's printable width.</summary>
+    async Task<CoreWebView2> LayoutForPrintAsync(string view, string partsId, double scale, bool a4, bool onePage = false)
+    {
+        printReady ??= Init();
+        async Task Init()
+        {
+            printHost = new ViewerHost(PrintViewer, env, "print");
+            await printHost.InitializeAsync();
+        }
+        await printReady;
+        string xml = vm.Score!.Xml;
+        if (partsId != vm.Prefs.Parts)
+        {
+            var prefs = new SongPrefs { Verses = vm.Prefs.Verses, Transpose = vm.Prefs.Transpose, TransposeOctave = vm.Prefs.TransposeOctave, Parts = partsId };
+            xml = (await Task.Run(() => ScoreBuilder.Prepare(vm.Opened!.WrittenXml!, prefs))).Xml;
+        }
+        var rendered = new TaskCompletionSource();
+        void OnMsg(System.Text.Json.Nodes.JsonObject m) { if (m["type"]?.GetValue<string>() == "rendered") rendered.TrySetResult(); }
+        printHost!.Message += OnMsg;
+        try
+        {
+            var o = vm.Opened!;
+            printHost.Send(new
+            {
+                type = "load",
+                song = new
+                {
+                    title = vm.Title,
+                    number = vm.Song!.Collection == Collection.Mine ? "" : vm.Song.Number,
+                    credits = o.Text.Credits.Select(c => new { label = c.Label, text = c.Text }),
+                    scriptures = o.Text.Scriptures,
+                    verses = o.Text.Verses.Select(x => new { n = x.Number, chorus = x.IsChorus, lines = x.Lines }),
+                    xml,
+                },
+                // 100% is about hymnbook size: a four-line hymn fills one page.
+                view, size = scale * (view == "words" ? 0.8 : 0.52), fit = false, paper = "light", large = false,
+                verseSel = vm.Prefs.Verses ?? [],
+                printWidth = (a4 ? 7.27 : 7.5) * 96,
+                fitHeight = onePage ? (a4 ? 10.69 : 10) * 96 - 8 : 0,
+            });
+            await rendered.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        }
+        finally { printHost.Message -= OnMsg; }
+        return printHost.Core!;
+    }
     // ---------------------------------------------------------------- more
     void MoreMenu_Opening(object sender, object e)
     {

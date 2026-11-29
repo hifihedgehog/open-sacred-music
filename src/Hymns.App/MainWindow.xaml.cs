@@ -164,11 +164,11 @@ public sealed partial class MainWindow : Window
     }
     bool syncingNav;
 
-    void Nav_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    /// <summary>Every click on the pane navigates, even if that item already looks selected.</summary>
+    void Nav_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
-        if (syncingNav) return;
-        if (args.IsSettingsSelected) { Navigate("settings"); return; }
-        if (args.SelectedItem is NavigationViewItem item && item.Tag is string tag) Navigate(tag);
+        if (args.IsSettingsInvoked) { Navigate("settings"); return; }
+        if (args.InvokedItemContainer is NavigationViewItem item && item.Tag is string tag && item.SelectsOnInvoked) Navigate(tag);
     }
 
     void Nav_PaneChanged(NavigationView sender, object args) => settings.NavPaneOpen = sender.IsPaneOpen;

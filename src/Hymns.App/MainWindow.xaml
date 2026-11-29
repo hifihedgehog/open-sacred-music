@@ -71,7 +71,7 @@
                         IsBackButtonVisible="Collapsed" IsSettingsVisible="True"
                         PaneDisplayMode="Auto" OpenPaneLength="232" CompactModeThresholdWidth="720" ExpandedModeThresholdWidth="1100"
                         IsTitleBarAutoPaddingEnabled="False"
-                        SelectionChanged="Nav_SelectionChanged" PaneOpened="Nav_PaneChanged" PaneClosed="Nav_PaneChanged">
+                        ItemInvoked="Nav_ItemInvoked" PaneOpened="Nav_PaneChanged" PaneClosed="Nav_PaneChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem Content="Library" Tag="library" AutomationProperties.AutomationId="NavLibrary">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE8F1;" /></NavigationViewItem.Icon>

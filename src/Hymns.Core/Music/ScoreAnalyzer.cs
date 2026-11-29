@@ -75,6 +75,7 @@ public static class ScoreAnalyzer
         int beats = 4, beatType = 4; bool haveTime = false;
         double? bpm = null;
         var introMarks = new List<(int measure, double t, bool start)>();
+        var fermataMarks = new List<(int measure, double start, double dur)>();
         var lyricNums = new SortedSet<string>(Comparer<string>.Create(CompareVerse));
 
         for (int pi = 0; pi < parts.Count; pi++)
@@ -105,13 +106,14 @@ public static class ScoreAnalyzer
                             break;
                         case "note":
                         {
-                            if (el.Element("grace") != null || el.Element("cue") != null) break;
+                            if (el.Element("grace") != null) break;
                             double dur = MusicXml.ParseDouble(el.Element("duration")?.Value) / divisions;
                             bool chord = el.Element("chord") != null;
                             double start = chord ? lastStart : t;
                             if (!chord) { lastStart = start; t += dur; maxT = Math.Max(maxT, t); }
                             foreach (var ly in el.Elements("lyric")) lyricNums.Add(ly.Attribute("number")?.Value ?? "1");
-                            if (el.Element("rest") != null) break;
+                            if (el.Element("notations")?.Element("fermata") != null) fermataMarks.Add((mi, Math.Round(start, 4), dur));
+                            if (el.Element("rest") != null || el.Element("cue") != null) break;   // cue notes take time but aren't sung
                             var pitch = el.Element("pitch");
                             int? midi = pitch == null ? null : MusicXml.Midi(pitch);
                             if (midi == null) break;
@@ -215,12 +217,8 @@ public static class ScoreAnalyzer
         // Fermatas: hold the note about 1¾ times as long, as a congregation would, and move
         // everything after it later.
         var fermatas = new Dictionary<(int measure, double start), double>();
-        foreach (var n in notes)
-            if (n.El.Element("notations")?.Element("fermata") != null)
-            {
-                var key = (n.Measure, Math.Round(n.Start, 4));
-                fermatas[key] = Math.Max(fermatas.GetValueOrDefault(key), n.Dur);
-            }
+        foreach (var (fm, fs, fd) in fermataMarks)
+            fermatas[(fm, fs)] = Math.Max(fermatas.GetValueOrDefault((fm, fs)), fd);
         var holds = new List<(double end, double extra)>();
         foreach (var pm in played)
             foreach (var ((m, start), dur) in fermatas)

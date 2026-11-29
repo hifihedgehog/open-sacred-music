@@ -11,6 +11,7 @@
 
   const stage = $("#stage"), page = $("#page"), music = $("#music"), words = $("#words"), pdf = $("#pdf"), inkSvg = $("#ink");
   if (MODE === "present") document.body.classList.add("present");
+  if (MODE === "print") document.body.classList.add("print-mode");
 
   const st = {
     song: null,            // { title, number, credits:[{label,text}], scriptures:[], verses:[{n,chorus,lines}], xml, pdfUrl }
@@ -57,6 +58,8 @@
     st.paper = m.paper || st.paper; st.large = !!m.large;
     st.verseSel = m.verseSel || [];
     st.layoutKey = m.layoutKey || "";
+    st.printWidth = m.printWidth || 0;
+    st.fitHeight = m.fitHeight || 0;
     applyPaper();
     fillPage();
     Ink.load(m.ink || null);
@@ -166,6 +169,7 @@
       control changes only how big the notation is, so lines hold more or fewer measures (reflow).
       While showing pen marks the line width they were drawn at is used, so they stay on their notes. */
   function lineWidth(s) {
+    if (MODE === "print") return (st.printWidth || 720) / s;   // the paper's printable width
     if (Ink.pinned) return Ink.lw;
     const box = stageBox();
     return Math.max(260, box.w - pagePad(s) - 6) / s;
@@ -217,7 +221,17 @@
       buildWords();
     }
     const min = st.large ? 1.35 : 0.3;
-    if (st.fit) {
+    if (MODE === "print" && st.fitHeight > 0) {
+      // Largest size that fits the printable height (e.g. one page).
+      let lo = 0.2, hi = showMusic ? 1.6 : 3, best = lo;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        renderAt(mid);
+        if (page.offsetHeight <= st.fitHeight) { best = mid; lo = mid; } else hi = mid;
+      }
+      renderAt(best);
+      st.size = best;
+    } else if (st.fit) {
       let lo = min, hi = showMusic ? 4 : 8, best = lo;
       for (let i = 0; i < (showMusic ? 9 : 14); i++) {
         const mid = (lo + hi) / 2;

@@ -134,6 +134,51 @@ public class TransformTests
     }
 
     [Fact]
+    public void KeepMensParts()
+    {
+        var d = Doc();
+        ScoreTransforms.KeepParts(d, VoicePart.Tenor | VoicePart.Bass);
+        Assert.Single(d.Root!.Elements("part"));
+        Assert.Equal("P2", d.Root!.Element("part")!.Attribute("id")!.Value);
+        var midi = ScoreAnalyzer.Analyze(d).Events.Select(e => e.Midi).OrderBy(m => m).ToList();
+        Assert.Equal([43, 48, 55, 59], midi);
+    }
+
+    [Fact]
+    public void KeepAltoMovesTheWordsToIt()
+    {
+        var d = Doc();
+        ScoreTransforms.KeepParts(d, VoicePart.Alto);
+        Assert.Single(d.Root!.Elements("part"));
+        var e = ScoreAnalyzer.Analyze(d).Events;
+        Assert.Equal([(0.0, 72), (2.0, 69), (4.0, 79)], e.Select(x => (x.T, x.Midi)));
+        var sung = d.Descendants("note").Where(n => n.Element("pitch") != null).ToList();
+        Assert.All(sung, n => Assert.NotEmpty(n.Elements("lyric")));   // every alto note carries its words
+        Assert.Equal("Praise", sung[0].Elements("lyric").First().Element("text")!.Value);
+        Assert.Equal("God", sung[1].Elements("lyric").First().Element("text")!.Value);
+    }
+
+    [Theory]
+    [InlineData("only:SA")]
+    [InlineData("only:TB")]
+    [InlineData("only:S")]
+    [InlineData("only:A")]
+    [InlineData("only:T")]
+    [InlineData("only:B")]
+    public void ShowOnlyWorksOnRealHymns(string parts)
+    {
+        foreach (var slug in new[] { "the-morning-breaks", "a-mighty-fortress-is-our-god", "i-stand-all-amazed" })
+        {
+            var p = ScoreBuilder.Prepare(TestData.SeedXml("hymns", slug), new SongPrefs { Parts = parts });
+            MusicXml.Parse(p.Xml);
+            Assert.NotEmpty(p.Info.Events);
+            // No measure is lost (fermata holds may differ slightly with fewer parts).
+            Assert.Equal(p.Written.Measures.Count, p.Info.Measures.Count);
+            Assert.InRange(p.Info.Length, p.Written.Length - 4, p.Written.Length + 0.01);
+        }
+    }
+
+    [Fact]
     public void FocusAltoGreysOtherParts()
     {
         var d = Doc();

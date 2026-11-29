@@ -80,6 +80,11 @@ body.present.words-view #head { display: none; }
   #music svg, #ink { filter: none !important; forced-color-adjust: auto; }
 }
 
+/* Print layout (a hidden viewer laid out at the paper's width) */
+body.print-mode #page { padding: 0; box-shadow: none; }
+body.print-mode #stage { padding: 0; }
+body.print-mode #head { margin-bottom: 4px; }
+
 /* Printing / PDF: the page alone, credits included */
 @media print {
   @page { margin: 0.5in; }
