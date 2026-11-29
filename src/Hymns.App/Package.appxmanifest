@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap2 uap3 rescap">
-  <Identity Name="HymnsApp.Hymns" Publisher="CN=Hymns App Publisher" Version="2.4.0.0" />
+  <Identity Name="HymnsApp.Hymns" Publisher="CN=Hymns App Publisher" Version="2.5.0.0" />
   <Properties>
     <DisplayName>Hymns</DisplayName>
     <PublisherDisplayName>Hymns App</PublisherDisplayName>
