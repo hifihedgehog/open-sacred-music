@@ -25,6 +25,8 @@ public sealed partial class SongPage : Page
     readonly WindowsShell shell = App.Get<WindowsShell>();
     readonly PresenterService presenter = App.Get<PresenterService>();
     readonly SoundEngine engine = App.Get<SoundEngine>();
+    readonly MediaKeys media = App.Get<MediaKeys>();
+    bool prelude;
     double resumeAt;
     bool paused, lastFull;
     double? seekPos;
@@ -41,8 +43,8 @@ public sealed partial class SongPage : Page
     public SongPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; engine.Sequencer.SectionStarted += OnSection; };
-        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; engine.Sequencer.SectionStarted -= OnSection; StopAll(); };
+        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; engine.Sequencer.SectionStarted += OnSection; media.Pressed += OnMediaKey; };
+        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; engine.Sequencer.SectionStarted -= OnSection; media.Pressed -= OnMediaKey; StopAll(); };
         KeyDown += Page_KeyDown;
         CountInButton.IsChecked = settings.CountIn;
         FullHymnButton.IsChecked = settings.PlayFullHymn;
@@ -92,9 +94,11 @@ public sealed partial class SongPage : Page
             await viewer;
             if (current != nav) return;
             settings.LastSong = nav.Id;
+            prelude = nav.Prelude && vm.Setlist != null;
             Fill();
             SendLoad();
             PushToPresenter();
+            if (prelude) StartPrelude();
         }
         catch (Exception ex)
         {
@@ -143,6 +147,7 @@ public sealed partial class SongPage : Page
         UpdateTempoText();
         UpdateFullHymnText();
         BuildStartAt();
+        BuildPracticeTracks();
         seekPos = null;
         SectionText.Text = "";
         loopFrom = loopTo = null;
@@ -428,8 +433,11 @@ public sealed partial class SongPage : Page
     void StepVerse(int d)
     {
         int n = vm.VerseCount;
-        if (n < 2) return;
         var sel = vm.Prefs.Verses;
+        // Past the last verse (or before the first), a page-turner moves through the setlist.
+        bool atEnd = n < 2 || (sel is { Length: 1 } && sel[0] + d >= n) || (sel is { Length: 1 } && sel[0] + d < 0) || (sel == null && d < 0);
+        if (atEnd && vm.Neighbor(d) is { } song) { Open(song); return; }
+        if (n < 2) return;
         int cur = sel is { Length: 1 } ? sel[0] : (d > 0 ? -1 : n);
         int next = Math.Clamp(cur + d, 0, n - 1);
         if (sel is { Length: 1 } && next == cur) return;
@@ -715,7 +723,7 @@ public sealed partial class SongPage : Page
         seq.Tempo = TempoSlider.Value / 100;
         seq.Mute = mute; seq.Solo = solo;
         seq.Metronome = MetronomeButton.IsChecked == true;
-        engine.Volume = (float)(VolumeSlider.Value / 100);
+        engine.Volume = (float)(VolumeSlider.Value / 100 * (prelude ? 0.7 : 1));
         bool loop = LoopButton.IsChecked == true;
         var start = from switch { "intro" => PlayFrom.Introduction, "position" => PlayFrom.Position, "full" => PlayFrom.FullHymn, _ => PlayFrom.Start };
         double position = resumeAt;
@@ -757,6 +765,7 @@ public sealed partial class SongPage : Page
         SetPlayIcon(recordingPlaying);
         host?.Send(new { type = "stop" });
         EndSections();
+        AfterSong();
     });
 
     async Task PlayRecording()
@@ -772,7 +781,7 @@ public sealed partial class SongPage : Page
         finally { Busy.Visibility = Visibility.Collapsed; }
     }
 
-    void Stop_Click(object sender, RoutedEventArgs e) => StopAll();
+    void Stop_Click(object sender, RoutedEventArgs e) { prelude = false; StopAll(); }
 
     void StopAll()
     {
@@ -796,6 +805,7 @@ public sealed partial class SongPage : Page
     void SetPlayIcon(bool isPlaying)
     {
         PlayIcon.Glyph = isPlaying ? "\uE769" : "\uE768";
+        if (vm.Song != null) media.Show(isPlaying, vm.Title, vm.CitationText);
         KeepAwake.Set("playing", isPlaying);
         ToolTipService.SetToolTip(PlayButton, isPlaying ? "Pause (Space)" : "Play (Space)");
         AutomationProperties.SetName(PlayButton, isPlaying ? "Pause" : "Play");
@@ -881,6 +891,7 @@ public sealed partial class SongPage : Page
     void OnSection(int section) => DispatcherQueue.TryEnqueue(() =>
     {
         if (!playing) return;
+        if (prelude) { SectionText.Text = $"Prelude · {vm.SetlistIndex + 1} of {vm.Setlist?.Items.Count}"; return; }
         var verses = VersesToPlay();
         if (section < 0) SectionText.Text = "Introduction";
         else if (vm.VerseCount > 1) SectionText.Text = $"Verse {section + 1} of {vm.VerseCount}";
@@ -953,12 +964,29 @@ public sealed partial class SongPage : Page
     }
 
     // ---------------------------------------------------------------- save as audio
-    async void SaveAudio_Click(object sender, RoutedEventArgs e)
+    void SaveAudio_Click(object sender, RoutedEventArgs e) => SaveAudio(null, null);
+
+    /// <summary>Practice tracks: one part loud and in the middle, the others soft to the sides.</summary>
+    void BuildPracticeTracks()
+    {
+        PracticeTrackItem.Items.Clear();
+        bool satb = vm.Layout == "satb" && vm.Score != null;
+        var parts = satb ? new[] { (0, "Soprano"), (1, "Alto"), (2, "Tenor"), (3, "Bass") } : new[] { (0, "Melody") };
+        foreach (var (ch, name) in parts)
+        {
+            var item = new MenuFlyoutItem { Text = name + "…" };
+            item.Click += (_, _) => SaveAudio(ch, name);
+            PracticeTrackItem.Items.Add(item);
+        }
+        PracticeTrackItem.Visibility = vm.PlaybackScore() != null ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    async void SaveAudio(int? emphasis, string? partName)
     {
         var score = vm.PlaybackScore();
         if (score == null) { App.Window!.Notify("This song has no music to record."); return; }
         bool full = FullHymnButton.IsChecked == true;
-        string suffix = full ? (vm.HasIntroduction ? " (introduction and verses)" : " (all verses)") : "";
+        string suffix = (partName != null ? $" ({partName.ToLowerInvariant()} practice)" : "") + (full ? (vm.HasIntroduction ? " (introduction and verses)" : " (all verses)") : "");
         var path = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, "WAV audio", ".wav", Windows.Storage.Pickers.PickerLocationId.MusicLibrary);
         if (path == null) return;
         string ensemble = IsRecording ? settings.Instrument : source;
@@ -969,12 +997,54 @@ public sealed partial class SongPage : Page
         try
         {
             await AudioExport.RenderWavAsync(engine.BankPath, score,
-                new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null),
+                new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null, emphasis),
                 path, new Progress<double>(p => BusyText.Text = $"Recording the accompaniment… {p:P0}"));
             App.Window!.Notify("Saved " + Path.GetFileName(path) + ". It plays on any phone, speaker or computer.");
         }
         catch (Exception ex) { App.Window!.Notify("The recording couldn't be saved: " + ex.Message, isError: true); }
         finally { Busy.Visibility = Visibility.Collapsed; }
+    }
+    // ---------------------------------------------------------------- media keys, setlists and prelude
+    void OnMediaKey(string key) => DispatcherQueue.TryEnqueue(() =>
+    {
+        switch (key)
+        {
+            case "play": if (!playing) Play_Click(this, new RoutedEventArgs()); break;
+            case "pause": if (playing) Pause(); else if (recordingPlaying) host?.Send(new { type = "recording", cmd = "pause" }); break;
+            case "next": if (vm.Neighbor(1) is { } n) Open(n); else StepVerse(1); break;
+            case "previous": if (vm.Neighbor(-1) is { } p) Open(p); else StepVerse(-1); break;
+            case "stop": prelude = false; StopAll(); break;
+        }
+    });
+
+    /// <summary>A hymn finished. In a prelude the next one plays by itself (around the list);
+    /// in a setlist the next song is opened and ready for when it's needed.</summary>
+    async void AfterSong()
+    {
+        if (vm.Setlist is not { } list || list.Items.Count == 0) return;
+        var nav = current;
+        if (prelude)
+        {
+            int next = (vm.SetlistIndex + 1) % list.Items.Count;
+            await Task.Delay(3000);
+            if (!prelude || current != nav) return;
+            App.Window!.OpenSong(list.Items[next].SongId, list.Id, next, prelude: true);
+            return;
+        }
+        if (vm.Neighbor(1) is not { } n) return;
+        await Task.Delay(1500);
+        if (playing || current != nav) return;
+        var song = db.GetSong(n.Id);
+        Open(n);
+        App.Window!.Notify($"Ready: {ProgramRoles.Name(list.Items[n.Index].Role, list.Items[n.Index].Label)} — {song?.Title}. Press Play when it's time.");
+    }
+
+    /// <summary>Prelude: each hymn once through, softly, then the next.</summary>
+    void StartPrelude()
+    {
+        if (vm.PlaybackScore() == null) { AfterSong(); return; }
+        Play("start");
+        SectionText.Text = $"Prelude · {vm.SetlistIndex + 1} of {vm.Setlist!.Items.Count}";
     }
     // ---------------------------------------------------------------- back to the original
     void UpdateReset()

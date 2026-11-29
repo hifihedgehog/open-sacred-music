@@ -34,6 +34,8 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - Plays like an accompanist: fermatas are held, and the last verse slows gently at the end.
 - **Save the accompaniment as audio** (WAV) to play on any phone or speaker when no one can play and no computer is available.
 - The screen stays on while music plays or the presenter is open.
+- **Practice tracks**: save audio with one part (soprano, alto, tenor or bass) loud in the middle and the others soft to the sides.
+- **Media keys and remotes**: play/pause, next and previous from keyboards, headsets, Bluetooth remotes and the Windows media overlay. Page-turner pedals (Page Up/Down or arrows) step through verses, then on to the next song in a setlist.
 - **Full hymn** (on by default): Play accompanies a congregation from start to finish: the introduction marked in the hymnbook, then the hymn once for every verse (or the verses you chose), with a breath between. The play bar shows *Introduction* / *Verse 2 of 4*, and the presenter turns to each verse as it begins.
 - Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
   string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp,
@@ -48,7 +50,8 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 **Setlists**
 - Plan a meeting: opening, sacrament, intermediate, rest and closing hymns (or any label), with verses
   and notes. Drag to reorder.
-- Present a setlist in order; Ctrl + ← / → moves between its songs.
+- Present a setlist in order; Ctrl + ← / → moves between its songs. When a hymn ends, the next song is opened and ready.
+- **Play as prelude**: every song in a setlist once through, softly, one after another, until you stop.
 - Print a program, save it as PDF, share or copy it. Export and import setlist files (`.hymnset`).
 
 **Sharing and output**

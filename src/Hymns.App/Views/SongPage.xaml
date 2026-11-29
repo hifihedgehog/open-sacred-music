@@ -97,6 +97,7 @@
                                     <MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA90;" /></MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem x:Name="SaveAudioItem" Text="Save the accompaniment as audio (WAV)…" Click="SaveAudio_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8D6;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                            <MenuFlyoutSubItem x:Name="PracticeTrackItem" Text="Save a practice track"><MenuFlyoutSubItem.Icon><FontIcon Glyph="&#xE7F6;" /></MenuFlyoutSubItem.Icon></MenuFlyoutSubItem>
                             <MenuFlyoutItem Text="Print…" Click="Print_Click">
                                     <MenuFlyoutItem.KeyboardAccelerators><KeyboardAccelerator Key="P" Modifiers="Control" /></MenuFlyoutItem.KeyboardAccelerators>
                                     <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE749;" /></MenuFlyoutItem.Icon>
@@ -238,7 +239,7 @@
                     <TextBlock x:Name="SectionText" Style="{StaticResource ToolLabel}" MinWidth="96" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextBrush}"
                                AutomationProperties.LiveSetting="Polite" />
                     <Rectangle Style="{StaticResource ToolDivider}" />
-                    <ComboBox x:Name="SourceBox" DisplayMemberPath="Name" MinWidth="220" MaxDropDownHeight="560" Height="34" SelectionChanged="Source_SelectionChanged" AutomationProperties.Name="Sound" ToolTipService.ToolTip="What to play" />
+                    <ComboBox x:Name="SourceBox" MinWidth="220" MaxDropDownHeight="560" Height="34" SelectionChanged="Source_SelectionChanged" AutomationProperties.Name="Sound" ToolTipService.ToolTip="What to play" />
                     <TextBlock Text="Tempo" Style="{StaticResource ToolLabel}" />
                     <Slider x:Name="TempoSlider" Width="120" Minimum="50" Maximum="150" StepFrequency="5" Value="100" VerticalAlignment="Center"
                             ValueChanged="Tempo_ValueChanged" AutomationProperties.Name="Tempo percent" />

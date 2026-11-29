@@ -64,6 +64,9 @@
                     <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE7F4;" FontSize="14" /><TextBlock Text="Present" /></StackPanel>
                 </Button>
                 <Button Click="OpenFirst_Click" Content="Open first song" />
+                <Button Click="Prelude_Click" AutomationProperties.Name="Play as prelude" ToolTipService.ToolTip="Play every song once through, softly, one after another, until you stop (prelude music before a meeting)">
+                    <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE8D6;" FontSize="14" /><TextBlock Text="Play as prelude" /></StackPanel>
+                </Button>
                 <DropDownButton Content="Program">
                     <DropDownButton.Flyout>
                         <MenuFlyout Placement="Bottom">

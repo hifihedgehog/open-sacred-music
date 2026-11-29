@@ -9,7 +9,8 @@ public static class AudioExport
 {
     const int SampleRate = 44100;
 
-    public sealed record Options(int[] Programs, int Reverb, double Tempo, int Mute, int Solo, PlayFrom From, IReadOnlyList<int>? Verses);
+    /// <param name="Emphasis">A practice track: the channel (0 soprano/melody … 3 bass) brought forward; the others play softly to the sides.</param>
+    public sealed record Options(int[] Programs, int Reverb, double Tempo, int Mute, int Solo, PlayFrom From, IReadOnlyList<int>? Verses, int? Emphasis = null);
 
     public static async Task RenderWavAsync(string bankPath, PlaybackScore score, Options o, string path, IProgress<double>? progress = null, CancellationToken ct = default)
     {
@@ -20,7 +21,9 @@ public static class AudioExport
             for (int ch = 0; ch < 5; ch++)
             {
                 synth.ProcessMidiMessage(ch, 0xC0, o.Programs[ch], 0);
-                synth.ProcessMidiMessage(ch, 0xB0, 10, pans[ch]);
+                bool lead = o.Emphasis == ch;
+                synth.ProcessMidiMessage(ch, 0xB0, 10, o.Emphasis == null || lead ? (lead ? 64 : pans[ch]) : (ch % 2 == 0 ? 30 : 98));
+                synth.ProcessMidiMessage(ch, 0xB0, 7, o.Emphasis == null ? 100 : lead ? 127 : 48);
                 synth.ProcessMidiMessage(ch, 0xB0, 91, o.Reverb);
                 synth.ProcessMidiMessage(ch, 0xB0, 93, o.Reverb / 6);
             }

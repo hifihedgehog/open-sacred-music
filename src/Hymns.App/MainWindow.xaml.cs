@@ -23,7 +23,7 @@ public sealed record SongSuggestion(string Id, string Number, string Title, stri
 }
 
 /// <summary>Opening a song, optionally as part of a setlist.</summary>
-public sealed record SongNav(string Id, long SetlistId = 0, int Index = 0);
+public sealed record SongNav(string Id, long SetlistId = 0, int Index = 0, bool Prelude = false);
 
 public sealed partial class MainWindow : Window
 {
@@ -112,9 +112,9 @@ public sealed partial class MainWindow : Window
     }
     object? currentParam;
 
-    public void OpenSong(string id, long setlistId = 0, int index = 0)
+    public void OpenSong(string id, long setlistId = 0, int index = 0, bool prelude = false)
     {
-        var nav = new SongNav(id, setlistId, index);
+        var nav = new SongNav(id, setlistId, index, prelude);
         if (ContentFrame.Content is SongPage sp) { sp.Open(nav); return; }
         currentParam = nav;
         ContentFrame.Navigate(typeof(SongPage), nav, new DrillInNavigationTransitionInfo());

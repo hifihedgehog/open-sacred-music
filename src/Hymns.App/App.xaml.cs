@@ -47,6 +47,7 @@ public partial class App : Application
         builder.Services.AddSingleton<PresenterService>();
         builder.Services.AddSingleton<FolderWatcher>();
         builder.Services.AddSingleton<SoundEngine>();
+        builder.Services.AddSingleton<MediaKeys>();
         host = builder.Build();
 
         Window = new MainWindow();

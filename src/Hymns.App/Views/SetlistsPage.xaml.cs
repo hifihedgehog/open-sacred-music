@@ -262,6 +262,14 @@ public sealed partial class SetlistsPage : Page
         App.Window!.OpenSong(first.Song!.Id, editor.Setlist.Id, editor.Items.IndexOf(first));
     }
 
+    void Prelude_Click(object sender, RoutedEventArgs e)
+    {
+        if (editor == null) return;
+        SaveNow();
+        var first = editor.Items.FirstOrDefault(i => i.Song != null);
+        if (first == null) { App.Window!.Notify("Add some songs first."); return; }
+        App.Window!.OpenSong(first.Song!.Id, editor.Setlist.Id, editor.Items.IndexOf(first), prelude: true);
+    }
     void OpenFirst_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;
