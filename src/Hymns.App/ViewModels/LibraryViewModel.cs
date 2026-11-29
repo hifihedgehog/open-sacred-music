@@ -27,6 +27,7 @@ public sealed class SongGroup(string key, IEnumerable<SongRow> rows) : List<Song
 {
     public string Key { get; } = key;
     public bool HasKey => Key.Length > 0;
+    public override string ToString() => HasKey ? Key : "Songs";
 }
 
 public sealed partial class LibraryViewModel : ObservableObject

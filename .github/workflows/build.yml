@@ -14,8 +14,8 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - name: Unit tests
@@ -25,8 +25,8 @@ jobs:
     needs: test
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
@@ -38,7 +38,7 @@ jobs:
         run: |
           if ($env:PFX) {
             $path = Join-Path $env:RUNNER_TEMP 'hymns.pfx'
-            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:PFX))
+            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String(($env:PFX -replace '\s', '')))
             "path=$path" >> $env:GITHUB_OUTPUT
           } else {
             Write-Host '::warning::HYMNS_SIGNING_PFX is not set; the package will be unsigned.'
@@ -68,7 +68,7 @@ jobs:
         shell: pwsh
         run: Remove-Item (Join-Path $env:RUNNER_TEMP 'hymns.pfx') -ErrorAction SilentlyContinue
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Hymns-${{ steps.ver.outputs.version }}
           path: artifacts/publish
