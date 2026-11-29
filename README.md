@@ -93,11 +93,20 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 
 ## Installing
 
-1. Build (below) or download a build from GitHub Actions.
-2. In the publish folder, right-click **Install-Hymns.ps1 › Run with PowerShell**. The first time on a
-   PC it asks for administrator permission once, to trust the app's signing certificate.
-3. Hymns installs with the Windows App Runtime it needs. When the publish folder is on OneDrive or a
-   network share, the app checks it for updates each time it starts (`Hymns.appinstaller`).
+**The simple way: `Hymns-Setup.exe`.** One file for every Windows 10 and 11 PC (x64, ARM64 and x86).
+Double-click it and select **Install**. It installs Hymns for the current user, adds it to the Start
+menu and to **Settings › Apps** (where it can be uninstalled), and offers it for opening MusicXML and
+setlist files. There's no certificate step and no administrator prompt. Running a newer Setup updates
+Hymns and keeps favorites, setlists, notes and settings. Because Setup isn't signed, Windows may show
+"Windows protected your PC" the first time a downloaded copy runs: select **More info › Run anyway**.
+
+For IT-style deployment: `Hymns-Setup.exe /quiet` installs without a window, and
+`"%LOCALAPPDATA%\Programs\Hymns\Uninstall Hymns.exe" /uninstall /quiet [/removedata]` removes it.
+
+**The MSIX package** (`build.ps1`) is still available for PCs that trust the signing certificate:
+in the publish folder, right-click **Install-Hymns.ps1 › Run with PowerShell**. The first time on a PC
+it asks for administrator permission once, to trust the certificate. When the publish folder is on
+OneDrive or a network share, that version checks it for updates each time it starts.
 
 ## Building
 
@@ -106,7 +115,8 @@ Tools, or the SDK on its own).
 
 ```powershell
 dotnet test --project tests\Hymns.Tests\Hymns.Tests.csproj   # unit tests
-.\build.ps1                                                   # signed bundle in artifacts\publish
+.\build-setup.ps1                                             # Hymns-Setup.exe in artifacts\publish
+.\build.ps1                                                   # signed MSIX bundle in artifacts\publish
 .\build.ps1 -Version 2.1.0.0 -PublishDir "$env:OneDrive\Apps\Hymns"
 ```
 

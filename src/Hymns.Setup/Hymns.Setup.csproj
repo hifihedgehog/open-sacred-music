@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Hymns-Setup.exe: installs Hymns for the current user (no certificate, no administrator).
+       Targets .NET Framework 4.8, which every Windows 10 and 11 PC already has, so Setup itself stays tiny.
+       build.ps1 appends the app (a zip) to the end of the built exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Hymns-Setup</AssemblyName>
+    <RootNamespace>Hymns.Setup</RootNamespace>
+    <ApplicationIcon>..\Hymns.App\Assets\Hymns.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.0.0.0</Version>
+    <Product>Hymns</Product>
+    <Company>Hymns App</Company>
+    <Description>Hymns Setup</Description>
+    <Copyright></Copyright>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <EmbeddedResource Include="..\Hymns.App\Assets\Square150x150Logo.scale-200.png" LogicalName="logo.png" />
+  </ItemGroup>
+
+</Project>

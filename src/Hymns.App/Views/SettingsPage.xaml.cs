@@ -50,7 +50,7 @@ public sealed partial class SettingsPage : Page
         DisplayBox.Tag = displays;
         UpdateWatch();
         UpdateLocation();
-        VersionText.Text = $"Hymns {env.Version}" + (env.IsPackaged ? "" : " (development build)");
+        VersionText.Text = $"Hymns {env.Version}" + (env.IsDevelopmentBuild ? " (development build)" : "");
         BuildOfflineScopes();
         OfflineConcurrency.Value = Math.Clamp(s.OfflineConcurrency, 1, 8);
         downloader.Concurrency = OfflineConcurrency.Value is var cv ? (int)cv : 6;

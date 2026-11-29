@@ -15,6 +15,8 @@ public sealed class AppEnvironment
     public string WebViewDataFolder => Path.Combine(LocalFolder, "WebView2");
     public bool IsPackaged { get; }
     public string Version { get; }
+    /// <summary>Run straight from a build folder rather than installed.</summary>
+    public bool IsDevelopmentBuild { get; }
 
     string LocationFile => Path.Combine(LocalFolder, "library-location.json");
 
@@ -32,7 +34,10 @@ public sealed class AppEnvironment
         {
             IsPackaged = false;
             LocalFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Hymns");
-            Version = typeof(AppEnvironment).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
+            // Installed by Hymns-Setup.exe: the build stamps the release version on the assembly.
+            var v = typeof(AppEnvironment).Assembly.GetName().Version;
+            IsDevelopmentBuild = v == null || v.Major <= 1 && v.Minor == 0;
+            Version = v?.ToString(3) ?? "1.0.0";
         }
         Directory.CreateDirectory(LocalFolder);
         DataFolder = ReadLocation() ?? LocalFolder;

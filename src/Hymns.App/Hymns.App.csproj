@@ -48,10 +48,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\**\*" />
-    <Content Include="Web\**\*" />
-    <Content Include="Seed\**\*" />
-    <Content Include="Sounds\**\*" />
+    <!-- Copied next to the app too, for the non-MSIX build that Hymns-Setup.exe installs. -->
+    <Content Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Web\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Seed\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Sounds\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
