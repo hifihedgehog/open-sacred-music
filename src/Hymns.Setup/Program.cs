@@ -8,36 +8,32 @@ namespace Hymns.Setup;
 static class Program
 {
     /// <summary>
-    /// Hymns-Setup.exe            install or update (with the app appended to the exe)
-    /// Hymns-Setup.exe /quiet     install without any window (for deploying to several PCs)
-    /// "Uninstall Hymns.exe" /uninstall [/quiet] [/removedata]
+    /// Hymns-Setup.exe              install or update Hymns (the app is appended to the exe)
+    /// Hymns-Setup.exe /quiet       install without a window (still asks for administrator permission once per PC)
+    /// Hymns-Setup.exe /trustcert   internal: run elevated to trust the signing certificate
+    /// Uninstall Hymns like any app: right-click it in Start, or Settings > Apps > Installed apps.
     /// </summary>
     [STAThread]
     static int Main(string[] args)
     {
-        bool Has(string s) => args.Any(a => string.Equals(a, s, StringComparison.OrdinalIgnoreCase));
-        var payload = Installer.Payload.Find();
-        bool uninstall = Has("/uninstall") || payload == null;   // the copy without the app inside is the uninstaller
-        bool quiet = Has("/quiet");
+        if (args.Length == 2 && args[0].Equals("/trustcert", StringComparison.OrdinalIgnoreCase))
+            return Installer.TrustCertificate(args[1]);
 
-        if (uninstall && !Has("/fromtemp") && Installer.RelaunchFromTempIfInstalled(args)) return 0;
-        try
+        bool quiet = args.Any(a => a.Equals("/quiet", StringComparison.OrdinalIgnoreCase));
+        var payload = Installer.Payload.Find();
+        if (payload == null)
         {
-            if (quiet)
-            {
-                try
-                {
-                    if (uninstall) Installer.Uninstall(Has("/removedata"), (_, _) => { });
-                    else Installer.Install(payload, (_, _) => { }, CancellationToken.None);
-                    return 0;
-                }
-                catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
-            }
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new SetupForm(uninstall ? SetupForm.Mode.Uninstall : SetupForm.Mode.Install, payload));
-            return 0;
+            if (!quiet) MessageBox.Show("This copy of Hymns Setup is incomplete. Download it again.", "Hymns Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return 2;
         }
-        finally { if (Has("/fromtemp")) Installer.DeleteSelfLater(); }
+        if (quiet)
+        {
+            try { Installer.Install(payload, (_, _) => { }, CancellationToken.None); return 0; }
+            catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
+        }
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+        Application.Run(new SetupForm(payload));
+        return 0;
     }
 }

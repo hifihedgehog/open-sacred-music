@@ -94,19 +94,21 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 ## Installing
 
 **The simple way: `Hymns-Setup.exe`.** One file for every Windows 10 and 11 PC (x64, ARM64 and x86).
-Double-click it and select **Install**. It installs Hymns for the current user, adds it to the Start
-menu and to **Settings › Apps** (where it can be uninstalled), and offers it for opening MusicXML and
-setlist files. There's no certificate step and no administrator prompt. Running a newer Setup updates
-Hymns and keeps favorites, setlists, notes and settings. Because Setup isn't signed, Windows may show
-"Windows protected your PC" the first time a downloaded copy runs: select **More info › Run anyway**.
+Double-click it and select **Install**. It installs Hymns as an MSIX app, like a Microsoft Store app:
+it's in Start, and uninstalls from Start (right-click › **Uninstall**) or **Settings › Apps**. The first
+time on a PC, Windows asks for administrator permission once, so Setup can add the app's signing
+certificate (`HymnsSigning.cer`) to the PC's Trusted People; after that, installs and updates need no
+permission. Running a newer Setup updates Hymns and keeps favorites, setlists, notes and settings
+(a library from an earlier non-MSIX install is brought over). Because Setup itself isn't signed by a
+public authority, Windows may show "Windows protected your PC" the first time a downloaded copy runs:
+select **More info › Run anyway**. `Hymns-Setup.exe /quiet` installs without a window.
 
-For IT-style deployment: `Hymns-Setup.exe /quiet` installs without a window, and
-`"%LOCALAPPDATA%\Programs\Hymns\Uninstall Hymns.exe" /uninstall /quiet [/removedata]` removes it.
+Keep the certificate's private key (`.pfx`) safe and out of the repository: any PC that trusts the
+certificate trusts packages signed with it.
 
-**The MSIX package** (`build.ps1`) is still available for PCs that trust the signing certificate:
-in the publish folder, right-click **Install-Hymns.ps1 › Run with PowerShell**. The first time on a PC
-it asks for administrator permission once, to trust the certificate. When the publish folder is on
-OneDrive or a network share, that version checks it for updates each time it starts.
+The publish folder also has the bundle on its own for PCs that already trust the certificate
+(double-click `Hymns.msixbundle`), and `Install-Hymns.ps1`, which installs through `Hymns.appinstaller`
+so a copy on OneDrive or a network share checks that folder for updates each time Hymns starts.
 
 ## Building
 
@@ -115,8 +117,8 @@ Tools, or the SDK on its own).
 
 ```powershell
 dotnet test --project tests\Hymns.Tests\Hymns.Tests.csproj   # unit tests
-.\build-setup.ps1                                             # Hymns-Setup.exe in artifacts\publish
-.\build.ps1                                                   # signed MSIX bundle in artifacts\publish
+.\build-setup.ps1                                             # signed bundle + Hymns-Setup.exe in artifacts\publish
+.\build.ps1                                                   # signed MSIX bundle only
 .\build.ps1 -Version 2.1.0.0 -PublishDir "$env:OneDrive\Apps\Hymns"
 ```
 

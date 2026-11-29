@@ -175,12 +175,58 @@
     return Math.max(260, box.w - pagePad(s) - 6) / s;
   }
 
+  const BASE_SPACING = 0.85;   // OSMD's default VoiceSpacingMultiplierVexflow
+
   function renderAt(s) {
     document.documentElement.style.setProperty("--s", s);
     if (st.view !== "music" || !osmd || !st.loadedXml) return;
     music.style.width = lineWidth(s) * s + "px";
     osmd.zoom = s;
+    // Words must never collide. Short notes under long syllables can still squeeze them together, so
+    // check what was drawn and, if any syllables touch, give the notes more room (fewer measures a line).
+    let spacing = BASE_SPACING;
+    osmd.EngravingRules.VoiceSpacingMultiplierVexflow = spacing;
     osmd.render();
+    for (let i = 0; i < 6 && lyricsCollide(); i++) {
+      spacing *= 1.25;
+      osmd.EngravingRules.VoiceSpacingMultiplierVexflow = spacing;
+      osmd.render();
+    }
+    // A narrow window at a large size can leave a measure no room to grow: draw the notes a little
+    // smaller (the line keeps the window's width) until the words fit.
+    for (let z = s * 0.88, i = 0; i < 10 && lyricsCollide(); i++, z *= 0.88) {
+      osmd.zoom = z;
+      osmd.render();
+    }
+  }
+
+  /** True when any two words (or a word and its hyphen) on the same line of lyrics overlap. */
+  function lyricsCollide() {
+    const items = [];
+    for (const t of music.querySelectorAll("svg text")) {
+      const s = t.textContent.trim();
+      if (!s || s === "⌜" || s === "⌝") continue;   // introduction brackets aren't words
+      const r = t.getBoundingClientRect();
+      if (r.width > 0) items.push({ s, left: r.left, right: r.right, top: r.top });
+    }
+    items.sort((a, b) => a.top - b.top || a.left - b.left);
+    // Group into rows by vertical position, then look for horizontal overlap within each row.
+    // The same text drawn twice in the same place (e.g. a hyphen shared by two voices) isn't a collision.
+    let row = [], top = -1e9;
+    const check = () => {
+      row.sort((a, b) => a.left - b.left);
+      for (let i = 1; i < row.length; i++) {
+        const a = row[i - 1], b = row[i];
+        if (a.s === b.s && Math.abs(a.left - b.left) < 1) continue;
+        if (b.left < a.right - 0.5) return true;
+      }
+      return false;
+    };
+    for (const r of items) {
+      if (Math.abs(r.top - top) > 2) { if (check()) return true; row = []; top = r.top; }
+      row.push(r);
+    }
+    return check();
   }
 
   function fits() {

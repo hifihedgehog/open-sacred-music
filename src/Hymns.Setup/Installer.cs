@@ -1,58 +1,79 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.Win32;
+using Windows.Management.Deployment;
 
 namespace Hymns.Setup;
 
 /// <summary>
-/// Installs Hymns for the current user: copies the app to %LOCALAPPDATA%\Programs\Hymns, adds it to the
-/// Start menu, lists it in Settings &gt; Apps (with an uninstaller), and offers it for MusicXML and setlist files.
-/// No certificate and no administrator permission are needed.
+/// Installs Hymns as an MSIX app, like a Microsoft Store app: it appears in Start and in Settings &gt; Apps and
+/// uninstalls from either. The package is signed with the app's own certificate, which Windows has to trust first:
+/// the first time on a PC, Setup asks for administrator permission once to add it to the PC's Trusted People.
 /// </summary>
 static class Installer
 {
     public const string AppName = "Hymns";
     public const string PublisherName = "Hymns App";
-    const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Hymns";
+    const string PackageName = "HymnsApp.Hymns";
+    const string PackagePublisher = "CN=Hymns App Publisher";
     const string Marker = "HYMNSPK1";
-
-    public static string InstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppName);
-    public static string AppExe => Path.Combine(InstallDir, "Hymns.exe");
-    public static string UninstallerExe => Path.Combine(InstallDir, "Uninstall Hymns.exe");
-    /// <summary>Favorites, setlists, notes, settings and downloads (the app's own data folder).</summary>
-    public static string DataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
-    static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), AppName + ".lnk");
+    /// <summary>Where the earlier, non-MSIX Setup put Hymns (replaced by the MSIX).</summary>
+    const string OldUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Hymns";
+    static string OldDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
 
     public static string SelfPath => Assembly.GetEntryAssembly().Location;
     /// <summary>The version this Setup installs (the build stamps it on Setup's own assembly).</summary>
     public static Version SetupVersion => Normal(Assembly.GetEntryAssembly().GetName().Version);
-
+    public static string Display(Version v) => v == null ? "" : v.ToString(v.Revision > 0 ? 4 : 3);
     /// <summary>"2.6.0" and "2.6.0.0" are the same version.</summary>
     static Version Normal(Version v) => new(v.Major, v.Minor, Math.Max(0, v.Build), Math.Max(0, v.Revision));
 
-    public static string Display(Version v) => v == null ? "" : v.ToString(v.Revision > 0 ? 4 : 3);
+    // ------------------------------------------------------------------ what's on this PC
+    static Windows.ApplicationModel.Package FindPackage()
+    {
+        try { return new PackageManager().FindPackagesForUser(string.Empty, PackageName, PackagePublisher).FirstOrDefault(); }
+        catch { return null; }
+    }
 
-    /// <summary>The installed version, from Settings &gt; Apps, if Hymns is installed and still there.</summary>
+    /// <summary>The installed MSIX version, if Hymns is installed.</summary>
     public static Version InstalledVersion
     {
         get
         {
-            using var key = Registry.CurrentUser.OpenSubKey(UninstallKey);
-            if (key?.GetValue("DisplayVersion") is string s && File.Exists(AppExe) && Version.TryParse(s, out var v)) return Normal(v);
-            return null;
+            var v = FindPackage()?.Id.Version;
+            return v == null ? null : new Version(v.Value.Major, v.Value.Minor, v.Value.Build, v.Value.Revision);
         }
     }
 
+    /// <summary>True when the earlier, non-MSIX Hymns is installed (Setup replaces it).</summary>
+    public static bool OldInstallPresent
+    {
+        get { using var key = Registry.CurrentUser.OpenSubKey(OldUninstallKey); return key?.GetValue("UninstallString") is string; }
+    }
+
+    /// <summary>True when this PC already trusts the certificate Hymns is signed with.</summary>
+    public static bool CertificateTrusted(Payload p)
+    {
+        var cert = new X509Certificate2(p.ReadFile("HymnsSigning.cer"));
+        using var store = new X509Store(StoreName.TrustedPeople, StoreLocation.LocalMachine);
+        store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
+        return store.Certificates.Find(X509FindType.FindByThumbprint, cert.Thumbprint, false).Count > 0;
+    }
+
     // ------------------------------------------------------------------ payload
-    /// <summary>The app, zipped, appended to this exe: [exe][zip][zip length: 8 bytes][HYMNSPK1].</summary>
+    /// <summary>The app, zipped, appended to this exe: [exe][zip][zip length: 8 bytes][HYMNSPK1].
+    /// The zip holds Hymns.msixbundle, HymnsSigning.cer and Dependencies\&lt;arch&gt;\*.msix.</summary>
     public sealed class Payload
     {
         public long Offset, Length;
@@ -68,7 +89,29 @@ static class Installer
             long offset = f.Length - 16 - len;
             return len > 0 && offset > 0 ? new Payload { Offset = offset, Length = len } : null;
         }
+
+        public ZipArchive Open(out Stream file)
+        {
+            file = File.OpenRead(SelfPath);
+            return new ZipArchive(new SubStream(file, Offset, Length), ZipArchiveMode.Read);
+        }
+
+        public byte[] ReadFile(string name)
+        {
+            using var zip = Open(out var file);
+            using (file)
+            {
+                var e = zip.Entries.First(x => PathOf(x).Equals(name, StringComparison.OrdinalIgnoreCase));
+                using var s = e.Open();
+                using var m = new MemoryStream();
+                s.CopyTo(m);
+                return m.ToArray();
+            }
+        }
     }
+
+    /// <summary>An entry's path with forward slashes (zips made by Windows PowerShell use backslashes).</summary>
+    static string PathOf(ZipArchiveEntry e) => e.FullName.Replace('\\', '/');
 
     /// <summary>This PC's processor (not the one Setup happens to run as).</summary>
     public static string Architecture
@@ -85,187 +128,169 @@ static class Installer
         }
     }
 
-    /// <summary>Space the app takes once installed on this PC.</summary>
-    public static long InstalledSize(Payload p)
-    {
-        using var zip = OpenZip(p, out var file);
-        using (file) return Entries(zip).Sum(e => e.Length);
-    }
-
-    static ZipArchive OpenZip(Payload p, out Stream file)
-    {
-        file = File.OpenRead(SelfPath);
-        return new ZipArchive(new SubStream(file, p.Offset, p.Length), ZipArchiveMode.Read);
-    }
-
-    /// <summary>An entry's path with forward slashes (zips made by Windows PowerShell use backslashes).</summary>
-    static string PathOf(ZipArchiveEntry e) => e.FullName.Replace('\\', '/');
-
-    /// <summary>The files for this PC: everything shared, plus this processor's own.</summary>
-    static IEnumerable<ZipArchiveEntry> Entries(ZipArchive zip)
-    {
-        string arch = Architecture + "/";
-        bool hasArch = zip.Entries.Any(e => PathOf(e).StartsWith(arch, StringComparison.OrdinalIgnoreCase));
-        if (!hasArch) throw new InvalidOperationException($"This copy of Setup doesn't include Hymns for {Architecture} PCs.");
-        return zip.Entries.Where(e => e.Name.Length > 0 &&
-            (PathOf(e).StartsWith("common/", StringComparison.OrdinalIgnoreCase) || PathOf(e).StartsWith(arch, StringComparison.OrdinalIgnoreCase)));
-    }
-
     // ------------------------------------------------------------------ install
     public static void Install(Payload p, Action<string, double> progress, CancellationToken ct)
     {
-        string staging = InstallDir + ".new", old = InstallDir + ".old";
-        DeleteDir(staging);
-        DeleteDir(old);
-        Directory.CreateDirectory(staging);
-
-        progress("Copying files…", 0);
-        using (var zip = OpenZip(p, out var file))
-        using (file)
+        string temp = Path.Combine(Path.GetTempPath(), "Hymns-Setup-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+        Directory.CreateDirectory(temp);
+        try
         {
-            var entries = Entries(zip).ToList();
-            long total = Math.Max(1, entries.Sum(e => e.Length)), done = 0;
-            var buffer = new byte[1 << 20];
-            foreach (var e in entries)
+            // 1) Unpack the package, certificate and this processor's Windows App Runtime.
+            string arch = Architecture;
+            progress("Preparing…", 0);
+            using (var zip = p.Open(out var file))
+            using (file)
             {
-                ct.ThrowIfCancellationRequested();
-                string rel = PathOf(e).Substring(PathOf(e).IndexOf('/') + 1).Replace('/', Path.DirectorySeparatorChar);
-                string dest = Path.GetFullPath(Path.Combine(staging, rel));
-                if (!dest.StartsWith(staging + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;   // never outside the folder
-                Directory.CreateDirectory(Path.GetDirectoryName(dest));
-                using var src = e.Open();
-                using var dst = File.Create(dest);
-                int n;
-                while ((n = src.Read(buffer, 0, buffer.Length)) > 0)
+                var entries = zip.Entries.Where(e => e.Name.Length > 0 && (!PathOf(e).StartsWith("Dependencies/", StringComparison.OrdinalIgnoreCase)
+                    || PathOf(e).StartsWith($"Dependencies/{arch}/", StringComparison.OrdinalIgnoreCase))).ToList();
+                long total = Math.Max(1, entries.Sum(e => e.Length)), done = 0;
+                var buffer = new byte[1 << 20];
+                foreach (var e in entries)
                 {
-                    dst.Write(buffer, 0, n);
-                    done += n;
-                    progress("Copying files…", (double)done / total);
+                    ct.ThrowIfCancellationRequested();
+                    string dest = Path.GetFullPath(Path.Combine(temp, PathOf(e).Replace('/', Path.DirectorySeparatorChar)));
+                    if (!dest.StartsWith(temp + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                    using var src = e.Open();
+                    using var dst = File.Create(dest);
+                    int n;
+                    while ((n = src.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        dst.Write(buffer, 0, n);
+                        done += n;
+                        progress("Preparing…", 0.3 * done / total);
+                    }
                 }
             }
-        }
 
-        // The uninstaller: this Setup without the app inside.
-        using (var self = File.OpenRead(SelfPath))
-        using (var dst = File.Create(Path.Combine(staging, Path.GetFileName(UninstallerExe))))
-            CopyBytes(self, dst, p.Offset);
-
-        progress("Finishing…", 1);
-        CloseRunningApp();
-        if (Directory.Exists(InstallDir)) MoveWithRetry(InstallDir, old);
-        MoveWithRetry(staging, InstallDir);
-        DeleteDir(old);
-
-        long size = Directory.EnumerateFiles(InstallDir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
-        CreateShortcut(StartMenuLink, AppExe, "Find, display, practice, play, present and share hymns and sheet music.");
-        Register(size);
-        RegisterFileTypes();
-    }
-
-    static void Register(long size)
-    {
-        using var key = Registry.CurrentUser.CreateSubKey(UninstallKey);
-        key.SetValue("DisplayName", AppName);
-        key.SetValue("DisplayVersion", Display(SetupVersion));
-        key.SetValue("Publisher", PublisherName);
-        key.SetValue("DisplayIcon", AppExe + ",0");
-        key.SetValue("InstallLocation", InstallDir);
-        key.SetValue("UninstallString", $"\"{UninstallerExe}\" /uninstall");
-        key.SetValue("QuietUninstallString", $"\"{UninstallerExe}\" /uninstall /quiet");
-        key.SetValue("InstallDate", DateTime.Now.ToString("yyyyMMdd"));
-        key.SetValue("EstimatedSize", (int)Math.Min(int.MaxValue, size / 1024), RegistryValueKind.DWord);
-        key.SetValue("NoModify", 1, RegistryValueKind.DWord);
-        key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
-    }
-
-    // File types Hymns opens. Offered in "Open with" (MusicXML) or made the default (its own setlists).
-    static readonly (string ext, string progId, string description, bool own)[] FileTypes =
-    [
-        (".mxl", "Hymns.MusicXML", "MusicXML score", false),
-        (".musicxml", "Hymns.MusicXML", "MusicXML score", false),
-        (".hymnset", "Hymns.Setlist", "Hymns setlist", true),
-    ];
-
-    static void RegisterFileTypes()
-    {
-        using var classes = Registry.CurrentUser.CreateSubKey(@"Software\Classes");
-        foreach (var (ext, progId, description, own) in FileTypes)
-        {
-            using (var pk = classes.CreateSubKey(progId))
+            // 2) Trust the signing certificate (administrator permission, once per PC).
+            string cer = Path.Combine(temp, "HymnsSigning.cer");
+            if (!CertificateTrusted(p))
             {
-                pk.SetValue("", description);
-                using (var icon = pk.CreateSubKey("DefaultIcon")) icon.SetValue("", AppExe + ",0");
-                using (var cmd = pk.CreateSubKey(@"shell\open\command")) cmd.SetValue("", $"\"{AppExe}\" \"%1\"");
+                progress("Waiting for permission to trust Hymns' certificate…", 0.3);
+                TrustCertificateElevated(cer);
+                if (!CertificateTrusted(p)) throw new InvalidOperationException("The certificate wasn't trusted, so Hymns can't be installed.");
             }
-            using var ek = classes.CreateSubKey(ext);
-            using (var owp = ek.CreateSubKey("OpenWithProgids")) owp.SetValue(progId, "");
-            if (own && string.IsNullOrEmpty(ek.GetValue("") as string)) ek.SetValue("", progId);
+
+            // 3) Replace the earlier non-MSIX install, keeping its library to bring over.
+            bool hadOld = OldInstallPresent;
+            if (hadOld) { progress("Replacing the earlier Hymns…", 0.32); RemoveOldInstall(); }
+
+            // 4) Install the MSIX with its runtime.
+            ct.ThrowIfCancellationRequested();
+            progress("Installing…", 0.35);
+            var deps = Directory.Exists(Path.Combine(temp, "Dependencies", arch))
+                ? Directory.GetFiles(Path.Combine(temp, "Dependencies", arch), "*.msix").Select(f => new Uri(f)).ToList()
+                : new List<Uri>();
+            var pm = new PackageManager();
+            var op = pm.AddPackageAsync(new Uri(Path.Combine(temp, "Hymns.msixbundle")), deps,
+                DeploymentOptions.ForceApplicationShutdown | DeploymentOptions.ForceUpdateFromAnyVersion);
+            // Windows sits near the end for a while as it registers the app: say so, with a moving bar (-1).
+            var reporter = new Progress<DeploymentProgress>(d =>
+            {
+                if (d.percentage >= 90) progress("Finishing installation. This can take a minute…", -1);
+                else progress("Installing…", 0.35 + 0.6 * d.percentage / 90.0);
+            });
+            DeploymentResult result = Task.Run(() => op.AsTask(ct, reporter)).GetAwaiter().GetResult();
+            if (result.ExtendedErrorCode != null)
+                throw new InvalidOperationException(result.ErrorText + (result.ExtendedErrorCode != null ? $" (0x{result.ExtendedErrorCode.HResult:X8})" : ""));
+
+            // 5) Bring the earlier library (favorites, setlists, notes, settings) into the new install.
+            progress("Finishing…", 0.97);
+            if (hadOld || Directory.Exists(OldDataDir)) MigrateLibrary();
+            progress("Done", 1);
         }
-        SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);   // SHCNE_ASSOCCHANGED
+        finally { TryDeleteDir(temp); }
     }
 
-    // ------------------------------------------------------------------ uninstall
-    public static void Uninstall(bool removeData, Action<string, double> progress)
-    {
-        progress("Closing Hymns…", 0);
-        CloseRunningApp();
-        progress("Removing Hymns…", 0.3);
-        TryDelete(StartMenuLink);
-        Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false);
-        using (var classes = Registry.CurrentUser.OpenSubKey(@"Software\Classes", true))
-        {
-            if (classes != null)
-                foreach (var (ext, progId, _, own) in FileTypes)
-                {
-                    classes.DeleteSubKeyTree(progId, false);
-                    using var ek = classes.OpenSubKey(ext, true);
-                    if (ek == null) continue;
-                    using (var owp = ek.OpenSubKey("OpenWithProgids", true)) owp?.DeleteValue(progId, false);
-                    if (own && ek.GetValue("") as string == progId) ek.DeleteValue("", false);
-                }
-        }
-        SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
-        progress("Removing files…", 0.6);
-        DeleteDir(InstallDir);
-        if (removeData) DeleteDir(DataDir);
-        progress("Done", 1);
-    }
-
-    /// <summary>The uninstaller can't delete itself while it runs, so it runs from a copy in the temp folder.</summary>
-    public static bool RelaunchFromTempIfInstalled(string[] args)
-    {
-        if (!SelfPath.StartsWith(InstallDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return false;
-        string temp = Path.Combine(Path.GetTempPath(), "Hymns-Uninstall-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".exe");
-        File.Copy(SelfPath, temp);
-        Process.Start(new ProcessStartInfo(temp, string.Join(" ", args.Select(a => "\"" + a + "\"")) + " /fromtemp") { UseShellExecute = false });
-        return true;
-    }
-
-    /// <summary>Removes the temporary uninstaller copy a few seconds after it exits.</summary>
-    public static void DeleteSelfLater()
+    /// <summary>Asks for administrator permission and adds the certificate to the PC's Trusted People
+    /// (by running this Setup again, elevated, with /trustcert).</summary>
+    static void TrustCertificateElevated(string cer)
     {
         try
         {
-            Process.Start(new ProcessStartInfo("cmd.exe", $"/c ping 127.0.0.1 -n 4 >nul & del /f /q \"{SelfPath}\"")
-            { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });
+            var psi = new ProcessStartInfo(SelfPath, $"/trustcert \"{cer}\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
+            using var proc = Process.Start(psi);
+            proc.WaitForExit();
+        }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            throw new InvalidOperationException("Administrator permission is needed once on this PC, to trust Hymns' certificate. Run Setup again and choose Yes.");
+        }
+    }
+
+    /// <summary>Runs elevated (/trustcert): adds the certificate to the PC's Trusted People.</summary>
+    public static int TrustCertificate(string cer)
+    {
+        try
+        {
+            var cert = new X509Certificate2(cer);
+            using var store = new X509Store(StoreName.TrustedPeople, StoreLocation.LocalMachine);
+            store.Open(OpenFlags.ReadWrite);
+            store.Add(cert);
+            return 0;
+        }
+        catch { return 1; }
+    }
+
+    /// <summary>Removes the earlier non-MSIX install (its library stays, to bring over).</summary>
+    static void RemoveOldInstall()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(OldUninstallKey);
+            string dir = key?.GetValue("InstallLocation") as string;
+            string uninstaller = dir == null ? null : Path.Combine(dir, "Uninstall Hymns.exe");
+            if (uninstaller != null && File.Exists(uninstaller))
+            {
+                using var proc = Process.Start(new ProcessStartInfo(uninstaller, "/uninstall /quiet") { UseShellExecute = false, CreateNoWindow = true });
+                proc.WaitForExit(120000);
+                // The uninstaller hands off to a copy of itself in the temp folder; wait for that to finish too.
+                for (int i = 0; i < 120 && Registry.CurrentUser.OpenSubKey(OldUninstallKey) != null; i++) Thread.Sleep(500);
+            }
         }
         catch { }
     }
 
-    // ------------------------------------------------------------------ helpers
-    /// <summary>Copies of Hymns running from the install folder.</summary>
-    public static List<Process> RunningApp()
+    /// <summary>Copies the earlier library into the MSIX app's own folder, if it doesn't have one yet.</summary>
+    static void MigrateLibrary()
     {
-        var list = new List<Process>();
-        foreach (var p in Process.GetProcessesByName("Hymns"))
+        try
         {
-            string path = ImagePath(p.Id);
-            if (path != null && path.StartsWith(InstallDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) list.Add(p);
+            var pkg = FindPackage();
+            if (pkg == null || !Directory.Exists(OldDataDir)) return;
+            string local = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Packages", pkg.Id.FamilyName, "LocalState");
+            Directory.CreateDirectory(local);
+            if (File.Exists(Path.Combine(local, "library.db"))) return;
+            CopyDir(OldDataDir, local, skip: "WebView2");
         }
-        return list;
+        catch { }
     }
 
-    /// <summary>A process's exe path (works across processor types, unlike Process.MainModule).</summary>
+    static void CopyDir(string from, string to, string skip)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var f in Directory.GetFiles(from)) File.Copy(f, Path.Combine(to, Path.GetFileName(f)), false);
+        foreach (var d in Directory.GetDirectories(from))
+            if (!string.Equals(Path.GetFileName(d), skip, StringComparison.OrdinalIgnoreCase)) CopyDir(d, Path.Combine(to, Path.GetFileName(d)), skip);
+    }
+
+    /// <summary>Opens Hymns (the installed MSIX app).</summary>
+    public static void Launch()
+    {
+        var pkg = FindPackage();
+        if (pkg == null) return;
+        Process.Start(new ProcessStartInfo("explorer.exe", $"shell:AppsFolder\\{pkg.Id.FamilyName}!App") { UseShellExecute = true });
+    }
+
+    /// <summary>True when Hymns (the MSIX app) is open; installing closes it.</summary>
+    public static bool AppRunning => Process.GetProcessesByName("Hymns").Any(pr =>
+    {
+        string path = ImagePath(pr.Id);
+        return path != null && path.IndexOf(@"\WindowsApps\HymnsApp.Hymns_", StringComparison.OrdinalIgnoreCase) >= 0;
+    });
+
+    // ------------------------------------------------------------------ helpers
     static string ImagePath(int pid)
     {
         IntPtr h = OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, pid);
@@ -279,77 +304,7 @@ static class Installer
         finally { CloseHandle(h); }
     }
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    static extern IntPtr OpenProcess(int access, bool inherit, int pid);
-
-    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-    static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder name, ref int size);
-
-    [DllImport("kernel32.dll")]
-    static extern bool CloseHandle(IntPtr h);
-
-    static void CloseRunningApp()
-    {
-        foreach (var p in RunningApp())
-        {
-            try
-            {
-                p.CloseMainWindow();
-                if (!p.WaitForExit(8000)) { p.Kill(); p.WaitForExit(5000); }
-            }
-            catch { }
-        }
-    }
-
-    static void CreateShortcut(string path, string target, string description)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path));
-        var shellType = Type.GetTypeFromProgID("WScript.Shell");
-        dynamic shell = Activator.CreateInstance(shellType);
-        try
-        {
-            dynamic link = shell.CreateShortcut(path);
-            link.TargetPath = target;
-            link.WorkingDirectory = Path.GetDirectoryName(target);
-            link.IconLocation = target + ",0";
-            link.Description = description;
-            link.Save();
-        }
-        finally { Marshal.FinalReleaseComObject(shell); }
-    }
-
-    static void MoveWithRetry(string from, string to)
-    {
-        for (int i = 0; ; i++)
-        {
-            try { Directory.Move(from, to); return; }
-            catch (IOException) when (i < 20) { Thread.Sleep(500); }
-            catch (UnauthorizedAccessException) when (i < 20) { Thread.Sleep(500); }
-        }
-    }
-
-    static void DeleteDir(string dir)
-    {
-        for (int i = 0; i < 10 && Directory.Exists(dir); i++)
-        {
-            try { Directory.Delete(dir, true); }
-            catch (Exception) when (i < 9) { Thread.Sleep(500); }
-        }
-    }
-
-    static void TryDelete(string file) { try { if (File.Exists(file)) File.Delete(file); } catch { } }
-
-    static void CopyBytes(Stream src, Stream dst, long count)
-    {
-        var buffer = new byte[1 << 20];
-        while (count > 0)
-        {
-            int n = src.Read(buffer, 0, (int)Math.Min(buffer.Length, count));
-            if (n <= 0) throw new EndOfStreamException();
-            dst.Write(buffer, 0, n);
-            count -= n;
-        }
-    }
+    static void TryDeleteDir(string dir) { try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { } }
 
     static void ReadExactly(Stream s, byte[] buffer)
     {
@@ -365,8 +320,14 @@ static class Installer
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool IsWow64Process2(IntPtr process, out ushort processMachine, out ushort nativeMachine);
 
-    [DllImport("shell32.dll")]
-    static extern void SHChangeNotify(int eventId, int flags, IntPtr item1, IntPtr item2);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder name, ref int size);
+
+    [DllImport("kernel32.dll")]
+    static extern bool CloseHandle(IntPtr h);
 }
 
 /// <summary>A read-only window onto part of a stream (the zip at the end of Setup.exe).</summary>

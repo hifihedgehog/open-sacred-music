@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
@@ -15,9 +14,6 @@ namespace Hymns.Setup;
 /// the app's tile on the right, one main button at the bottom.</summary>
 sealed class SetupForm : Form
 {
-    public enum Mode { Install, Uninstall }
-
-    readonly Mode mode;
     readonly Installer.Payload payload;
     readonly bool dark = IsDarkMode();
     readonly Color back, text, subtle, accent, accentText, buttonBack, track;
@@ -31,9 +27,8 @@ sealed class SetupForm : Form
 
     static readonly Color Brand = Color.FromArgb(0x00, 0x61, 0x84);
 
-    public SetupForm(Mode mode, Installer.Payload payload)
+    public SetupForm(Installer.Payload payload)
     {
-        this.mode = mode;
         this.payload = payload;
         back = dark ? Color.FromArgb(0x20, 0x20, 0x20) : Color.FromArgb(0xF9, 0xF9, 0xF9);
         text = dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A);
@@ -43,7 +38,7 @@ sealed class SetupForm : Form
         buttonBack = dark ? Color.FromArgb(0x2D, 0x2D, 0x2D) : Color.White;
         track = dark ? Color.FromArgb(0x45, 0x45, 0x45) : Color.FromArgb(0xD6, 0xD6, 0xD6);
 
-        Text = mode == Mode.Uninstall ? "Uninstall Hymns" : "Hymns Setup";
+        Text = "Hymns Setup";
         Font = new Font("Segoe UI", 10.5f);
         AutoScaleMode = AutoScaleMode.None;   // laid out at 96 DPI and scaled below
         ClientSize = new Size(700, 440);
@@ -57,13 +52,11 @@ sealed class SetupForm : Form
         title.SetBounds(36, 28, 470, 52);
         title.Font = new Font("Segoe UI Semibold", 24f);
         details.SetBounds(38, 88, 470, 84);
-        details.ForeColor = text;
-        heading.SetBounds(38, 188, 600, 24);
+        heading.SetBounds(38, 188, 620, 24);
         heading.ForeColor = subtle;
-        bullets.SetBounds(38, 214, 620, 100);
+        bullets.SetBounds(38, 214, 630, 120);
         bullets.ForeColor = subtle;
         status.SetBounds(38, 214, 620, 50);
-        status.ForeColor = text;
         status.Visible = false;
         progress.SetBounds(40, 270, 620, 4);
         progress.Fill = accent; progress.Track = track;
@@ -78,7 +71,6 @@ sealed class SetupForm : Form
         };
 
         option.SetBounds(38, 384, 330, 28);
-        option.ForeColor = text;
         option.FlatStyle = FlatStyle.Flat;
         option.FlatAppearance.BorderColor = subtle;
         option.FlatAppearance.CheckedBackColor = accent;
@@ -94,96 +86,75 @@ sealed class SetupForm : Form
         CancelButton = secondary;
 
         Controls.AddRange([title, details, heading, bullets, status, progress, tile, option, primary, secondary]);
-        if (mode == Mode.Install) ShowInstall(); else ShowUninstall();
+        ShowInstall();
         // Fonts are in points and already follow the display's DPI; scale the positions and sizes to match.
         float dpi;
         using (var g = CreateGraphics()) dpi = g.DpiX / 96f;
         if (dpi > 1.01f) Scale(new SizeF(dpi, dpi));
     }
 
-    // ------------------------------------------------------------------ pages
     void ShowInstall()
     {
         var installed = Installer.InstalledVersion;
         var version = Installer.SetupVersion;
-        string sizeText = "";
-        try { sizeText = $"• Uses about {Math.Round(Installer.InstalledSize(payload) / 1048576.0 / 10) * 10:0} MB of disk space"; } catch { }
+        bool trusted = false;
+        try { trusted = Installer.CertificateTrusted(payload); } catch { }
+        bool old = Installer.OldInstallPresent;
         int cmp = installed == null ? 1 : version.CompareTo(installed);
         title.Text = installed == null ? "Install Hymns?" : cmp > 0 ? "Update Hymns?" : cmp == 0 ? "Reinstall Hymns?" : "Install an older Hymns?";
         details.Text = $"Publisher: {Installer.PublisherName}\nVersion: {Installer.Display(version)}"
             + (installed != null && cmp != 0 ? $"  (installed: {Installer.Display(installed)})" : "")
-            + "\nInstalls for: you (no administrator permission needed)";
+            + "\nInstalls for: you";
         heading.Text = "What Setup does:";
-        bullets.Text = "• Adds Hymns to the Start menu and to Settings > Apps, where you can uninstall it\n"
+        bullets.Text =
+            (trusted ? "" : "• Asks once for administrator permission, to trust Hymns' signing certificate on this PC\n")
+            + "• Installs Hymns like a Microsoft Store app: it's in Start, and uninstalls from Start or Settings\n"
             + "• Includes every song's music, words and printed page, so it works without Internet\n"
-            + (installed != null ? "• Keeps your favorites, setlists, notes and settings\n" : "")
-            + sizeText;
+            + (old ? "• Replaces the earlier Hymns install and brings over your favorites, setlists and notes\n"
+                : installed != null ? "• Keeps your favorites, setlists, notes and settings\n" : "");
         option.Text = "Open Hymns when it's ready";
         option.Checked = true;
         primary.Text = installed == null ? "Install" : cmp > 0 ? "Update" : cmp == 0 ? "Reinstall" : "Install";
         secondary.Text = "Cancel";
     }
 
-    void ShowUninstall()
-    {
-        title.Text = "Uninstall Hymns?";
-        var installed = Installer.InstalledVersion;
-        details.Text = $"Publisher: {Installer.PublisherName}" + (installed != null ? $"\nVersion: {Installer.Display(installed)}" : "")
-            + $"\nInstalled in: {Installer.InstallDir}";
-        heading.Text = "Your library:";
-        bullets.Text = "Favorites, setlists, notes, pen marks, settings and downloaded recordings are kept unless you choose to remove them. "
-            + "Music you've added stays where it is.";
-        option.Text = "Also remove my library from this PC";
-        option.Checked = false;
-        option.Width = 360;
-        primary.Text = "Uninstall";
-        secondary.Text = "Cancel";
-    }
-
-    // ------------------------------------------------------------------ actions
     async void Primary_Click(object sender, EventArgs e)
     {
         if (finished)
         {
-            if (mode == Mode.Install && option.Checked) Launch();
+            if (option.Visible && option.Checked) { try { Installer.Launch(); } catch { } }
             Close();
             return;
         }
         if (busy) return;
-
-        if (Installer.RunningApp().Count > 0 &&
+        if (Installer.AppRunning &&
             MessageBox.Show(this, "Hymns is open. Setup will close it to continue (anything you were playing stops).",
                 Text, MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
 
         busy = true;
-        bool launch = option.Checked, removeData = option.Checked;
-        primary.Enabled = false;
-        option.Enabled = false;
+        bool launch = option.Checked;
+        // While installing, only Cancel shows (like Windows' installer); greyed-out controls are hard to read.
+        primary.Visible = false;
+        option.Visible = false;
         heading.Visible = bullets.Visible = false;
         status.Visible = progress.Visible = true;
-        secondary.Text = "Cancel";
-        secondary.Enabled = mode == Mode.Install;
         void Report(string s, double f) => BeginInvoke(new Action(() =>
         {
             status.Text = f > 0 && f < 1 ? $"{s} {f:0%}" : s;
-            progress.Value = f;
+            progress.Value = f;   // -1: still working, no percentage
         }));
         try
         {
-            if (mode == Mode.Install) await Task.Run(() => Installer.Install(payload, Report, cts.Token));
-            else await Task.Run(() => Installer.Uninstall(removeData, Report));
+            await Task.Run(() => Installer.Install(payload, Report, cts.Token));
             finished = true;
             progress.Value = 1;
-            title.Text = mode == Mode.Install ? "Hymns is installed" : "Hymns is uninstalled";
-            if (mode == Mode.Install)
-                details.Text = $"Publisher: {Installer.PublisherName}\nVersion: {Installer.Display(Installer.SetupVersion)}\nInstalled in: {Installer.InstallDir}";
-            status.Text = mode == Mode.Install
-                ? "Find it in the Start menu. To uninstall it later, use Settings > Apps > Installed apps."
-                : removeData ? "Hymns and your library were removed from this PC." : "Your library is still on this PC, ready if you install Hymns again.";
-            option.Visible = mode == Mode.Install;
-            option.Enabled = true;
+            title.Text = "Hymns is installed";
+            details.Text = $"Publisher: {Installer.PublisherName}\nVersion: {Installer.Display(Installer.SetupVersion)}\nInstalls for: you";
+            status.Text = "Find it in Start. To uninstall it, right-click it in Start and choose Uninstall.";
+            option.Visible = true;
             option.Checked = launch;
-            primary.Text = mode == Mode.Install && launch ? "Open Hymns" : "Close";
+            primary.Visible = true;
+            primary.Text = launch ? "Open Hymns" : "Close";
             option.CheckedChanged += (_, _) => primary.Text = option.Checked ? "Open Hymns" : "Close";
             primary.Enabled = true;
             secondary.Visible = false;
@@ -192,31 +163,23 @@ sealed class SetupForm : Form
         catch (OperationCanceledException) { Close(); }
         catch (Exception ex)
         {
-            title.Text = mode == Mode.Install ? "Hymns wasn't installed" : "Hymns wasn't fully uninstalled";
+            title.Text = "Hymns wasn't installed";
             status.ForeColor = dark ? Color.FromArgb(0xFF, 0x99, 0xA4) : Color.FromArgb(0xC4, 0x2B, 0x1C);
             status.Text = ex.Message;
             progress.Visible = false;
+            option.Visible = false;
             primary.Text = "Close";
             finished = true;
-            option.Checked = false;
+            primary.Visible = true;
             primary.Enabled = true;
             secondary.Visible = false;
         }
         finally { busy = false; }
     }
 
-    static void Launch()
-    {
-        try { Process.Start(new ProcessStartInfo(Installer.AppExe) { WorkingDirectory = Installer.InstallDir, UseShellExecute = true }); } catch { }
-    }
-
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        if (busy)
-        {
-            if (mode == Mode.Uninstall) { e.Cancel = true; return; }
-            cts.Cancel();
-        }
+        if (busy) cts.Cancel();
         base.OnFormClosing(e);
     }
 
@@ -264,19 +227,37 @@ sealed class SetupForm : Form
     static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
     /// <summary>A thin progress line in the accent color, like Windows' installer.</summary>
+    /// <summary>A negative value shows a moving segment: still working, no percentage to show.</summary>
     sealed class ProgressLine : Control
     {
         double value;
+        int phase;
+        readonly System.Windows.Forms.Timer timer = new() { Interval = 16 };
         public Color Fill { get; set; }
         public Color Track { get; set; }
-        public double Value { get => value; set { this.value = Math.Max(0, Math.Min(1, value)); Invalidate(); } }
-        public ProgressLine() { SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true); }
+        public double Value
+        {
+            get => value;
+            set
+            {
+                this.value = value < 0 ? -1 : Math.Min(1, value);
+                timer.Enabled = this.value < 0;
+                Invalidate();
+            }
+        }
+        public ProgressLine()
+        {
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
+            timer.Tick += (_, _) => { phase = (phase + Math.Max(2, Width / 120)) % (Width + Width / 3); Invalidate(); };
+        }
         protected override void OnPaint(PaintEventArgs e)
         {
             using var t = new SolidBrush(Track);
             using var f = new SolidBrush(Fill);
             e.Graphics.FillRectangle(t, ClientRectangle);
-            e.Graphics.FillRectangle(f, 0, 0, (int)(Width * value), Height);
+            if (value < 0) e.Graphics.FillRectangle(f, phase - Width / 3, 0, Width / 3, Height);
+            else e.Graphics.FillRectangle(f, 0, 0, (int)(Width * value), Height);
         }
+        protected override void Dispose(bool disposing) { if (disposing) timer.Dispose(); base.Dispose(disposing); }
     }
 }
