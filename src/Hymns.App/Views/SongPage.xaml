@@ -227,6 +227,13 @@
             </StackPanel>
             <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled">
                 <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <ToggleButton x:Name="FullHymnButton" Style="{StaticResource ToolToggle}" Height="34" Click="FullHymn_Click"
+                                  AutomationProperties.Name="Play the full hymn"
+                                  ToolTipService.ToolTip="Play the introduction, then the hymn once for every verse, with a breath between: for a congregation to sing with">
+                        <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8FD;" FontSize="14" /><TextBlock x:Name="FullHymnText" Text="Full hymn" /></StackPanel>
+                    </ToggleButton>
+                    <TextBlock x:Name="SectionText" Style="{StaticResource ToolLabel}" MinWidth="96" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextBrush}"
+                               AutomationProperties.LiveSetting="Polite" />
                     <Rectangle Style="{StaticResource ToolDivider}" />
                     <ComboBox x:Name="SourceBox" DisplayMemberPath="Name" MinWidth="220" MaxDropDownHeight="560" Height="34" SelectionChanged="Source_SelectionChanged" AutomationProperties.Name="Sound" ToolTipService.ToolTip="What to play" />
                     <TextBlock Text="Tempo" Style="{StaticResource ToolLabel}" />

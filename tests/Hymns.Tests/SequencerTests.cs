@@ -113,6 +113,38 @@ public class SequencerTests
     }
 
     [Fact]
+    public void FullHymnPlaysTheIntroductionThenEveryVerse()
+    {
+        var s = new Sequencer(); var r = new Recorder(); var sections = new List<(double t, int section)>();
+        s.SectionStarted += v => sections.Add((r.Now, v));
+        bool ended = false; s.Ended += () => ended = true;
+        s.Start(Score(), PlayFrom.FullHymn, verses: [0, 1, 2], sink: r);
+        Run(s, r, 60);
+        Assert.True(ended);
+        Assert.Equal([-1, 0, 1, 2], sections.Select(x => x.section));
+        Assert.Equal(6 + 3 * 12, r.Ons(0).Count);            // introduction (2 measures) + three verses
+        // A one-beat breath (1 s at 60 bpm) after the introduction and between verses.
+        Assert.InRange(sections[2].t - sections[1].t, 12.9, 13.2);
+    }
+
+    [Fact]
+    public void PauseAndResumeKeepTheVerse()
+    {
+        var s = new Sequencer(); var r = new Recorder(); var sections = new List<int>();
+        s.SectionStarted += sections.Add;
+        s.Start(Score(), PlayFrom.FullHymn, verses: [0, 1], sink: r);
+        Run(s, r, 20);                                         // in verse 1 (index 0)
+        s.Pause(r);
+        Assert.False(s.IsPlaying);
+        Assert.True(s.CanResume);
+        int before = r.Ons(0).Count;
+        s.Resume();
+        Run(s, r, 60);
+        Assert.Equal([-1, 0, 1], sections);
+        Assert.Equal(6 + 2 * 12, r.Ons(0).Count + 0 * before);
+    }
+
+    [Fact]
     public void StartsFromAPosition()
     {
         var s = new Sequencer(); var r = new Recorder();

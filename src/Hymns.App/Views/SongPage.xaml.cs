@@ -26,6 +26,7 @@ public sealed partial class SongPage : Page
     readonly PresenterService presenter = App.Get<PresenterService>();
     readonly SoundEngine engine = App.Get<SoundEngine>();
     double resumeAt;
+    bool paused;
     ViewerHost? host;
     Task? viewerReady;
     SongNav? current;
@@ -39,10 +40,11 @@ public sealed partial class SongPage : Page
     public SongPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; };
-        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; StopAll(); };
+        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; engine.Sequencer.SectionStarted += OnSection; };
+        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; engine.Sequencer.SectionStarted -= OnSection; StopAll(); };
         KeyDown += Page_KeyDown;
         CountInButton.IsChecked = settings.CountIn;
+        FullHymnButton.IsChecked = settings.PlayFullHymn;
         MetronomeButton.IsChecked = settings.Metronome;
         VolumeSlider.Value = settings.Volume * 100;
         LargePrintItem.IsChecked = settings.LargePrint;
@@ -138,6 +140,8 @@ public sealed partial class SongPage : Page
         FitButton.IsChecked = vm.Prefs.Fit;
         TempoSlider.Value = Math.Clamp(vm.Prefs.TempoPercent, 50, 150);
         UpdateTempoText();
+        UpdateFullHymnText();
+        SectionText.Text = "";
         loopFrom = loopTo = null;
         LoopButton.IsChecked = false;
         LoopText.Text = "Repeat";
@@ -408,6 +412,7 @@ public sealed partial class SongPage : Page
         vm.Prefs.Verses = verses;
         vm.SavePrefs();
         BuildVerseButtons();
+        UpdateFullHymnText();
         await vm.RebuildAsync();
         SendScoreUpdate();
     }
@@ -673,7 +678,8 @@ public sealed partial class SongPage : Page
         if (playing) { Pause(); return; }
         if (recordingPlaying) { host.Send(new { type = "recording", cmd = "pause" }); return; }
         if (IsRecording) { await PlayRecording(); return; }
-        Play(resumeAt > 0 ? "position" : "start");
+        if (paused && engine.Sequencer.CanResume) { engine.Resume(); paused = false; playing = true; SetPlayIcon(true); return; }
+        Play(FullHymnButton.IsChecked == true && LoopButton.IsChecked != true ? "full" : "start");
     }
 
     async void Play(string from)
@@ -702,11 +708,12 @@ public sealed partial class SongPage : Page
         seq.Metronome = MetronomeButton.IsChecked == true;
         engine.Volume = (float)(VolumeSlider.Value / 100);
         bool loop = LoopButton.IsChecked == true;
-        var start = from switch { "intro" => PlayFrom.Introduction, "position" => PlayFrom.Position, _ => PlayFrom.Start };
+        var start = from switch { "intro" => PlayFrom.Introduction, "position" => PlayFrom.Position, "full" => PlayFrom.FullHymn, _ => PlayFrom.Start };
         if (start == PlayFrom.Start) host?.Send(new { type = "stop" });
         engine.Play(score, start, resumeAt, loop,
             loop && loopFrom != null ? loopFrom - 1 : null, loop && loopTo != null ? loopTo - 1 : null,
-            CountInButton.IsChecked == true && start != PlayFrom.Position);
+            CountInButton.IsChecked == true && start != PlayFrom.Position, start == PlayFrom.FullHymn ? VersesToPlay() : null);
+        paused = false;
         resumeAt = 0;
         playing = true;
         SetPlayIcon(true);
@@ -714,9 +721,9 @@ public sealed partial class SongPage : Page
 
     void Pause()
     {
-        resumeAt = engine.Sequencer.Position;
-        engine.Stop();
+        engine.Pause();
         playing = false;
+        paused = true;
         SetPlayIcon(false);
     }
 
@@ -725,9 +732,10 @@ public sealed partial class SongPage : Page
 
     void OnEnded() => DispatcherQueue.TryEnqueue(() =>
     {
-        playing = false; resumeAt = 0;
+        playing = false; paused = false; resumeAt = 0;
         SetPlayIcon(recordingPlaying);
         host?.Send(new { type = "stop" });
+        EndSections();
     });
 
     async Task PlayRecording()
@@ -751,8 +759,10 @@ public sealed partial class SongPage : Page
         host?.Send(new { type = "stop" });
         host?.Send(new { type = "recording", cmd = "stop" });
         playing = recordingPlaying = false;
+        paused = false;
         resumeAt = 0;
         SetPlayIcon(false);
+        EndSections();
     }
 
     void Intro_Click(object sender, RoutedEventArgs e)
@@ -824,6 +834,50 @@ public sealed partial class SongPage : Page
     void CountIn_Click(object sender, RoutedEventArgs e) { settings.CountIn = CountInButton.IsChecked == true; }
     void Metronome_Click(object sender, RoutedEventArgs e) { settings.Metronome = MetronomeButton.IsChecked == true; engine.Sequencer.Metronome = settings.Metronome; }
 
+    // ---------------------------------------------------------------- full hymn (introduction, then every verse)
+    /// <summary>The verses the full hymn plays: the ones chosen, or all of them.</summary>
+    IReadOnlyList<int> VersesToPlay() =>
+        vm.Prefs.Verses is { Length: > 0 } v ? v : Enumerable.Range(0, Math.Max(1, vm.VerseCount)).ToArray();
+
+    void UpdateFullHymnText()
+    {
+        int n = VersesToPlay().Count;
+        string verses = n == 1 ? "1 verse" : $"{n} verses";
+        FullHymnText.Text = vm.HasIntroduction ? $"Introduction + {verses}" : $"Full hymn: {verses}";
+    }
+
+    void FullHymn_Click(object sender, RoutedEventArgs e)
+    {
+        settings.PlayFullHymn = FullHymnButton.IsChecked == true;
+        if (playing) { StopAll(); Play(settings.PlayFullHymn ? "full" : "start"); }
+    }
+
+    bool sectionsShowing;
+
+    /// <summary>A new section began: say which, and turn the presenter (and the words view) to that verse.</summary>
+    void OnSection(int section) => DispatcherQueue.TryEnqueue(() =>
+    {
+        if (!playing) return;
+        var verses = VersesToPlay();
+        if (section < 0) SectionText.Text = "Introduction";
+        else if (vm.VerseCount > 1) SectionText.Text = $"Verse {section + 1} of {vm.VerseCount}";
+        else SectionText.Text = "";
+        if (section < 0 || vm.VerseCount < 2 || FullHymnButton.IsChecked != true) return;
+        sectionsShowing = true;
+        presenter.Set(new { type = "set", verseSel = new[] { section } });
+        if (vm.Prefs.View == "words") host?.Send(new { type = "set", verseSel = new[] { section } });
+    });
+
+    /// <summary>After playing, the words views show the chosen verses again.</summary>
+    void EndSections()
+    {
+        SectionText.Text = "";
+        if (!sectionsShowing) return;
+        sectionsShowing = false;
+        var sel = vm.Prefs.Verses ?? [];
+        presenter.Set(new { type = "set", verseSel = sel });
+        if (vm.Prefs.View == "words") host?.Send(new { type = "set", verseSel = sel });
+    }
     // ---------------------------------------------------------------- back to the original
     void UpdateReset()
     {

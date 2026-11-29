@@ -30,6 +30,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
   window steps through verses and songs; B blacks the screen.
 
 **Playback and practice**
+- **Full hymn** (on by default): Play accompanies a congregation from start to finish: the introduction marked in the hymnbook, then the hymn once for every verse (or the verses you chose), with a breath between. The play bar shows *Introduction* / *Verse 2 of 4*, and the presenter turns to each verse as it begins.
 - Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
   string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp,
   bells and more (16 ensembles), or choose any of about 50 instruments for each part, with

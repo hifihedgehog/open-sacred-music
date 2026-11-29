@@ -26,7 +26,7 @@ public sealed class PlaybackScore
     };
 }
 
-public enum PlayFrom { Start, Position, Introduction }
+public enum PlayFrom { Start, Position, Introduction, FullHymn }
 
 /// <summary>Plays a score through a synthesizer in real time: tempo, count-in, metronome, mute/solo of
 /// voice parts, the hymnbook introduction, and repeating a passage. Call <see cref="Advance"/> from the
@@ -39,6 +39,8 @@ public sealed class Sequencer
     readonly object gate = new();
     PlaybackScore? score;
     List<TimeSpanQ> segments = [];
+    List<int> labels = [];                                   // per segment: -1 introduction, else verse index
+    double breath;                                           // quarters of silence between sections
     int segment, nextEvent;
     double pos;                                              // quarters, within the score
     double countInLeft;                                      // quarters of count-in still to play
@@ -58,6 +60,8 @@ public sealed class Sequencer
     public event Action<int, double>? NoteStarted;
     /// <summary>Raised (on the audio thread) when playback reaches the end.</summary>
     public event Action? Ended;
+    /// <summary>Raised (on the audio thread) when a section begins: -1 the introduction, else the verse index (0-based).</summary>
+    public event Action<int>? SectionStarted;
 
     /// <summary>Which MIDI channel plays a part. Soprano/melody 0, alto 1, tenor 2, bass 3, accompaniment 4.</summary>
     public static int ChannelFor(int parts) =>
@@ -70,7 +74,9 @@ public sealed class Sequencer
 
     /// <summary>Starts playing. <paramref name="loopFrom"/>/<paramref name="loopTo"/> are written measure
     /// indexes (inclusive) of a passage to repeat; <paramref name="loop"/> repeats it (or the whole song).</summary>
-    public void Start(PlaybackScore s, PlayFrom from, double position = 0, bool loop = false, int? loopFrom = null, int? loopTo = null, bool countIn = false, ISynthSink? sink = null)
+    /// <para><see cref="PlayFrom.FullHymn"/> plays the hymnbook introduction, then the whole hymn once for each
+    /// of <paramref name="verses"/> (verse indexes), with a breath between, as an accompanist would.</para>
+    public void Start(PlaybackScore s, PlayFrom from, double position = 0, bool loop = false, int? loopFrom = null, int? loopTo = null, bool countIn = false, ISynthSink? sink = null, IReadOnlyList<int>? verses = null)
     {
         lock (gate)
         {
@@ -80,7 +86,20 @@ public sealed class Sequencer
             this.loop = loop;
             double end = s.Length;
             segments = [];
-            if (from == PlayFrom.Introduction && s.Introduction.Count > 0) segments.AddRange(s.Introduction);
+            labels = [];
+            breath = s.PulseLength;
+            if (from == PlayFrom.FullHymn)
+            {
+                foreach (var span in s.Introduction) { segments.Add(span); labels.Add(-1); }
+                IReadOnlyList<int> list = verses is { Count: > 0 } ? verses : [0];
+                foreach (int v in list) { segments.Add(new TimeSpanQ(0, end)); labels.Add(v); }
+                countIn = countIn && s.Introduction.Count == 0;
+            }
+            else if (from == PlayFrom.Introduction && s.Introduction.Count > 0)
+            {
+                segments.AddRange(s.Introduction);
+                labels.AddRange(s.Introduction.Select(_ => -1));
+            }
             else if (loopFrom is int a && loopTo is int b)
             {
                 var ma = s.Measures.FirstOrDefault(m => m.Index == a);
@@ -88,6 +107,7 @@ public sealed class Sequencer
                 if (ma != null && mb != null && mb.Start + mb.Length > ma.Start) segments.Add(new TimeSpanQ(ma.Start, mb.Start + mb.Length));
             }
             if (segments.Count == 0) segments.Add(new TimeSpanQ(from == PlayFrom.Position ? Math.Clamp(position, 0, end) : 0, end));
+            while (labels.Count < segments.Count) labels.Add(0);
             segment = 0;
             BeginSegment();
             countInLeft = countIn && from != PlayFrom.Introduction ? s.PulseCount * s.PulseLength : 0;
@@ -99,10 +119,39 @@ public sealed class Sequencer
 
     void BeginSegment()
     {
+        if (segment == 0 || labels[segment] != labels[segment - 1]) SectionStarted?.Invoke(labels[segment]);
         pos = segments[segment].Start;
         nextEvent = 0;
         while (nextEvent < score!.Events.Count && score.Events[nextEvent].T < pos - 1e-6) nextEvent++;
         nextBeat = Math.Ceiling(pos / score.PulseLength - 1e-6) * score.PulseLength;
+    }
+
+    /// <summary>Stops the sound but keeps the place (section and position) so <see cref="Resume"/> continues.</summary>
+    public void Pause(ISynthSink? sink = null)
+    {
+        lock (gate)
+        {
+            IsPlaying = false;
+            foreach (var n in sounding) sink?.NoteOff(n.channel, n.key);
+            sounding.Clear();
+            if (score != null)
+            {
+                nextEvent = 0;
+                while (nextEvent < score.Events.Count && score.Events[nextEvent].T < pos - 1e-6) nextEvent++;
+            }
+        }
+    }
+
+    public bool CanResume { get { lock (gate) return score != null && !IsPlaying && segment < segments.Count; } }
+
+    public void Resume()
+    {
+        lock (gate)
+        {
+            if (score == null || segment >= segments.Count) return;
+            gapLeft = 0.05;
+            IsPlaying = true;
+        }
     }
 
     public void Stop(ISynthSink? sink = null)
@@ -200,7 +249,7 @@ public sealed class Sequencer
                         segment = 0;
                     }
                     BeginSegment();
-                    gapLeft = segments.Count > 1 || loop ? 0.3 : 0;
+                    gapLeft = segments.Count > 1 || loop ? breath / qps : 0;   // a breath of one beat
                 }
             }
         }

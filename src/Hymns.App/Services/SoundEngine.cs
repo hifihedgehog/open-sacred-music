@@ -81,10 +81,17 @@ public sealed class SoundEngine : IDisposable
         synth.ProcessMidiMessage(Sequencer.PercussionChannel, 0xB0, 91, 10);
     }
 
-    public void Play(PlaybackScore score, PlayFrom from, double position, bool loop, int? loopFrom, int? loopTo, bool countIn)
+    public void Play(PlaybackScore score, PlayFrom from, double position, bool loop, int? loopFrom, int? loopTo, bool countIn, IReadOnlyList<int>? verses = null)
     {
-        lock (gate) Sequencer.Start(score, from, position, loop, loopFrom, loopTo, countIn, sink);
+        lock (gate) Sequencer.Start(score, from, position, loop, loopFrom, loopTo, countIn, sink, verses);
     }
+
+    public void Pause()
+    {
+        lock (gate) Sequencer.Pause(sink);
+    }
+
+    public void Resume() => Sequencer.Resume();
 
     public void Stop()
     {
