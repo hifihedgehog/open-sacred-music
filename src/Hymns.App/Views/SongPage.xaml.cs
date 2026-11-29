@@ -236,6 +236,11 @@ public sealed partial class SongPage : Page
             case "error":
                 App.Window!.Notify(m["message"]?.GetValue<string>() ?? "The viewer had a problem.", isError: true);
                 break;
+            case "log":
+#if DEBUG
+                try { File.AppendAllText(Path.Combine(env.LocalFolder, "viewer.log"), $"{DateTime.Now:HH:mm:ss.fff} {m["message"]?.GetValue<string>()}{Environment.NewLine}"); } catch { }
+#endif
+                break;
         }
     }
 

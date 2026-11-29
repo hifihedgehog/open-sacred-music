@@ -605,7 +605,7 @@
     inkSvg.addEventListener("pointerdown", (e) => {
       if (!on || (e.pointerType === "touch")) return;
       e.preventDefault();
-      inkSvg.setPointerCapture(e.pointerId);
+      try { inkSvg.setPointerCapture(e.pointerId); } catch { /* synthetic or already released */ }
       const [x, y] = toLocal(e);
       if (tool === "eraser" || e.button === 5 || (e.buttons & 32)) { drawing = { erase: true }; eraseAt(x, y); return; }
       if (!self.lw) { self.lw = Math.round(lineWidthNow()); }   // pin the layout from the first mark
