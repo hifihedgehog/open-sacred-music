@@ -48,6 +48,7 @@ public sealed class Sequencer
     int countInBeat;
     double nextBeat = double.NaN;
     bool loop;
+    bool ritard;                                             // slow down at the very end (full hymn)
     readonly List<(int channel, int key, double end)> sounding = [];
 
     public double Tempo { get; set; } = 1.0;                 // 1 = as written
@@ -62,6 +63,8 @@ public sealed class Sequencer
     public event Action? Ended;
     /// <summary>Raised (on the audio thread) when a section begins: -1 the introduction, else the verse index (0-based).</summary>
     public event Action<int>? SectionStarted;
+    /// <summary>The section playing: -1 the introduction, else the verse index.</summary>
+    public int Section { get { lock (gate) return segment < labels.Count ? labels[segment] : 0; } }
 
     /// <summary>Which MIDI channel plays a part. Soprano/melody 0, alto 1, tenor 2, bass 3, accompaniment 4.</summary>
     public static int ChannelFor(int parts) =>
@@ -76,7 +79,7 @@ public sealed class Sequencer
     /// indexes (inclusive) of a passage to repeat; <paramref name="loop"/> repeats it (or the whole song).</summary>
     /// <para><see cref="PlayFrom.FullHymn"/> plays the hymnbook introduction, then the whole hymn once for each
     /// of <paramref name="verses"/> (verse indexes), with a breath between, as an accompanist would.</para>
-    public void Start(PlaybackScore s, PlayFrom from, double position = 0, bool loop = false, int? loopFrom = null, int? loopTo = null, bool countIn = false, ISynthSink? sink = null, IReadOnlyList<int>? verses = null)
+    public void Start(PlaybackScore s, PlayFrom from, double position = 0, bool loop = false, int? loopFrom = null, int? loopTo = null, bool countIn = false, ISynthSink? sink = null, IReadOnlyList<int>? verses = null, int startVerse = 0, bool introduction = true)
     {
         lock (gate)
         {
@@ -90,10 +93,14 @@ public sealed class Sequencer
             breath = s.PulseLength;
             if (from == PlayFrom.FullHymn)
             {
-                foreach (var span in s.Introduction) { segments.Add(span); labels.Add(-1); }
+                // From the top: introduction, then each verse. From the middle (a verse, or a place in it):
+                // carry on from there through the remaining verses.
                 IReadOnlyList<int> list = verses is { Count: > 0 } ? verses : [0];
-                foreach (int v in list) { segments.Add(new TimeSpanQ(0, end)); labels.Add(v); }
-                countIn = countIn && s.Introduction.Count == 0;
+                int first = Math.Clamp(startVerse, 0, list.Count - 1);
+                bool fromTop = introduction && first == 0 && position <= 1e-6;
+                if (fromTop) foreach (var span in s.Introduction) { segments.Add(span); labels.Add(-1); }
+                for (int i = first; i < list.Count; i++) { segments.Add(new TimeSpanQ(i == first ? Math.Clamp(position, 0, end) : 0, end)); labels.Add(list[i]); }
+                countIn = countIn && (!fromTop || s.Introduction.Count == 0);
             }
             else if (from == PlayFrom.Introduction && s.Introduction.Count > 0)
             {
@@ -108,6 +115,7 @@ public sealed class Sequencer
             }
             if (segments.Count == 0) segments.Add(new TimeSpanQ(from == PlayFrom.Position ? Math.Clamp(position, 0, end) : 0, end));
             while (labels.Count < segments.Count) labels.Add(0);
+            ritard = from == PlayFrom.FullHymn;
             segment = 0;
             BeginSegment();
             countInLeft = countIn && from != PlayFrom.Introduction ? s.PulseCount * s.PulseLength : 0;
@@ -198,7 +206,14 @@ public sealed class Sequencer
                 }
 
                 var seg = segments[segment];
-                double target = Math.Min(seg.End, pos + seconds * qps);
+                // A gentle ritardando over the last two measures of the last verse (to about 80%).
+                double q = qps;
+                if (ritard && segment == segments.Count - 1)
+                {
+                    double span = 2 * score.PulseCount * score.PulseLength, slowFrom = seg.End - span;
+                    if (pos > slowFrom) q = qps * (1 - 0.2 * Math.Min(1, (pos - slowFrom) / span));
+                }
+                double target = Math.Min(Math.Min(seg.End, pos + seconds * q), pos + 0.25);
 
                 // Notes ending before the target time.
                 for (int i = sounding.Count - 1; i >= 0; i--)
@@ -236,7 +251,7 @@ public sealed class Sequencer
                     sounding.Add((ch, e.Midi, Math.Min(seg.End, e.T + e.D) - 0.02));
                 }
 
-                seconds -= (target - pos) / qps;
+                seconds -= (target - pos) / q;
                 pos = target;
                 if (pos >= seg.End - 1e-9)
                 {

@@ -145,6 +145,49 @@ public class SequencerTests
     }
 
     [Fact]
+    public void FullHymnFromTheMiddleSkipsTheIntroduction()
+    {
+        var s = new Sequencer(); var r = new Recorder(); var sections = new List<int>();
+        s.SectionStarted += sections.Add;
+        s.Start(Score(), PlayFrom.FullHymn, position: 6, verses: [0, 1, 2], startVerse: 1, sink: r);
+        Run(s, r, 60);
+        Assert.Equal([1, 2], sections);                       // carries on through the remaining verses
+        Assert.Equal(6 + 12, r.Ons(0).Count);                 // half of verse 2, then all of verse 3
+    }
+
+    [Fact]
+    public void LastVerseSlowsAtTheEnd()
+    {
+        var s = new Sequencer(); var r = new Recorder();
+        s.Start(Score(), PlayFrom.FullHymn, verses: [0], sink: r);
+        Run(s, r, 60);
+        var on = r.Ons(0).Select(o => o.t).ToList();          // introduction (6) then the verse (12)
+        double early = on[8] - on[7], late = on[^1] - on[^2];
+        Assert.InRange(early, 0.95, 1.05);
+        Assert.True(late > early * 1.1, $"last beat {late:0.00}s should be slower than {early:0.00}s");
+    }
+
+    [Fact]
+    public void FermatasAreHeld()
+    {
+        var d = MusicXml.Parse("""
+            <?xml version="1.0"?><score-partwise><part-list><score-part id="P1"/></part-list><part id="P1">
+            <measure number="1"><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+            <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration></note>
+            <note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><notations><fermata/></notations></note></measure>
+            <measure number="2"><note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration></note></measure>
+            </part></score-partwise>
+            """);
+        var info = ScoreAnalyzer.Analyze(d);
+        var e = info.Events;
+        Assert.Equal(2, e[0].D);
+        Assert.Equal(3.5, e[1].D);                            // a half note held 1¾ times
+        Assert.Equal(5.5, e[2].T);                            // the next measure starts later
+        Assert.Equal(5.5, info.Measures[0].Length);
+        Assert.Equal(5.5, info.Measures[1].Start);
+    }
+
+    [Fact]
     public void StartsFromAPosition()
     {
         var s = new Sequencer(); var r = new Recorder();

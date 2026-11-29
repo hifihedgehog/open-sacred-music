@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
   </ItemGroup>
 
   <ItemGroup>

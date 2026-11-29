@@ -498,6 +498,34 @@
   });
   stage.addEventListener("dblclick", () => post({ type: "key", key: "dblclick" }));
 
+  /** The written measure under a point on the music, or -1. */
+  function measureAt(clientX, clientY) {
+    if (!osmd || !osmd.GraphicSheet || music.hidden) return -1;
+    const svg = music.querySelector("svg");
+    if (!svg) return -1;
+    const r = svg.getBoundingClientRect(), unit = 10 * osmd.zoom;
+    const x = (clientX - r.left) / unit, y = (clientY - r.top) / unit;
+    const list = osmd.GraphicSheet.MeasureList;
+    for (let i = 0; i < list.length; i++) {
+      const col = (list[i] || []).filter(Boolean);
+      if (!col.length) continue;
+      const a = col[0].PositionAndShape, b = col[col.length - 1].PositionAndShape;
+      const x1 = a.AbsolutePosition.x + a.BorderLeft, x2 = a.AbsolutePosition.x + a.BorderRight;
+      const y1 = a.AbsolutePosition.y + a.BorderTop - 3, y2 = b.AbsolutePosition.y + b.BorderBottom + 3;
+      if (x >= x1 && x <= x2 && y >= y1 && y <= y2) return i;
+    }
+    return -1;
+  }
+
+  // Click the music to play from that measure (the app decides what that means).
+  music.addEventListener("click", (e) => {
+    if (document.body.classList.contains("inking")) return;
+    const m = measureAt(e.clientX, e.clientY);
+    if (m < 0) return;
+    Player.show(m, 0);
+    post({ type: "seek", m });
+  });
+
   let resizeTimer;
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (st.song) render(); }, 120); });
 

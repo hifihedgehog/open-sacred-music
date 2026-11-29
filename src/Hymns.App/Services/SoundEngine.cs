@@ -81,10 +81,13 @@ public sealed class SoundEngine : IDisposable
         synth.ProcessMidiMessage(Sequencer.PercussionChannel, 0xB0, 91, 10);
     }
 
-    public void Play(PlaybackScore score, PlayFrom from, double position, bool loop, int? loopFrom, int? loopTo, bool countIn, IReadOnlyList<int>? verses = null)
+    public void Play(PlaybackScore score, PlayFrom from, double position, bool loop, int? loopFrom, int? loopTo, bool countIn,
+        IReadOnlyList<int>? verses = null, int startVerse = 0, bool introduction = true)
     {
-        lock (gate) Sequencer.Start(score, from, position, loop, loopFrom, loopTo, countIn, sink, verses);
+        lock (gate) Sequencer.Start(score, from, position, loop, loopFrom, loopTo, countIn, sink, verses, startVerse, introduction);
     }
+
+    public string BankPath => Path.Combine(env.InstallFolder, "Sounds", "GeneralUser-GS.sf2");
 
     public void Pause()
     {

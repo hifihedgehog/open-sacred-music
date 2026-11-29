@@ -26,7 +26,8 @@ public sealed partial class SongPage : Page
     readonly PresenterService presenter = App.Get<PresenterService>();
     readonly SoundEngine engine = App.Get<SoundEngine>();
     double resumeAt;
-    bool paused;
+    bool paused, lastFull;
+    double? seekPos;
     ViewerHost? host;
     Task? viewerReady;
     SongNav? current;
@@ -141,6 +142,8 @@ public sealed partial class SongPage : Page
         TempoSlider.Value = Math.Clamp(vm.Prefs.TempoPercent, 50, 150);
         UpdateTempoText();
         UpdateFullHymnText();
+        BuildStartAt();
+        seekPos = null;
         SectionText.Text = "";
         loopFrom = loopTo = null;
         LoopButton.IsChecked = false;
@@ -205,6 +208,7 @@ public sealed partial class SongPage : Page
         AutomationProperties.SetName(PresentButton, PresentText.Text);
         BlackButton.Visibility = presenter.IsOpen ? Visibility.Visible : Visibility.Collapsed;
         BlackButton.IsChecked = presenter.IsBlack;
+        KeepAwake.Set("presenter", presenter.IsOpen);
     }
 
     // ---------------------------------------------------------------- viewer messages
@@ -234,6 +238,9 @@ public sealed partial class SongPage : Page
                 if (m["message"]?.GetValue<string>() is { Length: > 0 } msg) App.Window!.Notify(msg, isError: true);
                 break;
             }
+            case "seek":
+                Seek(m["m"]?.GetValue<int>() ?? 0);
+                break;
             case "ink":
                 if (vm.Song != null) db.SaveInk(vm.Song.Id, m["layoutKey"]?.GetValue<string>() ?? vm.LayoutKey, m["json"]?.GetValue<string>());
                 break;
@@ -413,6 +420,7 @@ public sealed partial class SongPage : Page
         vm.SavePrefs();
         BuildVerseButtons();
         UpdateFullHymnText();
+        BuildStartAt();
         await vm.RebuildAsync();
         SendScoreUpdate();
     }
@@ -570,6 +578,7 @@ public sealed partial class SongPage : Page
         if (!IsRecording) { settings.Instrument = s.Id; ApplyInstruments(); }
         UpdatePlayControls();
         BuildMixer();
+        BuildStartAt();
         if (wasPlaying && !IsRecording) Play("start");
     }
 
@@ -709,10 +718,22 @@ public sealed partial class SongPage : Page
         engine.Volume = (float)(VolumeSlider.Value / 100);
         bool loop = LoopButton.IsChecked == true;
         var start = from switch { "intro" => PlayFrom.Introduction, "position" => PlayFrom.Position, "full" => PlayFrom.FullHymn, _ => PlayFrom.Start };
+        double position = resumeAt;
+        int startVerse = 0;
+        bool introduction = true;
+        if (start == PlayFrom.FullHymn)
+        {
+            (startVerse, introduction) = StartAtChoice();
+            if (seekPos is double sp) { position = sp; introduction = false; }
+        }
+        else if (start == PlayFrom.Start && seekPos is double sp2) { start = PlayFrom.Position; position = sp2; }
+        seekPos = null;
+        lastFull = start == PlayFrom.FullHymn;
         if (start == PlayFrom.Start) host?.Send(new { type = "stop" });
-        engine.Play(score, start, resumeAt, loop,
+        engine.Play(score, start, position, loop,
             loop && loopFrom != null ? loopFrom - 1 : null, loop && loopTo != null ? loopTo - 1 : null,
-            CountInButton.IsChecked == true && start != PlayFrom.Position, start == PlayFrom.FullHymn ? VersesToPlay() : null);
+            CountInButton.IsChecked == true && start != PlayFrom.Position && position <= 0,
+            start == PlayFrom.FullHymn ? VersesToPlay() : null, startVerse, introduction);
         paused = false;
         resumeAt = 0;
         playing = true;
@@ -775,6 +796,7 @@ public sealed partial class SongPage : Page
     void SetPlayIcon(bool isPlaying)
     {
         PlayIcon.Glyph = isPlaying ? "\uE769" : "\uE768";
+        KeepAwake.Set("playing", isPlaying);
         ToolTipService.SetToolTip(PlayButton, isPlaying ? "Pause (Space)" : "Play (Space)");
         AutomationProperties.SetName(PlayButton, isPlaying ? "Pause" : "Play");
     }
@@ -849,6 +871,7 @@ public sealed partial class SongPage : Page
     void FullHymn_Click(object sender, RoutedEventArgs e)
     {
         settings.PlayFullHymn = FullHymnButton.IsChecked == true;
+        BuildStartAt();
         if (playing) { StopAll(); Play(settings.PlayFullHymn ? "full" : "start"); }
     }
 
@@ -877,6 +900,81 @@ public sealed partial class SongPage : Page
         var sel = vm.Prefs.Verses ?? [];
         presenter.Set(new { type = "set", verseSel = sel });
         if (vm.Prefs.View == "words") host?.Send(new { type = "set", verseSel = sel });
+    }
+    // ---------------------------------------------------------------- start anywhere
+    /// <summary>"Start at": the introduction or any verse being played.</summary>
+    void BuildStartAt()
+    {
+        building = true;
+        var items = new List<string>();
+        if (vm.HasIntroduction) items.Add("Introduction");
+        foreach (int v in VersesToPlay()) items.Add(vm.VerseCount > 1 ? $"Verse {v + 1}" : "Beginning");
+        StartAtBox.ItemsSource = items;
+        StartAtBox.SelectedIndex = 0;
+        StartAtBox.Visibility = FullHymnButton.IsChecked == true && items.Count > 1 && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
+        building = false;
+    }
+
+    (int verse, bool introduction) StartAtChoice()
+    {
+        int i = Math.Max(0, StartAtBox.SelectedIndex);
+        if (!vm.HasIntroduction) return (i, false);
+        return i == 0 ? (0, true) : (i - 1, false);
+    }
+
+    void StartAt_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (building) return;
+        seekPos = null;
+        if (playing) { StopAll(); Play("full"); }
+    }
+
+    /// <summary>A measure was clicked: play from there (now if playing, otherwise when Play is pressed).</summary>
+    void Seek(int measure)
+    {
+        var score = vm.PlaybackScore();
+        var pm = score?.Measures.FirstOrDefault(x => x.Index == measure);
+        if (score == null || pm == null || IsRecording) return;
+        if (playing)
+        {
+            bool loop = LoopButton.IsChecked == true;
+            if (lastFull)
+            {
+                var verses = VersesToPlay().ToList();
+                int idx = Math.Max(0, verses.IndexOf(Math.Max(0, engine.Sequencer.Section)));
+                engine.Play(score, PlayFrom.FullHymn, pm.Start, false, null, null, false, verses, idx, false);
+            }
+            else engine.Play(score, PlayFrom.Position, pm.Start, loop, null, null, false);
+            return;
+        }
+        paused = false;
+        seekPos = pm.Start;
+        SectionText.Text = $"From measure {measure + 1}";
+    }
+
+    // ---------------------------------------------------------------- save as audio
+    async void SaveAudio_Click(object sender, RoutedEventArgs e)
+    {
+        var score = vm.PlaybackScore();
+        if (score == null) { App.Window!.Notify("This song has no music to record."); return; }
+        bool full = FullHymnButton.IsChecked == true;
+        string suffix = full ? (vm.HasIntroduction ? " (introduction and verses)" : " (all verses)") : "";
+        var path = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, "WAV audio", ".wav", Windows.Storage.Pickers.PickerLocationId.MusicLibrary);
+        if (path == null) return;
+        string ensemble = IsRecording ? settings.Instrument : source;
+        int[] programs = ensemble == "custom" ? (settings.CustomInstruments is { Length: 5 } c ? c : [19, 19, 19, 19, 19]) : Instruments.GetEnsemble(ensemble).Programs;
+        int reverb = ensemble == "custom" ? settings.Reverb : Instruments.GetEnsemble(ensemble).Reverb;
+        Busy.Visibility = Visibility.Visible;
+        BusyText.Text = "Recording the accompaniment…";
+        try
+        {
+            await AudioExport.RenderWavAsync(engine.BankPath, score,
+                new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null),
+                path, new Progress<double>(p => BusyText.Text = $"Recording the accompaniment… {p:P0}"));
+            App.Window!.Notify("Saved " + Path.GetFileName(path) + ". It plays on any phone, speaker or computer.");
+        }
+        catch (Exception ex) { App.Window!.Notify("The recording couldn't be saved: " + ex.Message, isError: true); }
+        finally { Busy.Visibility = Visibility.Collapsed; }
     }
     // ---------------------------------------------------------------- back to the original
     void UpdateReset()

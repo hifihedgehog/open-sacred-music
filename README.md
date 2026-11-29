@@ -30,6 +30,10 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
   window steps through verses and songs; B blacks the screen.
 
 **Playback and practice**
+- **Start anywhere**: click a measure to play from there (in full-hymn mode it carries on through the remaining verses), or choose *Start at* an earlier or later verse.
+- Plays like an accompanist: fermatas are held, and the last verse slows gently at the end.
+- **Save the accompaniment as audio** (WAV) to play on any phone or speaker when no one can play and no computer is available.
+- The screen stays on while music plays or the presenter is open.
 - **Full hymn** (on by default): Play accompanies a congregation from start to finish: the introduction marked in the hymnbook, then the hymn once for every verse (or the verses you chose), with a breath between. The play bar shows *Introduction* / *Verse 2 of 4*, and the presenter turns to each verse as it begins.
 - Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
   string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp,

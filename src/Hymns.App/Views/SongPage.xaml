@@ -96,7 +96,8 @@
                                     <MenuFlyoutItem.KeyboardAccelerators><KeyboardAccelerator Key="S" Modifiers="Control" /></MenuFlyoutItem.KeyboardAccelerators>
                                     <MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA90;" /></MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem Text="Print…" Click="Print_Click">
+                                <MenuFlyoutItem x:Name="SaveAudioItem" Text="Save the accompaniment as audio (WAV)…" Click="SaveAudio_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8D6;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Print…" Click="Print_Click">
                                     <MenuFlyoutItem.KeyboardAccelerators><KeyboardAccelerator Key="P" Modifiers="Control" /></MenuFlyoutItem.KeyboardAccelerators>
                                     <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE749;" /></MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
@@ -232,6 +233,8 @@
                                   ToolTipService.ToolTip="Play the introduction, then the hymn once for every verse, with a breath between: for a congregation to sing with">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8FD;" FontSize="14" /><TextBlock x:Name="FullHymnText" Text="Full hymn" /></StackPanel>
                     </ToggleButton>
+                    <ComboBox x:Name="StartAtBox" Height="34" MinWidth="130" SelectionChanged="StartAt_SelectionChanged" AutomationProperties.Name="Start at"
+                              ToolTipService.ToolTip="Where the full hymn starts. Or click a measure in the music to start there." />
                     <TextBlock x:Name="SectionText" Style="{StaticResource ToolLabel}" MinWidth="96" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextBrush}"
                                AutomationProperties.LiveSetting="Polite" />
                     <Rectangle Style="{StaticResource ToolDivider}" />

@@ -212,6 +212,38 @@ public static class ScoreAnalyzer
             }
         }
 
+        // Fermatas: hold the note about 1¾ times as long, as a congregation would, and move
+        // everything after it later.
+        var fermatas = new Dictionary<(int measure, double start), double>();
+        foreach (var n in notes)
+            if (n.El.Element("notations")?.Element("fermata") != null)
+            {
+                var key = (n.Measure, Math.Round(n.Start, 4));
+                fermatas[key] = Math.Max(fermatas.GetValueOrDefault(key), n.Dur);
+            }
+        var holds = new List<(double end, double extra)>();
+        foreach (var pm in played)
+            foreach (var ((m, start), dur) in fermatas)
+                if (m == pm.Index) holds.Add((pm.Start + start + dur, Math.Max(dur * 0.75, 0.5)));
+        holds.Sort();
+        if (holds.Count > 0)
+        {
+            double Shift(double t) { double s = t; foreach (var (end, extra) in holds) if (end <= t + 1e-6) s += extra; return s; }
+            for (int i = 0; i < events.Count; i++)
+            {
+                var e = events[i];
+                double t0 = Shift(e.T), t1 = Shift(e.T + e.D);
+                events[i] = e with { T = Math.Round(t0, 4), D = Math.Round(t1 - t0, 4) };
+            }
+            for (int i = 0; i < played.Count; i++)
+            {
+                var pm = played[i];
+                double s0 = Shift(pm.Start), s1 = Shift(pm.Start + pm.Length);
+                played[i] = pm with { Start = s0, Length = s1 - s0 };
+            }
+            for (int i = 0; i < intro.Count; i++) intro[i] = new TimeSpanQ(Shift(intro[i].Start), Shift(intro[i].End));
+        }
+
         noteParts = notes.ToDictionary(n => n.El, n => (VoicePart)n.Parts);
         return new ScoreInfo
         {
