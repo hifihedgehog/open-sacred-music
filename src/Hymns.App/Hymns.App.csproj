@@ -39,6 +39,8 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,6 +51,7 @@
     <Content Include="Assets\**\*" />
     <Content Include="Web\**\*" />
     <Content Include="Seed\**\*" />
+    <Content Include="Sounds\**\*" />
   </ItemGroup>
 
   <ItemGroup>

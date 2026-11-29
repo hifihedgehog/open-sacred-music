@@ -19,7 +19,9 @@ public sealed partial class AppSettings : ObservableObject
     [ObservableProperty] public partial string Paper { get; set; } = "auto";            // auto | light | sepia | dark
     [ObservableProperty] public partial string DefaultView { get; set; } = "music";     // music | words
     [ObservableProperty] public partial bool LargePrint { get; set; }
-    [ObservableProperty] public partial string Instrument { get; set; } = "organ";      // organ | piano
+    [ObservableProperty] public partial string Instrument { get; set; } = "organ";      // an ensemble id, or "custom"
+    [ObservableProperty] public partial int[] CustomInstruments { get; set; } = [19, 19, 19, 19, 19];  // S, A, T, B, accompaniment
+    [ObservableProperty] public partial int Reverb { get; set; } = 70;                  // 0–127
     [ObservableProperty] public partial bool CountIn { get; set; } = true;
     [ObservableProperty] public partial bool Metronome { get; set; }
     [ObservableProperty] public partial double Volume { get; set; } = 0.8;

@@ -20,7 +20,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
   *Add music*, by opening them from File Explorer, or by watching a folder.
 
 **Display**
-- Music that reflows to fit the window, words only, or the printed page (PDF).
+- Music that reflows to fit the window (the Size control changes the notation, and lines hold more or fewer measures), words only, or the printed page (PDF). An **Original** button returns to the key, tempo, verses and parts as written.
 - Choose verses; the music shows only those words.
 - Fit to the screen, or set the size (Ctrl + mouse wheel). Large print. White, sepia or dark paper.
 - Change the key to any of the 12 keys (accidentals and chord symbols respelled), up or down an octave.
@@ -30,7 +30,10 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
   window steps through verses and songs; B blacks the screen.
 
 **Playback and practice**
-- Plays from the music with organ or piano sound and a moving cursor.
+- Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
+  string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp,
+  bells and more (16 ensembles), or choose any of about 50 instruments for each part, with
+  adjustable hall reverb.
 - Plays the introduction marked in the hymnbook.
 - Tempo, count-in, metronome, repeat (the whole song or chosen measures).
 - Mute or solo soprano, alto, tenor or bass to practice one part.
@@ -125,3 +128,5 @@ labels, and the Church's citation style for hymns. The app uses no Church symbol
 ### Licenses
 
 OpenSheetMusicDisplay is used under the BSD 3-Clause License (`src/Hymns.App/Web/lib/OSMD-LICENSE.txt`).
+The GeneralUser GS sound bank by S. Christian Collins is used under the GeneralUser GS License v2.0
+(`src/Hymns.App/Sounds/GeneralUser-GS-LICENSE.txt`); MeltySynth and NAudio are MIT-licensed.

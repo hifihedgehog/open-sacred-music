@@ -37,10 +37,8 @@
     switch (m.type) {
       case "load": return load(m);
       case "set": return set(m);
-      case "play": return Player.play(m);
-      case "pause": return Player.pause();
+      case "cursor": return Player.show(m.m, m.o);
       case "stop": return Player.stop();
-      case "mix": return Player.mix(m);
       case "recording": return Recording.cmd(m);
       case "ink": return Ink.cmd(m);
       case "export": {
@@ -145,6 +143,14 @@
       drawPartNames: false, drawPartAbbreviations: false, drawMeasureNumbers: false, drawMetronomeMarks: true,
       followCursor: false, cursorsOptions: [{ type: 0, color: "#006184", alpha: 0.35, follow: false }],
     });
+    // Words must never collide: keep each syllable inside its measure and give long words room.
+    // (Measured on real hymns: no overlapping words at any size with these values.)
+    Object.assign(osmd.EngravingRules, {
+      LyricOverlapAllowedIntoNextMeasure: false,
+      LyricsXPaddingFactorForLongLyrics: 1.2,
+      LyricsXPaddingWidthThreshold: 0.1,
+      VoiceSpacingAddendVexflow: 3,
+    });
   }
 
   function stageBox() {
@@ -156,11 +162,13 @@
   }
   const pagePad = (s) => 72 * s;
 
-  /** Logical line width (score units at zoom 1). Fixed while pen marks exist so the layout never changes under them. */
+  /** Logical line width (score units at zoom 1). The music always fills the window's width; the size
+      control changes only how big the notation is, so lines hold more or fewer measures (reflow).
+      While showing pen marks the line width they were drawn at is used, so they stay on their notes. */
   function lineWidth(s) {
-    if (Ink.lw) return Ink.lw;
+    if (Ink.pinned) return Ink.lw;
     const box = stageBox();
-    return Math.max(260, Math.min(box.w - pagePad(s) - 6, 1350 * s)) / s;
+    return Math.max(260, box.w - pagePad(s) - 6) / s;
   }
 
   function renderAt(s) {
@@ -275,163 +283,11 @@
     return canvas.toDataURL("image/png").split(",")[1];
   }
 
-  // ---------------------------------------------------------------- playback (Web Audio)
+  // ---------------------------------------------------------------- playback cursor
+  // The app plays the music (sampled instruments); it tells the page which note is sounding.
   const Player = (() => {
-    let ctx = null, master = null, timer = null;
-    let playing = false, startAt = 0, segs = [], segIdx = 0, segStartAt = 0, evIdx = 0;
-    let opt = { tempo: 1, mute: 0, solo: 0, instrument: "organ", countIn: false, metronome: false, loop: false, volume: 0.8 };
-    let lastBeat = -1, clicks = [], visTimers = [], curStep = 0;
+    let curStep = 0, shown = false;
     const self = { cursorSteps: null };
-
-    function audio() {
-      if (!ctx) {
-        ctx = new AudioContext({ latencyHint: "interactive" });
-        master = ctx.createGain(); master.gain.value = opt.volume;
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -14; comp.ratio.value = 4;
-        master.connect(comp).connect(ctx.destination);
-      }
-      if (ctx.state === "suspended") ctx.resume();
-      return ctx;
-    }
-    const qSec = () => 60 / ((st.play ? st.play.bpm : 90) * opt.tempo);
-    const freq = (m) => 440 * Math.pow(2, (m - 69) / 12);
-    const audible = (p) => { const allow = opt.solo ? opt.solo : (0xFF & ~opt.mute); return (p & allow) !== 0; };
-
-    function voice(midi, t0, dur, vel) {
-      const f = freq(midi);
-      const g = ctx.createGain();
-      g.connect(master);
-      const end = t0 + Math.max(0.06, dur);
-      if (opt.instrument === "piano") {
-        const peak = 0.22 * vel;
-        g.gain.setValueAtTime(0, t0);
-        g.gain.linearRampToValueAtTime(peak, t0 + 0.006);
-        g.gain.setTargetAtTime(peak * 0.25, t0 + 0.01, 0.35 + 220 / f * 0.4);
-        g.gain.setTargetAtTime(0, end, 0.06);
-        for (const [h, a, type] of [[1, 1, "triangle"], [2, 0.35, "sine"], [3, 0.12, "sine"]]) {
-          const o = ctx.createOscillator(); o.type = type; o.frequency.value = f * h;
-          const og = ctx.createGain(); og.gain.value = a; o.connect(og).connect(g);
-          o.start(t0); o.stop(end + 0.4);
-        }
-      } else {
-        // Organ: principal 8′ + 4′ + 2′ with a little 16′, gentle chiff-free attack.
-        const peak = 0.11 * vel;
-        g.gain.setValueAtTime(0, t0);
-        g.gain.linearRampToValueAtTime(peak, t0 + 0.035);
-        g.gain.setValueAtTime(peak, end);
-        g.gain.linearRampToValueAtTime(0, end + 0.07);
-        for (const [h, a] of [[1, 1], [2, 0.55], [4, 0.22], [0.5, 0.18], [3, 0.12]]) {
-          const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f * h;
-          o.detune.value = (h === 2 ? 2 : h === 4 ? -2 : 0);
-          const og = ctx.createGain(); og.gain.value = a; o.connect(og).connect(g);
-          o.start(t0); o.stop(end + 0.1);
-        }
-      }
-    }
-
-    function click(t0, accent) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = accent ? 1760 : 1175; o.type = "square";
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(accent ? 0.25 : 0.15, t0 + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
-      o.connect(g).connect(master); o.start(t0); o.stop(t0 + 0.06);
-      clicks.push(o);
-    }
-
-    /** Segments of score time (quarters) to play in order. */
-    function plan(m) {
-      const p = st.play;
-      const end = p.measures.length ? p.measures[p.measures.length - 1].s + p.measures[p.measures.length - 1].l : 0;
-      if (m.from === "intro" && p.intro && p.intro.length) return p.intro.map((x) => ({ a: x.a, b: x.b }));
-      let a = 0;
-      if (m.from === "cursor" && typeof self.pos === "number") a = self.pos;
-      if (typeof m.at === "number") a = m.at;
-      if (m.loopFrom != null && m.loopTo != null) {
-        const ma = p.measures.find((x) => x.i === m.loopFrom), mb = [...p.measures].reverse().find((x) => x.i === m.loopTo);
-        if (ma && mb && mb.s + mb.l > ma.s) return [{ a: ma.s, b: mb.s + mb.l }];
-      }
-      return [{ a: Math.min(a, end), b: end }];
-    }
-
-    function play(m) {
-      if (!st.play || !st.play.events.length) { post({ type: "playstate", playing: false, message: "There are no notes to play." }); return; }
-      Recording.stop();
-      stopNow(false);
-      Object.assign(opt, pick(m, ["tempo", "mute", "solo", "instrument", "countIn", "metronome", "volume"]));
-      opt.loop = !!m.loop || (m.loopFrom != null);
-      audio();
-      master.gain.value = opt.volume;
-      segs = plan(m); segIdx = 0;
-      let t = ctx.currentTime + 0.12;
-      if (opt.countIn && m.from !== "intro") {
-        const [n, len] = st.play.pulse;
-        for (let i = 0; i < n; i++) click(t + i * len * qSec(), i === 0);
-        t += n * len * qSec();
-      }
-      startSeg(t);
-      playing = true;
-      if (!self.cursorSteps) buildCursorSteps();
-      if (osmd && osmd.cursor && st.view === "music") osmd.cursor.show();
-      timer = setInterval(tick, 25);
-      tick();
-      post({ type: "playstate", playing: true });
-    }
-
-    function startSeg(t) {
-      const s = segs[segIdx];
-      segStartAt = t;
-      evIdx = st.play.events.findIndex((e) => e.t >= s.a - 1e-6);
-      if (evIdx < 0) evIdx = st.play.events.length;
-      lastBeat = -1;
-      self.segStartQ = s.a;
-    }
-
-    function tick() {
-      if (!playing) return;
-      const now = ctx.currentTime, horizon = now + 0.2, q = qSec();
-      const s = segs[segIdx];
-      const ev = st.play.events;
-      while (evIdx < ev.length) {
-        const e = ev[evIdx];
-        if (e.t >= s.b - 1e-6) break;
-        const when = segStartAt + (e.t - s.a) * q;
-        if (when > horizon) break;
-        if (audible(e.p)) voice(e.m, Math.max(when, now), Math.min(e.d, s.b - e.t) * q * 0.97, (e.p & 1) ? 1.0 : 0.85);
-        scheduleVisual(e, when);
-        evIdx++;
-      }
-      if (opt.metronome) {
-        const len = st.play.pulse[1];
-        for (;;) {
-          const beat = lastBeat + 1;
-          const bq = Math.ceil(s.a / len - 1e-6) * len + beat * len;
-          if (bq >= s.b - 1e-6) break;
-          const when = segStartAt + (bq - s.a) * q;
-          if (when > horizon) break;
-          const meas = st.play.measures.find((x) => bq >= x.s - 1e-6 && bq < x.s + x.l - 1e-6);
-          click(Math.max(when, now), meas && Math.abs(bq - meas.s) < 1e-6);
-          lastBeat = beat;
-        }
-      }
-      const segEnd = segStartAt + (s.b - s.a) * q;
-      self.pos = Math.min(s.b, s.a + (now - segStartAt) / q);
-      if (now >= segEnd) {
-        segIdx++;
-        if (segIdx >= segs.length) {
-          if (opt.loop) { segIdx = 0; startSeg(segEnd + 0.05); return; }
-          stopNow(true); return;
-        }
-        startSeg(segEnd + (segs.length > 1 ? 0.35 : 0));
-      }
-    }
-
-    function scheduleVisual(e, when) {
-      if (st.view !== "music" || !osmd || !self.cursorSteps) return;
-      const delay = Math.max(0, (when - ctx.currentTime) * 1000);
-      visTimers.push(setTimeout(() => moveCursor(e.ms, e.mo), delay));
-    }
 
     function buildCursorSteps() {
       if (!osmd || !osmd.cursor || st.view !== "music" || !st.loadedXml) { self.cursorSteps = null; return; }
@@ -452,9 +308,12 @@
       self.cursorSteps = steps;
     }
 
-    function moveCursor(m, o) {
+    /** Shows the cursor at written measure m, offset o (quarter notes). */
+    function show(m, o) {
+      if (st.view !== "music" || !osmd || !st.loadedXml) return;
+      if (!self.cursorSteps) buildCursorSteps();
       const steps = self.cursorSteps;
-      if (!steps || !osmd || !playing) return;
+      if (!steps) return;
       let target = -1;
       for (let i = 0; i < steps.length; i++) {
         if (steps[i].m === m && steps[i].o <= o + 1e-3) target = i;
@@ -464,7 +323,7 @@
       const c = osmd.cursor;
       if (target < curStep) { c.reset(); curStep = 0; }
       while (curStep < target && !c.iterator.EndReached) { c.next(); curStep++; }
-      c.show();
+      c.show(); shown = true;
       const img = c.cursorElement;
       if (img && MODE === "main") {
         const r = img.getBoundingClientRect(), sr = stage.getBoundingClientRect();
@@ -472,48 +331,12 @@
       }
     }
 
-    function stopNow(ended) {
-      const was = playing;
-      playing = false;
-      clearInterval(timer); timer = null;
-      for (const t of visTimers) clearTimeout(t);
-      visTimers = [];
-      if (master && ctx) {
-        // Fade out whatever is sounding, then start a fresh output stage.
-        const old = master;
-        old.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
-        setTimeout(() => { try { old.disconnect(); } catch { } }, 300);
-        master = ctx.createGain(); master.gain.value = opt.volume;
-        const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
-        master.connect(comp).connect(ctx.destination);
-      }
-      clicks = [];
-      if (was || ended) post({ type: "playstate", playing: false, ended: !!ended, pos: self.pos || 0 });
-    }
-
     function stop() {
-      stopNow(false);
-      self.pos = 0;
-      if (osmd && osmd.cursor) { try { osmd.cursor.reset(); osmd.cursor.hide(); } catch { } }
-      curStep = 0;
+      if (osmd && osmd.cursor && shown) { try { osmd.cursor.reset(); osmd.cursor.hide(); } catch { } }
+      curStep = 0; shown = false;
     }
 
-    function pause() { stopNow(false); }
-
-    function mix(m) {
-      Object.assign(opt, pick(m, ["tempo", "mute", "solo", "instrument", "countIn", "metronome", "volume"]));
-      if (master) master.gain.value = opt.volume;
-      if (playing && m.tempo != null) {
-        // Re-anchor the timeline at the current position so the tempo change is smooth.
-        const pos = self.pos;
-        segs[segIdx] = { a: pos, b: segs[segIdx].b };
-        startSeg(ctx.currentTime + 0.05);
-      }
-    }
-
-    function pick(o, keys) { const r = {}; for (const k of keys) if (o[k] !== undefined && o[k] !== null) r[k] = o[k]; return r; }
-
-    return Object.assign(self, { play, pause, stop, mix, get playing() { return playing; } });
+    return Object.assign(self, { show, stop, pause() { } });
   })();
 
   // ---------------------------------------------------------------- recordings (MP3) and MIDI files
@@ -540,14 +363,19 @@
 
   // ---------------------------------------------------------------- pen marks
   const Ink = (() => {
-    const self = { lw: 0 };
-    let strokes = [], on = false, tool = "pen", color = "#B00504", drawing = null, saveTimer = null, pendingRestore = null;
+    // lw: the line width (score units) the marks were drawn at. pinned: the music is laid out at lw
+    // so the marks sit on their notes. Otherwise the music reflows freely and marks show only when
+    // the layout happens to match; a button offers to switch to the marks' layout.
+    const self = { lw: 0, pinned: false };
+    let strokes = [], on = false, tool = "pen", color = "#B00504", drawing = null, saveTimer = null;
     const NS = "http://www.w3.org/2000/svg";
     const widths = { pen: 2.2, highlighter: 14 };
+    const restoreBtn = $("#inkRestore");
+    restoreBtn.addEventListener("click", () => { self.pinned = true; restoreBtn.hidden = true; render(); });
 
     function load(ink) {
-      strokes = []; self.lw = 0; pendingRestore = null;
-      $("#inkRestore").hidden = true;
+      strokes = []; self.lw = 0; self.pinned = false;
+      restoreBtn.hidden = true;
       if (ink && ink.json) {
         try {
           const d = JSON.parse(ink.json);
@@ -558,9 +386,12 @@
     }
 
     function scale() { return st.size || 1; }
+    const matches = () => self.pinned || !self.lw || Math.abs(lineWidthNow() - self.lw) / self.lw < 0.01;
     function layout() {
       const show = st.view === "music" && !music.hidden && st.song && st.song.xml;
-      inkSvg.style.display = show ? "" : "none";
+      const visible = show && matches();
+      inkSvg.style.display = visible ? "" : "none";
+      restoreBtn.hidden = !(show && strokes.length && !visible && MODE === "main");
       inkSvg.setAttribute("width", page.offsetWidth); inkSvg.setAttribute("height", page.offsetHeight);
       draw();
     }
@@ -608,7 +439,7 @@
       try { inkSvg.setPointerCapture(e.pointerId); } catch { /* synthetic or already released */ }
       const [x, y] = toLocal(e);
       if (tool === "eraser" || e.button === 5 || (e.buttons & 32)) { drawing = { erase: true }; eraseAt(x, y); return; }
-      if (!self.lw) { self.lw = Math.round(lineWidthNow()); }   // pin the layout from the first mark
+      if (!self.lw || !strokes.length) { self.lw = lineWidthNow(); }   // marks belong to this layout
       drawing = { t: tool, c: tool === "highlighter" ? "#FFD400" : color, pts: [x, y] };
       drawing.el = makePath(drawing); inkSvg.append(drawing.el);
     });
@@ -633,10 +464,14 @@
 
     self.load = load; self.layout = layout;
     self.cmd = (m) => {
-      if (typeof m.on === "boolean") { on = m.on; document.body.classList.toggle("inking", on); }
+      if (typeof m.on === "boolean") {
+        on = m.on; document.body.classList.toggle("inking", on);
+        // Writing more marks: switch to the layout the existing marks were made on.
+        if (on && strokes.length && !matches()) { self.pinned = true; restoreBtn.hidden = true; render(); }
+      }
       if (m.tool) { tool = m.tool; document.body.classList.toggle("erasing", tool === "eraser"); }
       if (m.color) color = m.color;
-      if (m.clear) { strokes = []; self.lw = 0; draw(); save(); render(); }
+      if (m.clear) { strokes = []; self.lw = 0; self.pinned = false; draw(); save(); render(); }
       if (m.undo) { strokes.pop(); if (!strokes.length) self.lw = 0; draw(); save(); }
     };
     return self;
@@ -662,7 +497,6 @@
     post({ type: "key", key: k, ctrl: e.ctrlKey, shift: e.shiftKey, alt: e.altKey });
   });
   stage.addEventListener("dblclick", () => post({ type: "key", key: "dblclick" }));
-  $("#inkRestore").addEventListener("click", () => post({ type: "key", key: "inkRestore" }));
 
   let resizeTimer;
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (st.song) render(); }, 120); });

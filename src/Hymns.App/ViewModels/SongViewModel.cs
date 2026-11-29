@@ -130,7 +130,10 @@ public sealed class SongViewModel
     public IReadOnlyList<Keys.KeyChoice> KeyChoices =>
         Score == null ? [] : Keys.Choices(Score.Written.KeyFifths, Score.Written.Minor);
 
-    public string KeyLabel => Score == null ? "Key" : "Key: " + Score.Info.KeyName;
+    public string KeyLabel => Score == null ? "Key"
+        : Prefs.Transpose != 0 || Prefs.TransposeOctave != 0
+            ? $"Key: {Score.Info.KeyName} (written in {Score.Written.KeyName})"
+            : $"Key: {Score.Info.KeyName}";
 
     /// <summary>Moves the key up or down a semitone.</summary>
     public void StepKey(int semitones)
@@ -170,7 +173,6 @@ public sealed class SongViewModel
                 xml = Score?.Xml,
                 pdfUrl = o.PdfPath != null ? ViewerHost.FileUrl(env, o.PdfPath) : null,
             },
-            play = PlayData(),
             view,
             size = Prefs.Size ?? 1.0,
             fit = mode == "present" || Prefs.Fit,
@@ -182,53 +184,61 @@ public sealed class SongViewModel
         };
     }
 
-    public object? PlayData()
+    // ---------------- playback sources ----------------
+    /// <summary>Ensembles of sampled instruments (when there's music to play), then recordings.</summary>
+    public IReadOnlyList<PlaySource> Sources()
     {
-        if (Score is { } s)
+        var list = new List<PlaySource>();
+        if (PlaybackScore() != null)
         {
-            var info = s.Info;
-            return new
-            {
-                events = info.Events.Select(e => new { t = e.T, d = e.D, m = e.Midi, p = e.Parts, ms = e.Measure, mo = e.Offset }),
-                measures = info.Measures.Select(m => new { i = m.Index, s = m.Start, l = m.Length }),
-                intro = info.Introduction.Select(x => new { a = x.Start, b = x.End }),
-                bpm = info.Bpm,
-                pulse = new object[] { info.Pulse.count, info.Pulse.length },
-                layout = info.Layout,
-            };
+            foreach (var e in Instruments.Ensembles) list.Add(new PlaySource(e.Id, e.Name));
+            list.Add(new PlaySource("custom", "Your choice of instruments"));
         }
-        if (Midi is { } m2)
+        if (Song?.AccompanimentUrl is { Length: > 0 }) list.Add(new PlaySource("accompaniment", "Recording: accompaniment"));
+        if (Song?.VocalUrl is { Length: > 0 }) list.Add(new PlaySource("vocal", "Recording: with voices"));
+        if (Opened?.AudioPath is { } && Midi == null) list.Add(new PlaySource("file", "Your recording"));
+        return list;
+    }
+
+    /// <summary>The notes to play: from the score (with the chosen key and parts), or an attached MIDI file.</summary>
+    public PlaybackScore? PlaybackScore()
+    {
+        if (Score is { } s && s.Info.Events.Count > 0) return Hymns.Core.Music.PlaybackScore.From(s.Info);
+        if (Midi is { } m && m.Events.Count > 0)
         {
-            double bar = m2.Beats * 4.0 / m2.BeatType;
-            int count = (int)Math.Ceiling(m2.Length / bar);
-            return new
+            double bar = m.Beats * 4.0 / m.BeatType;
+            int count = Math.Max(1, (int)Math.Ceiling(m.Length / bar));
+            return new PlaybackScore
             {
-                events = m2.Events.Select(e => new { t = e.T, d = e.D, m = e.Midi, p = e.Parts, ms = e.Measure, mo = e.Offset }),
-                measures = Enumerable.Range(0, Math.Max(1, count)).Select(i => new { i, s = i * bar, l = bar }),
-                intro = Array.Empty<object>(),
-                bpm = m2.Bpm,
-                pulse = new object[] { m2.Beats, 4.0 / m2.BeatType },
-                layout = "melody",
+                Events = m.Events, Bpm = m.Bpm, PulseCount = m.Beats, PulseLength = 4.0 / m.BeatType,
+                Measures = Enumerable.Range(0, count).Select(i => new PlayedMeasure(i, i * bar, bar)).ToList(),
             };
         }
         return null;
     }
 
-    // ---------------- playback sources ----------------
-    public IReadOnlyList<PlaySource> Sources()
+    public double WrittenBpm => Score?.Info.Bpm ?? Midi?.Bpm ?? 0;
+
+    // ---------------- back to the original ----------------
+    /// <summary>What differs from the song as written, for the Reset button.</summary>
+    public IReadOnlyList<string> Changes()
     {
-        var list = new List<PlaySource>();
-        if (Score != null)
-        {
-            list.Add(new PlaySource("organ", "Organ"));
-            list.Add(new PlaySource("piano", "Piano"));
-        }
-        if (Song?.AccompanimentUrl is { Length: > 0 }) list.Add(new PlaySource("accompaniment", "Recording: accompaniment"));
-        if (Song?.VocalUrl is { Length: > 0 }) list.Add(new PlaySource("vocal", "Recording: with voices"));
-        if (Opened?.AudioPath is { } a)
-            list.Add(Midi != null ? new PlaySource("midi", "Your MIDI file") : new PlaySource("file", "Your recording"));
+        var list = new List<string>();
+        if (Prefs.Transpose != 0 || Prefs.TransposeOctave != 0) list.Add("key");
+        if (Prefs.Parts != "all") list.Add("parts");
+        if (Prefs.Verses != null) list.Add("verses");
+        if (Prefs.TempoPercent != 100) list.Add("tempo");
+        if (!Prefs.Fit) list.Add("size");
         return list;
     }
+
+    public void ResetToOriginal()
+    {
+        Prefs.Transpose = 0; Prefs.TransposeOctave = 0; Prefs.Parts = "all"; Prefs.Verses = null;
+        Prefs.TempoPercent = 100; Prefs.Fit = true; Prefs.Size = null;
+    }
+
+    public string WrittenKeyName => Score?.Written.KeyName ?? "";
 
     public async Task<string> RecordingUrlAsync(string source)
     {

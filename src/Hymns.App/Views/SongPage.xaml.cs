@@ -24,6 +24,8 @@ public sealed partial class SongPage : Page
     readonly AppEnvironment env = App.Get<AppEnvironment>();
     readonly WindowsShell shell = App.Get<WindowsShell>();
     readonly PresenterService presenter = App.Get<PresenterService>();
+    readonly SoundEngine engine = App.Get<SoundEngine>();
+    double resumeAt;
     ViewerHost? host;
     Task? viewerReady;
     SongNav? current;
@@ -37,8 +39,8 @@ public sealed partial class SongPage : Page
     public SongPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); };
-        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; StopAll(); };
+        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; };
+        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; StopAll(); };
         KeyDown += Page_KeyDown;
         CountInButton.IsChecked = settings.CountIn;
         MetronomeButton.IsChecked = settings.Metronome;
@@ -153,6 +155,7 @@ public sealed partial class SongPage : Page
         else SetlistBar.Visibility = Visibility.Collapsed;
         PenButton.IsChecked = false;
         PenTools.Visibility = Visibility.Collapsed;
+        UpdateReset();
         building = false;
     }
 
@@ -428,6 +431,7 @@ public sealed partial class SongPage : Page
         KeyButton.Content = vm.KeyLabel;
         BuildMixer();
         UpdateToolVisibility();
+        UpdateReset();
         if (host != null && vm.Opened != null)
         {
             string? ink = vm.Song != null ? db.GetInk(vm.Song.Id, vm.LayoutKey) : null;
@@ -435,7 +439,6 @@ public sealed partial class SongPage : Page
             {
                 type = "set",
                 xml = vm.Score?.Xml ?? "",
-                play = vm.PlayData(),
                 verseSel = vm.Prefs.Verses ?? [],
                 layoutKey = vm.LayoutKey,
                 ink = ink == null ? null : new { json = ink },
@@ -453,6 +456,7 @@ public sealed partial class SongPage : Page
         vm.Prefs.Size = s; vm.Prefs.Fit = false; vm.SavePrefs();
         building = true; SizeSlider.Value = Math.Round(s * 100); FitButton.IsChecked = false; building = false;
         host?.Send(new { type = "set", size = s });
+        UpdateReset();
     }
 
     void SizeSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
@@ -468,6 +472,7 @@ public sealed partial class SongPage : Page
         vm.Prefs.Fit = true; vm.SavePrefs();
         FitButton.IsChecked = true;
         host?.Send(new { type = "set", fit = true });
+        UpdateReset();
     }
 
     // ---------------------------------------------------------------- key and parts
@@ -537,6 +542,8 @@ public sealed partial class SongPage : Page
     }
 
     // ---------------------------------------------------------------- playback
+    // Music is played by the SoundEngine (sampled instruments); the viewer shows the cursor.
+    // Church recordings and the user's own MP3s play in the viewer's audio element.
     void BuildSources()
     {
         building = true;
@@ -552,94 +559,176 @@ public sealed partial class SongPage : Page
     void Source_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (building || SourceBox.SelectedItem is not PlaySource s) return;
+        bool wasPlaying = playing;
         StopAll();
         source = s.Id;
-        if (s.Id is "organ" or "piano") settings.Instrument = s.Id;
+        if (!IsRecording) { settings.Instrument = s.Id; ApplyInstruments(); }
         UpdatePlayControls();
+        BuildMixer();
+        if (wasPlaying && !IsRecording) Play("start");
     }
 
     bool IsRecording => source is "accompaniment" or "vocal" or "file";
 
+    /// <summary>Instruments for soprano, alto, tenor, bass and accompaniment from the chosen ensemble (or the user's own choice).</summary>
+    int[] CurrentPrograms() =>
+        source == "custom" ? (settings.CustomInstruments is { Length: 5 } c ? c : [19, 19, 19, 19, 19]) : Instruments.GetEnsemble(source).Programs;
+
+    void ApplyInstruments()
+    {
+        int reverb = source == "custom" ? settings.Reverb : Instruments.GetEnsemble(source).Reverb;
+        engine.SetInstruments(CurrentPrograms(), reverb);
+    }
+
     void UpdatePlayControls()
     {
         bool synth = !IsRecording;
-        MixButton.Visibility = synth && source != "midi" ? Visibility.Visible : Visibility.Collapsed;
+        MixButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         LoopRangeButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         LoopButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         CountInButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         MetronomeButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
-        IntroButton.Visibility = synth && source != "midi" && vm.HasIntroduction ? Visibility.Visible : Visibility.Collapsed;
+        IntroButton.Visibility = synth && vm.HasIntroduction ? Visibility.Visible : Visibility.Collapsed;
         UpdateTempoText();
     }
 
+    /// <summary>The Instruments flyout: an instrument for each part, its loudness, mute and solo, and the hall reverb.</summary>
     void BuildMixer()
     {
         MixPanel.Children.Clear();
-        mute = 0; solo = 0;
-        var parts = vm.Layout == "satb"
-            ? new[] { (1, "Soprano"), (2, "Alto"), (4, "Tenor"), (8, "Bass") }
-            : new[] { (1, "Melody"), (16, "Accompaniment") };
-        MixPanel.Children.Add(new TextBlock { Text = "Practice a part", Style = (Style)Application.Current.Resources["SectionHeaderStyle"] });
-        MixPanel.Children.Add(new TextBlock { Text = "Mute a part, or solo one to hear it alone.", Style = (Style)Application.Current.Resources["DescriptionStyle"] });
-        foreach (var (bit, name) in parts)
+        bool satb = vm.Layout == "satb" && vm.Score != null;
+        var parts = satb
+            ? new[] { (0, 1, "Soprano"), (1, 2, "Alto"), (2, 4, "Tenor"), (3, 8, "Bass") }
+            : vm.Score != null ? new[] { (0, 1, "Melody"), (4, 16, "Accompaniment") } : new[] { (0, 0xFF, "Music") };
+        var res = Application.Current.Resources;
+        MixPanel.Children.Add(new TextBlock { Text = "Instruments and parts", Style = (Style)res["SectionHeaderStyle"] });
+        MixPanel.Children.Add(new TextBlock { Text = "Choose an instrument for each part. Mute a part, or solo one to hear it alone while you practice.", Style = (Style)res["DescriptionStyle"] });
+        var programs = CurrentPrograms();
+        foreach (var (channel, bit, name) in parts)
         {
             var row = new Grid { ColumnSpacing = 8 };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(92) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(80) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.Children.Add(new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center });
-            var m = new ToggleButton { Content = "Mute", Style = (Style)Resources["ToolToggle"] };
-            var s = new ToggleButton { Content = "Solo", Style = (Style)Resources["ToolToggle"] };
+            var pick = new ComboBox { ItemsSource = Instruments.All, SelectedItem = Instruments.Get(programs[channel]), HorizontalAlignment = HorizontalAlignment.Stretch, MaxDropDownHeight = 480 };
+            AutomationProperties.SetName(pick, name + " instrument");
+            int ch = channel;
+            pick.SelectionChanged += (_, _) =>
+            {
+                if (pick.SelectedItem is not Instrument inst) return;
+                var custom = CurrentPrograms().ToArray();
+                custom[ch] = inst.Program;
+                if (ch == 0 && !satb && vm.Score == null) custom = [inst.Program, inst.Program, inst.Program, inst.Program, inst.Program];
+                settings.CustomInstruments = custom;
+                if (source != "custom")
+                {
+                    settings.Reverb = Instruments.GetEnsemble(source).Reverb;
+                    source = "custom"; settings.Instrument = "custom";
+                    building = true; SourceBox.SelectedItem = vm.Sources().FirstOrDefault(s => s.Id == "custom"); building = false;
+                }
+                ApplyInstruments();
+                if (!playing) _ = PreviewAsync(ch);
+            };
+            var vol = new Slider { Minimum = 0, Maximum = 127, Value = 100, VerticalAlignment = VerticalAlignment.Center };
+            AutomationProperties.SetName(vol, name + " volume");
+            vol.ValueChanged += (_, e) => engine.SetPartVolume(ch, (int)e.NewValue);
+            var m = new ToggleButton { Content = "Mute", Style = (Style)Resources["ToolToggle"], IsChecked = (mute & bit) != 0 };
+            var s = new ToggleButton { Content = "Solo", Style = (Style)Resources["ToolToggle"], IsChecked = (solo & bit) != 0 };
             AutomationProperties.SetName(m, "Mute " + name); AutomationProperties.SetName(s, "Solo " + name);
-            Grid.SetColumn(m, 1); Grid.SetColumn(s, 2);
             int b = bit;
-            m.Click += (_, _) => { mute = m.IsChecked == true ? mute | b : mute & ~b; SendMix(); UpdateMixLabel(); };
-            s.Click += (_, _) => { solo = s.IsChecked == true ? solo | b : solo & ~b; SendMix(); UpdateMixLabel(); };
-            row.Children.Add(m); row.Children.Add(s);
+            m.Click += (_, _) => { mute = m.IsChecked == true ? mute | b : mute & ~b; engine.Sequencer.Mute = mute; UpdateMixLabel(); };
+            s.Click += (_, _) => { solo = s.IsChecked == true ? solo | b : solo & ~b; engine.Sequencer.Solo = solo; UpdateMixLabel(); };
+            Grid.SetColumn(pick, 1); Grid.SetColumn(vol, 2); Grid.SetColumn(m, 3); Grid.SetColumn(s, 4);
+            row.Children.Add(pick); row.Children.Add(vol); row.Children.Add(m); row.Children.Add(s);
             MixPanel.Children.Add(row);
         }
+        var reverbRow = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 6, 0, 0) };
+        reverbRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(92) });
+        reverbRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        reverbRow.Children.Add(new TextBlock { Text = "Hall", VerticalAlignment = VerticalAlignment.Center });
+        var reverb = new Slider { Minimum = 0, Maximum = 127, Value = source == "custom" ? settings.Reverb : Instruments.GetEnsemble(source).Reverb };
+        AutomationProperties.SetName(reverb, "Reverb");
+        ToolTipService.SetToolTip(reverb, "From a dry room to a large chapel");
+        reverb.ValueChanged += (_, e) => { settings.Reverb = (int)e.NewValue; engine.SetInstruments(CurrentPrograms(), settings.Reverb); };
+        Grid.SetColumn(reverb, 1);
+        reverbRow.Children.Add(reverb);
+        MixPanel.Children.Add(reverbRow);
         UpdateMixLabel();
     }
 
-    void UpdateMixLabel() => MixButton.Content = solo != 0 ? "Parts: solo" : mute != 0 ? "Parts: muted" : "Parts";
-
-    object MixMessage(string type) => new
+    async Task PreviewAsync(int channel)
     {
-        type,
-        tempo = TempoSlider.Value / 100,
-        mute, solo,
-        instrument = source == "piano" ? "piano" : "organ",
-        countIn = CountInButton.IsChecked == true,
-        metronome = MetronomeButton.IsChecked == true,
-        volume = VolumeSlider.Value / 100,
-    };
+        try { await engine.EnsureReadyAsync(); engine.Preview(channel, channel switch { 0 => 72, 1 => 67, 2 => 60, 3 => 48, _ => 64 }); }
+        catch (Exception ex) { App.Window!.Notify("The instruments couldn't be loaded: " + ex.Message, isError: true); }
+    }
 
-    void SendMix() { if (playing) host?.Send(MixMessage("mix")); }
+    void UpdateMixLabel() => MixButton.Content = solo != 0 ? "Instruments: solo" : mute != 0 ? "Instruments: muted" : "Instruments";
 
     async void Play_Click(object sender, RoutedEventArgs e)
     {
         if (host == null || vm.Opened == null) return;
-        if (playing) { host.Send(new { type = "pause" }); return; }
+        if (playing) { Pause(); return; }
         if (recordingPlaying) { host.Send(new { type = "recording", cmd = "pause" }); return; }
         if (IsRecording) { await PlayRecording(); return; }
-        Play(from: "cursor");
+        Play(resumeAt > 0 ? "position" : "start");
     }
 
-    void Play(string from)
+    async void Play(string from)
     {
-        if (host == null) return;
-        var msg = new Dictionary<string, object?>
+        var score = vm.PlaybackScore();
+        if (score == null) { App.Window!.Notify("There are no notes to play in this song."); return; }
+        try
         {
-            ["type"] = "play", ["from"] = from,
-            ["tempo"] = TempoSlider.Value / 100, ["mute"] = mute, ["solo"] = solo,
-            ["instrument"] = source == "piano" ? "piano" : "organ",
-            ["countIn"] = CountInButton.IsChecked == true, ["metronome"] = MetronomeButton.IsChecked == true,
-            ["volume"] = VolumeSlider.Value / 100,
-            ["loop"] = LoopButton.IsChecked == true,
-        };
-        if (LoopButton.IsChecked == true && loopFrom != null && loopTo != null) { msg["loopFrom"] = loopFrom - 1; msg["loopTo"] = loopTo - 1; }
-        host.Send(msg);
+            if (!engine.IsReady)
+            {
+                BusyText.Text = "Getting the instruments ready…";
+                Busy.Visibility = Visibility.Visible;
+            }
+            await engine.EnsureReadyAsync();
+        }
+        catch (Exception ex)
+        {
+            App.Window!.Notify("Sound couldn't start: " + ex.Message, isError: true);
+            return;
+        }
+        finally { Busy.Visibility = Visibility.Collapsed; }
+        ApplyInstruments();
+        var seq = engine.Sequencer;
+        seq.Tempo = TempoSlider.Value / 100;
+        seq.Mute = mute; seq.Solo = solo;
+        seq.Metronome = MetronomeButton.IsChecked == true;
+        engine.Volume = (float)(VolumeSlider.Value / 100);
+        bool loop = LoopButton.IsChecked == true;
+        var start = from switch { "intro" => PlayFrom.Introduction, "position" => PlayFrom.Position, _ => PlayFrom.Start };
+        if (start == PlayFrom.Start) host?.Send(new { type = "stop" });
+        engine.Play(score, start, resumeAt, loop,
+            loop && loopFrom != null ? loopFrom - 1 : null, loop && loopTo != null ? loopTo - 1 : null,
+            CountInButton.IsChecked == true && start != PlayFrom.Position);
+        resumeAt = 0;
+        playing = true;
+        SetPlayIcon(true);
     }
+
+    void Pause()
+    {
+        resumeAt = engine.Sequencer.Position;
+        engine.Stop();
+        playing = false;
+        SetPlayIcon(false);
+    }
+
+    void OnNoteStarted(int measure, double offset) =>
+        DispatcherQueue.TryEnqueue(() => { if (playing) host?.Send(new { type = "cursor", m = measure, o = offset }); });
+
+    void OnEnded() => DispatcherQueue.TryEnqueue(() =>
+    {
+        playing = false; resumeAt = 0;
+        SetPlayIcon(recordingPlaying);
+        host?.Send(new { type = "stop" });
+    });
 
     async Task PlayRecording()
     {
@@ -658,9 +747,11 @@ public sealed partial class SongPage : Page
 
     void StopAll()
     {
+        engine.Stop();
         host?.Send(new { type = "stop" });
         host?.Send(new { type = "recording", cmd = "stop" });
         playing = recordingPlaying = false;
+        resumeAt = 0;
         SetPlayIcon(false);
     }
 
@@ -673,7 +764,7 @@ public sealed partial class SongPage : Page
 
     void SetPlayIcon(bool isPlaying)
     {
-        PlayIcon.Glyph = isPlaying ? "" : "";
+        PlayIcon.Glyph = isPlaying ? "\uE769" : "\uE768";
         ToolTipService.SetToolTip(PlayButton, isPlaying ? "Pause (Space)" : "Play (Space)");
         AutomationProperties.SetName(PlayButton, isPlaying ? "Pause" : "Play");
     }
@@ -684,27 +775,32 @@ public sealed partial class SongPage : Page
         vm.Prefs.TempoPercent = (int)e.NewValue;
         vm.SavePrefs();
         UpdateTempoText();
-        if (playing) host?.Send(new { type = "mix", tempo = e.NewValue / 100 });
+        UpdateReset();
+        engine.Sequencer.Tempo = e.NewValue / 100;
         if (recordingPlaying) host?.Send(new { type = "recording", cmd = "rate", tempo = e.NewValue / 100 });
     }
 
     void UpdateTempoText()
     {
-        double bpm = vm.Score?.Info.Bpm ?? vm.Midi?.Bpm ?? 0;
-        TempoText.Text = IsRecording || bpm == 0 ? $"{TempoSlider.Value:0}%" : $"♩ = {Math.Round(bpm * TempoSlider.Value / 100)}";
+        double bpm = vm.WrittenBpm;
+        double pct = TempoSlider.Value;
+        if (IsRecording || bpm == 0) TempoText.Text = $"{pct:0}%";
+        else if (Math.Abs(pct - 100) < 0.5) TempoText.Text = $"♩ = {Math.Round(bpm)}";
+        else TempoText.Text = $"♩ = {Math.Round(bpm * pct / 100)} (written {Math.Round(bpm)})";
+        ToolTipService.SetToolTip(TempoSlider, $"{pct:0}% of the written tempo");
     }
 
     void Volume_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
     {
         if (TempoText == null) return;
         settings.Volume = e.NewValue / 100;
-        if (playing) host?.Send(new { type = "mix", volume = e.NewValue / 100 });
+        engine.Volume = (float)(e.NewValue / 100);
     }
 
     void Loop_Click(object sender, RoutedEventArgs e)
     {
         LoopText.Text = LoopButton.IsChecked == true && loopFrom != null ? $"Repeat {loopFrom}–{loopTo}" : "Repeat";
-        if (playing) { StopAll(); Play("cursor"); }
+        if (playing) { StopAll(); Play("start"); }
     }
 
     void LoopRange_Click(object sender, RoutedEventArgs e)
@@ -726,8 +822,42 @@ public sealed partial class SongPage : Page
     }
 
     void CountIn_Click(object sender, RoutedEventArgs e) { settings.CountIn = CountInButton.IsChecked == true; }
-    void Metronome_Click(object sender, RoutedEventArgs e) { settings.Metronome = MetronomeButton.IsChecked == true; SendMix(); }
+    void Metronome_Click(object sender, RoutedEventArgs e) { settings.Metronome = MetronomeButton.IsChecked == true; engine.Sequencer.Metronome = settings.Metronome; }
 
+    // ---------------------------------------------------------------- back to the original
+    void UpdateReset()
+    {
+        var changes = vm.Changes();
+        ResetButton.IsEnabled = changes.Count > 0;
+        ToolTipService.SetToolTip(ResetButton, changes.Count == 0
+            ? "This is the song as written"
+            : $"Back to the song as written ({string.Join(", ", changes)}): {vm.WrittenKeyName}" + (vm.WrittenBpm > 0 ? $", ♩ = {Math.Round(vm.WrittenBpm)}" : ""));
+    }
+
+    async void Reset_Click(object sender, RoutedEventArgs e)
+    {
+        if (vm.Opened == null) return;
+        StopAll();
+        vm.ResetToOriginal();
+        mute = solo = 0;
+        engine.Sequencer.Mute = engine.Sequencer.Solo = 0;
+        vm.SavePrefs();
+        await vm.RebuildAsync();
+        building = true;
+        TempoSlider.Value = 100;
+        FitButton.IsChecked = true;
+        building = false;
+        BuildVerseButtons();
+        BuildKeyMenu();
+        BuildPartsMenu();
+        BuildMixer();
+        UpdateTempoText();
+        SendLoad();
+        PushToPresenter();
+        SubtitleText.Text = vm.Subtitle;
+        UpdateReset();
+        App.Window!.Notify($"Back to the song as written: {vm.WrittenKeyName}" + (vm.WrittenBpm > 0 ? $", ♩ = {Math.Round(vm.WrittenBpm)}." : "."));
+    }
     // ---------------------------------------------------------------- pen
     void Pen_Click(object sender, RoutedEventArgs e) => SetPen(PenButton.IsChecked == true);
 

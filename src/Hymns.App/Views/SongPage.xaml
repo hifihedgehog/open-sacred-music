@@ -166,6 +166,10 @@
                     <DropDownButton x:Name="PartsButton" Height="32" ToolTipService.ToolTip="Show all parts, the melody only, or highlight one part" AutomationProperties.Name="Parts">
                         <DropDownButton.Flyout><MenuFlyout x:Name="PartsMenu" Placement="Bottom" /></DropDownButton.Flyout>
                     </DropDownButton>
+                    <Button x:Name="ResetButton" Style="{StaticResource ToolButton}" Click="Reset_Click" AutomationProperties.Name="Back to original"
+                            ToolTipService.ToolTip="Back to the song as written: key, tempo, verses, parts and size">
+                        <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE777;" FontSize="14" /><TextBlock Text="Original" /></StackPanel>
+                    </Button>
                     <Rectangle Style="{StaticResource ToolDivider}" />
                 </StackPanel>
 
@@ -224,14 +228,14 @@
             <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled">
                 <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                     <Rectangle Style="{StaticResource ToolDivider}" />
-                    <ComboBox x:Name="SourceBox" MinWidth="180" Height="34" SelectionChanged="Source_SelectionChanged" AutomationProperties.Name="Sound" ToolTipService.ToolTip="What to play" />
+                    <ComboBox x:Name="SourceBox" DisplayMemberPath="Name" MinWidth="220" MaxDropDownHeight="560" Height="34" SelectionChanged="Source_SelectionChanged" AutomationProperties.Name="Sound" ToolTipService.ToolTip="What to play" />
                     <TextBlock Text="Tempo" Style="{StaticResource ToolLabel}" />
                     <Slider x:Name="TempoSlider" Width="120" Minimum="50" Maximum="150" StepFrequency="5" Value="100" VerticalAlignment="Center"
                             ValueChanged="Tempo_ValueChanged" AutomationProperties.Name="Tempo percent" />
                     <TextBlock x:Name="TempoText" Text="♩ = 100" Style="{StaticResource ToolLabel}" MinWidth="64" />
-                    <DropDownButton x:Name="MixButton" Height="34" Content="Parts" ToolTipService.ToolTip="Mute or solo a part for practice">
+                    <DropDownButton x:Name="MixButton" Height="34" Content="Instruments" ToolTipService.ToolTip="Choose an instrument for each part, and mute or solo parts to practice">
                         <DropDownButton.Flyout>
-                            <Flyout Placement="Top"><StackPanel x:Name="MixPanel" Spacing="8" MinWidth="240" /></Flyout>
+                            <Flyout Placement="Top"><ScrollViewer MaxHeight="520"><StackPanel x:Name="MixPanel" Spacing="10" MinWidth="420" /></ScrollViewer></Flyout>
                         </DropDownButton.Flyout>
                     </DropDownButton>
                     <ToggleButton x:Name="LoopButton" Style="{StaticResource ToolToggle}" Height="34" Click="Loop_Click" AutomationProperties.Name="Repeat" ToolTipService.ToolTip="Repeat (L)">

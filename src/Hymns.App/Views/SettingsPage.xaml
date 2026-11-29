@@ -65,10 +65,8 @@
             <TextBlock Text="Playback" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Sound" Style="{StaticResource CardTitle}" /><TextBlock Text="Used when playing from the music." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="InstrumentBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Instrument_Changed" AutomationProperties.Name="Sound">
-                    <ComboBoxItem Content="Organ" Tag="organ" /><ComboBoxItem Content="Piano" Tag="piano" />
-                </ComboBox>
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="Instruments" Style="{StaticResource CardTitle}" /><TextBlock Text="Sampled instruments used when playing from the music. Choose an instrument for each part from the Instruments button while a song plays." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="InstrumentBox" Grid.Column="1" MinWidth="240" MaxDropDownHeight="520" VerticalAlignment="Center" SelectionChanged="Instrument_Changed" AutomationProperties.Name="Sound" />
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -141,7 +139,7 @@
                         <HyperlinkButton Content="Church music library" NavigateUri="https://www.churchofjesuschrist.org/media/music?lang=eng" Padding="0" />
                         <HyperlinkButton Content="Terms of use" NavigateUri="https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng" Padding="0" />
                     </StackPanel>
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Music engraving: OpenSheetMusicDisplay (BSD 3-Clause License), © OpenSheetMusicDisplay contributors." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Music engraving: OpenSheetMusicDisplay (BSD 3-Clause License). Instruments: GeneralUser GS sound bank by S. Christian Collins (GeneralUser GS License v2.0), played with MeltySynth by Nobuaki Tanaka (MIT License); audio output by NAudio (MIT License)." />
                 </StackPanel>
             </Border>
         </StackPanel>

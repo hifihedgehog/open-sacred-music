@@ -15,7 +15,7 @@ body.paper-dark  { --text: rgba(255,255,255,.87); --text2: rgba(255,255,255,.6);
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--desk); color: var(--text); font-family: var(--sans); }
 body { -webkit-user-select: none; user-select: none; }
 
-#stage { position: absolute; inset: 0; overflow: auto; padding: 24px; outline: none; scroll-behavior: smooth; }
+#stage { position: absolute; inset: 0; overflow: auto; padding: 24px; outline: none; scroll-behavior: smooth; scrollbar-gutter: stable; }
 #page {
   position: relative; margin: 0 auto; width: max-content; min-width: min(100%, 320px); max-width: none;
   background: var(--paper); color: var(--text);

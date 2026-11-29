@@ -25,7 +25,8 @@ public sealed partial class SettingsPage : Page
         Select(ThemeBox, s.AppTheme);
         Select(PaperBox, s.Paper);
         Select(DefaultViewBox, s.DefaultView);
-        Select(InstrumentBox, s.Instrument);
+        InstrumentBox.ItemsSource = Hymns.Core.Music.Instruments.Ensembles.Select(e => new ComboBoxItem { Content = e.Name, Tag = e.Id }).Append(new ComboBoxItem { Content = "Your choice of instruments", Tag = "custom" }).ToList();
+        InstrumentBox.SelectedItem = InstrumentBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == s.Instrument) ?? InstrumentBox.Items.OfType<ComboBoxItem>().FirstOrDefault();
         Select(PresenterContentBox, s.PresenterContent);
         Select(PresenterPaperBox, s.PresenterPaper);
         LargePrintSwitch.IsOn = s.LargePrint;
