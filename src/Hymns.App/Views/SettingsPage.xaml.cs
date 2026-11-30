@@ -193,7 +193,9 @@ public sealed partial class SettingsPage : Page
             AppLanguageBox.Items.Add(new ComboBoxItem { Content = l.Name, Tag = l.Code });
         Select(AppLanguageBox, s.AppLanguage);
         var current = all.FirstOrDefault(l => l.Code == L.Language);
-        AppLanguageNote.Text = current is { Machine: true }
+        AppLanguageNote.Text = current is { Rough: true }
+            ? L.T("The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.")
+            : current is { Machine: true }
             ? L.T("The app's menus and buttons. This language was machine translated, so some words may be awkward. Songs come in the languages you add from Church music.")
             : L.T("The app's menus and buttons. Songs come in the languages you add from Church music.");
     }

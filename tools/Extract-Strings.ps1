@@ -12,5 +12,7 @@ $a = @()
 if ($Check) { $a += '-Check'; if ($Language) { $a += $Language } }
 if ($Pseudo) { $a += '-Pseudo' }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-dotnet run --file (Join-Path $PSScriptRoot 'l10n\Strings.cs') -- @a
+# Checks run without rebuilding, so many can run at once (run once with no arguments to build).
+if ($Check) { dotnet run --no-build --file (Join-Path $PSScriptRoot 'l10n\Strings.cs') -- @a }
+else { dotnet run --file (Join-Path $PSScriptRoot 'l10n\Strings.cs') -- @a }
 exit $LASTEXITCODE

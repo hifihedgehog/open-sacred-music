@@ -8,7 +8,7 @@ namespace Hymns.App.Services;
 /// codes), and choosing one: the setting, or else the Windows display language when there's a table for it.</summary>
 public static class AppLanguage
 {
-    public sealed record Info(string Code, string Culture, string Name, bool Machine);
+    public sealed record Info(string Code, string Culture, string Name, bool Machine, bool Rough = false);
 
     static string Folder => Path.Combine(AppContext.BaseDirectory, "Strings");
 
@@ -28,7 +28,8 @@ public static class AppLanguage
                 string culture = r.TryGetProperty("@culture", out var c) ? c.GetString() ?? "" : "";
                 string name = r.TryGetProperty("@name", out var n) ? n.GetString() ?? code : code;
                 bool machine = !r.TryGetProperty("@machine", out var m) || m.ValueKind != JsonValueKind.False;
-                list.Add(new Info(code, culture, name, machine));
+                bool rough = r.TryGetProperty("@confidence", out var cf) && cf.GetString() == "low";
+                list.Add(new Info(code, culture, name, machine, rough));
             }
             catch { }
         }
