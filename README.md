@@ -1,7 +1,7 @@
 # Open Sacred Music
 
 A personal Windows app for finding, displaying, practicing, playing, presenting and sharing hymns and
-other sheet music. It runs on x86, x64 and ARM64 PCs.
+other sheet music of The Church of Jesus Christ of Latter-day Saints, replacing the Church's retired Sacred Music app. It runs on x86, x64 and ARM64 PCs.
 
 > Open Sacred Music is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus
 > Christ of Latter-day Saints. Songs, words and recordings come from the Church's music library and are
