@@ -228,6 +228,109 @@ public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
     }
 
     [Fact]
+    public void AddedCollectionsInOtherLanguagesSurviveAnAppUpdate()
+    {
+        // A seed folder whose song list can change version, as when the app is updated.
+        string root = Path.Combine(Path.GetTempPath(), "hymns-lang-" + Guid.NewGuid().ToString("N"));
+        string seed = Path.Combine(root, "Seed");
+        Directory.CreateDirectory(seed);
+        string catalogJson = File.ReadAllText(Path.Combine(TestData.SeedFolder, "catalog.json"));
+        File.WriteAllText(Path.Combine(seed, "catalog.json"), catalogJson);
+        using var lib = new LibraryDb(new LibraryPaths(seed, Path.Combine(root, "data")));
+        try
+        {
+            lib.EnsureSeed();
+            var english = lib.GetSongs("hymns").First(s => s.Number == "1");
+            lib.SetFavorite(english.Id, true);
+
+            // Spanish hymns: the same song names as English, under their own key.
+            lib.MergeCatalog(new SeedCollection { Slug = CollectionKey.Of("hymns", "spa"), Title = "Himnos", Short = "Himnos",
+                Songs = [new SeedSong { Number = "1", Title = "Ya rompe el alba", Slug = "the-morning-breaks" }] }, "spa", optional: true, "hymnbooks");
+            var spanish = lib.GetSong(SongId.Of("hymns@spa", "the-morning-breaks"))!;
+            Assert.Equal("Ya rompe el alba", spanish.Title);
+            Assert.Equal("The Morning Breaks", lib.GetSong(english.Id)!.Title);       // English untouched
+            Assert.Equal("hymns", english.Id.Split('/')[0]);                           // English ids unchanged
+            lib.SetFavorite(spanish.Id, true);
+            var himnos = lib.GetCollections().Single(c => c.Slug == "hymns@spa");
+            Assert.True(himnos.Optional);
+            Assert.Equal("spa", himnos.Lang);
+            Assert.Equal("hymns", himnos.Book);
+
+            // The app is updated: the bundled song list has a new version.
+            File.WriteAllText(Path.Combine(seed, "catalog.json"),
+                System.Text.RegularExpressions.Regex.Replace(catalogJson, "\"version\"\\s*:\\s*\"[^\"]*\"", "\"version\":\"updated\"", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(5)));
+            Assert.True(lib.EnsureSeed());
+            Assert.NotNull(lib.GetSong(spanish.Id));                                    // added collection kept
+            Assert.Contains(lib.GetCollections(), c => c.Slug == "hymns@spa");
+            Assert.True(lib.IsFavorite(english.Id));
+            Assert.True(lib.IsFavorite(spanish.Id));
+
+            // Only collections the user added can be removed.
+            Assert.Empty(lib.RemoveCollection("hymns"));
+            Assert.NotEmpty(lib.GetSongs("hymns"));
+            Assert.Single(lib.RemoveCollection("hymns@spa"));
+            Assert.Null(lib.GetSong(spanish.Id));
+            Assert.False(lib.IsFavorite(spanish.Id));
+            Assert.True(lib.IsFavorite(english.Id));
+        }
+        finally
+        {
+            lib.Dispose();
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            try { Directory.Delete(root, true); } catch { }
+        }
+    }
+
+    [Fact]
+    public void RecordingOnlySongsOpenWithoutSheetMusic()
+    {
+        string data = Path.Combine(Path.GetTempPath(), "hymns-rec-" + Guid.NewGuid().ToString("N"));
+        using var lib = new LibraryDb(new LibraryPaths(TestData.SeedFolder, data));
+        try
+        {
+            lib.EnsureSeed();
+            var songs = new SongService(lib, new ChurchMusicLibrary(new HttpClient()));
+            lib.MergeCatalog(new SeedCollection { Slug = "tabernacle-choir-christmas-music", Title = "Tabernacle Choir Christmas Music", Short = "Tabernacle Choir",
+                Songs = [new SeedSong { Title = "Joy to the World", Slug = "joy-to-the-world-tc", SheetMusic = false, RecordingOnly = true }] }, optional: true);
+            var song = lib.GetSong("tabernacle-choir-christmas-music/joy-to-the-world-tc")!;
+            Assert.Equal(SongKind.Audio, song.Kind);
+            Assert.True(songs.NeedsDownload(song));
+
+            // Downloaded: words only, plus the recording's address.
+            string dir = Path.Combine(lib.Paths.DownloadsFolder, song.Collection);
+            Directory.CreateDirectory(dir);
+            string json = Path.Combine(dir, song.Slug + ".json");
+            File.Copy(Path.Combine(TestData.SeedFolder, "hymns", "the-morning-breaks.json"), json);
+            lib.CompleteDownload(song.Id, null, null, json, "https://example.invalid/joy.mp3", null);
+            song = lib.GetSong(song.Id)!;
+            Assert.Equal(SongKind.Audio, song.Kind);
+            Assert.Equal("https://example.invalid/joy.mp3", song.AccompanimentUrl);
+            Assert.False(songs.NeedsDownload(song));
+        }
+        finally
+        {
+            lib.Dispose();
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            try { Directory.Delete(data, true); } catch { }
+        }
+    }
+
+    [Theory]
+    [InlineData("<ruby>恵<rp>(</rp><rt>めぐ</rt><rp>)</rp></ruby>みの<ruby>泉<rp>(</rp><rt>いずみ</rt><rp>)</rp></ruby>", "恵みの泉")]
+    [InlineData("Ya rompe el alba", "Ya rompe el alba")]
+    [InlineData("Come, Come, Ye Saints &amp; Friends", "Come, Come, Ye Saints & Friends")]
+    public void TitlesFromTheLibraryAreCleanText(string raw, string expected) => Assert.Equal(expected, ChurchMusicLibrary.PlainText(raw));
+
+    [Fact]
+    public void CollectionKeysKeepEnglishUnchanged()
+    {
+        Assert.Equal("hymns", CollectionKey.Of("hymns", "eng"));
+        Assert.Equal("hymns@spa", CollectionKey.Of("hymns", "spa"));
+        Assert.Equal(("hymns-for-home-and-church", "jpn"), CollectionKey.Parse("hymns-for-home-and-church@jpn"));
+        Assert.Equal(("childrens-songbook", "eng"), CollectionKey.Parse("childrens-songbook"));
+    }
+
+    [Fact]
     public void BackupContainsTheLibrary()
     {
         string zip = Path.Combine(f.Folder, "backup.zip");

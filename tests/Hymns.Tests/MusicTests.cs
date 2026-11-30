@@ -201,6 +201,48 @@ public class TransformTests
     }
 
     [Fact]
+    public void DescantWordsAreNotVerses()
+    {
+        // Mary's Lullaby: two verses with a chorus, and an optional descant in its own part (lyrics 3–6).
+        var p = ScoreBuilder.Prepare(TestData.SeedXml("childrens-songbook", "marys-lullaby"), new SongPrefs());
+        Assert.Equal(2, p.VerseCount);
+        Assert.Equal(["1", "2"], p.Written.LyricNumbers);
+        // The descant isn't played (it's optional), so every played note is from the accompaniment's parts.
+        var doc = System.Xml.Linq.XDocument.Parse(p.Xml);
+        var descant = doc.Root!.Elements("part").Single(ScoreTransforms.IsDescant);
+        Assert.Contains(descant.Descendants("lyric"), l => l.Attribute("number")?.Value == "3");
+        // Choosing verse 1 keeps the descant's own words.
+        var v1 = ScoreBuilder.Prepare(TestData.SeedXml("childrens-songbook", "marys-lullaby"), new SongPrefs { Verses = [0] });
+        var d1 = System.Xml.Linq.XDocument.Parse(v1.Xml).Root!.Elements("part").Single(ScoreTransforms.IsDescant);
+        Assert.NotEmpty(d1.Descendants("lyric"));
+        Assert.DoesNotContain(System.Xml.Linq.XDocument.Parse(v1.Xml).Root!.Elements("part").Where(x => !ScoreTransforms.IsDescant(x)).SelectMany(x => x.Descendants("lyric")),
+            l => l.Attribute("number")?.Value == "2");
+
+        var text = Hymns.Core.Text.SongTextParser.Parse(File.ReadAllText(Path.Combine(TestData.SeedFolder, "childrens-songbook", "marys-lullaby.json")));
+        Assert.Equal(2, text.Verses.Count(v => !v.IsChorus));
+        var note = Assert.Single(text.Notes);
+        Assert.Equal(new NoteLine("Optional descant (verse 1)", true), note.Lines[0]);
+        Assert.Equal(new NoteLine("While Joseph watches through the night,", false), note.Lines[1]);
+        Assert.Contains(note.Lines, l => l.Italic && l.Text == "Optional descant (verse 2)");
+    }
+
+    [Fact]
+    public void InstructionsInManySongsAreNotCountedAsVerses()
+    {
+        int checkedSongs = 0;
+        foreach (var file in Directory.EnumerateFiles(TestData.SeedFolder, "*.json", SearchOption.AllDirectories))
+        {
+            string json = File.ReadAllText(file);
+            if (!json.Contains("\"Instructions\"")) continue;
+            var text = Hymns.Core.Text.SongTextParser.Parse(json);
+            Assert.NotEmpty(text.Notes);
+            Assert.DoesNotContain(text.Verses, v => v.Lines.Any(l => l.StartsWith("Optional descant", StringComparison.OrdinalIgnoreCase)));
+            checkedSongs++;
+        }
+        Assert.True(checkedSongs > 150);
+    }
+
+    [Fact]
     public void FocusAltoGreysOtherParts()
     {
         var d = Doc();

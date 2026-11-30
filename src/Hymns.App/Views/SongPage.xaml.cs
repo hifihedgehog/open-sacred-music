@@ -1381,6 +1381,7 @@ public sealed partial class SongPage : Page
                     credits = o.Text.Credits.Select(c => new { label = c.Label, text = c.Text }),
                     scriptures = o.Text.Scriptures,
                     verses = o.Text.Verses.Select(x => new { n = x.Number, chorus = x.IsChorus, lines = x.Lines }),
+                    notes = o.Text.Notes.Select(n => n.Lines.Select(l => new { t = l.Text, i = l.Italic })),
                     xml,
                 },
                 // 100% is about hymnbook size: a four-line hymn fills one page.

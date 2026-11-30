@@ -9,7 +9,8 @@ namespace Hymns.Core.Services;
 public sealed class ChurchMusicLibrary(HttpClient http)
 {
     public const string Api = "https://www.churchofjesuschrist.org/media/music/api";
-    public static string SongPage(string slug) => $"https://www.churchofjesuschrist.org/media/music/songs/{Uri.EscapeDataString(slug)}?lang=eng";
+    public static string SongPage(string slug, string lang = CollectionKey.English) =>
+        $"https://www.churchofjesuschrist.org/media/music/songs/{Uri.EscapeDataString(slug)}?lang={Uri.EscapeDataString(lang)}";
 
     public static HttpClient CreateHttp()
     {
@@ -18,51 +19,96 @@ public sealed class ChurchMusicLibrary(HttpClient http)
         return h;
     }
 
-    /// <summary>The current song list of one collection.</summary>
-    public async Task<SeedCollection> GetCollectionAsync(string slug, string title, string shortName, CancellationToken ct = default)
+    /// <summary>The current song list of one collection ("book" in the Church's library) in one language.
+    /// <paramref name="key"/> is the library's key for it (see <see cref="CollectionKey"/>).</summary>
+    public async Task<SeedCollection> GetCollectionAsync(string book, string title, string shortName, CancellationToken ct = default,
+        string lang = CollectionKey.English, string? key = null)
     {
-        string ident = JsonSerializer.Serialize(new { lang = "eng", limit = 500, offset = 0, orderByKey = new[] { "bookSongPosition" }, bookQueryList = new[] { slug } });
-        string url = $"{Api}?type=songsFilteredList&lang=eng&identifier={Uri.EscapeDataString(ident)}&batchSize=500";
-        using var doc = JsonDocument.Parse(await GetStringAsync(url, ct));
-        var c = new SeedCollection { Slug = slug, Title = title, Short = shortName };
-        foreach (var s in doc.RootElement.GetProperty("data").EnumerateArray())
+        var c = new SeedCollection { Slug = key ?? CollectionKey.Of(book, lang), Title = title, Short = shortName };
+        // Large collections come in pages of 500.
+        for (int offset = 0; ; offset += 500)
         {
-            var song = new SeedSong
+            string ident = JsonSerializer.Serialize(new { lang, limit = 500, offset, orderByKey = new[] { "bookSongPosition" }, bookQueryList = new[] { book } });
+            string url = $"{Api}?type=songsFilteredList&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(ident)}&batchSize=500";
+            using var doc = JsonDocument.Parse(await GetStringAsync(url, ct));
+            int count = 0;
+            foreach (var s in doc.RootElement.GetProperty("data").EnumerateArray())
             {
-                Number = Str(s, "songNumber"), Title = Str(s, "title"), Slug = Str(s, "slug"), Section = Str(s, "bookSectionTitle"),
-                Authors = Names(s, "authors"), Composers = Names(s, "composers"),
-                Tags = s.TryGetProperty("tags", out var t) && t.ValueKind == JsonValueKind.Array ? t.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0).ToList() : [],
-                Audio = new SeedAudio(),
-            };
-            if (s.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
-                foreach (var a in assets.EnumerateArray())
+                count++;
+                var song = new SeedSong
                 {
-                    string type = Str(a, "assetType"), u = Str(a, "distributionUrl");
-                    if (type == "AUDIO_ACCOMPANIMENT") song.Audio.Accompaniment = u;
-                    else if (type.StartsWith("AUDIO_VOCAL", StringComparison.Ordinal)) song.Audio.Vocal = u;
-                }
-            if (song.Slug.Length > 0) c.Songs.Add(song);
+                    Number = Str(s, "songNumber"), Title = PlainText(Str(s, "title")), Slug = Str(s, "slug"), Section = PlainText(Str(s, "bookSectionTitle")),
+                    Authors = Names(s, "authors"), Composers = Names(s, "composers"),
+                    Tags = s.TryGetProperty("tags", out var t) && t.ValueKind == JsonValueKind.Array ? t.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0).ToList() : [],
+                    Audio = new SeedAudio(),
+                    SheetMusic = s.TryGetProperty("sheetMusicAvailable", out var sm) && sm.ValueKind is JsonValueKind.True or JsonValueKind.False ? sm.GetBoolean() : null,
+                    RecordingOnly = s.TryGetProperty("recordingAvailable", out var ra) && ra.ValueKind == JsonValueKind.True,
+                };
+                if (s.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+                    foreach (var a in assets.EnumerateArray()) AddRecording(song.Audio, Str(a, "assetType"), Str(a, "distributionUrl"));
+                if (song.Slug.Length > 0) c.Songs.Add(song);
+            }
+            int total = doc.RootElement.TryGetProperty("total", out var tt) && tt.ValueKind == JsonValueKind.Number ? tt.GetInt32() : 0;
+            if (count < 500 || offset + count >= total) break;
         }
         return c;
     }
 
-    public sealed record SongDownload(string DetailsJson, string? MxlUrl, string? PdfUrl);
-
-    /// <summary>A song's details (words, credits, scriptures) and the addresses of its music files.</summary>
-    public async Task<SongDownload> GetSongAsync(string slug, CancellationToken ct = default)
+    /// <summary>Accompaniment (or instrumental) and vocal recordings, from the Church's asset types.</summary>
+    static void AddRecording(SeedAudio audio, string type, string url)
     {
-        string json = await GetStringAsync($"{Api}?type=song&lang=eng&identifier={Uri.EscapeDataString(slug)}", ct);
+        if (url.Length == 0) return;
+        if (type is "AUDIO_ACCOMPANIMENT") audio.Accompaniment = url;
+        else if (type is "AUDIO_INSTRUMENTAL") audio.Accompaniment ??= url;
+        else if (type.StartsWith("AUDIO_VOCAL", StringComparison.Ordinal)) audio.Vocal ??= url;
+    }
+
+    /// <summary>A collection's title in a language, from the Church's library ("Himnos" for hymns in Spanish).</summary>
+    public async Task<string> GetBookTitleAsync(string book, string lang, CancellationToken ct = default)
+    {
+        string json = await GetStringAsync($"{Api}?type=book&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(book)}", ct);
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.TryGetProperty("data", out var d) ? PlainText(Str(d, "title")) : "";
+    }
+
+    /// <summary>How many songs a collection has in a language (0 when it isn't available in that language).</summary>
+    public async Task<int> CountSongsAsync(string book, string lang, CancellationToken ct = default)
+    {
+        string ident = JsonSerializer.Serialize(new { lang, limit = 1, offset = 0, orderByKey = new[] { "bookSongPosition" }, bookQueryList = new[] { book } });
+        string json = await GetStringAsync($"{Api}?type=songsFilteredList&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(ident)}&batchSize=1", ct);
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.TryGetProperty("total", out var t) && t.ValueKind == JsonValueKind.Number ? t.GetInt32() : 0;
+    }
+
+    public sealed record SongDownload(string DetailsJson, string? MxlUrl, string? PdfUrl, string? AccompanimentUrl = null, string? VocalUrl = null);
+
+    /// <summary>A song's details (words, credits, scriptures) and the addresses of its music files and recordings.</summary>
+    public async Task<SongDownload> GetSongAsync(string slug, CancellationToken ct = default, string lang = CollectionKey.English)
+    {
+        string json = await GetStringAsync($"{Api}?type=song&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(slug)}", ct);
         using var doc = JsonDocument.Parse(json);
         string? mxl = null, pdf = null, mobilePdf = null;
-        if (doc.RootElement.TryGetProperty("data", out var d) && d.TryGetProperty("assets", out var assets))
+        var audio = new SeedAudio();
+        if (doc.RootElement.TryGetProperty("data", out var d) && d.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
             foreach (var a in assets.EnumerateArray())
             {
                 string type = Str(a, "assetType"), u = Str(a, "distributionUrl");
                 if (type == "MXL") mxl ??= u;
                 else if (type == "PDF") pdf ??= u;
                 else if (type == "MOBILE_PDF") mobilePdf ??= u;
+                else AddRecording(audio, type, u);
             }
-        return new SongDownload(json, mxl, pdf ?? mobilePdf);
+        return new SongDownload(json, mxl, pdf ?? mobilePdf, audio.Accompaniment, audio.Vocal);
+    }
+
+    /// <summary>Text without markup. Japanese titles carry reading aids (<c>&lt;ruby&gt;恵&lt;rt&gt;めぐ&lt;/rt&gt;&lt;/ruby&gt;</c>):
+    /// the readings are left out, keeping the characters themselves.</summary>
+    public static string PlainText(string s)
+    {
+        if (s.IndexOf('<') < 0 && s.IndexOf('&') < 0) return s;
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<(rt|rp)\b[^>]*>.*?</\1>", "", System.Text.RegularExpressions.RegexOptions.Singleline | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<[^>]+>", "");
+        return WebUtility.HtmlDecode(s).Trim();
     }
 
     public async Task<byte[]> GetBytesAsync(string url, CancellationToken ct = default)

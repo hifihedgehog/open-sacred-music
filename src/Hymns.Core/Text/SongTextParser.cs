@@ -54,15 +54,26 @@ public static partial class SongTextParser
         using var doc = JsonDocument.Parse(json);
         var d = doc.RootElement.TryGetProperty("data", out var data) ? data : doc.RootElement;
         var verses = new List<Verse>();
+        var notes = new List<SongNote>();
         if (d.TryGetProperty("verses", out var vs) && vs.ValueKind == JsonValueKind.Array)
         {
             int auto = 0;
             foreach (var v in vs.EnumerateArray())
             {
                 string type = v.TryGetProperty("verseType", out var t) ? t.GetString() ?? "" : "";
-                bool chorus = type.Contains("chorus", StringComparison.OrdinalIgnoreCase) || type.Contains("refrain", StringComparison.OrdinalIgnoreCase);
+                string? body = v.TryGetProperty("verseBody", out var b) ? b.GetString() : null;
+                // "Instructions" aren't sung as verses: descant words, alternate words, how to sing it.
+                if (type.Equals("Instructions", StringComparison.OrdinalIgnoreCase))
+                {
+                    var noteLines = NoteLines(body);
+                    if (noteLines.Count > 0) notes.Add(new SongNote(noteLines));
+                    continue;
+                }
+                // Choruses, refrains and bridges are sung between verses, without a number.
+                bool chorus = type.Contains("chorus", StringComparison.OrdinalIgnoreCase) || type.Contains("refrain", StringComparison.OrdinalIgnoreCase)
+                    || type.Contains("bridge", StringComparison.OrdinalIgnoreCase);
                 int num = v.TryGetProperty("verseNumber", out var n) && n.ValueKind == JsonValueKind.Number ? n.GetInt32() : 0;
-                var lines = Lines(v.TryGetProperty("verseBody", out var b) ? b.GetString() : null);
+                var lines = Lines(body);
                 if (lines.Count == 0) continue;
                 if (!chorus) auto++;
                 verses.Add(new Verse(chorus ? 0 : (num > 0 ? num : auto), chorus, lines));
@@ -73,7 +84,26 @@ public static partial class SongTextParser
             foreach (var s in ss.EnumerateArray())
                 if (s.TryGetProperty("linkText", out var lt) && lt.GetString() is { Length: > 0 } text) scriptures.Add(PlainText(text));
         string credits = d.TryGetProperty("fullCreditsText", out var c) ? c.GetString() ?? "" : "";
-        return new SongText { Verses = verses, Scriptures = scriptures, Credits = Credits(credits) };
+        return new SongText { Verses = verses, Scriptures = scriptures, Credits = Credits(credits), Notes = notes };
+    }
+
+    /// <summary>Lines of a notes block, split at paragraphs and line breaks; a line that's all italic is a heading.</summary>
+    public static IReadOnlyList<NoteLine> NoteLines(string? html)
+    {
+        if (string.IsNullOrWhiteSpace(html)) return [];
+        var paras = Paragraph().Matches(html).Select(m => m.Groups[1].Value).ToList();
+        if (paras.Count == 0) paras = [html];
+        var list = new List<NoteLine>();
+        foreach (var p in paras)
+            foreach (var raw in Break().Split(p))
+            {
+                string text = PlainText(raw);
+                if (text.Length == 0) continue;
+                var im = Italic().Match(raw.Trim());
+                bool italic = im.Success && PlainText(im.Value) == text;
+                list.Add(new NoteLine(text, italic));
+            }
+        return list;
     }
 }
 

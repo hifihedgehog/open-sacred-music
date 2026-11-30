@@ -80,6 +80,11 @@ public sealed class LibraryDb : IDisposable
               verses TEXT, note TEXT NOT NULL DEFAULT '', PRIMARY KEY(setlist_id, pos));
             INSERT OR IGNORE INTO collections(slug,title,short,sort) VALUES('mine','My music','My music',1000);
             """);
+        // Added in 2.7: collections in other languages, and ones the user adds (optional, removable).
+        var cols = Query("PRAGMA table_info(collections)", r => r.GetString(1)).ToHashSet();
+        if (!cols.Contains("lang")) Exec("ALTER TABLE collections ADD COLUMN lang TEXT NOT NULL DEFAULT 'eng'");
+        if (!cols.Contains("optional")) Exec("ALTER TABLE collections ADD COLUMN optional INTEGER NOT NULL DEFAULT 0");
+        if (!cols.Contains("category")) Exec("ALTER TABLE collections ADD COLUMN category TEXT NOT NULL DEFAULT ''");
     }
 
     // ---------------- seed import ----------------
@@ -92,14 +97,18 @@ public sealed class LibraryDb : IDisposable
         if (GetMeta("seed_version") == catalog.Version && Scalar<long>("SELECT COUNT(*) FROM songs WHERE collection <> 'mine'") > 0) return false;
 
         using var tx = db.BeginTransaction();
+        // Only the bundled books are replaced; collections the user added (other books, other languages) stay.
+        var bundled = catalog.Collections.Select(c => c.Slug).ToList();
+        string inList = string.Join(",", bundled.Select((_, i) => "$b" + i));
+        var bundledArgs = bundled.Select((b, i) => ("$b" + i, (object?)b)).ToArray();
         // Songs downloaded later (Downloads) keep their files; bundled rows are replaced.
-        var downloaded = Query("SELECT id, music_file, pdf_file, text_file FROM songs WHERE music_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%'",
-            r => (id: r.GetString(0), music: Str(r, 1), pdf: Str(r, 2), text: Str(r, 3))).ToDictionary(x => x.id);
-        Exec("DELETE FROM song_fts WHERE id IN (SELECT id FROM songs WHERE collection <> 'mine'); DELETE FROM songs WHERE collection <> 'mine'; DELETE FROM collections WHERE slug <> 'mine';");
+        var downloaded = Query($"SELECT id, music_file, pdf_file, text_file FROM songs WHERE collection IN ({inList}) AND (music_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%')",
+            r => (id: r.GetString(0), music: Str(r, 1), pdf: Str(r, 2), text: Str(r, 3)), bundledArgs).ToDictionary(x => x.id);
+        Exec($"DELETE FROM song_fts WHERE id IN (SELECT id FROM songs WHERE collection IN ({inList})); DELETE FROM songs WHERE collection IN ({inList}); DELETE FROM collections WHERE slug IN ({inList});", bundledArgs);
         int sort = 0;
         foreach (var c in catalog.Collections)
         {
-            Exec("INSERT INTO collections(slug,title,short,sort) VALUES($s,$t,$h,$o)", ("$s", c.Slug), ("$t", c.Title), ("$h", c.Short), ("$o", sort++));
+            Exec("INSERT INTO collections(slug,title,short,sort,lang,optional,category) VALUES($s,$t,$h,$o,'eng',0,'')", ("$s", c.Slug), ("$t", c.Title), ("$h", c.Short), ("$o", sort++));
             int pos = 0;
             foreach (var s in c.Songs)
             {
@@ -166,8 +175,8 @@ public sealed class LibraryDb : IDisposable
 
     public IReadOnlyList<Collection> GetCollections()
     {
-        var list = Query("SELECT slug,title,short,sort FROM collections WHERE slug <> 'mine' ORDER BY sort",
-            r => new Collection(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3)));
+        var list = Query("SELECT slug,title,short,sort,lang,optional,category FROM collections WHERE slug <> 'mine' ORDER BY sort",
+            r => new Collection(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetString(4), r.GetInt32(5) != 0, r.GetString(6)));
         list.Add(new Collection(Collection.Mine, "My music", "My music", 1000));
         return list;
     }
@@ -212,14 +221,16 @@ public sealed class LibraryDb : IDisposable
         try { return SongTextParser.Parse(File.ReadAllText(text)); } catch { return new SongText(); }
     }
 
-    /// <summary>Adds songs from the Church music library that aren't in the bundled list (new releases).</summary>
-    public int MergeCatalog(SeedCollection collection)
+    /// <summary>Adds songs from the Church music library that aren't in the library yet: new releases in a
+    /// bundled book, or a whole collection the user chose to add (<paramref name="optional"/>), in any language.
+    /// Only the song list is stored; each song's music and words download when it's first opened.</summary>
+    public int MergeCatalog(SeedCollection collection, string lang = CollectionKey.English, bool optional = false, string category = "")
     {
         int added = 0;
         using var tx = db.BeginTransaction();
         if (Scalar<long>("SELECT COUNT(*) FROM collections WHERE slug=$s", ("$s", collection.Slug)) == 0)
-            Exec("INSERT INTO collections(slug,title,short,sort) VALUES($s,$t,$h,(SELECT IFNULL(MAX(sort),0)+1 FROM collections WHERE slug<>'mine'))",
-                ("$s", collection.Slug), ("$t", collection.Title), ("$h", collection.Short));
+            Exec("INSERT INTO collections(slug,title,short,sort,lang,optional,category) VALUES($s,$t,$h,(SELECT IFNULL(MAX(sort),0)+1 FROM collections WHERE slug<>'mine'),$l,$o,$c)",
+                ("$s", collection.Slug), ("$t", collection.Title), ("$h", collection.Short), ("$l", lang), ("$o", optional ? 1 : 0), ("$c", category));
         int pos = 0;
         foreach (var s in collection.Songs)
         {
@@ -233,7 +244,9 @@ public sealed class LibraryDb : IDisposable
             InsertSong(new Song
             {
                 Collection = collection.Slug, Slug = s.Slug, Number = s.Number, Title = s.Title, Section = s.Section,
-                Authors = s.Authors, Composers = s.Composers, Tags = s.Tags, Kind = SongKind.MusicXml,
+                Authors = s.Authors, Composers = s.Composers, Tags = s.Tags,
+                // Recording-only songs (no sheet music in the Church's library) show their words and play.
+                Kind = s.SheetMusic == false && (s.Audio?.Accompaniment != null || s.Audio?.Vocal != null || s.RecordingOnly) ? SongKind.Audio : SongKind.MusicXml,
                 AccompanimentUrl = s.Audio?.Accompaniment, VocalUrl = s.Audio?.Vocal, Position = pos++,
             }, null, null, null, null, null);
             added++;
@@ -242,21 +255,42 @@ public sealed class LibraryDb : IDisposable
         return added;
     }
 
+    /// <summary>Removes a collection the user added, with its songs and their favorites and recent entries
+    /// (notes, pen marks and settings stay, in case it's added again). Returns the song ids removed.
+    /// The bundled books and My music can't be removed.</summary>
+    public IReadOnlyList<string> RemoveCollection(string slug)
+    {
+        if (Scalar<long>("SELECT COUNT(*) FROM collections WHERE slug=$s AND optional=1", ("$s", slug)) == 0) return [];
+        var ids = Query("SELECT id FROM songs WHERE collection=$c", r => r.GetString(0), ("$c", slug));
+        using var tx = db.BeginTransaction();
+        Exec("""
+            DELETE FROM favorites WHERE song_id IN (SELECT id FROM songs WHERE collection=$c);
+            DELETE FROM recents WHERE song_id IN (SELECT id FROM songs WHERE collection=$c);
+            DELETE FROM song_fts WHERE id IN (SELECT id FROM songs WHERE collection=$c);
+            DELETE FROM songs WHERE collection=$c;
+            DELETE FROM collections WHERE slug=$c;
+            """, ("$c", slug));
+        tx.Commit();
+        return ids;
+    }
+
     /// <summary>Records files fetched for a song that wasn't bundled, and indexes its words.</summary>
-    public void CompleteDownload(string id, string? musicPath, string? pdfPath, string? textPath)
+    public void CompleteDownload(string id, string? musicPath, string? pdfPath, string? textPath, string? accompanimentUrl = null, string? vocalUrl = null)
     {
         SetFiles(id, musicPath, pdfPath, textPath);
         var song = GetSong(id);
         if (song == null) return;
         var text = textPath != null ? GetText(id) : null;
+        string? acc = accompanimentUrl ?? song.AccompanimentUrl, voc = vocalUrl ?? song.VocalUrl;
         var updated = new Song
         {
             Collection = song.Collection, Slug = song.Slug, Number = song.Number, Title = song.Title, Section = song.Section,
             FirstLine = text?.Verses.FirstOrDefault()?.Lines.FirstOrDefault() ?? song.FirstLine,
             Authors = song.Authors, Composers = song.Composers, Tags = song.Tags, Scriptures = text?.Scriptures ?? song.Scriptures,
-            Kind = musicPath != null ? SongKind.MusicXml : (pdfPath != null ? SongKind.Pdf : song.Kind),
+            // No sheet music at all: a recording-only song (words and playback).
+            Kind = musicPath != null ? SongKind.MusicXml : pdfPath != null ? SongKind.Pdf : (acc != null || voc != null) && !song.HasMusic && !song.HasPdf ? SongKind.Audio : song.Kind,
             HasMusic = musicPath != null || song.HasMusic, HasPdf = pdfPath != null || song.HasPdf,
-            AccompanimentUrl = song.AccompanimentUrl, VocalUrl = song.VocalUrl, Position = song.Position,
+            AccompanimentUrl = acc, VocalUrl = voc, Position = song.Position,
         };
         var (m, p, t, a) = Query("SELECT music_file,pdf_file,text_file,audio_file FROM songs WHERE id=$id", r => (Str(r, 0), Str(r, 1), Str(r, 2), Str(r, 3)), ("$id", id)).First();
         InsertSong(updated, m, p, t, a, text);

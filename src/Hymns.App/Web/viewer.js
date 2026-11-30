@@ -95,6 +95,16 @@
     if (!s) return;
     for (const cr of s.credits || []) c.append(el("div", {}, cr.label ? el("i", {}, cr.label + " ") : null, el("span", {}, cr.text)));
     for (const x of s.scriptures || []) r.append(el("div", {}, el("span", {}, x)));
+    // Notes printed with the song (an optional descant's words, alternate words, how to sing it), below the
+    // music and the verses, as in the hymnbook: an italic heading, then the lines.
+    const n = $("#notes");
+    n.replaceChildren();
+    for (const block of s.notes || []) {
+      const b = el("div", { class: "note" });
+      for (const l of block) b.append(el("div", l.i ? { class: "nh" } : {}, l.i ? el("i", {}, l.t) : el("span", {}, l.t)));
+      n.append(b);
+    }
+    n.hidden = !(s.notes && s.notes.length);
   }
 
   function buildWords() {
@@ -138,6 +148,108 @@
   }
 
   // ---------------------------------------------------------------- drawing
+  /** An optional descant (or obbligato) is shown only in the lines of music where it sings, as in the
+      hymnbook: once OSMD has laid out its lines, a descant staff holding only rests in a line takes no
+      room (it sits where the next staff is, and the staves below move up) and isn't drawn. It stays in
+      the line's list of staves, because OSMD finds staves by their position in that list.
+      (OSMD has no setting for this.) */
+  const isDescant = (instrument) => /descant|obbligato/i.test((instrument && (instrument.Name || instrument.NameLabel?.text)) || "");
+  function onlyRests(staffLine) {
+    for (const m of staffLine.Measures || [])
+      for (const se of m.staffEntries || [])
+        for (const ve of se.sourceStaffEntry?.VoiceEntries || [])
+          for (const n of ve.Notes || []) if (!n.isRest()) return false;
+    return true;
+  }
+  (function hideEmptyDescantStaves() {
+    const B = opensheetmusicdisplay.MusicSystemBuilder;
+    if (!B || B.prototype.__hymnsDescant) return;
+    const build = B.prototype.buildMusicSystems;
+    B.prototype.buildMusicSystems = function () {
+      const systems = build.apply(this, arguments);
+      try {
+        const rules = this.rules;
+        for (const sys of systems) {
+          const lines = sys.StaffLines;
+          if (!lines.some((l) => isDescant(l.ParentStaff?.ParentInstrument))) continue;
+          const keep = lines.filter((l) => !(isDescant(l.ParentStaff?.ParentInstrument) && onlyRests(l)));
+          if (keep.length === lines.length || keep.length === 0) continue;
+          sys.__hiddenLines = lines.filter((l) => !keep.includes(l));
+          for (const l of sys.__hiddenLines) l.__hidden = true;
+          // Re-stack the staves that are shown, with the spacing OSMD itself uses.
+          let y = 0;
+          keep.forEach((l, i) => {
+            l.PositionAndShape.RelativePosition.y = y;
+            y += rules.StaffHeight;
+            if (i + 1 < keep.length) y += l.ParentStaff.ParentInstrument === keep[i + 1].ParentStaff.ParentInstrument ? rules.BetweenStaffDistance : rules.StaffDistance;
+          });
+          // A hidden staff sits exactly where the next shown staff is (or the last one), taking no room.
+          lines.forEach((l, i) => {
+            if (!l.__hidden) return;
+            const next = lines.slice(i + 1).find((x) => !x.__hidden) || keep[keep.length - 1];
+            l.PositionAndShape.RelativePosition.y = next.PositionAndShape.RelativePosition.y;
+          });
+          sys.PositionAndShape.BorderBottom = y;
+        }
+      } catch (e) { post({ type: "log", message: "descant layout: " + e.message }); }
+      return systems;
+    };
+    B.prototype.__hymnsDescant = true;
+    // OSMD later spaces the staves of each line from their sky and bottom lines: it sees only the staves
+    // that are shown, and a hidden staff then takes the position of the next one again.
+    const optimize = B.prototype.optimizeDistanceBetweenStaffLines;
+    if (optimize) B.prototype.optimizeDistanceBetweenStaffLines = function (sys) {
+      if (!sys || !sys.__hiddenLines) return optimize.apply(this, arguments);
+      const all = sys.StaffLines.slice();
+      const shown = all.filter((l) => !l.__hidden);
+      sys.StaffLines.length = 0; sys.StaffLines.push(...shown);
+      try { optimize.apply(this, arguments); }
+      finally {
+        sys.StaffLines.length = 0; sys.StaffLines.push(...all);
+        all.forEach((l, i) => {
+          if (!l.__hidden) return;
+          const next = all.slice(i + 1).find((x) => !x.__hidden) || shown[shown.length - 1];
+          l.PositionAndShape.RelativePosition.y = next.PositionAndShape.RelativePosition.y;
+        });
+      }
+    };
+    // Hidden staves still get their sky and bottom lines, which later layout steps read.
+    const C = opensheetmusicdisplay.VexFlowMusicSheetCalculator;
+    if (C) {
+      const sky = C.prototype.calculateSkyBottomLines;
+      C.prototype.calculateSkyBottomLines = function () {
+        sky.apply(this, arguments);
+        for (const sys of this.musicSystems || [])
+          for (const l of sys.__hiddenLines || []) {
+            try { l.SkyBottomLineCalculator.calculateLines(); } catch { }
+            // Markings OSMD puts on the (hidden) top staff, such as the tempo mark, are placed above the
+            // staff shown in its place: the hidden staff shares that staff's sky line (the same array, so
+            // what's placed there also keeps later markings, such as chord symbols, clear of it).
+            const i = sys.StaffLines.indexOf(l);
+            const shown = sys.StaffLines.slice(i + 1).find((x) => !x.__hidden);
+            if (shown && shown.SkyBottomLineCalculator && l.SkyBottomLineCalculator)
+              l.SkyBottomLineCalculator.mSkyLine = shown.SkyBottomLineCalculator.mSkyLine;
+          }
+      };
+    }
+    // Hidden staves aren't drawn, except the song's markings OSMD keeps on the top staff (such as the tempo
+    // mark), which then appear above the staff that's shown in its place.
+    const D = opensheetmusicdisplay.VexFlowMusicSheetDrawer;
+    if (D) {
+      const drawLine = D.prototype.drawStaffLine;
+      D.prototype.drawStaffLine = function (line) {
+        if (!line.__hidden) return drawLine.apply(this, arguments);
+        // Not drawn, but placed (where the staff below is), so the line joining the staves at the left
+        // edge, which starts from the top staff, starts at the right height.
+        const unit = opensheetmusicdisplay.unitInPixels || 10;
+        for (const m of line.Measures) {
+          try { m.setAbsoluteCoordinates(m.PositionAndShape.AbsolutePosition.x * unit, m.PositionAndShape.AbsolutePosition.y * unit); } catch { }
+        }
+        try { this.drawExpressions(line); } catch { }
+      };
+    }
+  })();
+
   function ensureOsmd() {
     if (osmd) return;
     osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(music, {
@@ -146,14 +258,10 @@
       drawPartNames: false, drawPartAbbreviations: false, drawMeasureNumbers: false, drawMetronomeMarks: true,
       followCursor: false, cursorsOptions: [{ type: 0, color: "#006184", alpha: 0.35, follow: false }],
     });
-    // Words must never collide: keep each syllable inside its measure and give long words room.
-    // (Measured on real hymns: no overlapping words at any size with these values.)
-    Object.assign(osmd.EngravingRules, {
-      LyricOverlapAllowedIntoNextMeasure: false,
-      LyricsXPaddingFactorForLongLyrics: 1.2,
-      LyricsXPaddingWidthThreshold: 0.1,
-      VoiceSpacingAddendVexflow: 3,
-    });
+    // Words must never collide. Each syllable stays inside its measure (never across a barline); otherwise
+    // OSMD's own lyric spacing is used, so measures stay as compact as the hymnbook's, and renderAt checks
+    // every drawn line of words and gives the notes more room only where it's needed.
+    osmd.EngravingRules.LyricOverlapAllowedIntoNextMeasure = false;
   }
 
   function stageBox() {
@@ -198,35 +306,68 @@
       osmd.zoom = z;
       osmd.render();
     }
+    declutterMarkings();
+  }
+
+  /** Markings OSMD can place on top of each other (a tempo mark and "Refrain, Unison" at the same note,
+      "D.S. al Fine" over a chord symbol): the longer text of an overlapping pair (the label) moves up just
+      clear of the other. Up, not across, so a mark tied to a note (such as the introduction bracket) stays
+      over its note. Words (lyrics) are left alone: renderAt keeps them apart by spacing the notes. */
+  function declutterMarkings() {
+    const svg = music.querySelector("svg");
+    if (!svg) return;
+    const scale = svg.getScreenCTM()?.d || 1;
+    const items = [];
+    for (const t of svg.querySelectorAll("text")) {
+      const g = t.parentNode;
+      if (g && g.classList && (g.classList.contains("lyrics") || g.classList.contains("dash"))) continue;
+      const s = t.textContent.trim();
+      if (s) items.push({ t, s, dy: 0 });
+    }
+    const box = (it) => it.t.getBoundingClientRect();
+    for (let pass = 0; pass < 4; pass++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = box(items[i]), b = box(items[j]);
+        if (!a.width || !b.width) continue;
+        const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (across <= 1 || down <= Math.min(a.height, b.height) * 0.35) continue;
+        if (items[i].s === items[j].s && Math.abs(a.left - b.left) < 1) continue;
+        const mover = items[i].s.length >= items[j].s.length ? items[i] : items[j];
+        const other = mover === items[i] ? b : a, mb = mover === items[i] ? a : b;
+        const lift = (mb.bottom - other.top + 2) / scale;   // screen pixels to drawing units
+        mover.dy -= lift;
+        mover.t.setAttribute("transform", `translate(0,${mover.dy})`);
+        moved = true;
+      }
+      if (!moved) break;
+    }
   }
 
   /** True when any two words (or a word and its hyphen) on the same line of lyrics overlap. */
   function lyricsCollide() {
+    // Words and their hyphens (OSMD draws them in groups classed "lyrics" and "dash").
     const items = [];
-    for (const t of music.querySelectorAll("svg text")) {
+    for (const t of music.querySelectorAll("svg g.lyrics text, svg g.dash text")) {
       const s = t.textContent.trim();
-      if (!s || s === "⌜" || s === "⌝") continue;   // introduction brackets aren't words
+      if (!s) continue;
       const r = t.getBoundingClientRect();
-      if (r.width > 0) items.push({ s, left: r.left, right: r.right, top: r.top });
+      if (r.width > 0) items.push({ s, left: r.left, right: r.right, top: r.top, bottom: r.bottom, h: r.height });
     }
-    items.sort((a, b) => a.top - b.top || a.left - b.left);
-    // Group into rows by vertical position, then look for horizontal overlap within each row.
-    // The same text drawn twice in the same place (e.g. a hyphen shared by two voices) isn't a collision.
-    let row = [], top = -1e9;
-    const check = () => {
-      row.sort((a, b) => a.left - b.left);
-      for (let i = 1; i < row.length; i++) {
-        const a = row[i - 1], b = row[i];
+    // Any two whose boxes overlap (a sliver of slack across, a third of the height down). The same
+    // text drawn twice in the same place (e.g. a hyphen shared by two voices) isn't a collision.
+    items.sort((a, b) => a.left - b.left);
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      for (let j = i + 1; j < items.length && items[j].left < a.right - 0.5; j++) {
+        const b = items[j];
         if (a.s === b.s && Math.abs(a.left - b.left) < 1) continue;
-        if (b.left < a.right - 0.5) return true;
+        const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (down > Math.min(a.h, b.h) * 0.35 && Math.min(a.right, b.right) - b.left > 0.5) return true;
       }
-      return false;
-    };
-    for (const r of items) {
-      if (Math.abs(r.top - top) > 2) { if (check()) return true; row = []; top = r.top; }
-      row.push(r);
     }
-    return check();
+    return false;
   }
 
   function fits() {
@@ -599,7 +740,7 @@
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (st.song) render(); }, 120); });
 
   // For trying the viewer in a plain browser: window.viewer.handle({ type: "load", ... }).
-  if (!wv) window.viewer = { handle, state: st, player: Player };
+  if (!wv) window.viewer = { handle, state: st, player: Player, get osmd() { return osmd; } };
 
   post({ type: "ready", mode: MODE });
 })();

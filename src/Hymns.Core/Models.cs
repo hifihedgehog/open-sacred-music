@@ -1,10 +1,28 @@
 namespace Hymns.Core;
 
-/// <summary>A book of songs, or the user's own imported music ("mine").</summary>
-public sealed record Collection(string Slug, string Title, string Short, int SortOrder)
+/// <summary>A book or collection of songs in one language, or the user's own imported music ("mine").
+/// <paramref name="Slug"/> is the key used in song ids: the Church's book name for English ("hymns"), or
+/// the book name and language for others ("hymns@spa"). <paramref name="Optional"/> collections were added
+/// by the user (anything beyond the three bundled English books) and can be removed again.</summary>
+public sealed record Collection(string Slug, string Title, string Short, int SortOrder, string Lang = "eng", bool Optional = false, string Category = "")
 {
     public const string Mine = "mine";
     public bool IsMine => Slug == Mine;
+    /// <summary>The Church's name for the book ("hymns"), without the language.</summary>
+    public string Book => CollectionKey.Parse(Slug).Book;
+}
+
+/// <summary>Collection keys: "hymns" (English) or "hymns@spa" (another language).</summary>
+public static class CollectionKey
+{
+    public const string English = "eng";
+    public static string Of(string book, string lang) =>
+        string.IsNullOrEmpty(lang) || lang == English ? book : book + "@" + lang;
+    public static (string Book, string Lang) Parse(string key)
+    {
+        int i = key.LastIndexOf('@');
+        return i < 0 ? (key, English) : (key[..i], key[(i + 1)..]);
+    }
 }
 
 /// <summary>What kind of file a song is shown from.</summary>
@@ -47,7 +65,14 @@ public sealed class SongText
     public IReadOnlyList<Verse> Verses { get; init; } = [];
     public IReadOnlyList<Credit> Credits { get; init; } = [];
     public IReadOnlyList<string> Scriptures { get; init; } = [];
+    /// <summary>Notes printed with the song, not sung as verses: an optional descant's words, alternate words,
+    /// how to sing it, or background. Shown below the music and the verses.</summary>
+    public IReadOnlyList<SongNote> Notes { get; init; } = [];
 }
+
+/// <summary>One block of notes; a line marked <see cref="NoteLine.Italic"/> is a heading such as "Optional descant (verse 1)".</summary>
+public sealed record SongNote(IReadOnlyList<NoteLine> Lines);
+public sealed record NoteLine(string Text, bool Italic);
 
 public sealed record Verse(int Number, bool IsChorus, IReadOnlyList<string> Lines);
 

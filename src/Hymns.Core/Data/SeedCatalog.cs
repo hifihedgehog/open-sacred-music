@@ -34,6 +34,10 @@ public sealed class SeedSong
     [JsonPropertyName("hasPdf")] public bool HasPdf { get; set; }
     [JsonPropertyName("hasWords")] public bool HasWords { get; set; }
     [JsonPropertyName("audio")] public SeedAudio? Audio { get; set; }
+    /// <summary>From the Church's song list: whether sheet music exists (null when not known).</summary>
+    [JsonPropertyName("sheetMusic")] public bool? SheetMusic { get; set; }
+    /// <summary>From the Church's song list: a recording exists, but the list didn't give its address.</summary>
+    [JsonPropertyName("recordingOnly")] public bool RecordingOnly { get; set; }
 }
 
 public sealed class SeedAudio

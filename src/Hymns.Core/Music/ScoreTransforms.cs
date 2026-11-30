@@ -9,11 +9,66 @@ public static class ScoreTransforms
     public const string DimColor = "#A9ADB1";
 
     /// <summary>Keeps only the lyric lines whose verse number is in <paramref name="keep"/>.</summary>
-    public static void KeepVerses(XDocument doc, IReadOnlyCollection<string> keep)
+    public static void KeepVerses(XDocument doc, IReadOnlyCollection<string> keep, IReadOnlyCollection<string>? verses = null)
     {
         var set = new HashSet<string>(keep);
-        foreach (var ly in doc.Descendants("lyric").ToList())
-            if (!set.Contains(ly.Attribute("number")?.Value ?? "1")) ly.Remove();
+        var verseSet = verses == null ? null : new HashSet<string>(verses);
+        // A descant's words are its own (numbered apart from the verses), and lines sung by everyone
+        // (not verses) are sung whichever verse is chosen: both stay.
+        foreach (var part in doc.Root!.Elements("part").Where(p => !IsDescant(p)))
+            foreach (var ly in part.Descendants("lyric").ToList())
+            {
+                string num = ly.Attribute("number")?.Value ?? "1";
+                if (!set.Contains(num) && (verseSet == null || verseSet.Contains(num))) ly.Remove();
+            }
+    }
+
+    /// <summary>Tempo marks and other markings that belong to the whole song but sit on a descant part (the top
+    /// part in the file) move to the first other part, so they still show where the descant isn't drawn.
+    /// The descant's own label ("Optional descant") stays with it.</summary>
+    public static void MoveSongMarkingsOffDescant(XDocument doc)
+    {
+        var parts = doc.Root!.Elements("part").ToList();
+        var main = parts.FirstOrDefault(p => !IsDescant(p));
+        if (main == null) return;
+        var mainMeasures = main.Elements("measure").ToList();
+        foreach (var part in parts.Where(IsDescant))
+        {
+            var measures = part.Elements("measure").ToList();
+            int firstSung = measures.FindIndex(m => m.Elements("note").Any(n => n.Element("rest") == null));
+            for (int i = 0; i < measures.Count && i < mainMeasures.Count; i++)
+            {
+                // Only measures where the descant doesn't sing: a marking where it sings is its own.
+                if (measures[i].Elements("note").Any(n => n.Element("rest") == null)) continue;
+                foreach (var dir in measures[i].Elements("direction").ToList())
+                {
+                    if (dir.Descendants("words").Any(w => w.Value.Contains("descant", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        // The descant's own label goes where it starts singing (that line shows the descant).
+                        if (firstSung > i)
+                        {
+                            dir.Remove();
+                            var at = measures[firstSung].Elements().FirstOrDefault(e => e.Name.LocalName is "note" or "backup" or "forward");
+                            if (at != null) at.AddBeforeSelf(dir); else measures[firstSung].Add(dir);
+                        }
+                        continue;
+                    }
+                    dir.Remove();
+                    var target = mainMeasures[i];
+                    var firstNote = target.Elements().FirstOrDefault(e => e.Name.LocalName is "note" or "backup" or "forward");
+                    if (firstNote != null) firstNote.AddBeforeSelf(dir); else target.Add(dir);
+                }
+            }
+        }
+    }
+
+    /// <summary>True for an optional descant or obbligato: a part named so in the score's part list.</summary>
+    public static bool IsDescant(XElement part)
+    {
+        string? id = part.Attribute("id")?.Value;
+        var sp = part.Document?.Root?.Element("part-list")?.Elements("score-part").FirstOrDefault(s => s.Attribute("id")?.Value == id);
+        string name = (sp?.Element("part-name")?.Value ?? "") + " " + (sp?.Element("part-abbreviation")?.Value ?? "");
+        return name.Contains("descant", StringComparison.OrdinalIgnoreCase) || name.Contains("obbligato", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>Moves the whole score by a change of key of <paramref name="fifthsDelta"/> fifths

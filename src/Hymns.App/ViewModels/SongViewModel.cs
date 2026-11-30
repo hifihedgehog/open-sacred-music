@@ -170,6 +170,7 @@ public sealed class SongViewModel
                 credits = o.Text.Credits.Select(c => new { label = c.Label, text = c.Text }),
                 scriptures = o.Text.Scriptures,
                 verses = o.Text.Verses.Select(v => new { n = v.Number, chorus = v.IsChorus, lines = v.Lines }),
+                notes = o.Text.Notes.Select(n => n.Lines.Select(l => new { t = l.Text, i = l.Italic })),
                 xml = Score?.Xml,
                 pdfUrl = o.PdfPath != null ? ViewerHost.FileUrl(env, o.PdfPath) : null,
             },

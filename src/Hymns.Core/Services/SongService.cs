@@ -13,7 +13,7 @@ public sealed class OpenedSong
     public string? PdfPath { get; init; }
     public string? AudioPath { get; init; }          // imported MP3 or MIDI
     public ScoreInfo? Written { get; init; }
-    public string? Url => Song.Collection == Collection.Mine ? null : ChurchMusicLibrary.SongPage(Song.Slug);
+    public string? Url => Song.Collection == Collection.Mine ? null : ChurchMusicLibrary.SongPage(Song.Slug, CollectionKey.Parse(Song.Collection).Lang);
     public int VerseCount => Math.Max(Written?.LyricNumbers.Count ?? 0, Text.Verses.Count(v => !v.IsChorus));
 }
 
@@ -24,15 +24,16 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     {
         var song = db.GetSong(id) ?? throw new KeyNotFoundException("This song is no longer in the library.");
         var (music, pdf, text, audio) = db.GetFiles(id);
-        bool missing = (music == null || !File.Exists(music)) && (pdf == null || !File.Exists(pdf)) && (audio == null || !File.Exists(audio));
-        if (missing && song.Collection != Collection.Mine)
+        if (NeedsDownload(song) && song.Collection != Collection.Mine)
         {
             progress?.Report("Getting this song from the Church music library…");
             await DownloadAsync(song, ct);
             (music, pdf, text, audio) = db.GetFiles(id);
             song = db.GetSong(id)!;
         }
-        if ((music == null || !File.Exists(music)) && (pdf == null || !File.Exists(pdf)) && (audio == null || !File.Exists(audio)))
+        // A song may be a recording only (no sheet music in the Church's library): its words show, and it plays.
+        bool recordingOnly = song.Kind == SongKind.Audio && (song.AccompanimentUrl != null || song.VocalUrl != null);
+        if ((music == null || !File.Exists(music)) && (pdf == null || !File.Exists(pdf)) && (audio == null || !File.Exists(audio)) && !recordingOnly)
             throw new FileNotFoundException("The music for this song isn't available.");
 
         string? xml = null;
@@ -64,8 +65,10 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     public bool NeedsDownload(Song song)
     {
         if (song.Collection == Collection.Mine) return false;
-        var (music, pdf, _, audio) = db.GetFiles(song.Id);
-        return !(music != null && File.Exists(music)) && !(pdf != null && File.Exists(pdf)) && !(audio != null && File.Exists(audio));
+        var (music, pdf, text, audio) = db.GetFiles(song.Id);
+        if (music != null && File.Exists(music) || pdf != null && File.Exists(pdf) || audio != null && File.Exists(audio)) return false;
+        // A recording-only song is stored once its words are (the recording itself downloads when played).
+        return !(song.Kind == SongKind.Audio && text != null && File.Exists(text));
     }
 
     /// <summary>Fetches a song's words and music from the Church music library and stores them.</summary>
@@ -73,7 +76,9 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
 
     async Task DownloadAsync(Song song, CancellationToken ct)
     {
-        var dl = await library.GetSongAsync(song.Slug, ct);
+        string lang = CollectionKey.Parse(song.Collection).Lang;
+        var dl = await library.GetSongAsync(song.Slug, ct, lang);
+        // Each collection (and language) has its own folder: the same song name exists in many languages.
         string dir = Path.Combine(db.Paths.DownloadsFolder, song.Collection);
         Directory.CreateDirectory(dir);
         string textPath = Path.Combine(dir, song.Slug + ".json");
@@ -81,20 +86,57 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         string? musicPath = null, pdfPath = null;
         if (dl.MxlUrl != null) { musicPath = Path.Combine(dir, song.Slug + ".mxl"); await library.DownloadAsync(dl.MxlUrl, musicPath, ct); }
         if (dl.PdfUrl != null) { pdfPath = Path.Combine(dir, song.Slug + ".pdf"); await library.DownloadAsync(dl.PdfUrl, pdfPath, ct); }
-        if (musicPath == null && pdfPath == null) throw new FileNotFoundException("The Church music library has no sheet music for this song.");
-        db.CompleteDownload(SongId.Of(song.Collection, song.Slug), musicPath, pdfPath, textPath);
+        bool recording = dl.AccompanimentUrl != null || dl.VocalUrl != null;
+        if (musicPath == null && pdfPath == null && !recording)
+            throw new FileNotFoundException("The Church music library has no sheet music or recording for this song.");
+        db.CompleteDownload(song.Id, musicPath, pdfPath, textPath, dl.AccompanimentUrl, dl.VocalUrl);
     }
 
-    /// <summary>Checks the Church music library for new songs. Returns how many were added.</summary>
+    /// <summary>Checks the Church music library for new songs in every collection in the library.
+    /// Returns how many were added.</summary>
     public async Task<int> UpdateSongListAsync(CancellationToken ct = default)
     {
         int added = 0;
         foreach (var c in db.GetCollections().Where(c => !c.IsMine))
         {
-            var latest = await library.GetCollectionAsync(c.Slug, c.Title, c.Short, ct);
-            if (latest.Songs.Count > 0) added += db.MergeCatalog(latest);
+            var latest = await library.GetCollectionAsync(c.Book, c.Title, c.Short, ct, c.Lang, c.Slug);
+            if (latest.Songs.Count > 0) added += db.MergeCatalog(latest, c.Lang, c.Optional, c.Category);
         }
         return added;
+    }
+
+    /// <summary>Adds a collection from the Church's music library in a language: its song list only
+    /// (each song downloads when first opened, or with Download for offline). Returns the number of songs.</summary>
+    public async Task<int> AddCollectionAsync(string book, string lang, string category = "", string? title = null, CancellationToken ct = default)
+    {
+        string key = CollectionKey.Of(book, lang);
+        if (db.GetCollections().Any(c => c.Slug == key)) return db.GetSongs(key).Count;
+        title ??= await library.GetBookTitleAsync(book, lang, ct);
+        if (string.IsNullOrWhiteSpace(title)) title = book;
+        var list = await library.GetCollectionAsync(book, title, ShortTitle(title), ct, lang, key);
+        if (list.Songs.Count == 0) throw new InvalidOperationException("This collection has no songs in that language.");
+        db.MergeCatalog(list, lang, optional: true, category);
+        return list.Songs.Count;
+    }
+
+    /// <summary>Removes a collection the user added, and every file downloaded for it.</summary>
+    public void RemoveCollection(string key)
+    {
+        var removed = db.RemoveCollection(key);
+        if (removed.Count == 0) return;
+        foreach (var dir in new[] { Path.Combine(db.Paths.DownloadsFolder, key), Path.Combine(db.Paths.AudioCacheFolder, key) })
+            try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+
+    static string ShortTitle(string title)
+    {
+        // "Hymns of The Church of Jesus Christ of Latter-day Saints" → "Hymns"
+        foreach (var sep in new[] { " of The Church of Jesus Christ", " de La Iglesia de Jesucristo", "—", " – ", ": " })
+        {
+            int i = title.IndexOf(sep, StringComparison.OrdinalIgnoreCase);
+            if (i > 0) return title[..i].Trim();
+        }
+        return title.Length <= 28 ? title : title[..26].TrimEnd() + "…";
     }
 
     /// <summary>Downloads (once) and returns the local path of a song's recorded accompaniment or vocal track.</summary>

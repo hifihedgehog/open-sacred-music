@@ -41,6 +41,12 @@ body.paper-sepia #music svg { filter: sepia(.35) contrast(.95); }
 #words .verse.single .vn { display: block; margin-bottom: .6em; font-style: normal; }
 #words p.none { color: var(--text2); text-align: center; font-family: var(--sans); font-size: .8em; }
 
+/* Notes printed with a song (optional descant words, alternate words): below the music, before the credits. */
+#notes { margin: calc(20px * var(--s)) 0 0; font: 400 calc(15px * var(--s))/1.45 var(--serif); color: var(--text); }
+#notes .note { margin: 0 0 calc(12px * var(--s)); }
+#notes .nh { color: var(--text2); }
+body.present #notes { display: none; }
+
 #foot { display: flex; justify-content: space-between; gap: calc(24px * var(--s)); margin-top: calc(16px * var(--s));
   font: 400 calc(12px * var(--s))/1.4 var(--serif); color: var(--text2); }
 #foot i { font-style: italic; }

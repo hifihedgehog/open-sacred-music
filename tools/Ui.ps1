@@ -8,11 +8,16 @@
 #>
 param(
   [ValidateSet('invoke', 'list', 'type', 'keys', 'toggle', 'select', 'focus', 'expand')] [string]$Action = 'list',
-  [string]$Name, [string]$AutomationId, [string]$Text, [string]$Filter = '*', [string]$Window = 'Hymns', [int]$Index = 0
+  [string]$Name, [string]$AutomationId, [string]$Text, [string]$Filter = '*', [string]$Window = 'Hymns', [int]$Index = 0,
+  # Only this process's window (e.g. a test copy, when an installed Hymns is open too).
+  [int]$ProcessId = 0
 )
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
 $root = [Windows.Automation.AutomationElement]::RootElement
 $cond = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, $Window)
+if ($ProcessId -gt 0) {
+  $cond = New-Object Windows.Automation.AndCondition($cond, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ProcessIdProperty, $ProcessId)))
+}
 $win = $null
 for ($i = 0; $i -lt 40 -and -not $win; $i++) {
   $win = $root.FindFirst([Windows.Automation.TreeScope]::Children, $cond)

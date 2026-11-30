@@ -17,12 +17,13 @@ public static class ScoreBuilder
     public static PreparedScore Prepare(string writtenXml, SongPrefs prefs)
     {
         var doc = MusicXml.Parse(writtenXml);
+        ScoreTransforms.MoveSongMarkingsOffDescant(doc);
         var written = ScoreAnalyzer.Analyze(doc);
 
         if (prefs.Verses is { Length: > 0 } verses && written.LyricNumbers.Count > 1)
         {
             var keep = verses.Where(i => i >= 0 && i < written.LyricNumbers.Count).Select(i => written.LyricNumbers[i]).ToList();
-            if (keep.Count > 0 && keep.Count < written.LyricNumbers.Count) ScoreTransforms.KeepVerses(doc, keep);
+            if (keep.Count > 0 && keep.Count < written.LyricNumbers.Count) ScoreTransforms.KeepVerses(doc, keep, written.LyricNumbers);
         }
         if (prefs.Transpose != 0 || prefs.TransposeOctave != 0) ScoreTransforms.Transpose(doc, prefs.Transpose, prefs.TransposeOctave);
         if (prefs.Parts == "melody") ScoreTransforms.MelodyOnly(doc);

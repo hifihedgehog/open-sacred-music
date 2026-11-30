@@ -60,6 +60,8 @@ public static class ScoreAnalyzer
         public int Midi;
         public bool TieStart, TieStop, Chord;
         public int Parts;
+        /// <summary>From an optional descant: shown, but not played.</summary>
+        public bool Descant;
     }
 
     public static ScoreInfo Analyze(XDocument doc) => Analyze(doc, out _);
@@ -77,9 +79,12 @@ public static class ScoreAnalyzer
         var introMarks = new List<(int measure, double t, bool start)>();
         var fermataMarks = new List<(int measure, double start, double dur)>();
         var lyricNums = new SortedSet<string>(Comparer<string>.Create(CompareVerse));
+        var stacked = new HashSet<string>();   // lyric lines that share notes with another line: the verses
 
         for (int pi = 0; pi < parts.Count; pi++)
         {
+            // An optional descant (its own part, sung on some verses): its words aren't verses and it isn't played.
+            bool descant = ScoreTransforms.IsDescant(parts[pi]);
             double divisions = 1;
             var measures = parts[pi].Elements("measure").ToList();
             for (int mi = 0; mi < measures.Count; mi++)
@@ -111,8 +116,13 @@ public static class ScoreAnalyzer
                             bool chord = el.Element("chord") != null;
                             double start = chord ? lastStart : t;
                             if (!chord) { lastStart = start; t += dur; maxT = Math.Max(maxT, t); }
-                            foreach (var ly in el.Elements("lyric")) lyricNums.Add(ly.Attribute("number")?.Value ?? "1");
-                            if (el.Element("notations")?.Element("fermata") != null) fermataMarks.Add((mi, Math.Round(start, 4), dur));
+                            if (!descant)
+                            {
+                                var nums = el.Elements("lyric").Select(ly => ly.Attribute("number")?.Value ?? "1").Distinct().ToList();
+                                foreach (var num in nums) lyricNums.Add(num);
+                                if (nums.Count > 1) foreach (var num in nums) stacked.Add(num);
+                                if (el.Element("notations")?.Element("fermata") != null) fermataMarks.Add((mi, Math.Round(start, 4), dur));
+                            }
                             if (el.Element("rest") != null || el.Element("cue") != null) break;   // cue notes take time but aren't sung
                             var pitch = el.Element("pitch");
                             int? midi = pitch == null ? null : MusicXml.Midi(pitch);
@@ -123,7 +133,7 @@ public static class ScoreAnalyzer
                                 El = el, Part = pi, Measure = mi, Start = start, Dur = dur, Midi = midi.Value, Chord = chord,
                                 Staff = (int)MusicXml.ParseDouble(el.Element("staff")?.Value, 1),
                                 Voice = el.Element("voice")?.Value.Trim() ?? "1",
-                                TieStart = ties.Contains("start"), TieStop = ties.Contains("stop"),
+                                TieStart = ties.Contains("start"), TieStop = ties.Contains("stop"), Descant = descant,
                             });
                             break;
                         }
@@ -176,7 +186,8 @@ public static class ScoreAnalyzer
         }
 
         // Events in played order, ties joined.
-        var byMeasure = notes.GroupBy(n => n.Measure).ToDictionary(g => g.Key, g => g.OrderBy(n => n.Start).ToList());
+        // An optional descant is shown but not played.
+        var byMeasure = notes.Where(n => !n.Descant).GroupBy(n => n.Measure).ToDictionary(g => g.Key, g => g.OrderBy(n => n.Start).ToList());
         var events = new List<NoteEvent>();
         var open = new Dictionary<(int part, int staff, int midi), int>();
         foreach (var pm in played)
@@ -248,7 +259,9 @@ public static class ScoreAnalyzer
             KeyFifths = keyFifths, Minor = minor, Beats = beats, BeatType = beatType,
             Bpm = bpm is > 20 and < 400 ? bpm.Value : 90,
             Layout = layout,
-            LyricNumbers = lyricNums.ToList(),
+            // A line of words that never shares notes with another (when others do) is sung by everyone,
+            // such as a closing "Lullaby, lullaby…" after the verses: it isn't a verse of its own.
+            LyricNumbers = stacked.Count > 0 ? lyricNums.Where(stacked.Contains).ToList() : lyricNums.ToList(),
             Events = events,
             Measures = played,
             WrittenMeasureCount = measureLen.Count,

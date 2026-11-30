@@ -2,7 +2,7 @@
   Development helper: saves a screenshot of a process's main window (for checking the UI).
     Snap-Window.ps1 -ProcessName Hymns -Out shot.png [-WaitSeconds 20] [-TitleLike "*Presenter*"]
 #>
-param([string]$ProcessName = 'Hymns', [Parameter(Mandatory)][string]$Out, [int]$WaitSeconds = 20, [string]$TitleLike = '*')
+param([string]$ProcessName = 'Hymns', [Parameter(Mandatory)][string]$Out, [int]$WaitSeconds = 20, [string]$TitleLike = '*', [int]$ProcessId = 0)
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
 using System; using System.Runtime.InteropServices; using System.Text;
@@ -21,7 +21,7 @@ public static class W {
 $deadline = (Get-Date).AddSeconds($WaitSeconds)
 $hwnd = [IntPtr]::Zero
 while ((Get-Date) -lt $deadline -and $hwnd -eq [IntPtr]::Zero) {
-  $pids = @(Get-Process -Name $ProcessName -ErrorAction SilentlyContinue | % Id)
+  $pids = if ($ProcessId -gt 0) { @($ProcessId) } else { @(Get-Process -Name $ProcessName -ErrorAction SilentlyContinue | % Id) }
   [W]::EnumWindows({ param($h, $l)
       $p = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$p)
       if ($pids -contains $p -and [W]::IsWindowVisible($h)) {
