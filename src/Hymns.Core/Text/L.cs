@@ -36,9 +36,32 @@ public static class L
                 }
             }
             catch { table = []; }
-        try { Culture = culture is { Length: > 0 } ? CultureInfo.GetCultureInfo(culture) : CultureInfo.CurrentCulture; }
-        catch { Culture = CultureInfo.CurrentCulture; }
-        RightToLeft = Culture.TextInfo.IsRightToLeft || language is "ara" or "fas" or "pes" or "urd" or "heb";
+        CultureInfo? own = null;
+        try { if (culture is { Length: > 0 }) own = CultureInfo.GetCultureInfo(culture); } catch { }
+        Culture = own ?? CultureInfo.CurrentCulture;
+        // From the language shown, never from Windows: English on Hebrew Windows stays left to right.
+        RightToLeft = table.Count > 0 && (language is "ara" or "fas" or "pes" or "urd" or "heb" || own?.TextInfo.IsRightToLeft == true);
+    }
+
+    /// <summary>Which table to show for a Windows display language: the same culture, else (for Chinese) the
+    /// same script, else the same base language; "eng" when there's none. <paramref name="tables"/> is
+    /// (Church code, culture) for each table, English included.</summary>
+    public static string Resolve(IEnumerable<(string Code, string Culture)> tables, CultureInfo ui)
+    {
+        var all = tables.Where(t => t.Culture.Length > 0).ToList();
+        var exact = all.FirstOrDefault(t => t.Culture.Equals(ui.Name, StringComparison.OrdinalIgnoreCase));
+        if (exact.Code != null) return exact.Code;
+        string lang = ui.TwoLetterISOLanguageName;
+        if (lang == "zh")
+        {
+            bool trad = ui.Name.Contains("Hant") || ui.Name is "zh-TW" or "zh-HK" or "zh-MO";
+            var zh = all.FirstOrDefault(t => t.Culture.Equals(trad ? "zh-Hant" : "zh-Hans", StringComparison.OrdinalIgnoreCase));
+            if (zh.Code != null) return zh.Code;
+        }
+        // Base language: prefer a table for the plain language ("pt") or the closest region ("pt-PT" for pt-AO).
+        var same = all.Where(t => t.Culture.Split('-')[0].Equals(lang, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (same.Count == 0) return "eng";
+        return (same.FirstOrDefault(t => !t.Culture.Contains('-')) is { Code: not null } plain ? plain : same.OrderBy(t => t.Code, StringComparer.Ordinal).First()).Code;
     }
 
     /// <summary>The current table (English → translation), for the score viewer.</summary>

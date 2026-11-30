@@ -39,19 +39,7 @@ public static class AppLanguage
     public static string Resolve(string setting)
     {
         if (setting is { Length: > 0 } && (setting == "eng" || File.Exists(Path.Combine(Folder, setting + ".json")))) return setting;
-        var ui = CultureInfo.CurrentUICulture;
-        var all = Available();
-        var exact = all.FirstOrDefault(i => i.Culture.Equals(ui.Name, StringComparison.OrdinalIgnoreCase));
-        if (exact != null) return exact.Code;
-        // Chinese: traditional for Taiwan, Hong Kong and Macau, simplified elsewhere.
-        if (ui.TwoLetterISOLanguageName == "zh")
-        {
-            bool trad = ui.Name.Contains("Hant") || ui.Name is "zh-TW" or "zh-HK" or "zh-MO";
-            var zh = all.FirstOrDefault(i => i.Culture.Equals(trad ? "zh-Hant" : "zh-Hans", StringComparison.OrdinalIgnoreCase));
-            if (zh != null) return zh.Code;
-        }
-        var near = all.FirstOrDefault(i => i.Culture.Split('-')[0].Equals(ui.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
-        return near?.Code ?? "eng";
+        return L.Resolve(Available().Select(i => (i.Code, i.Culture)), CultureInfo.CurrentUICulture);
     }
 
     /// <summary>Loads the words for a setting ("" follows Windows).</summary>

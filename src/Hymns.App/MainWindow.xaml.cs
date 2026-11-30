@@ -280,9 +280,22 @@ public sealed partial class MainWindow : Window
 
 
     // ---------------- window ----------------
+    /// <summary>Dialogs open outside the window's tree, so they don't inherit its theme or reading direction:
+    /// give every ContentDialog both through an implicit style (read each time a dialog is made).</summary>
+    static void StyleDialogs(ElementTheme theme)
+    {
+        var res = Application.Current.Resources;
+        var style = new Style(typeof(ContentDialog));
+        if (res.TryGetValue("DefaultContentDialogStyle", out var basis) && basis is Style b) style.BasedOn = b;
+        style.Setters.Add(new Setter(FrameworkElement.RequestedThemeProperty, theme));
+        if (L.RightToLeft) style.Setters.Add(new Setter(FrameworkElement.FlowDirectionProperty, FlowDirection.RightToLeft));
+        res[typeof(ContentDialog)] = style;
+    }
+
     public void ApplyTheme()
     {
         Root.RequestedTheme = settings.AppTheme switch { "light" => ElementTheme.Light, "dark" => ElementTheme.Dark, _ => ElementTheme.Default };
+        StyleDialogs(Root.RequestedTheme);
         var tb = AppWindow.TitleBar;
         bool dark = Root.ActualTheme == ElementTheme.Dark;
         tb.ButtonBackgroundColor = Colors.Transparent;

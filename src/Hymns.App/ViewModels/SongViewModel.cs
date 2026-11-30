@@ -225,11 +225,11 @@ public sealed class SongViewModel
     public IReadOnlyList<string> Changes()
     {
         var list = new List<string>();
-        if (Prefs.Transpose != 0 || Prefs.TransposeOctave != 0) list.Add(L.T("key"));
-        if (Prefs.Parts != "all") list.Add(L.T("parts"));
-        if (Prefs.Verses != null) list.Add(L.T("verses"));
-        if (Prefs.TempoPercent != 100) list.Add(L.T("tempo"));
-        if (!Prefs.Fit) list.Add(L.T("size"));
+        if (Prefs.Transpose != 0 || Prefs.TransposeOctave != 0) list.Add(L.T("the key"));
+        if (Prefs.Parts != "all") list.Add(L.T("the parts"));
+        if (Prefs.Verses != null) list.Add(L.T("the verses"));
+        if (Prefs.TempoPercent != 100) list.Add(L.T("the tempo"));
+        if (!Prefs.Fit) list.Add(L.T("the size"));
         return list;
     }
 

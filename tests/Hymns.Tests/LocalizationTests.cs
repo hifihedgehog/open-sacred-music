@@ -70,6 +70,53 @@ public class LocalizationTests
         Assert.Equal("es", L.Culture.Name);
     });
 
+    static readonly (string, string)[] Tables =
+    [
+        ("eng", "en"), ("spa", "es"), ("aym", "ay"), ("quh", "quh"), ("por", "pt-BR"), ("ept", "pt-PT"),
+        ("zhs", "zh-Hans"), ("zho", "zh-Hant"), ("yue", "yue"), ("nor", "nb"), ("hye", "hy"), ("hyw", "hyw"), ("srp", "sr-Cyrl"),
+    ];
+
+    [Theory]
+    [InlineData("es-MX", "spa")]
+    [InlineData("es-ES", "spa")]
+    [InlineData("pt-BR", "por")]
+    [InlineData("pt-PT", "ept")]
+    [InlineData("pt-AO", "ept")]
+    [InlineData("zh-CN", "zhs")]
+    [InlineData("zh-TW", "zho")]
+    [InlineData("zh-HK", "zho")]
+    [InlineData("nb-NO", "nor")]
+    [InlineData("hy-AM", "hye")]
+    [InlineData("sr-Latn-RS", "srp")]
+    [InlineData("en-US", "eng")]
+    [InlineData("he-IL", "eng")]
+    public void WindowsLanguagePicksTheRightTable(string windows, string expected) =>
+        Assert.Equal(expected, L.Resolve(Tables, System.Globalization.CultureInfo.GetCultureInfo(windows)));
+
+    [Fact]
+    public void EnglishIsNeverMirrored()
+    {
+        L.Load("eng", null, "he-IL");
+        Assert.False(L.RightToLeft);
+    }
+
+    /// <summary>Each shipped table names the culture assigned to its language in tools/l10n/languages.json,
+    /// so two languages never claim the same Windows language.</summary>
+    [Fact]
+    public void EveryTableHasItsAssignedCulture()
+    {
+        if (!Directory.Exists(StringsFolder)) return;
+        string repo = new DirectoryInfo(StringsFolder).Parent!.Parent!.Parent!.FullName;
+        using var langs = JsonDocument.Parse(File.ReadAllText(Path.Combine(repo, "tools", "l10n", "languages.json")));
+        foreach (var file in Directory.EnumerateFiles(StringsFolder, "*.json"))
+        {
+            string code = Path.GetFileNameWithoutExtension(file);
+            if (code == "pseudo") continue;
+            using var doc = JsonDocument.Parse(File.ReadAllText(file));
+            Assert.Equal(langs.RootElement.GetProperty(code).GetProperty("culture").GetString(), doc.RootElement.GetProperty("@culture").GetString());
+        }
+    }
+
     static string StringsFolder
     {
         get
