@@ -550,8 +550,10 @@
   // ---------------------------------------------------------------- recordings (MP3) and MIDI files
   const Recording = (() => {
     const a = $("#recording");
-    a.addEventListener("ended", () => post({ type: "playstate", playing: false, ended: true, recording: true }));
-    a.addEventListener("error", () => post({ type: "playstate", playing: false, recording: true, message: tr("The recording couldn't be played.") }));
+    // Each play the app asks for carries an id, echoed back so it can tell a late report about an earlier song.
+    let playId = 0;
+    a.addEventListener("ended", () => post({ type: "playstate", playing: false, ended: true, recording: true, id: playId }));
+    a.addEventListener("error", () => { if (a.getAttribute("src")) post({ type: "playstate", playing: false, recording: true, id: playId, message: tr("The recording couldn't be played.") }); });
     // Where the recording is, for the app's seek bar (a few times a second while it plays).
     let lastPos = 0;
     const pos = () => post({ type: "recpos", t: a.currentTime || 0, d: isFinite(a.duration) ? a.duration : 0 });
@@ -567,7 +569,10 @@
           a.preservesPitch = true;
           a.playbackRate = m.tempo || 1;
           a.volume = m.volume != null ? m.volume : 0.9;
-          a.play().then(() => post({ type: "playstate", playing: true, recording: true })).catch((e) => post({ type: "playstate", playing: false, recording: true, message: e.message }));
+          const id = playId = m.id || 0;
+          a.play().then(() => post({ type: "playstate", playing: true, recording: true, id }))
+            // Stopped or paused before it began (another song opened): that's not a failure.
+            .catch((e) => { if (e.name !== "AbortError") post({ type: "playstate", playing: false, recording: true, id, message: e.message }); });
         } else if (m.cmd === "pause") { a.pause(); post({ type: "playstate", playing: false, recording: true }); }
         else if (m.cmd === "stop") this.stop();
         else if (m.cmd === "rate") a.playbackRate = m.tempo || 1;

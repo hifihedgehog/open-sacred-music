@@ -45,12 +45,12 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
   window steps through verses and songs; B blacks the screen.
 
 **Playback and practice**
-- **Start anywhere**: click a measure to play from there (in full-hymn mode it carries on through the remaining verses), or choose *Start at* an earlier or later verse.
+- **Start anywhere**: click a measure to play from there (in full-hymn mode it carries on through the remaining verses), or choose an earlier or later verse in the *Start at* menu.
 - Plays like an accompanist: fermatas are held, and the last verse slows gently at the end.
 - **Save the accompaniment as audio** (WAV) to play on any phone or speaker when no one can play and no computer is available.
 - The screen stays on while music plays or the presenter is open.
 - **Practice tracks**: save audio with one part (soprano, alto, tenor or bass) loud in the middle and the others soft to the sides.
-- **Media keys and remotes**: play/pause, next and previous from keyboards, headsets, Bluetooth remotes, the Windows media overlay and lock screen (with the song's name and, for recordings, a progress bar), and the buttons in the app's taskbar preview. Page-turner pedals (Page Up/Down or arrows) step through verses, then on to the next song in a setlist.
+- **Media keys and remotes**: play/pause, next and previous from keyboards, headsets, Bluetooth remotes, the Windows media overlay and lock screen (with the song's name and, for recordings, a progress bar), and the buttons in the app's taskbar preview. Next and previous move through the list being played; in a setlist, to its next song, opened and ready; otherwise through the song's book, and while a song or its recording plays, the next one plays on the same way. Page-turner pedals (Page Up/Down or arrows) step through verses, then on to the next song in a setlist.
 - **Full hymn** (on by default): Play accompanies a congregation from start to finish: the introduction marked in the hymnbook, then the hymn once for every verse (or the verses you chose), with a breath between. The play bar shows *Introduction* / *Verse 2 of 4*, and the presenter turns to each verse as it begins.
 - Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
   string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp,
@@ -68,7 +68,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - Present a setlist in order; Ctrl + ← / → moves between its songs. When a hymn ends, the next song is opened and ready.
 - **Play as prelude**: every song in a setlist once through, softly, one after another, until you stop.
 - **Play all / Shuffle**: play a book, favorites, recent songs, My music, search results or a setlist one song after another, as a music player does. Each song opens as it plays; next and previous (a few seconds in, previous starts the song again), shuffle, repeat the list or one song, and an *Up next* list to jump to any song. A setlist plays each song with the verses chosen for it there.
-- **Introduction and verses**: *With introduction* (beside *Full hymn*) chooses whether the hymnbook's introduction is played first, remembered for each song (the default is in Settings). The verse buttons choose the verses shown and played: in the music, the words, on the presenter and in the full hymn.
+- **Introduction and verses**: *With introduction*, in the *Start at* menu beside *Full hymn*, chooses whether the hymnbook's introduction is played first, remembered for each song (the default is in Settings). The verse buttons choose the verses shown and played: in the music, the words, on the presenter and in the full hymn.
 - Print a program, save it as PDF, share or copy it. Export and import setlist files (`.hymnset`).
 
 **Offline (for weak or no Internet)**
@@ -108,7 +108,7 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 | P | Pen on or off (Ctrl + Z undoes a mark) |
 | F5 | Present on a second screen |
 | B | Black screen while presenting |
-| Ctrl + ← / Ctrl + → | Previous or next song in a setlist |
+| Ctrl + ← / Ctrl + → | Previous or next song: in the list being played or the setlist, else in the book |
 | Ctrl + P / Ctrl + S | Print / save as PDF |
 | Ctrl + Shift + C | Copy a picture of the song |
 | Ctrl + E | Search |

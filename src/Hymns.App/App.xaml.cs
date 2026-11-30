@@ -24,8 +24,22 @@ public partial class App : Application
         UnhandledException += (_, e) =>
         {
             e.Handled = true;
-            Window?.Notify(Hymns.Core.Text.L.F("Something went wrong: {0}", e.Exception.Message), isError: true);
+            LogError(e.Exception);
+            try { Window?.Notify(Hymns.Core.Text.L.F("Something went wrong: {0}", e.Exception.Message), isError: true); } catch { }
         };
+    }
+
+    /// <summary>Keeps the details of unexpected errors (errors.log in the library folder, the last 200 KB) for
+    /// finding their cause.</summary>
+    static void LogError(Exception ex)
+    {
+        try
+        {
+            string file = Path.Combine(Get<AppEnvironment>().DataFolder, "errors.log");
+            if (File.Exists(file) && new FileInfo(file).Length > 200_000) File.Delete(file);
+            File.AppendAllText(file, $"{DateTime.Now:O}  {Get<AppEnvironment>().Version}\n{ex}\n\n");
+        }
+        catch { }
     }
 
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)

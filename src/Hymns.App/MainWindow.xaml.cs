@@ -341,9 +341,11 @@ public sealed partial class MainWindow : Window
     void UpdateDragRegions()
     {
         if (AppWindow.TitleBar is not { } tb) return;
-        double scale = Root.XamlRoot?.RasterizationScale ?? 1;
-        RightInset.Width = new GridLength(tb.RightInset / scale);
-        LeftInset.Width = new GridLength(tb.LeftInset / scale);
+        // Minimized, Windows reports nonsense (negative) insets: nothing to lay out until the window is back.
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized }) return;
+        double scale = Root.XamlRoot?.RasterizationScale is > 0 and var rs ? rs : 1;
+        RightInset.Width = new GridLength(Math.Max(0, tb.RightInset / scale));
+        LeftInset.Width = new GridLength(Math.Max(0, tb.LeftInset / scale));
         // Everything in the title bar drags except the back button and search box.
         var src = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
         var rects = new List<RectInt32>();
