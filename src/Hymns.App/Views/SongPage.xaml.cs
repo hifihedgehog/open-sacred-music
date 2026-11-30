@@ -766,7 +766,13 @@ public sealed partial class SongPage : Page
         if (start == PlayFrom.FullHymn)
         {
             (startVerse, introduction) = StartAtChoice();
-            if (seekPos is double sp) { position = sp; introduction = false; }
+            if (seekPos is double sp)
+            {
+                position = sp; introduction = false;
+                // A place in a written-out form belongs to one verse (or the closing part): start from there.
+                var chosen = VersesToPlay();
+                startVerse = score.StartIndex(sp, chosen, chosen.Count > startVerse ? chosen[startVerse] : 0);
+            }
         }
         else if (start == PlayFrom.Start && seekPos is double sp2) { start = PlayFrom.Position; position = sp2; }
         seekPos = null;
@@ -1013,15 +1019,19 @@ public sealed partial class SongPage : Page
     void Seek(int measure)
     {
         var score = vm.PlaybackScore(source == "midi");
-        var pm = score?.Measures.FirstOrDefault(x => x.Index == measure);
-        if (score == null || pm == null || IsRecording) return;
+        if (score == null || IsRecording) return;
+        var verses = VersesToPlay().ToList();
+        // In a written-out form a measure comes round in several verses: the one in the verse playing (or
+        // the verse chosen to start from), else the first verse being played that has it.
+        int current = playing && lastFull ? engine.Sequencer.Section : (StartAtChoice().verse is var sv && sv < verses.Count ? verses[sv] : 0);
+        var pm = score.Occurrence(measure, current);
+        if (pm == null) return;
         if (playing)
         {
             bool loop = LoopButton.IsChecked == true;
             if (lastFull)
             {
-                var verses = VersesToPlay().ToList();
-                int idx = Math.Max(0, verses.IndexOf(Math.Max(0, engine.Sequencer.Section)));
+                int idx = score.StartIndex(pm.Start, verses, current);
                 engine.Play(score, PlayFrom.FullHymn, pm.Start, false, null, null, false, verses, idx, false);
             }
             else engine.Play(score, PlayFrom.Position, pm.Start, loop, null, null, false);

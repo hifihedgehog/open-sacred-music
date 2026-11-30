@@ -13,7 +13,11 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - *Hymns* (1985, 341 songs), *Hymns—For Home and Church* (90) and the *Children's Songbook* (268) are
   bundled with the app, so they work offline. *Check for new songs* adds newly released hymns, which are
   downloaded the first time you open them.
+- In another language, the first start adds the three books in the app's language from the Church's music
+  library and downloads their music and words in the background, so they work offline too. A book you
+  remove stays removed.
 - Search by number, title, first line, any line of any verse, topic, author, composer or scripture.
+  Words in Chinese, Japanese, Thai, Lao, Khmer and Burmese are found anywhere in a line.
 - Type a number and press Enter to open that song, from the library or while viewing a song.
 - Favorites, recently opened songs, ratings, notes and your own tags.
 - **Church music**: add more of the Church's music library as optional downloads. That includes the
@@ -155,7 +159,7 @@ the repository secrets `HYMNS_SIGNING_PFX` (the signing certificate as base64) a
 
 | Part | What it does |
 |---|---|
-| `src/Hymns.Core` | MusicXML reading, transposition, verse filtering, melody-only and part focus; playback analysis (repeats, ties, SATB parts, the hymnbook's introduction marks); MIDI reading; the SQLite library with FTS5 search; setlists, import, backup; the Church music library client. |
+| `src/Hymns.Core` | MusicXML reading, transposition, verse filtering, melody-only and part focus; playback analysis (repeats and numbered endings, D.C., D.S., Fine and Coda, verses written out through the form, ties, SATB parts, meter and tempo changes, the hymnbook's introduction marks); MIDI reading; the SQLite library with FTS5 search; setlists, import, backup; the Church music library client. |
 | `src/Hymns.App` | WinUI 3 app (Windows App SDK 2.7, .NET 10, MVVM with CommunityToolkit.Mvvm, Microsoft.Extensions.Hosting). Native XAML for all controls. |
 | `src/Hymns.App/Web` | The score viewer inside WebView2: OpenSheetMusicDisplay draws the music; Web Audio plays it; pen marks; picture export. The app owns all data and sends the viewer what to draw. |
 | `src/Hymns.App/Seed` | Bundled songs: `catalog.json` plus each song's words (`.json`), music (`.mxl`) and printed page (`.pdf`). |

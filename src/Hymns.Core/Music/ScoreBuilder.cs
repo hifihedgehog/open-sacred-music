@@ -30,7 +30,7 @@ public static class ScoreBuilder
         else if (prefs.Parts.StartsWith("only:", StringComparison.Ordinal)) ScoreTransforms.KeepParts(doc, ScoreTransforms.ParseOnly(prefs.Parts[5..]));
         else if (ScoreTransforms.ParsePart(prefs.Parts) is var focus and not VoicePart.None) ScoreTransforms.FocusPart(doc, focus);
 
-        var info = ScoreAnalyzer.Analyze(doc);
+        var info = ScoreAnalyzer.Analyze(doc, written);
         return new PreparedScore { Xml = MusicXml.ToText(doc), Info = info, Written = written };
     }
 

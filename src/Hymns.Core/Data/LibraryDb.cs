@@ -46,6 +46,65 @@ public sealed class LibraryDb : IDisposable
         db.Open();
         Exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;");
         CreateSchema();
+        if (GetMeta("search_index") != SearchIndexVersion) RebuildSearch();
+    }
+
+    // 3: words in scripts written without spaces (Chinese, Japanese, Thai, Lao, Khmer, Burmese) are indexed
+    // character by character, so any part of a line can be found; each entry shares its song's row number.
+    const string SearchIndexVersion = "3";
+
+    /// <summary>Indexes every song again (once, when the way songs are indexed has changed). If that fails, the
+    /// library still opens with its old index and it's tried again next time.</summary>
+    void RebuildSearch()
+    {
+        try
+        {
+            using var tx = Begin();
+            // Music the user added keeps its words only in the index: carry them over.
+            var kept = Query("SELECT id, words FROM song_fts", r => (id: r.GetString(0), words: Str(r, 1) ?? ""))
+                .GroupBy(x => x.id).ToDictionary(g => g.Key, g => g.First().words);
+            Exec("DELETE FROM song_fts");
+            foreach (var s in GetAllSongs())
+            {
+                SongText? text = null;
+                try { text = GetText(s.Id); } catch { /* words are optional */ }
+                IndexSong(s, text, kept.GetValueOrDefault(s.Id));
+            }
+            SetMeta("search_index", SearchIndexVersion);
+            tx.Commit();
+        }
+        catch (Exception) { /* the old index stays; tried again at the next start */ }
+    }
+
+    /// <summary>Characters of scripts written without spaces between words.</summary>
+    static bool Unspaced(char ch) =>
+        ch is >= '぀' and <= 'ヿ'      // Japanese kana
+        or >= '㐀' and <= '鿿'         // Chinese characters
+        or >= '豈' and <= '﫿'
+        or >= '฀' and <= '໿'         // Thai, Lao
+        or >= 'ក' and <= '៿'         // Khmer
+        or >= 'က' and <= '႟'         // Burmese (and S'gaw Karen)
+        || char.IsHighSurrogate(ch);           // rarer Chinese characters
+
+    static bool Joins(char ch) => char.IsLowSurrogate(ch)
+        || char.GetUnicodeCategory(ch) is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark;
+
+    /// <summary>Text with a space around each character of those scripts (vowel signs and other marks stay
+    /// with their letter), so the index has a word for each and a search can match any run of them.</summary>
+    internal static string Spaced(string s)
+    {
+        if (!s.Any(Unspaced)) return s;
+        var sb = new StringBuilder(s.Length * 2);
+        bool lastUnspaced = false;
+        foreach (char ch in s)
+        {
+            if (Joins(ch)) { sb.Append(ch); continue; }
+            bool u = Unspaced(ch);
+            if (u || lastUnspaced) sb.Append(' ');
+            sb.Append(ch);
+            lastUnspaced = u;
+        }
+        return sb.ToString();
     }
 
     public void Dispose() => db.Dispose();
@@ -152,6 +211,8 @@ public sealed class LibraryDb : IDisposable
 
     void InsertSong(Song s, string? music, string? pdf, string? textFile, string? audio, SongText? text)
     {
+        // The song's search entry shares its row number; take it out before the row is replaced.
+        Exec("DELETE FROM song_fts WHERE rowid IN (SELECT rowid FROM songs WHERE id=$id)", ("$id", s.Id));
         Exec("""
             INSERT OR REPLACE INTO songs(id,collection,slug,number,title,section,first_line,authors,composers,tags,scriptures,kind,has_music,has_pdf,acc_url,vocal_url,position,music_file,pdf_file,text_file,audio_file,added)
             VALUES($id,$c,$s,$n,$t,$sec,$fl,$a,$co,$tg,$sc,$k,$hm,$hp,$acc,$voc,$pos,$mf,$pf,$tf,$af,$add)
@@ -161,10 +222,17 @@ public sealed class LibraryDb : IDisposable
             ("$tg", JsonSerializer.Serialize(s.Tags)), ("$sc", JsonSerializer.Serialize(s.Scriptures)), ("$k", (int)s.Kind),
             ("$hm", s.HasMusic ? 1 : 0), ("$hp", s.HasPdf ? 1 : 0), ("$acc", s.AccompanimentUrl), ("$voc", s.VocalUrl),
             ("$pos", s.Position), ("$mf", music), ("$pf", pdf), ("$tf", textFile), ("$af", audio), ("$add", DateTime.UtcNow.ToString("o")));
-        Exec("DELETE FROM song_fts WHERE id=$id", ("$id", s.Id));
-        string words = text == null ? "" : string.Join("\n", text.Verses.SelectMany(v => v.Lines));
-        Exec("INSERT INTO song_fts(id,number,title,first_line,words,people,tags,scriptures) VALUES($id,$n,$t,$fl,$w,$p,$tg,$sc)",
-            ("$id", s.Id), ("$n", s.Number), ("$t", s.Title), ("$fl", s.FirstLine), ("$w", words),
+        IndexSong(s, text);
+    }
+
+    /// <summary>Puts a song's title, first line, words, people, topics and scriptures in the search index, in the
+    /// row numbered like the song's own (so it's found and replaced quickly). <paramref name="keptWords"/>: words
+    /// already indexed for a song that keeps no words file (music the user added).</summary>
+    void IndexSong(Song s, SongText? text, string? keptWords = null)
+    {
+        string words = text is { Verses.Count: > 0 } ? string.Join("\n", text.Verses.SelectMany(v => v.Lines)) : keptWords ?? "";
+        Exec("INSERT INTO song_fts(rowid,id,number,title,first_line,words,people,tags,scriptures) VALUES((SELECT rowid FROM songs WHERE id=$id),$id,$n,$t,$fl,$w,$p,$tg,$sc)",
+            ("$id", s.Id), ("$n", s.Number), ("$t", Spaced(s.Title)), ("$fl", Spaced(s.FirstLine)), ("$w", Spaced(words)),
             ("$p", string.Join("; ", s.Authors.Concat(s.Composers))), ("$tg", string.Join("; ", s.Tags)),
             ("$sc", string.Join("; ", s.Scriptures)));
     }
@@ -349,7 +417,7 @@ public sealed class LibraryDb : IDisposable
     public void RenameUserSong(string id, string title)
     {
         Exec("UPDATE songs SET title=$t WHERE id=$id AND collection='mine'", ("$t", title), ("$id", id));
-        Exec("UPDATE song_fts SET title=$t WHERE id=$id", ("$t", title), ("$id", id));
+        Exec("UPDATE song_fts SET title=$t WHERE id=$id", ("$t", Spaced(title)), ("$id", id));
     }
 
     public void RemoveUserSong(string id)
@@ -412,15 +480,16 @@ public sealed class LibraryDb : IDisposable
         {
             // Punctuation (as in "Latter-day") separates words, as it does in the index. Vowel signs and
             // other combining marks belong to their word (Hindi, Thai, Tamil and many more).
-            string t = new string(sb.ToString().Select(ch => char.IsLetterOrDigit(ch) || ch == '\'' || ch == '’'
+            string t = new string(sb.ToString().Select(ch => char.IsLetterOrDigit(ch) || char.IsSurrogate(ch) || ch == '\'' || ch == '’'
                 || char.GetUnicodeCategory(ch) is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark
                 ? ch : ' ').ToArray()).Trim();
             sb.Clear();
             if (t.Length == 0) return;
             t = t.Replace("’", "'");
-            if (inQuote) parts.Add("\"" + t.Replace("\"", "") + "\"");
+            if (inQuote) parts.Add("\"" + Spaced(t).Replace("\"", "").Trim() + "\"");
             else foreach (var w in t.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                    parts.Add("\"" + w.Trim('\'') + "\"*");
+                    // Chinese, Thai and the like: those characters in that order, anywhere in a line.
+                    parts.Add(w.Any(Unspaced) ? "\"" + Spaced(w).Trim() + "\"" : "\"" + w.Trim('\'') + "\"*");
         }
         foreach (char ch in text)
         {

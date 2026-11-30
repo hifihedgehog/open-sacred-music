@@ -226,7 +226,7 @@ public sealed class SongViewModel
                 Measures = Enumerable.Range(0, count).Select(i => new PlayedMeasure(i, i * bar, bar)).ToList(),
             };
         }
-        if (Score is { } s && s.Info.Events.Count > 0) return Hymns.Core.Music.PlaybackScore.From(s.Info);
+        if (Score is { } s && s.Info.Events.Count > 0) return Hymns.Core.Music.PlaybackScore.From(s.Info, VerseCount);
         return null;
     }
 

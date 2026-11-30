@@ -460,4 +460,37 @@ public sealed class LibraryUpdateTests : IDisposable
         });
         Assert.Equal(40, db.GetSetlists().Count(s => s.Name == "t"));
     }
+
+    [Fact]
+    public void FindsWordsInsideLinesWrittenWithoutSpaces()
+    {
+        // Chinese, Japanese and Thai lines have no spaces between words: any run of characters is found.
+        var zh = db.AddUserSong("讚美詩", SongKind.Audio, null, null, null, new SongText { Verses = [new Verse(1, false, ["我們感謝神賜先知指引"])] });
+        var ja = db.AddUserSong("賛美歌", SongKind.Audio, null, null, null, new SongText { Verses = [new Verse(1, false, ["かみのみこころをおしえて"])] });
+        var th = db.AddUserSong("เพลงสรรเสริญ", SongKind.Audio, null, null, null, new SongText { Verses = [new Verse(1, false, ["ขอบคุณพระผู้เป็นเจ้า"])] });
+        Assert.Contains(db.Search("先知"), s => s.Id == zh.Id);
+        Assert.Contains(db.Search("みこころ"), s => s.Id == ja.Id);
+        Assert.Contains(db.Search("พระผู้"), s => s.Id == th.Id);
+        Assert.DoesNotContain(db.Search("知先"), s => s.Id == zh.Id);   // in that order only
+    }
+
+    [Fact]
+    public void RebuildingTheIndexKeepsTheWordsOfMusicTheUserAdded()
+    {
+        db.AddUserSong("My Song", SongKind.Audio, null, null, null, new SongText { Verses = [new Verse(1, false, ["first line here", "kumquats are lovely"])] });
+        Assert.Single(db.Search("kumquats"));
+        db.SetMeta("search_index", "1");
+        db.Dispose();
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        using var again = new LibraryDb(new LibraryPaths(TestData.SeedFolder, folder));
+        Assert.Single(again.Search("kumquats"));
+        Assert.Equal("3", again.GetMeta("search_index"));
+    }
+
+    [Fact]
+    public void FindsRareChineseCharacters()
+    {
+        var song = db.AddUserSong("𠀋字歌", SongKind.Audio, null, null, null, new SongText { Verses = [new Verse(1, false, ["我們唱𠀋字之歌"])] });
+        Assert.Contains(db.Search("𠀋"), s => s.Id == song.Id);
+    }
 }

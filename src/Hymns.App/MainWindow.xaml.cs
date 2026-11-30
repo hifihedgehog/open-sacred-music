@@ -112,6 +112,21 @@ public sealed partial class MainWindow : Window
         App.Get<FolderWatcher>().Start();   // after the library is showing: a folder that can't be read just isn't watched
         if (files.Count > 0) OpenFiles(files);
         else if (firstRun) Notify(L.T("Welcome! Type a hymn number and press Enter, or search above."));
+        _ = StartBooksAsync(firstRun);
+    }
+
+    /// <summary>The three main books in the app's language, downloaded for use without the Internet
+    /// (see <see cref="StarterBooks"/>). A new library opens on that language's hymnbook.</summary>
+    async Task StartBooksAsync(bool firstRun)
+    {
+        if (!await App.Get<StarterBooks>().RunAsync()) return;
+        string hymns = CollectionKey.Of("hymns", L.Language);
+        if (firstRun && L.Language != CollectionKey.English && db.GetCollections().Any(c => c.Slug == hymns))
+        {
+            settings.LibraryCollection = hymns;
+            App.Get<SettingsService>().SaveSoon();
+        }
+        if (ContentFrame.Content is LibraryPage lp) lp.CollectionsChanged();
     }
 
     // ---------------- navigation ----------------

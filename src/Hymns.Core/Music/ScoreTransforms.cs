@@ -72,36 +72,46 @@ public static class ScoreTransforms
     }
 
     /// <summary>Moves the whole score by a change of key of <paramref name="fifthsDelta"/> fifths
-    /// (e.g. +2 = up a whole step, C → D). <paramref name="octave"/>: 0 nearest, 1 up, -1 down.</summary>
+    /// (e.g. +2 = up a whole step, C → D). <paramref name="octave"/>: 0 nearest, 1 up, -1 down.
+    /// A key change partway through that would pass seven sharps or flats is written in the enharmonic
+    /// key instead (E♯ major → F major), and the notes after it are spelled to match.</summary>
     public static void Transpose(XDocument doc, int fifthsDelta, int octave = 0)
     {
         if (fifthsDelta == 0 && octave == 0) return;
         var (letters, semis) = Keys.Interval(fifthsDelta, octave);
 
-        foreach (var key in doc.Descendants("key"))
-            if (key.Element("fifths") is { } f)
+        foreach (var part in doc.Root!.Elements("part"))
+        {
+            // Same pitches, one letter up (key written 12 fifths flatter) or down (12 fifths sharper).
+            int shift = 0;
+            foreach (var el in part.Elements("measure").SelectMany(m => m.Descendants()))
             {
-                int nf = (int)MusicXml.ParseDouble(f.Value) + fifthsDelta;
-                while (nf > 7) nf -= 12;
-                while (nf < -7) nf += 12;
-                f.Value = nf.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                switch (el.Name.LocalName)
+                {
+                    case "key" when el.Element("fifths") is { } f:
+                    {
+                        int nf = (int)MusicXml.ParseDouble(f.Value) + fifthsDelta;
+                        shift = 0;
+                        if (nf > 7) { nf -= 12; shift = 1; }
+                        else if (nf < -7) { nf += 12; shift = -1; }
+                        f.Value = nf.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        break;
+                    }
+                    case "note" when el.Element("pitch") is { } pitch:
+                    {
+                        var (step, alter, oct) = Move(pitch.Element("step")!.Value, MusicXml.ParseDouble(pitch.Element("alter")?.Value), (int)MusicXml.ParseDouble(pitch.Element("octave")?.Value, 4), letters + shift, semis);
+                        pitch.Element("step")!.Value = step;
+                        pitch.Element("octave")!.Value = oct.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        SetAlter(pitch, alter, "alter", "step");
+                        if (el.Element("accidental") is { } acc) acc.Value = MusicXml.AccidentalName(alter);
+                        break;
+                    }
+                    case "harmony":
+                        MoveChordTone(el.Element("root"), "root-step", "root-alter", letters + shift, semis);
+                        MoveChordTone(el.Element("bass"), "bass-step", "bass-alter", letters + shift, semis);
+                        break;
+                }
             }
-
-        foreach (var note in doc.Descendants("note"))
-        {
-            var pitch = note.Element("pitch");
-            if (pitch == null) continue;
-            var (step, alter, oct) = Move(pitch.Element("step")!.Value, MusicXml.ParseDouble(pitch.Element("alter")?.Value), (int)MusicXml.ParseDouble(pitch.Element("octave")?.Value, 4), letters, semis);
-            pitch.Element("step")!.Value = step;
-            pitch.Element("octave")!.Value = oct.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            SetAlter(pitch, alter, "alter", "step");
-            if (note.Element("accidental") is { } acc) acc.Value = MusicXml.AccidentalName(alter);
-        }
-
-        foreach (var h in doc.Descendants("harmony"))
-        {
-            MoveChordTone(h.Element("root"), "root-step", "root-alter", letters, semis);
-            MoveChordTone(h.Element("bass"), "bass-step", "bass-alter", letters, semis);
         }
     }
 

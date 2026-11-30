@@ -51,6 +51,7 @@ public partial class App : Application
         builder.Services.AddSingleton<MediaKeys>();
         builder.Services.AddSingleton<OfflineService>();
         builder.Services.AddSingleton<OfflineDownloader>();
+        builder.Services.AddSingleton<StarterBooks>();
         host = builder.Build();
         AppLanguage.Apply(Environment.GetEnvironmentVariable("HYMNS_LANG") ?? Get<AppSettings>().AppLanguage);
 

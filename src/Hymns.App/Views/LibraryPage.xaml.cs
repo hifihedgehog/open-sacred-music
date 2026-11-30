@@ -29,6 +29,17 @@ public sealed partial class LibraryPage : Page
         KeyDown += Page_KeyDown;
     }
 
+    /// <summary>Collections were added while the library is showing (the first start's books, say): show them.</summary>
+    public void CollectionsChanged()
+    {
+        if (Vm.Mode != "library") return;
+        loading = true;
+        shownBooks = string.Join("|", App.Get<Hymns.Core.Data.LibraryDb>().GetCollections().Select(c => c.Slug));
+        Vm.Start(shownParam ?? "library");
+        BuildBooks();
+        loading = false;
+    }
+
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
