@@ -80,7 +80,7 @@ public sealed class SongViewModel
         if (Song == null) return;
         var keep = Prefs;
         if (setlistVerses != null && Prefs.Verses != null && Prefs.Verses.SequenceEqual(setlistVerses))
-            keep = new SongPrefs { Size = Prefs.Size, Fit = Prefs.Fit, View = Prefs.View, Verses = ownVerses, Transpose = Prefs.Transpose, TransposeOctave = Prefs.TransposeOctave, Parts = Prefs.Parts, TempoPercent = Prefs.TempoPercent };
+            keep = new SongPrefs { Size = Prefs.Size, Fit = Prefs.Fit, View = Prefs.View, Verses = ownVerses, Transpose = Prefs.Transpose, TransposeOctave = Prefs.TransposeOctave, Parts = Prefs.Parts, TempoPercent = Prefs.TempoPercent, Introduction = Prefs.Introduction };
         db.SavePrefs(Song.Id, keep);
         db.SetMeta("prefs_seen:" + Song.Id, "1");
     }

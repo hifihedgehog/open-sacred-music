@@ -27,6 +27,13 @@ public sealed partial class SongPage : Page
     readonly PresenterService presenter = App.Get<PresenterService>();
     readonly SoundEngine engine = App.Get<SoundEngine>();
     readonly MediaKeys media = App.Get<MediaKeys>();
+    readonly TaskbarButtons taskbarButtons = App.Get<TaskbarButtons>();
+    readonly PlayQueue queue = App.Get<PlayQueue>();
+    bool queueMode;              // this song is being played as part of a list
+    int openToken;               // counts songs opened (a pending move to the next song checks it's still for this one)
+    int queueDirection = 1;      // the way the list was last moved: a song with nothing to play is skipped that way
+    bool isLoaded;
+    DateTime songStarted;        // when it started playing (Previous within a few seconds goes back a song)
     bool prelude;
     static int preludeSkipped;   // songs in a row the prelude found nothing to play in
     double resumeAt;
@@ -45,8 +52,8 @@ public sealed partial class SongPage : Page
     public SongPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => { presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; engine.Sequencer.SectionStarted += OnSection; media.Pressed += OnMediaKey; };
-        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; engine.Sequencer.SectionStarted -= OnSection; media.Pressed -= OnMediaKey; StopAll(); };
+        Loaded += (_, _) => { isLoaded = true; presenter.StateChanged += UpdatePresenterButtons; presenter.Key += Presenter_Key; UpdatePresenterButtons(); engine.Sequencer.NoteStarted += OnNoteStarted; engine.Sequencer.Ended += OnEnded; engine.Sequencer.SectionStarted += OnSection; media.Pressed += OnMediaKey; };
+        Unloaded += (_, _) => { presenter.StateChanged -= UpdatePresenterButtons; presenter.Key -= Presenter_Key; engine.Sequencer.NoteStarted -= OnNoteStarted; engine.Sequencer.Ended -= OnEnded; engine.Sequencer.SectionStarted -= OnSection; media.Pressed -= OnMediaKey; isLoaded = false; LeaveList(); StopAll(); media.Clear(); taskbarButtons.Update(false, false); };
         KeyDown += Page_KeyDown;
         CountInButton.IsChecked = settings.CountIn;
         FullHymnButton.IsChecked = settings.PlayFullHymn;
@@ -64,7 +71,15 @@ public sealed partial class SongPage : Page
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         base.OnNavigatedFrom(e);
+        LeaveList();
         StopAll();
+    }
+
+    /// <summary>Leaving the song page ends the list being played (its music stops with the page).</summary>
+    void LeaveList()
+    {
+        if (queueMode) queue.Stop();
+        queueMode = false;
     }
 
     Task EnsureViewer()
@@ -81,9 +96,14 @@ public sealed partial class SongPage : Page
     // ---------------------------------------------------------------- opening
     public async void Open(SongNav nav)
     {
+        int token = ++openToken;
         StopAll();
+        media.Timeline(0, 0);   // no progress bar until a recording reports one
         RecBar.Visibility = Visibility.Collapsed;
         current = nav;
+        // Playing a list: this song is its current one. Any other song (or a prelude) ends the list.
+        queueMode = nav.Queue && queue.Active && queue.Current == nav.Id;
+        if (!queueMode && queue.Active) queue.Stop();
         ErrorPanel.Visibility = Visibility.Collapsed;
         Busy.Visibility = Visibility.Visible;
         BusyText.Text = L.T("Opening…");
@@ -95,19 +115,21 @@ public sealed partial class SongPage : Page
             var viewer = EnsureViewer();
             await vm.OpenAsync(nav, new Progress<string>(m => BusyText.Text = m));
             await viewer;
-            if (current != nav) return;
+            if (current != nav || token != openToken) return;
             settings.LastSong = nav.Id;
             prelude = nav.Prelude && vm.Setlist != null;
             Fill();
             SendLoad();
             PushToPresenter();
             if (prelude) StartPrelude();
+            else if (queueMode) StartQueueSong();
         }
         catch (Exception ex)
         {
-            if (current != nav) return;
+            if (current != nav || token != openToken) return;
             ErrorText.Text = L.F("This song couldn't be opened. {0}", ex.Message);
             ErrorPanel.Visibility = Visibility.Visible;
+            if (queueMode) QueueSkip();   // a list goes on past a song that can't be opened
         }
         finally
         {
@@ -158,20 +180,25 @@ public sealed partial class SongPage : Page
         LoopText.Text = L.T("Repeat");
         if (vm.Score != null) { LoopFrom.Maximum = LoopTo.Maximum = vm.Score.Info.WrittenMeasureCount; LoopFrom.Value = 1; LoopTo.Value = vm.Score.Info.WrittenMeasureCount; }
 
-        // Setlist strip
-        if (vm.Setlist != null)
+        // Setlist strip, or the list being played
+        if (queueMode) UpdateQueueBar();
+        else if (vm.Setlist != null)
         {
             SetlistBar.Visibility = Visibility.Visible;
+            QueueTools.Visibility = Visibility.Collapsed;
             SetlistRole.Text = vm.SetlistRoleText ?? "";
             SetlistPos.Text = L.F("{0} · {1} of {2}", vm.Setlist.Name, vm.SetlistIndex + 1, vm.Setlist.Items.Count);
             PrevSongButton.IsEnabled = vm.Neighbor(-1) != null;
             NextSongButton.IsEnabled = vm.Neighbor(1) != null;
+            ToolTipService.SetToolTip(PrevSongButton, L.T("Previous song in setlist (Ctrl+Left)"));
+            ToolTipService.SetToolTip(NextSongButton, L.T("Next song in setlist (Ctrl+Right)"));
         }
         else SetlistBar.Visibility = Visibility.Collapsed;
         PenButton.IsChecked = false;
         SetPen(false);   // the viewer's pen too, or it would keep drawing on the next song
         UpdateReset();
         building = false;
+        ShowInWindows(playing || recordingPlaying);
     }
 
     void UpdateToolVisibility()
@@ -243,7 +270,9 @@ public sealed partial class SongPage : Page
                 bool rec = m["recording"]?.GetValue<bool>() ?? false;
                 if (rec) recordingPlaying = isPlaying; else playing = isPlaying;
                 SetPlayIcon(playing || recordingPlaying);
-                if (rec && m["ended"]?.GetValue<bool>() == true) AfterSong();
+                if (rec && m["ended"]?.GetValue<bool>() == true) AfterSong(recording: true);
+                // A recording that can't be played: a list goes on to the next song.
+                else if (rec && queueMode && !isPlaying && m["message"]?.GetValue<string>() is { Length: > 0 }) QueueSkip();
                 if (m["message"]?.GetValue<string>() is { Length: > 0 } msg) App.Window!.Notify(msg, isError: true);
                 break;
             }
@@ -406,7 +435,7 @@ public sealed partial class SongPage : Page
         {
             int idx = i;
             var b = new ToggleButton { Content = (i + 1).ToString(), Style = (Style)Resources["ToolToggle"], IsChecked = sel != null && sel.Contains(i) };
-            ToolTipService.SetToolTip(b, L.F("Verse {0} (Ctrl+click to add; ← → to step)", i + 1));
+            ToolTipService.SetToolTip(b, L.F("Verse {0}: shown and played (Ctrl+click to choose several; ← → to step)", i + 1));
             AutomationProperties.SetName(b, L.F("Verse {0}", i + 1));
             b.Click += (_, _) =>
             {
@@ -749,6 +778,7 @@ public sealed partial class SongPage : Page
         catch (Exception ex)
         {
             App.Window!.Notify(L.F("Sound couldn't start: {0}", ex.Message), isError: true);
+            if (queueMode) QueueSkip();
             return;
         }
         finally { Busy.Visibility = Visibility.Collapsed; }
@@ -817,7 +847,7 @@ public sealed partial class SongPage : Page
             string url = await vm.RecordingUrlAsync(source);
             host!.Send(new { type = "recording", cmd = "play", url, tempo = TempoSlider.Value / 100, volume = VolumeSlider.Value / 100 });
         }
-        catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
+        catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); if (queueMode) QueueSkip(); }
         finally { Busy.Visibility = Visibility.Collapsed; }
     }
 
@@ -829,6 +859,7 @@ public sealed partial class SongPage : Page
     void ShowRecordingPosition(double t, double d)
     {
         if (d <= 0 || !IsRecording) return;
+        media.Timeline(t, d);
         RecBar.Visibility = Visibility.Visible;
         RecTotal.Text = FormatTime(d);
         if ((DateTime.UtcNow - lastRecSeek).TotalMilliseconds < 700) return;   // let a drag finish
@@ -877,10 +908,21 @@ public sealed partial class SongPage : Page
         Play("intro");
     }
 
+    /// <summary>What's playing, in the Windows media overlay (and lock screen) and the taskbar preview's buttons.</summary>
+    void ShowInWindows(bool isPlaying)
+    {
+        if (vm.Song == null || !isLoaded) return;
+        bool canPrevious = queueMode || vm.Neighbor(-1) != null || vm.VerseCount > 1;
+        bool canNext = queueMode ? queue.HasNext : vm.Neighbor(1) != null || vm.VerseCount > 1;
+        string detail = queueMode ? L.F("{0} · {1} of {2}", queue.Name, queue.Index + 1, queue.Items.Count) : vm.CitationText;
+        media.Show(isPlaying, vm.Title, detail, canPrevious, canNext);
+        taskbarButtons.Update(true, isPlaying, canPrevious, canNext);
+    }
+
     void SetPlayIcon(bool isPlaying)
     {
         PlayIcon.Glyph = isPlaying ? "\uE769" : "\uE768";
-        if (vm.Song != null) media.Show(isPlaying, vm.Title, vm.CitationText);
+        ShowInWindows(isPlaying);
         KeepAwake.Set("playing", isPlaying);
         ToolTipService.SetToolTip(PlayButton, isPlaying ? L.T("Pause (Space)") : L.T("Play (Space)"));
         AutomationProperties.SetName(PlayButton, isPlaying ? L.T("Pause") : L.T("Play"));
@@ -950,7 +992,18 @@ public sealed partial class SongPage : Page
     {
         int n = VersesToPlay().Count;
         string verses = L.P(n, "{0} verse|{0} verses");
-        FullHymnText.Text = vm.HasIntroduction ? L.F("Introduction + {0}", verses) : L.F("Full hymn: {0}", verses);
+        FullHymnText.Text = vm.HasIntroduction && WithIntroduction ? L.F("Introduction + {0}", verses) : L.F("Full hymn: {0}", verses);
+    }
+
+    /// <summary>Whether the full hymn starts with the hymnbook's introduction: this song's choice, else the setting.</summary>
+    bool WithIntroduction => vm.Prefs.Introduction ?? settings.PlayIntroduction;
+
+    void WithIntro_Click(object sender, RoutedEventArgs e)
+    {
+        vm.Prefs.Introduction = WithIntroButton.IsChecked == true;
+        vm.SavePrefs();
+        UpdateFullHymnText();
+        BuildStartAt();
     }
 
     void FullHymn_Click(object sender, RoutedEventArgs e)
@@ -993,18 +1046,21 @@ public sealed partial class SongPage : Page
     {
         bool wasBuilding = building; building = true;
         var items = new List<string>();
-        if (vm.HasIntroduction) items.Add(L.T("Introduction"));
+        if (vm.HasIntroduction && WithIntroduction) items.Add(L.T("Introduction"));
         foreach (int v in VersesToPlay()) items.Add(vm.VerseCount > 1 ? L.F("Verse {0}", v + 1) : L.T("Beginning"));
         StartAtBox.ItemsSource = items;
         StartAtBox.SelectedIndex = 0;
         StartAtBox.Visibility = FullHymnButton.IsChecked == true && items.Count > 1 && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
+        WithIntroButton.IsChecked = WithIntroduction;
+        // For the full hymn, and for every song of a list being played (each plays in full).
+        WithIntroButton.Visibility = (FullHymnButton.IsChecked == true || queueMode) && vm.HasIntroduction && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
         building = wasBuilding;
     }
 
     (int verse, bool introduction) StartAtChoice()
     {
         int i = Math.Max(0, StartAtBox.SelectedIndex);
-        if (!vm.HasIntroduction) return (i, false);
+        if (!vm.HasIntroduction || !WithIntroduction) return (i, false);
         return i == 0 ? (0, true) : (i - 1, false);
     }
 
@@ -1067,7 +1123,7 @@ public sealed partial class SongPage : Page
         bool full = FullHymnButton.IsChecked == true;
         string fileName = vm.FileBaseName;
         if (partName != null) fileName = L.F("{0} ({1} practice)", fileName, partName.ToLowerInvariant());
-        if (full) fileName = vm.HasIntroduction ? L.F("{0} (introduction and verses)", fileName) : L.F("{0} (all verses)", fileName);
+        if (full) fileName = vm.HasIntroduction && WithIntroduction ? L.F("{0} (introduction and verses)", fileName) : L.F("{0} (all verses)", fileName);
         var path = await shell.PickSaveFileAsync(fileName, L.T("WAV audio"), ".wav", Windows.Storage.Pickers.PickerLocationId.MusicLibrary);
         if (path == null) return;
         string ensemble = IsRecording ? settings.Instrument : source;
@@ -1078,7 +1134,7 @@ public sealed partial class SongPage : Page
         try
         {
             await AudioExport.RenderWavAsync(engine.BankPath, score,
-                new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null, emphasis),
+                new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null, emphasis, Introduction: WithIntroduction),
                 path, new Progress<double>(p => BusyText.Text = L.F("Recording the accompaniment… {0:P0}", p)));
             App.Window!.Notify(L.F("Saved {0}. It plays on any phone, speaker or computer.", Path.GetFileName(path)));
         }
@@ -1090,18 +1146,138 @@ public sealed partial class SongPage : Page
     {
         switch (key)
         {
-            case "play": if (!playing) Play_Click(this, new RoutedEventArgs()); break;
+            case "play": if (!playing && !recordingPlaying) Play_Click(this, new RoutedEventArgs()); break;
             case "pause": if (playing) Pause(); else if (recordingPlaying) host?.Send(new { type = "recording", cmd = "pause" }); break;
-            case "next": if (vm.Neighbor(1) is { } n) Open(n); else StepVerse(1); break;
-            case "previous": if (vm.Neighbor(-1) is { } p) Open(p); else StepVerse(-1); break;
+            case "next": if (queueMode) QueueNext(); else if (vm.Neighbor(1) is { } n) Open(n); else StepVerse(1); break;
+            case "previous": if (queueMode) QueuePrevious(); else if (vm.Neighbor(-1) is { } p) Open(p); else StepVerse(-1); break;
             case "stop": prelude = false; StopAll(); break;
         }
     });
 
-    /// <summary>A hymn finished. In a prelude the next one plays by itself (around the list);
-    /// in a setlist the next song is opened and ready for when it's needed.</summary>
-    async void AfterSong()
+    // ---------------------------------------------------------------- playing a list
+    /// <summary>The list's strip in the header: where we are in it, shuffle, repeat, what's next.</summary>
+    void UpdateQueueBar()
     {
+        if (!queueMode) return;
+        SetlistBar.Visibility = Visibility.Visible;
+        QueueTools.Visibility = Visibility.Visible;
+        SetlistRole.Text = L.F("Playing: {0}", queue.Name);
+        SetlistPos.Text = L.F("{0} of {1}", queue.Index + 1, queue.Items.Count);
+        PrevSongButton.IsEnabled = true;                      // at the first song: from the beginning again
+        NextSongButton.IsEnabled = queue.HasNext;
+        ToolTipService.SetToolTip(PrevSongButton, L.T("Previous song (Ctrl+Left)"));
+        ToolTipService.SetToolTip(NextSongButton, L.T("Next song (Ctrl+Right)"));
+        ShuffleButton.IsChecked = queue.Shuffle;
+        RepeatButton.IsChecked = queue.Repeat != QueueRepeat.Off;
+        RepeatIcon.Glyph = queue.Repeat == QueueRepeat.One ? "" : "";
+        string repeat = queue.Repeat switch { QueueRepeat.All => L.T("Repeat: the whole list"), QueueRepeat.One => L.T("Repeat: this song"), _ => L.T("Repeat: off") };
+        ToolTipService.SetToolTip(RepeatButton, repeat);
+        AutomationProperties.SetName(RepeatButton, repeat);
+    }
+
+    /// <summary>Plays the song just opened from the list: through, with its chosen verses (or its recording).
+    /// A song with nothing to play is skipped, unless nothing in the list can be played.</summary>
+    void StartQueueSong()
+    {
+        songStarted = DateTime.Now;
+        if (vm.PlaybackScore(source == "midi") == null && !IsRecording) { QueueSkip(); return; }
+        queue.Skipped = 0;
+        if (IsRecording) _ = PlayRecording();
+        else Play("full");
+    }
+
+    /// <summary>A song that can't be played (nothing to play, or it failed): on to the next one the way the list
+    /// was moving, unless nothing in the whole list can be played.</summary>
+    void QueueSkip()
+    {
+        if (!queueMode) return;
+        if (++queue.Skipped >= queue.Items.Count)
+        {
+            EndList(L.T("Nothing in this list can be played."));
+            return;
+        }
+        QueueAdvance(finished: false, delayMs: 0, back: queueDirection < 0);
+    }
+
+    /// <summary>The list is over: say so, and show the setlist strip again if the song is from one.</summary>
+    void EndList(string message)
+    {
+        queue.Stop(); queueMode = false; queue.Skipped = 0;
+        Fill();
+        ShowInWindows(false);
+        App.Window!.Notify(message);
+    }
+
+    /// <summary>After a song ends (or is skipped): the next one opens and plays, or the list ends. Nothing
+    /// happens if, meanwhile, another song was opened, the page was left, or something is playing again.</summary>
+    async void QueueAdvance(bool finished, int delayMs = 1200, bool back = false)
+    {
+        int token = openToken;
+        if (delayMs > 0) await Task.Delay(delayMs);   // a moment between songs
+        if (token != openToken || !queueMode || !isLoaded || playing || recordingPlaying) return;
+        var item = back ? queue.Previous() : queue.Next(finished);
+        // Going back from the first song (not repeating), there's nothing before it: go forward instead.
+        if (back && item != null && queue.Index == 0 && queue.Repeat == QueueRepeat.Off && item.Id == vm.Song?.Id)
+        {
+            queueDirection = 1;
+            item = queue.Next(false);
+        }
+        if (item == null) { EndList(L.T("The list has finished.")); return; }
+        App.Window!.OpenQueued(item);
+    }
+
+    void QueueNext()
+    {
+        queueDirection = 1; queue.Skipped = 0;
+        if (queue.Next(finished: false) is { } item) App.Window!.OpenQueued(item);
+    }
+
+    /// <summary>As a music player does: a few seconds into a song, back to its start; else the song before.</summary>
+    void QueuePrevious()
+    {
+        queue.Skipped = 0;
+        if ((DateTime.Now - songStarted).TotalSeconds > 3)
+        {
+            StopAll();
+            StartQueueSong();
+            return;
+        }
+        queueDirection = -1;
+        if (queue.Previous() is { } item) App.Window!.OpenQueued(item);
+    }
+
+    void Shuffle_Click(object sender, RoutedEventArgs e) { queue.SetShuffle(ShuffleButton.IsChecked == true); UpdateQueueBar(); ShowInWindows(playing || recordingPlaying); }
+    void Repeat_Click(object sender, RoutedEventArgs e) { queue.CycleRepeat(); UpdateQueueBar(); ShowInWindows(playing || recordingPlaying); }
+
+    void StopList_Click(object sender, RoutedEventArgs e)
+    {
+        queue.Stop(); queueMode = false;
+        StopAll();
+        SetlistBar.Visibility = vm.Setlist != null ? Visibility.Visible : Visibility.Collapsed;
+        Fill();
+    }
+
+    /// <summary>The list from here on (and the songs before, for going back), to jump to any of them.</summary>
+    void UpNext_Opening(object sender, object e)
+    {
+        UpNextMenu.Items.Clear();
+        int from = Math.Max(0, queue.Index - 3), to = Math.Min(queue.Items.Count, queue.Index + 30);
+        for (int i = from; i < to; i++)
+        {
+            int at = i;
+            var song = db.GetSong(queue.Items[i]);
+            var item = new ToggleMenuFlyoutItem { Text = $"{i + 1}. {song?.Title ?? queue.Items[i]}", IsChecked = i == queue.Index };
+            item.Click += (_, _) => { queueDirection = 1; queue.Skipped = 0; if (queue.JumpTo(at) is { } q) App.Window!.OpenQueued(q); };
+            UpNextMenu.Items.Add(item);
+        }
+    }
+
+    /// <summary>A hymn finished. In a list being played, the next one plays; in a prelude the next one plays
+    /// by itself (around the list); in a setlist the next song is opened and ready for when it's needed.</summary>
+    async void AfterSong(bool recording = false)
+    {
+        // In a list, only a whole song played through moves on (not the introduction played on its own).
+        if (queueMode) { if (recording || lastFull) { queueDirection = 1; QueueAdvance(finished: true); } return; }
         if (vm.Setlist is not { } list || list.Items.Count == 0) return;
         var nav = current;
         if (prelude)
@@ -1242,8 +1418,8 @@ public sealed partial class SongPage : Page
         Fill();
     }
 
-    void PrevSong_Click(object sender, RoutedEventArgs e) { if (vm.Neighbor(-1) is { } n) Open(n); }
-    void NextSong_Click(object sender, RoutedEventArgs e) { if (vm.Neighbor(1) is { } n) Open(n); }
+    void PrevSong_Click(object sender, RoutedEventArgs e) { if (queueMode) QueuePrevious(); else if (vm.Neighbor(-1) is { } n) Open(n); }
+    void NextSong_Click(object sender, RoutedEventArgs e) { if (queueMode) QueueNext(); else if (vm.Neighbor(1) is { } n) Open(n); }
 
     // ---------------------------------------------------------------- share, save, print
     async Task<byte[]?> Picture()

@@ -44,6 +44,7 @@ public sealed partial class SettingsPage : Page
         LargePrintSwitch.IsOn = s.LargePrint;
         FirstLinesSwitch.IsOn = s.ShowFirstLines;
         CountInSwitch.IsOn = s.CountIn;
+        IntroductionSwitch.IsOn = s.PlayIntroduction;
         MetronomeSwitch.IsOn = s.Metronome;
         var displays = PresenterService.Displays();
         DisplayBox.ItemsSource = new[] { L.T("Automatic (a screen other than the main one)") }.Concat(displays.Select(d => d.Name)).ToList();
@@ -84,6 +85,7 @@ public sealed partial class SettingsPage : Page
     void LargePrint_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.LargePrint = LargePrintSwitch.IsOn; }
     void FirstLines_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.ShowFirstLines = FirstLinesSwitch.IsOn; }
     void CountIn_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.CountIn = CountInSwitch.IsOn; }
+    void Introduction_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.PlayIntroduction = IntroductionSwitch.IsOn; }
     void Metronome_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.Metronome = MetronomeSwitch.IsOn; }
 
     void Display_Changed(object sender, SelectionChangedEventArgs e)

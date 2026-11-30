@@ -107,6 +107,7 @@ public sealed class SongPrefs
     public int TransposeOctave { get; set; }           // -1 down, 0 nearest, 1 up
     public string Parts { get; set; } = "all";         // all | melody | S | A | T | B (focus)
     public int TempoPercent { get; set; } = 100;
+    public bool? Introduction { get; set; }            // play the hymnbook introduction first (null = the app's setting)
 }
 
 public enum ProgramRole { OpeningHymn, SacramentHymn, IntermediateHymn, RestHymn, ClosingHymn, MusicalNumber, Other }

@@ -285,6 +285,19 @@ public sealed partial class SetlistsPage : Page
         if (!dl.Start(plan, $"“{editor.Setlist.Name}”")) { App.Window!.Notify(L.T("Another download for offline is still running. It's shown at the top of the window.")); return; }
         App.Window!.Notify(L.F("Downloading {0} for “{1}”. You can keep working.", L.P(plan.Items.Count, "{0} file|{0} files"), editor.Setlist.Name));
     }
+    /// <summary>Plays the setlist's songs one after another, as a music player does.</summary>
+    void PlayAll_Click(object sender, RoutedEventArgs e)
+    {
+        if (editor == null) return;
+        SaveNow();
+        // Each with its place in the setlist, so the verses chosen there are the ones played.
+        var items = editor.Items.Select((row, i) => (row, i)).Where(x => x.row.Song != null).Select(x => new QueueItem(x.row.Song!.Id, x.i)).ToList();
+        if (items.Count == 0) { App.Window!.Notify(L.T("Add some songs first.")); return; }
+        var queue = App.Get<PlayQueue>();
+        queue.Start(items, editor.Setlist.Name, editor.Setlist.Id);
+        if (queue.CurrentItem is { } item) App.Window!.OpenQueued(item);
+    }
+
     void Prelude_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;

@@ -80,6 +80,11 @@
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Introduction" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page." Style="{StaticResource DescriptionStyle}" TextWrapping="Wrap" /></StackPanel>
+                <ToggleSwitch x:Name="IntroductionSwitch" Grid.Column="1" Toggled="Introduction_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Introduction" />
+            </Grid>
+            <Grid Style="{StaticResource Card}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Count-in" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Click one measure before the music starts." Style="{StaticResource DescriptionStyle}" /></StackPanel>
                 <ToggleSwitch x:Name="CountInSwitch" Grid.Column="1" Toggled="CountIn_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Count-in" />
             </Grid>

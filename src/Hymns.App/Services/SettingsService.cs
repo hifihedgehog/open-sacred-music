@@ -24,6 +24,7 @@ public sealed partial class AppSettings : ObservableObject
     [ObservableProperty] public partial int Reverb { get; set; } = 70;                  // 0–127
     [ObservableProperty] public partial bool CountIn { get; set; } = true;
     [ObservableProperty] public partial bool PlayFullHymn { get; set; } = true;       // introduction, then every verse
+    [ObservableProperty] public partial bool PlayIntroduction { get; set; } = true;   // the full hymn starts with the introduction
     [ObservableProperty] public partial int OfflineConcurrency { get; set; } = 6;     // files downloaded at once
     [ObservableProperty] public partial bool Metronome { get; set; }
     [ObservableProperty] public partial double Volume { get; set; } = 0.8;

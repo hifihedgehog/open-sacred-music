@@ -63,6 +63,22 @@
                 <Button x:Name="NextSongButton" Style="{StaticResource ToolButton}" Click="NextSong_Click" l:Tr.ToolTip="Next song in setlist (Ctrl+Right)" l:Tr.Name="Next song">
                     <FontIcon Glyph="&#xE76C;" FontSize="12" />
                 </Button>
+                <!-- Playing a list: shuffle, repeat, what's next, stop -->
+                <StackPanel x:Name="QueueTools" Orientation="Horizontal" Spacing="2" Visibility="Collapsed">
+                    <ToggleButton x:Name="ShuffleButton" Style="{StaticResource ToolToggle}" Click="Shuffle_Click" l:Tr.ToolTip="Shuffle" l:Tr.Name="Shuffle">
+                        <FontIcon Glyph="&#xE8B1;" FontSize="13" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="RepeatButton" Style="{StaticResource ToolToggle}" Click="Repeat_Click" l:Tr.Name="Repeat">
+                        <FontIcon x:Name="RepeatIcon" Glyph="&#xE8EE;" FontSize="13" />
+                    </ToggleButton>
+                    <DropDownButton x:Name="UpNextButton" Height="32" l:Tr.ToolTip="Up next" l:Tr.Name="Up next">
+                        <FontIcon Glyph="&#xE8FD;" FontSize="13" />
+                        <DropDownButton.Flyout><MenuFlyout x:Name="UpNextMenu" Placement="Bottom" Opening="UpNext_Opening" /></DropDownButton.Flyout>
+                    </DropDownButton>
+                    <Button Style="{StaticResource ToolButton}" Click="StopList_Click" l:Tr.ToolTip="Stop playing the list" l:Tr.Name="Stop playing the list">
+                        <FontIcon Glyph="&#xE711;" FontSize="12" />
+                    </Button>
+                </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                 <ToggleButton x:Name="FavoriteButton" Style="{StaticResource ToolToggle}" Click="Favorite_Click" l:Tr.ToolTip="Favorite" l:Tr.Name="Favorite">
@@ -147,7 +163,7 @@
                 <Rectangle Style="{StaticResource ToolDivider}" />
 
                 <StackPanel x:Name="VerseGroup" Orientation="Horizontal" Spacing="2">
-                    <TextBlock l:Tr.Text="Verses" Style="{StaticResource ToolLabel}" />
+                    <TextBlock l:Tr.Text="Verses" Style="{StaticResource ToolLabel}" l:Tr.ToolTip="Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn" />
                     <StackPanel x:Name="VerseButtons" Orientation="Horizontal" Spacing="2" l:Tr.Name="Verses" />
                     <Rectangle Style="{StaticResource ToolDivider}" />
                 </StackPanel>
@@ -262,6 +278,8 @@
                                   l:Tr.ToolTip="Play the introduction, then the hymn once for every verse, with a breath between: for a congregation to sing with">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8FD;" FontSize="14" /><TextBlock x:Name="FullHymnText" l:Tr.Text="Full hymn" /></StackPanel>
                     </ToggleButton>
+                    <ToggleButton x:Name="WithIntroButton" Style="{StaticResource ToolToggle}" Height="34" Click="WithIntro_Click" Visibility="Collapsed"
+                                  l:Tr.Content="With introduction" l:Tr.ToolTip="Play the hymnbook's introduction before the verses (remembered for this song)" />
                     <ComboBox x:Name="StartAtBox" Height="34" MinWidth="130" SelectionChanged="StartAt_SelectionChanged" l:Tr.Name="Start at"
                               l:Tr.ToolTip="Where the full hymn starts. Or click a measure in the music to start there." />
                     <TextBlock x:Name="SectionText" Style="{StaticResource ToolLabel}" MinWidth="96" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextBrush}"

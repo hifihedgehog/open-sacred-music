@@ -24,7 +24,9 @@ public sealed record SongSuggestion(string Id, string Number, string Title, stri
 }
 
 /// <summary>Opening a song, optionally as part of a setlist.</summary>
-public sealed record SongNav(string Id, long SetlistId = 0, int Index = 0, bool Prelude = false);
+/// <summary>Which song to open: from a setlist (its place in it), as its prelude, or as the next song of
+/// a list being played (<see cref="PlayQueue"/>).</summary>
+public sealed record SongNav(string Id, long SetlistId = 0, int Index = 0, bool Prelude = false, bool Queue = false);
 
 public sealed partial class MainWindow : Window
 {
@@ -96,6 +98,8 @@ public sealed partial class MainWindow : Window
     // ---------------- start-up ----------------
     public async Task StartAsync(IReadOnlyList<string> files)
     {
+        // Previous, play/pause and next in the taskbar preview (they do what the media keys do).
+        App.Get<TaskbarButtons>().Attach(WinRT.Interop.WindowNative.GetWindowHandle(this));
         bool firstRun = db.GetMeta("seed_version") == null;
         if (firstRun) Loading.Visibility = Visibility.Visible;
         try
@@ -148,13 +152,17 @@ public sealed partial class MainWindow : Window
     }
     object? currentParam;
 
-    public void OpenSong(string id, long setlistId = 0, int index = 0, bool prelude = false)
+    public void OpenSong(string id, long setlistId = 0, int index = 0, bool prelude = false, bool queue = false)
     {
-        var nav = new SongNav(id, setlistId, index, prelude);
+        var nav = new SongNav(id, setlistId, index, prelude, queue);
         if (ContentFrame.Content is SongPage sp) { sp.Open(nav); return; }
         currentParam = nav;
         ContentFrame.Navigate(typeof(SongPage), nav, new DrillInNavigationTransitionInfo());
     }
+
+    /// <summary>Opens a song of the list being played (with its setlist place, so the setlist's verses apply).</summary>
+    public void OpenQueued(QueueItem item) =>
+        OpenSong(item.Id, item.SetlistIndex >= 0 ? App.Get<PlayQueue>().SetlistId : 0, Math.Max(0, item.SetlistIndex), queue: true);
 
     public bool GoBack()
     {

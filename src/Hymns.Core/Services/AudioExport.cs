@@ -10,7 +10,7 @@ public static class AudioExport
     const int SampleRate = 44100;
 
     /// <param name="Emphasis">A practice track: the channel (0 soprano/melody … 3 bass) brought forward; the others play softly to the sides.</param>
-    public sealed record Options(int[] Programs, int Reverb, double Tempo, int Mute, int Solo, PlayFrom From, IReadOnlyList<int>? Verses, int? Emphasis = null);
+    public sealed record Options(int[] Programs, int Reverb, double Tempo, int Mute, int Solo, PlayFrom From, IReadOnlyList<int>? Verses, int? Emphasis = null, bool Introduction = true);
 
     public static async Task RenderWavAsync(string bankPath, PlaybackScore score, Options o, string path, IProgress<double>? progress = null, CancellationToken ct = default)
     {
@@ -29,10 +29,10 @@ public static class AudioExport
             }
             var seq = new Sequencer { Tempo = o.Tempo, Mute = o.Mute, Solo = o.Solo };
             var sink = new Sink(synth);
-            seq.Start(score, o.From, verses: o.Verses, sink: sink);
+            seq.Start(score, o.From, verses: o.Verses, sink: sink, introduction: o.Introduction);
 
             // Rough length for progress: the music once per section.
-            int sections = o.From == PlayFrom.FullHymn ? Math.Max(1, o.Verses?.Count ?? 1) + (score.Introduction.Count > 0 ? 1 : 0) : 1;
+            int sections = o.From == PlayFrom.FullHymn ? Math.Max(1, o.Verses?.Count ?? 1) + (o.Introduction && score.Introduction.Count > 0 ? 1 : 0) : 1;
             double expected = sections * score.Length * 60 / (score.Bpm * o.Tempo) + 2;
 
             const int block = 512;

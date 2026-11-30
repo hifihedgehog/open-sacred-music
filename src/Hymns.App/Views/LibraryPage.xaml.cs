@@ -26,6 +26,9 @@ public sealed partial class LibraryPage : Page
     {
         InitializeComponent();
         GroupedSongs.Source = Vm.Groups;
+        // Play all and Shuffle, when there are songs to play.
+        Vm.Groups.CollectionChanged += (_, _) =>
+            PlayAllButton.Visibility = ShuffleAllButton.Visibility = Vm.Groups.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         KeyDown += Page_KeyDown;
     }
 
@@ -73,6 +76,20 @@ public sealed partial class LibraryPage : Page
         ClearRecentButton.Visibility = Vm.Mode == "recent" && !Vm.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
         loading = false;
         DispatcherQueue.TryEnqueue(() => SongList.Focus(FocusState.Programmatic));
+    }
+
+    // ---------------- play the list ----------------
+    void PlayAll_Click(object sender, RoutedEventArgs e) => PlayList(shuffle: false);
+    void ShuffleAll_Click(object sender, RoutedEventArgs e) => PlayList(shuffle: true);
+
+    /// <summary>Plays the songs shown, one after another, as a music player does (each opens as it plays).</summary>
+    void PlayList(bool shuffle)
+    {
+        var ids = Vm.ShownIds;
+        if (ids.Count == 0) return;
+        var queue = App.Get<PlayQueue>();
+        queue.Start(ids, Vm.ListName, 0, shuffle);
+        if (queue.CurrentItem is { } item) App.Window!.OpenQueued(item);
     }
 
     // ---------------- open ----------------

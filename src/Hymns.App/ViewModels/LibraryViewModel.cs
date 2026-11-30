@@ -45,6 +45,10 @@ public sealed partial class LibraryViewModel : ObservableObject
     public List<string> People { get; private set; } = [];
 
     [ObservableProperty] public partial string Title { get; set; } = L.T("Library");
+    /// <summary>What a list being played is called: the book's name in the library, else the page's.</summary>
+    public string ListName => Mode == "library" && books.TryGetValue(Collection, out var name) ? name : Title;
+    /// <summary>The songs shown, in order (to play them all).</summary>
+    public IReadOnlyList<string> ShownIds => Groups.SelectMany(g => g).Select(r => r.Id).ToList();
     [ObservableProperty] public partial string Summary { get; set; } = "";
     [ObservableProperty] public partial string Collection { get; set; } = "hymns";
     [ObservableProperty] public partial string Filter { get; set; } = "";
