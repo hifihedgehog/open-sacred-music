@@ -80,5 +80,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Compress-Archive -Path artifacts/publish/* -DestinationPath "Hymns-${{ steps.ver.outputs.version }}.zip"
-          gh release create $env:GITHUB_REF_NAME "Hymns-${{ steps.ver.outputs.version }}.zip" artifacts/publish/Hymns.msixbundle --title "Hymns ${{ steps.ver.outputs.version }}" --generate-notes
+          # The bundle and its install script (with the Windows App Runtime) as a zip, then the one-file Setup.
+          $ver = '${{ steps.ver.outputs.version }}'
+          Compress-Archive -Path artifacts/publish/* -DestinationPath "Open-Sacred-Music-$ver.zip"
+          ./build-setup.ps1 -Version $ver -UseExistingBundle
+          $notes = "release-notes/$env:GITHUB_REF_NAME.md"
+          $notesArgs = if (Test-Path $notes) { @('--notes-file', $notes) } else { @('--generate-notes') }
+          gh release create $env:GITHUB_REF_NAME artifacts/publish/Open-Sacred-Music-Setup.exe "Open-Sacred-Music-$ver.zip" artifacts/publish/Hymns.msixbundle artifacts/publish/HymnsSigning.cer --title "Open Sacred Music $($ver -replace '\.0$', '')" @notesArgs
