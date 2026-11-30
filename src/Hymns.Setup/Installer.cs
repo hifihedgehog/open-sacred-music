@@ -23,14 +23,14 @@ namespace Hymns.Setup;
 /// </summary>
 static class Installer
 {
-    public const string AppName = "Hymns";
-    public const string PublisherName = "Hymns App";
+    public const string AppName = "Open Sacred Music";
+    public const string PublisherName = "Open Sacred Music";
     const string PackageName = "HymnsApp.Hymns";
     const string PackagePublisher = "CN=Hymns App Publisher";
     const string Marker = "HYMNSPK1";
     /// <summary>Where the earlier, non-MSIX Setup put Hymns (replaced by the MSIX).</summary>
     const string OldUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Hymns";
-    static string OldDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
+    static string OldDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Hymns");   // the library folder keeps its first name
 
     public static string SelfPath => Assembly.GetEntryAssembly().Location;
     /// <summary>The version this Setup installs (the build stamps it on Setup's own assembly).</summary>
@@ -167,14 +167,14 @@ static class Installer
             string cer = Path.Combine(temp, "HymnsSigning.cer");
             if (!CertificateTrusted(p))
             {
-                progress("Waiting for permission to trust Hymns' certificate…", 0.3);
+                progress("Waiting for permission to trust the app's certificate…", 0.3);
                 TrustCertificateElevated(cer);
-                if (!CertificateTrusted(p)) throw new InvalidOperationException("The certificate wasn't trusted, so Hymns can't be installed.");
+                if (!CertificateTrusted(p)) throw new InvalidOperationException("The certificate wasn't trusted, so Open Sacred Music can't be installed.");
             }
 
             // 3) Replace the earlier non-MSIX install, keeping its library to bring over.
             bool hadOld = OldInstallPresent;
-            if (hadOld) { progress("Replacing the earlier Hymns…", 0.32); RemoveOldInstall(); }
+            if (hadOld) { progress("Replacing the earlier version…", 0.32); RemoveOldInstall(); }
 
             // 4) Install the MSIX with its runtime.
             ct.ThrowIfCancellationRequested();
@@ -215,7 +215,7 @@ static class Installer
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
-            throw new InvalidOperationException("Administrator permission is needed once on this PC, to trust Hymns' certificate. Run Setup again and choose Yes.");
+            throw new InvalidOperationException("Administrator permission is needed once on this PC, to trust the app's certificate. Run Setup again and choose Yes.");
         }
     }
 

@@ -40,9 +40,7 @@ public sealed partial class LibraryPage : Page
         else
         {
             Vm.Start(param);
-            Books.Items.Clear();
-            foreach (var c in Vm.Collections)
-                Books.Items.Add(new SelectorBarItem { Text = c.Title, Tag = c.Slug, IsSelected = c.Slug == Vm.Collection });
+            BuildBooks();
             TopicBox.ItemsSource = new[] { "Any topic" }.Concat(Vm.Topics).ToList();
             TopicBox.SelectedIndex = 0;
             FilterBox.Text = ""; PersonBox.Text = "";
@@ -131,12 +129,68 @@ public sealed partial class LibraryPage : Page
     }
 
     // ---------------- filters ----------------
+    const string MoreTag = "__more";
+
+    /// <summary>The bundled books as tabs, then the collection you're in (if you added it), then "More":
+    /// collections you've added, by language, and a way to add or remove them.</summary>
+    void BuildBooks()
+    {
+        bool was = loading;
+        loading = true;
+        Books.Items.Clear();
+        foreach (var c in Vm.Collections.Where(c => !c.Optional || c.Slug == Vm.Collection))
+            Books.Items.Add(new SelectorBarItem { Text = c.Title, Tag = c.Slug, IsSelected = c.Slug == Vm.Collection });
+        bool added = Vm.Collections.Any(c => c.Optional);
+        var more = new SelectorBarItem { Text = added ? "More" : "More music", Tag = MoreTag };
+        ToolTipService.SetToolTip(more, added ? "Collections you've added, and more from the Church's music library" : "Add collections and other languages from the Church's music library");
+        Books.Items.Add(more);
+        loading = was;
+    }
+
     void Books_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
     {
         if (loading || sender.SelectedItem?.Tag is not string slug || slug == Vm.Collection) return;
+        if (slug == MoreTag) { ShowMore(sender.SelectedItem); return; }
+        OpenCollection(slug);
+    }
+
+    void OpenCollection(string slug)
+    {
         Vm.Collection = slug;
         Vm.Reload();
+        BuildBooks();
         if (SongList.Items.Count > 0) SongList.ScrollIntoView(SongList.Items[0]);
+    }
+
+    void ShowMore(SelectorBarItem anchor)
+    {
+        var catalog = App.Get<MusicLibraryCatalog>();
+        var menu = new MenuFlyout { Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.Bottom };
+        var added = Vm.Collections.Where(c => c.Optional).ToList();
+        var byLang = added.GroupBy(c => c.Lang).OrderBy(g => g.Key == "eng" ? 0 : 1).ThenBy(g => catalog.LanguageName(g.Key)).ToList();
+        bool chosen = false;
+        MenuFlyoutItem Item(Collection c)
+        {
+            var i = new MenuFlyoutItem { Text = c.Title };
+            i.Click += (_, _) => { chosen = true; OpenCollection(c.Slug); };
+            return i;
+        }
+        if (byLang.Count == 1)
+            foreach (var c in byLang[0]) menu.Items.Add(Item(c));
+        else
+            foreach (var g in byLang)
+            {
+                var sub = new MenuFlyoutSubItem { Text = catalog.LanguageName(g.Key) };
+                foreach (var c in g) sub.Items.Add(Item(c));
+                menu.Items.Add(sub);
+            }
+        if (added.Count > 0) menu.Items.Add(new MenuFlyoutSeparator());
+        var manage = new MenuFlyoutItem { Text = "Add or remove collections and languages…", Icon = new FontIcon { Glyph = "" } };
+        manage.Click += (_, _) => { chosen = true; App.Window!.Navigate("church"); };
+        menu.Items.Add(manage);
+        // Closed without a choice: the tab of the collection you're in stays selected.
+        menu.Closed += (_, _) => { if (!chosen) BuildBooks(); };
+        menu.ShowAt(anchor);
     }
 
     void Filter_TextChanged(object sender, TextChangedEventArgs e)

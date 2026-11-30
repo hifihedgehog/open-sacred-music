@@ -38,7 +38,7 @@ sealed class SetupForm : Form
         buttonBack = dark ? Color.FromArgb(0x2D, 0x2D, 0x2D) : Color.White;
         track = dark ? Color.FromArgb(0x45, 0x45, 0x45) : Color.FromArgb(0xD6, 0xD6, 0xD6);
 
-        Text = "Hymns Setup";
+        Text = "Open Sacred Music Setup";
         Font = new Font("Segoe UI", 10.5f);
         AutoScaleMode = AutoScaleMode.None;   // laid out at 96 DPI and scaled below
         ClientSize = new Size(700, 440);
@@ -101,18 +101,18 @@ sealed class SetupForm : Form
         try { trusted = Installer.CertificateTrusted(payload); } catch { }
         bool old = Installer.OldInstallPresent;
         int cmp = installed == null ? 1 : version.CompareTo(installed);
-        title.Text = installed == null ? "Install Hymns?" : cmp > 0 ? "Update Hymns?" : cmp == 0 ? "Reinstall Hymns?" : "Install an older Hymns?";
+        title.Text = installed == null ? "Install " : cmp > 0 ? "Update " : cmp == 0 ? "Reinstall " : "Install an older version?";
         details.Text = $"Publisher: {Installer.PublisherName}\nVersion: {Installer.Display(version)}"
             + (installed != null && cmp != 0 ? $"  (installed: {Installer.Display(installed)})" : "")
             + "\nInstalls for: you";
         heading.Text = "What Setup does:";
         bullets.Text =
-            (trusted ? "" : "• Asks once for administrator permission, to trust Hymns' signing certificate on this PC\n")
-            + "• Installs Hymns like a Microsoft Store app: it's in Start, and uninstalls from Start or Settings\n"
+            (trusted ? "" : "• Asks once for administrator permission, to trust the app's signing certificate on this PC\n")
+            + "• Installs Open Sacred Music like a Microsoft Store app: it's in Start, and uninstalls from Start or Settings\n"
             + "• Includes every song's music, words and printed page, so it works without Internet\n"
             + (old ? "• Replaces the earlier Hymns install and brings over your favorites, setlists and notes\n"
                 : installed != null ? "• Keeps your favorites, setlists, notes and settings\n" : "");
-        option.Text = "Open Hymns when it's ready";
+        option.Text = "Open Open Sacred Music when it's ready";
         option.Checked = true;
         primary.Text = installed == null ? "Install" : cmp > 0 ? "Update" : cmp == 0 ? "Reinstall" : "Install";
         secondary.Text = "Cancel";
@@ -128,7 +128,7 @@ sealed class SetupForm : Form
         }
         if (busy) return;
         if (Installer.AppRunning &&
-            MessageBox.Show(this, "Hymns is open. Setup will close it to continue (anything you were playing stops).",
+            MessageBox.Show(this, "Open Sacred Music is open. Setup will close it to continue (anything you were playing stops).",
                 Text, MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
 
         busy = true;
@@ -148,14 +148,14 @@ sealed class SetupForm : Form
             await Task.Run(() => Installer.Install(payload, Report, cts.Token));
             finished = true;
             progress.Value = 1;
-            title.Text = "Hymns is installed";
+            title.Text = "Open Sacred Music is installed";
             details.Text = $"Publisher: {Installer.PublisherName}\nVersion: {Installer.Display(Installer.SetupVersion)}\nInstalls for: you";
             status.Text = "Find it in Start. To uninstall it, right-click it in Start and choose Uninstall.";
             option.Visible = true;
             option.Checked = launch;
             primary.Visible = true;
-            primary.Text = launch ? "Open Hymns" : "Close";
-            option.CheckedChanged += (_, _) => primary.Text = option.Checked ? "Open Hymns" : "Close";
+            primary.Text = launch ? "Open" : "Close";
+            option.CheckedChanged += (_, _) => primary.Text = option.Checked ? "Open" : "Close";
             primary.Enabled = true;
             secondary.Visible = false;
             primary.Focus();
@@ -163,7 +163,7 @@ sealed class SetupForm : Form
         catch (OperationCanceledException) { Close(); }
         catch (Exception ex)
         {
-            title.Text = "Hymns wasn't installed";
+            title.Text = "Open Sacred Music wasn't installed";
             status.ForeColor = dark ? Color.FromArgb(0xFF, 0x99, 0xA4) : Color.FromArgb(0xC4, 0x2B, 0x1C);
             status.Text = ex.Message;
             progress.Visible = false;

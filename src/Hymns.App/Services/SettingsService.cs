@@ -32,6 +32,8 @@ public sealed partial class AppSettings : ObservableObject
     [ObservableProperty] public partial string PresenterPaper { get; set; } = "dark";
     [ObservableProperty] public partial string? WatchFolder { get; set; }
     [ObservableProperty] public partial string LibraryCollection { get; set; } = "hymns";
+    /// <summary>The language last browsed on the Church music page (the Church's code, such as "spa").</summary>
+    [ObservableProperty] public partial string ChurchMusicLanguage { get; set; } = "eng";
     [ObservableProperty] public partial bool ShowFirstLines { get; set; } = true;
     [ObservableProperty] public partial bool NavPaneOpen { get; set; } = true;
     public WindowPlacementData? Window { get; set; }

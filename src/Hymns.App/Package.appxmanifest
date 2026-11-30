@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap2 uap3 rescap">
-  <Identity Name="HymnsApp.Hymns" Publisher="CN=Hymns App Publisher" Version="2.6.2.0" />
+  <Identity Name="HymnsApp.Hymns" Publisher="CN=Hymns App Publisher" Version="2.6.3.0" />
   <Properties>
-    <DisplayName>Hymns</DisplayName>
-    <PublisherDisplayName>Hymns App</PublisherDisplayName>
+    <DisplayName>Open Sacred Music</DisplayName>
+    <PublisherDisplayName>Open Sacred Music</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Find, display, practice, play, present and share hymns and sheet music.</Description>
   </Properties>
@@ -15,8 +15,8 @@
   </Resources>
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
-      <uap:VisualElements DisplayName="Hymns" Description="Find, display, practice, play, present and share hymns and sheet music." BackgroundColor="#006184" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png" ShortName="Hymns">
+      <uap:VisualElements DisplayName="Open Sacred Music" Description="Find, display, practice, play, present and share hymns and sheet music." BackgroundColor="#006184" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png" ShortName="Open Sacred Music">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -37,7 +37,7 @@
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="hymnset">
-            <uap:DisplayName>Hymns setlist</uap:DisplayName>
+            <uap:DisplayName>Open Sacred Music setlist</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType ContentType="application/json">.hymnset</uap:FileType>
             </uap:SupportedFileTypes>

@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-  Builds Hymns-Setup.exe: one file that installs Hymns as an MSIX app on any Windows 10 or 11 PC
+  Builds Open-Sacred-Music-Setup.exe: one file that installs Open Sacred Music as an MSIX app on any Windows 10 or 11 PC
   (x64, ARM64 or x86). It trusts the app's signing certificate (administrator permission, once per PC),
   then installs the signed bundle with the Windows App Runtime it needs.
 
@@ -23,7 +23,7 @@ $publish = (Resolve-Path $OutDir).Path
 foreach ($need in 'Hymns.msixbundle', 'HymnsSigning.cer', 'Dependencies') {
   if (-not (Test-Path (Join-Path $publish $need))) { throw "$need is missing from $publish (run build.ps1 first)." }
 }
-Write-Host "Building Hymns-Setup.exe $Version" -ForegroundColor Cyan
+Write-Host "Building Open-Sacred-Music-Setup.exe $Version" -ForegroundColor Cyan
 
 # The payload: the bundle, the certificate and each processor's Windows App Runtime. MSIX files are already
 # compressed, so they're stored as they are. Paths use forward slashes.
@@ -48,5 +48,5 @@ try {
 finally { $archive.Dispose() }
 
 & (Join-Path $root 'tools\Pack-Setup.ps1') -Version $Version | Out-Null
-$exe = Join-Path $publish 'Hymns-Setup.exe'
+$exe = Join-Path $publish 'Open-Sacred-Music-Setup.exe'
 Write-Host "Done: $exe ($([math]::Round((Get-Item $exe).Length / 1MB, 1)) MB)" -ForegroundColor Green

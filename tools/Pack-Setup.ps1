@@ -7,9 +7,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 dotnet build (Join-Path $root 'src\Hymns.Setup\Hymns.Setup.csproj') -c Release -p:Version=$Version -nologo -v:quiet | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Setup build failed' }
-$stub = Join-Path $root 'src\Hymns.Setup\bin\Release\net48\Hymns-Setup.exe'
+$stub = Join-Path $root 'src\Hymns.Setup\bin\Release\net48\Open-Sacred-Music-Setup.exe'
 $zip = Join-Path $root 'artifacts\setup\payload.zip'
-$exe = Join-Path $root 'artifacts\publish\Hymns-Setup.exe'
+$exe = Join-Path $root 'artifacts\publish\Open-Sacred-Music-Setup.exe'
 $dst = [IO.File]::Create($exe)
 try {
   foreach ($f in @($stub, $zip)) { $src = [IO.File]::OpenRead($f); try { $src.CopyTo($dst) } finally { $src.Dispose() } }

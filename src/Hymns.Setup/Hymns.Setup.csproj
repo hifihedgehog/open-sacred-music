@@ -9,16 +9,16 @@
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <AssemblyName>Hymns-Setup</AssemblyName>
+    <AssemblyName>Open-Sacred-Music-Setup</AssemblyName>
     <RootNamespace>Hymns.Setup</RootNamespace>
     <ApplicationIcon>..\Hymns.App\Assets\Hymns.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <Version>1.0.0.0</Version>
-    <Product>Hymns</Product>
-    <Company>Hymns App</Company>
-    <Description>Hymns Setup</Description>
+    <Product>Open Sacred Music</Product>
+    <Company>Open Sacred Music</Company>
+    <Description>Open Sacred Music Setup</Description>
     <Copyright></Copyright>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>

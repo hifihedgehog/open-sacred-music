@@ -182,7 +182,7 @@
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="10">
                     <TextBlock x:Name="VersionText" Style="{StaticResource CardTitle}" />
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Hymns is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus Christ of Latter-day Saints." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Open Sacred Music is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus Christ of Latter-day Saints." />
                     <TextBlock Style="{StaticResource DescriptionStyle}" Text="Songs, words and recordings come from the Church's music library and are for noncommercial church and home use. Any copyright notice shown with a song applies to every copy you print or share, and stays on pictures and PDFs made in this app." />
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <HyperlinkButton Content="Church music library" NavigateUri="https://www.churchofjesuschrist.org/media/music?lang=eng" Padding="0" />

@@ -219,7 +219,7 @@ public sealed partial class SetlistsPage : Page
     {
         if (editor == null) return;
         SaveNow();
-        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, "Hymns setlist", ".hymnset");
+        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, "Open Sacred Music setlist", ".hymnset");
         if (path == null) return;
         await File.WriteAllTextAsync(path, SetlistFiles.Export(editor.Setlist, db));
         App.Window!.Notify("Saved " + Path.GetFileName(path));

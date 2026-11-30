@@ -38,7 +38,7 @@ public static class BackupService
     {
         using var zip = ZipFile.OpenRead(zipPath);
         if (zip.GetEntry(Marker) == null || zip.GetEntry("library.db") == null)
-            throw new InvalidDataException("That file isn't a Hymns library backup.");
+            throw new InvalidDataException("That file isn't a Open Sacred Music library backup.");
         string staging = Path.Combine(dataFolder, "restore-pending");
         if (Directory.Exists(staging)) Directory.Delete(staging, true);
         Directory.CreateDirectory(staging);

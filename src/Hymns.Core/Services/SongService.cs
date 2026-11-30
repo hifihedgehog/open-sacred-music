@@ -119,6 +119,15 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         return list.Songs.Count;
     }
 
+    /// <summary>What one collection has in a language: how many songs (0 = not published in it) and its
+    /// title in that language (English titles come from the bundled list).</summary>
+    public async Task<(int Songs, string? Title)> ProbeCollectionAsync(string book, string lang, CancellationToken ct = default)
+    {
+        int n = await library.CountSongsAsync(book, lang, ct);
+        string? title = n > 0 && lang != CollectionKey.English ? await library.GetBookTitleAsync(book, lang, ct) : null;
+        return (n, string.IsNullOrWhiteSpace(title) ? null : title);
+    }
+
     /// <summary>Removes a collection the user added, and every file downloaded for it.</summary>
     public void RemoveCollection(string key)
     {

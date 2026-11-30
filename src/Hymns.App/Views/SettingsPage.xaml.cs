@@ -50,7 +50,7 @@ public sealed partial class SettingsPage : Page
         DisplayBox.Tag = displays;
         UpdateWatch();
         UpdateLocation();
-        VersionText.Text = $"Hymns {env.Version}" + (env.IsDevelopmentBuild ? " (development build)" : "");
+        VersionText.Text = $"Open Sacred Music {env.Version}" + (env.IsDevelopmentBuild ? " (development build)" : "");
         BuildOfflineScopes();
         OfflineConcurrency.Value = Math.Clamp(s.OfflineConcurrency, 1, 8);
         downloader.Concurrency = OfflineConcurrency.Value is var cv ? (int)cv : 6;
@@ -119,7 +119,7 @@ public sealed partial class SettingsPage : Page
     void UpdateLocation()
     {
         LocationText.Text = env.UsesCustomLocation
-            ? $"In {env.DataFolder}. Put it in a OneDrive folder to share favorites, setlists and notes between your PCs (use Hymns on one PC at a time)."
+            ? $"In {env.DataFolder}. Put it in a OneDrive folder to share favorites, setlists and notes between your PCs (use Open Sacred Music on one PC at a time)."
             : "On this PC. Move it to a OneDrive folder to share favorites, setlists and notes between your PCs.";
         LocationReset.Visibility = env.UsesCustomLocation ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -128,7 +128,7 @@ public sealed partial class SettingsPage : Page
     {
         var folder = await shell.PickFolderAsync();
         if (folder == null) return;
-        string target = Path.Combine(folder, "Hymns library");
+        string target = Path.Combine(folder, "Open Sacred Music library");
         if (string.Equals(target, env.DataFolder, StringComparison.OrdinalIgnoreCase)) return;
         bool existing = File.Exists(Path.Combine(target, "library.db"));
         var d = new ContentDialog
@@ -136,8 +136,8 @@ public sealed partial class SettingsPage : Page
             XamlRoot = XamlRoot,
             Title = existing ? "Use the library in this folder?" : "Move your library?",
             Content = existing
-                ? $"“{target}” already has a Hymns library (perhaps from another PC). Hymns will restart and use it. The library on this PC stays where it is."
-                : $"Your favorites, notes, setlists, pen marks, settings and added music will be copied to “{target}”, and Hymns will restart.",
+                ? $"“{target}” already has a Open Sacred Music library (perhaps from another PC). Open Sacred Music will restart and use it. The library on this PC stays where it is."
+                : $"Your favorites, notes, setlists, pen marks, settings and added music will be copied to “{target}”, and Open Sacred Music will restart.",
             PrimaryButtonText = existing ? "Use it" : "Move", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Primary,
         };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
@@ -172,7 +172,7 @@ public sealed partial class SettingsPage : Page
         var d = new ContentDialog
         {
             XamlRoot = XamlRoot, Title = "Use the library on this PC?",
-            Content = "Hymns will restart and use the library stored on this PC. The library in the other folder isn't changed.",
+            Content = "Open Sacred Music will restart and use the library stored on this PC. The library in the other folder isn't changed.",
             PrimaryButtonText = "Restart", CloseButtonText = "Cancel",
         };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
@@ -183,7 +183,7 @@ public sealed partial class SettingsPage : Page
     // ---------------- backup ----------------
     async void Backup_Click(object sender, RoutedEventArgs e)
     {
-        var path = await shell.PickSaveFileAsync($"Hymns backup {DateTime.Now:yyyy-MM-dd}", "Hymns backup", ".zip");
+        var path = await shell.PickSaveFileAsync($"Open Sacred Music backup {DateTime.Now:yyyy-MM-dd}", "Open Sacred Music backup", ".zip");
         if (path == null) return;
         try
         {
@@ -201,7 +201,7 @@ public sealed partial class SettingsPage : Page
         var d = new ContentDialog
         {
             XamlRoot = XamlRoot, Title = "Restore this backup?",
-            Content = "Your current favorites, notes, setlists, pen marks, settings and added music are replaced by the backup, and Hymns restarts. This can't be undone, so make a backup first if you're unsure.",
+            Content = "Your current favorites, notes, setlists, pen marks, settings and added music are replaced by the backup, and Open Sacred Music restarts. This can't be undone, so make a backup first if you're unsure.",
             PrimaryButtonText = "Restore", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
         };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
@@ -221,7 +221,8 @@ public sealed partial class SettingsPage : Page
 
     void BuildOfflineScopes()
     {
-        var scopes = new List<Scope> { new("All three books", () => db.GetAllSongs().Where(s => s.Collection != Hymns.Core.Collection.Mine)) };
+        bool added = db.GetCollections().Any(c => c.Optional);
+        var scopes = new List<Scope> { new(added ? "Every collection in your library" : "All three books", () => db.GetAllSongs().Where(s => s.Collection != Hymns.Core.Collection.Mine)) };
         foreach (var c in db.GetCollections().Where(c => !c.IsMine)) { var slug = c.Slug; scopes.Add(new(c.Title, () => db.GetSongs(slug))); }
         scopes.Add(new("Favorites", () => db.GetFavorites()));
         foreach (var s in db.GetSetlists().Take(20)) { var id = s.Id; scopes.Add(new("Setlist: " + s.Name, () => db.GetSongs(db.GetSetlist(id)?.Items.Select(i => i.SongId) ?? []))); }

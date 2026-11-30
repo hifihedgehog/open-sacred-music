@@ -23,7 +23,7 @@ static class Program
         var payload = Installer.Payload.Find();
         if (payload == null)
         {
-            if (!quiet) MessageBox.Show("This copy of Hymns Setup is incomplete. Download it again.", "Hymns Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (!quiet) MessageBox.Show("This copy of Open Sacred Music Setup is incomplete. Download it again.", "Open Sacred Music Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 2;
         }
         if (quiet)

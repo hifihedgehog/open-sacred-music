@@ -42,6 +42,7 @@ public partial class App : Application
         builder.Services.AddSingleton(_ => ChurchMusicLibrary.CreateHttp());
         builder.Services.AddSingleton<ChurchMusicLibrary>();
         builder.Services.AddSingleton<SongService>();
+        builder.Services.AddSingleton(_ => MusicLibraryCatalog.Load(Path.Combine(env.SeedFolder, "music-library.json")));
         builder.Services.AddSingleton<ImportService>();
         builder.Services.AddSingleton<WindowsShell>();
         builder.Services.AddSingleton<PresenterService>();

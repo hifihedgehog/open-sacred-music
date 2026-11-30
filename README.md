@@ -1,9 +1,9 @@
-# Hymns
+# Open Sacred Music
 
 A personal Windows app for finding, displaying, practicing, playing, presenting and sharing hymns and
 other sheet music. It runs on x86, x64 and ARM64 PCs.
 
-> Hymns is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus
+> Open Sacred Music is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus
 > Christ of Latter-day Saints. Songs, words and recordings come from the Church's music library and are
 > for noncommercial church and home use; copyright notices shown with a song stay on every copy.
 
@@ -93,22 +93,22 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 
 ## Installing
 
-**The simple way: `Hymns-Setup.exe`.** One file for every Windows 10 and 11 PC (x64, ARM64 and x86).
-Double-click it and select **Install**. It installs Hymns as an MSIX app, like a Microsoft Store app:
+**The simple way: `Open-Sacred-Music-Setup.exe`.** One file for every Windows 10 and 11 PC (x64, ARM64 and x86).
+Double-click it and select **Install**. It installs Open Sacred Music as an MSIX app, like a Microsoft Store app:
 it's in Start, and uninstalls from Start (right-click › **Uninstall**) or **Settings › Apps**. The first
 time on a PC, Windows asks for administrator permission once, so Setup can add the app's signing
 certificate (`HymnsSigning.cer`) to the PC's Trusted People; after that, installs and updates need no
-permission. Running a newer Setup updates Hymns and keeps favorites, setlists, notes and settings
+permission. Running a newer Setup updates the app and keeps favorites, setlists, notes and settings
 (a library from an earlier non-MSIX install is brought over). Because Setup itself isn't signed by a
 public authority, Windows may show "Windows protected your PC" the first time a downloaded copy runs:
-select **More info › Run anyway**. `Hymns-Setup.exe /quiet` installs without a window.
+select **More info › Run anyway**. `Open-Sacred-Music-Setup.exe /quiet` installs without a window.
 
 Keep the certificate's private key (`.pfx`) safe and out of the repository: any PC that trusts the
 certificate trusts packages signed with it.
 
 The publish folder also has the bundle on its own for PCs that already trust the certificate
 (double-click `Hymns.msixbundle`), and `Install-Hymns.ps1`, which installs through `Hymns.appinstaller`
-so a copy on OneDrive or a network share checks that folder for updates each time Hymns starts.
+so a copy on OneDrive or a network share checks that folder for updates each time the app starts.
 
 ## Building
 
@@ -117,7 +117,7 @@ Tools, or the SDK on its own).
 
 ```powershell
 dotnet test --project tests\Hymns.Tests\Hymns.Tests.csproj   # unit tests
-.\build-setup.ps1                                             # signed bundle + Hymns-Setup.exe in artifacts\publish
+.\build-setup.ps1                                             # signed bundle + Open-Sacred-Music-Setup.exe in artifacts\publish
 .\build.ps1                                                   # signed MSIX bundle only
 .\build.ps1 -Version 2.1.0.0 -PublishDir "$env:OneDrive\Apps\Hymns"
 ```

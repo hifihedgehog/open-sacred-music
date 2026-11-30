@@ -39,7 +39,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(TitleBar);
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Hymns.ico"));
-        AppWindow.Title = "Hymns";
+        AppWindow.Title = "Open Sacred Music";
         SystemBackdrop = new MicaBackdrop();
         RestorePlacement();
         ApplyTheme();
@@ -117,6 +117,7 @@ public sealed partial class MainWindow : Window
         {
             "favorites" or "recent" or "mine" or "library" or "search" => typeof(LibraryPage),
             "setlists" => typeof(SetlistsPage),
+            "church" => typeof(ChurchMusicPage),
             "settings" => typeof(SettingsPage),
             _ => typeof(LibraryPage),
         };
@@ -152,6 +153,7 @@ public sealed partial class MainWindow : Window
         currentParam = e.Parameter;
         string? tag = e.SourcePageType == typeof(SettingsPage) ? "settings"
             : e.SourcePageType == typeof(SetlistsPage) ? "setlists"
+            : e.SourcePageType == typeof(ChurchMusicPage) ? "church"
             : e.SourcePageType == typeof(LibraryPage) ? (e.Parameter as string) switch
             {
                 "favorites" => "favorites", "recent" => "recent", "mine" => "mine", "library" => "library", _ => null,

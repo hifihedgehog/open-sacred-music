@@ -17,7 +17,7 @@ public sealed partial class PresenterWindow : Window
     {
         InitializeComponent();
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Hymns.ico"));
-        AppWindow.Title = "Hymns — Presenter";
+        AppWindow.Title = "Open Sacred Music — Presenter";
         host = new ViewerHost(Viewer, env, "present");
         host.Message += m =>
         {

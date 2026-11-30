@@ -52,7 +52,7 @@ public static class SetlistFiles
     public static (Setlist setlist, int unmatched) Import(string json, LibraryDb db)
     {
         var f = JsonSerializer.Deserialize<FileSetlist>(json, Options);
-        if (f == null || f.Format != "hymns-setlist") throw new InvalidDataException("That file isn't a Hymns setlist.");
+        if (f == null || f.Format != "hymns-setlist") throw new InvalidDataException("That file isn't a Open Sacred Music setlist.");
         var s = new Setlist
         {
             Name = string.IsNullOrWhiteSpace(f.Name) ? "Imported setlist" : f.Name,
