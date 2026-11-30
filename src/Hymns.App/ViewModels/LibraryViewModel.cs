@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Hymns.App.Services;
 using Hymns.Core;
 using Hymns.Core.Data;
+using Hymns.Core.Text;
 
 namespace Hymns.App.ViewModels;
 
@@ -27,7 +28,7 @@ public sealed class SongGroup(string key, IEnumerable<SongRow> rows) : List<Song
 {
     public string Key { get; } = key;
     public bool HasKey => Key.Length > 0;
-    public override string ToString() => HasKey ? Key : "Songs";
+    public override string ToString() => HasKey ? Key : L.T("Songs");
 }
 
 public sealed partial class LibraryViewModel : ObservableObject
@@ -43,7 +44,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     public List<string> Topics { get; private set; } = [];
     public List<string> People { get; private set; } = [];
 
-    [ObservableProperty] public partial string Title { get; set; } = "Library";
+    [ObservableProperty] public partial string Title { get; set; } = L.T("Library");
     [ObservableProperty] public partial string Summary { get; set; } = "";
     [ObservableProperty] public partial string Collection { get; set; } = "hymns";
     [ObservableProperty] public partial string Filter { get; set; } = "";
@@ -60,7 +61,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     {
         Mode = param.StartsWith("search:", StringComparison.Ordinal) ? "search" : param;
         Query = Mode == "search" ? param[7..] : "";
-        books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Title);
+        books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Lang == "eng" ? L.T(c.Title) : c.Title);
         Collections.Clear();
         foreach (var c in db.GetCollections().Where(c => !c.IsMine)) Collections.Add(c);
         if (Mode == "library") Collection = Collections.Any(c => c.Slug == settings.LibraryCollection) ? settings.LibraryCollection : Collections.FirstOrDefault()?.Slug ?? "hymns";
@@ -69,11 +70,11 @@ public sealed partial class LibraryViewModel : ObservableObject
         People = db.AllPeople().ToList();
         Title = Mode switch
         {
-            "favorites" => "Favorites",
-            "recent" => "Recent",
-            "mine" => "My music",
-            "search" => $"Results for “{Query}”",
-            _ => "Library",
+            "favorites" => L.T("Favorites"),
+            "recent" => L.T("Recent"),
+            "mine" => L.T("My music"),
+            "search" => L.F("Results for “{0}”", Query),
+            _ => L.T("Library"),
         };
         Reload();
     }
@@ -132,18 +133,18 @@ public sealed partial class LibraryViewModel : ObservableObject
         int n = songs.Count;
         Summary = Mode switch
         {
-            "library" => $"{n} songs" + (Filter.Length > 0 || Topic != null || Person != null ? " match" : ""),
-            "mine" => n == 0 ? "" : $"{n} songs you've added",
-            _ => n == 0 ? "" : $"{n} songs",
+            "library" => Filter.Length > 0 || Topic != null || Person != null ? L.P(n, "{0} song matches|{0} songs match") : L.P(n, "{0} song|{0} songs"),
+            "mine" => n == 0 ? "" : L.P(n, "{0} song you've added|{0} songs you've added"),
+            _ => n == 0 ? "" : L.P(n, "{0} song|{0} songs"),
         };
         IsEmpty = n == 0;
         EmptyText = Mode switch
         {
-            "favorites" => "No favorites yet. Select the star next to a song to add it here.",
-            "recent" => "Songs you open will appear here.",
-            "mine" => "Add your own music: MusicXML (.mxl, .musicxml), PDF, MIDI or MP3 files. Select Add music, or drop files here.",
-            "search" => "No songs match. Try fewer words, a hymn number, or a line from any verse.",
-            _ => "No songs match these filters.",
+            "favorites" => L.T("No favorites yet. Select the star next to a song to add it here."),
+            "recent" => L.T("Songs you open will appear here."),
+            "mine" => L.T("Add your own music: MusicXML (.mxl, .musicxml), PDF, MIDI or MP3 files. Select Add music, or drop files here."),
+            "search" => L.T("No songs match. Try fewer words, a hymn number, or a line from any verse."),
+            _ => L.T("No songs match these filters."),
         };
     }
 

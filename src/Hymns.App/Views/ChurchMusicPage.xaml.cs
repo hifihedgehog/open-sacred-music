@@ -3,6 +3,7 @@ using Hymns.App.Services;
 using Hymns.Core;
 using Hymns.Core.Data;
 using Hymns.Core.Services;
+using Hymns.Core.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -80,7 +81,7 @@ public sealed partial class ChurchMusicPage : Page
             var books = catalog.AllCollections().ToList();
             int done = 0;
             CheckingPanel.Visibility = Visibility.Visible;
-            CheckingText.Text = $"Checking what the Church's music library has in {catalog.LanguageName(lang)}…";
+            CheckingText.Text = L.F("Checking what the Church's music library has in {0}…", catalog.LanguageName(lang));
             try
             {
                 await Parallel.ForEachAsync(books, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cts.Token }, async (book, ct) =>
@@ -88,14 +89,14 @@ public sealed partial class ChurchMusicPage : Page
                     var (n, title) = await songs.ProbeCollectionAsync(book, lang, ct);
                     lock (probe) probe.Books[book] = new Probe.Entry { Songs = n, Title = title };
                     int d = Interlocked.Increment(ref done);
-                    DispatcherQueue.TryEnqueue(() => { if (!cts.IsCancellationRequested) CheckingText.Text = $"Checking {d} of {books.Count} collections…"; });
+                    DispatcherQueue.TryEnqueue(() => { if (!cts.IsCancellationRequested) CheckingText.Text = L.F("Checking {0} of {1} collections…", d, books.Count); });
                 });
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex)
             {
                 CheckingPanel.Visibility = Visibility.Collapsed;
-                Categories.Children.Add(new TextBlock { Text = "The Church's music library couldn't be reached: " + ex.Message, TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["BodyStyle"] });
+                Categories.Children.Add(new TextBlock { Text = L.F("The Church's music library couldn't be reached: {0}", ex.Message), TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["BodyStyle"] });
                 RecheckButton.Visibility = Visibility.Visible;
                 return;
             }
@@ -123,14 +124,14 @@ public sealed partial class ChurchMusicPage : Page
             shown += rows.Count;
             if (cat.Slug == "hymnbooks")
             {
-                Categories.Children.Add(new TextBlock { Text = cat.Title, Style = (Style)res["SectionHeaderStyle"], Margin = new Thickness(0, 8, 0, 4) });
+                Categories.Children.Add(new TextBlock { Text = L.T(cat.Title), Style = (Style)res["SectionHeaderStyle"], Margin = new Thickness(0, 8, 0, 4) });
                 Categories.Children.Add(list);
             }
             else
             {
                 var ex = new Expander
                 {
-                    Header = $"{cat.Title}  ({rows.Count})", Content = list, HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Header = $"{L.T(cat.Title)}  ({rows.Count})", Content = list, HorizontalAlignment = HorizontalAlignment.Stretch,
                     HorizontalContentAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 6, 0, 0),
                 };
                 Categories.Children.Add(ex);
@@ -139,7 +140,7 @@ public sealed partial class ChurchMusicPage : Page
         if (shown == 0)
             Categories.Children.Add(new TextBlock
             {
-                Text = $"The Church's music library has no collections in {catalog.LanguageName(lang)} yet.",
+                Text = L.F("The Church's music library has no collections in {0} yet.", catalog.LanguageName(lang)),
                 TextWrapping = TextWrapping.Wrap, Style = (Style)res["BodyStyle"], Margin = new Thickness(0, 12, 0, 0),
             });
     }
@@ -148,12 +149,13 @@ public sealed partial class ChurchMusicPage : Page
     {
         var res = Application.Current.Resources;
         string key = CollectionKey.Of(book, lang);
-        string title = TitleFor(book, lang, info);
+        string title = TitleFor(book, lang, info, translate: false);  // stored with the collection
+        string shown = TitleFor(book, lang, info, translate: true);   // shown on this page
         var grid = new Grid { Style = (Style)Resources["CollectionCard"] };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = title, FontSize = 15, TextWrapping = TextWrapping.Wrap });
+        text.Children.Add(new TextBlock { Text = shown, FontSize = 15, TextWrapping = TextWrapping.Wrap });
         var detail = new TextBlock { Style = (Style)res["DescriptionStyle"] };
         text.Children.Add(detail);
         grid.Children.Add(text);
@@ -166,18 +168,18 @@ public sealed partial class ChurchMusicPage : Page
         {
             buttons.Children.Clear();
             var c = db.GetCollections().FirstOrDefault(x => x.Slug == key);
-            detail.Text = MainWindow.Plural(info.Songs, "song") + (c != null ? (c.Optional ? " · in your library" : " · built in") : "");
+            detail.Text = L.P(info.Songs, "{0} song|{0} songs") + (c != null ? " · " + (c.Optional ? L.T("in your library") : L.T("built in")) : "");
             if (c != null)
             {
-                var open = new Button { Content = "Open" };
-                AutomationName(open, "Open " + title);
+                var open = new Button { Content = L.T("Open") };
+                AutomationName(open, L.F("Open {0}", shown));
                 open.Click += (_, _) => { settings.LibraryCollection = key; App.Window!.Navigate("library"); };
                 buttons.Children.Add(open);
             }
             if (c == null)
             {
-                var add = new Button { Content = "Add", Style = (Style)res["AccentButtonStyle"], MinWidth = 96 };
-                AutomationName(add, "Add " + title);
+                var add = new Button { Content = L.T("Add"), Style = (Style)res["AccentButtonStyle"], MinWidth = 96 };
+                AutomationName(add, L.F("Add {0}", shown));
                 add.Click += async (_, _) =>
                 {
                     add.IsEnabled = false;
@@ -185,30 +187,30 @@ public sealed partial class ChurchMusicPage : Page
                     try
                     {
                         int n = await songs.AddCollectionAsync(book, lang, category, title);
-                        App.Window!.Notify($"Added {title} ({MainWindow.Plural(n, "song")}). Its songs download as you open them.", actionLabel: "Open",
+                        App.Window!.Notify(L.F("Added {0} ({1}). Its songs download as you open them.", shown, L.P(n, "{0} song|{0} songs")), actionLabel: L.T("Open"),
                             action: () => { settings.LibraryCollection = key; App.Window!.Navigate("library"); });
                     }
-                    catch (Exception ex) { App.Window!.Notify("It couldn't be added: " + ex.Message, isError: true); }
+                    catch (Exception ex) { App.Window!.Notify(L.F("It couldn't be added: {0}", ex.Message), isError: true); }
                     Refresh();
                 };
                 buttons.Children.Add(add);
             }
             else if (c.Optional)
             {
-                var remove = new Button { Content = "Remove", MinWidth = 96 };
-                AutomationName(remove, "Remove " + title);
+                var remove = new Button { Content = L.T("Remove"), MinWidth = 96 };
+                AutomationName(remove, L.F("Remove {0}", shown));
                 remove.Click += async (_, _) =>
                 {
                     var d = new ContentDialog
                     {
-                        XamlRoot = XamlRoot, Title = $"Remove {title}?",
-                        Content = $"Its {MainWindow.Plural(db.GetSongs(key).Count, "song")} leave your library, with anything downloaded for them and their favorites. You can add it again any time.",
-                        PrimaryButtonText = "Remove", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
+                        XamlRoot = XamlRoot, Title = L.F("Remove {0}?", shown),
+                        Content = L.F("Its {0} leave your library, with anything downloaded for them and their favorites. You can add it again any time.", L.P(db.GetSongs(key).Count, "{0} song|{0} songs")),
+                        PrimaryButtonText = L.T("Remove"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Close,
                     };
                     if (await d.ShowAsync() != ContentDialogResult.Primary) return;
                     songs.RemoveCollection(key);
                     if (settings.LibraryCollection == key) settings.LibraryCollection = "hymns";
-                    App.Window!.Notify($"Removed {title}.");
+                    App.Window!.Notify(L.F("Removed {0}.", shown));
                     Refresh();
                 };
                 buttons.Children.Add(remove);
@@ -219,13 +221,15 @@ public sealed partial class ChurchMusicPage : Page
     }
 
     /// <summary>The collection's name in the language (from the library), told apart from the English one when
-    /// they're the same (as for sign-language collections).</summary>
-    string TitleFor(string book, string lang, Probe.Entry info)
+    /// they're the same (as for sign-language collections). With <paramref name="translate"/>, the English name
+    /// is shown in the app's language; the library's own name in another language never is.</summary>
+    string TitleFor(string book, string lang, Probe.Entry info, bool translate)
     {
         string english = catalog.TitleOf(book);
-        if (lang == CollectionKey.English) return english;
+        string englishShown = translate ? L.T(english) : english;
+        if (lang == CollectionKey.English) return englishShown;
         string t = info.Title ?? english;
-        return t == english ? $"{t} ({catalog.LanguageName(lang)})" : t;
+        return t == english ? $"{englishShown} ({catalog.LanguageName(lang)})" : t;
     }
 
     static void AutomationName(FrameworkElement e, string name) => Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(e, name);

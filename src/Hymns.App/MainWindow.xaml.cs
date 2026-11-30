@@ -3,6 +3,7 @@ using Hymns.App.Views;
 using Hymns.Core;
 using Hymns.Core.Data;
 using Hymns.Core.Services;
+using Hymns.Core.Text;
 using Microsoft.UI;
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
@@ -35,8 +36,12 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        // Right-to-left languages mirror the app (the music itself always reads left to right).
+        if (L.RightToLeft) { Root.FlowDirection = FlowDirection.RightToLeft; TitleBar.FlowDirection = FlowDirection.LeftToRight; }
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBar);
+        // The Settings item comes from WinUI in the Windows language; show it in the app's.
+        Nav.Loaded += (_, _) => { if (Nav.SettingsItem is NavigationViewItem si) { si.Content = L.T("Settings"); Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(si, L.T("Settings")); } };
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Hymns.ico"));
         AppWindow.Title = "Open Sacred Music";
@@ -65,19 +70,19 @@ public sealed partial class MainWindow : Window
         {
             ActivityButton.Visibility = dl.IsRunning ? Visibility.Visible : Visibility.Collapsed;
             ActivityRing.IsActive = dl.IsRunning;
-            if (dl.Last is { } s) ActivityText.Text = $"Downloading for offline: {s.Done} of {s.Total}" + (s.BytesPerSecond > 0 ? $" · {s.BytesPerSecond / 1e6:0.0} MB/s" : "");
+            if (dl.Last is { } s) ActivityText.Text = L.F("Downloading for offline: {0} of {1}", s.Done, s.Total) + (s.BytesPerSecond > 0 ? " · " + L.F("{0:0.0} MB/s", s.BytesPerSecond / 1e6) : "");
             UpdateDragRegions();
         };
         dl.Finished += r =>
         {
-            string msg = r.Cancelled ? $"Download for offline stopped after {MainWindow.Plural(r.Downloaded, "file")}. Start it again to continue where it left off."
-                : r.Failed == 0 ? $"{dl.Scope} is ready to use offline ({MainWindow.Plural(r.Downloaded, "file")} downloaded)."
-                : $"{dl.Scope}: {MainWindow.Plural(r.Downloaded, "file")} downloaded; {r.Failed} couldn't be. Try again when the connection is better.";
+            string msg = r.Cancelled ? L.F("Download for offline stopped after {0}. Start it again to continue where it left off.", L.P(r.Downloaded, "{0} file|{0} files"))
+                : r.Failed == 0 ? L.F("{0} is ready to use offline ({1} downloaded).", dl.Scope, L.P(r.Downloaded, "{0} file|{0} files"))
+                : L.F("{0}: {1} downloaded; {2} couldn't be. Try again when the connection is better.", dl.Scope, L.P(r.Downloaded, "{0} file|{0} files"), r.Failed);
             Notify(msg, isError: r.Failed > 0 && !r.Cancelled);
         };
         App.Get<FolderWatcher>().Imported += r =>
         {
-            if (r.Added.Count > 0) Notify($"Added {Plural(r.Added.Count, "song")} from your watched folder to My music.");
+            if (r.Added.Count > 0) Notify(L.F("Added {0} from your watched folder to My music.", L.P(r.Added.Count, "{0} song|{0} songs")));
         };
     }
 
@@ -99,14 +104,14 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Notify("The bundled songs couldn't be loaded: " + ex.Message, isError: true);
+            Notify(L.F("The bundled songs couldn't be loaded: {0}", ex.Message), isError: true);
         }
         Loading.Visibility = Visibility.Collapsed;
         ready = true;
         App.Get<FolderWatcher>().Start();
         Navigate("library");
         if (files.Count > 0) OpenFiles(files);
-        else if (firstRun) Notify("Welcome! Type a hymn number and press Enter, or search above.");
+        else if (firstRun) Notify(L.T("Welcome! Type a hymn number and press Enter, or search above."));
     }
 
     // ---------------- navigation ----------------
@@ -235,7 +240,7 @@ public sealed partial class MainWindow : Window
                 var (s, unmatched) = SetlistFiles.Import(await File.ReadAllTextAsync(f), db);
                 long id = db.SaveSetlist(s);
                 Navigate("setlists", id);
-                Notify($"Added the setlist “{s.Name}”." + (unmatched > 0 ? $" {Plural(unmatched, "song")} couldn't be found." : ""));
+                Notify(L.F("Added the setlist “{0}”.", s.Name) + (unmatched > 0 ? " " + L.F("{0} couldn't be found.", L.P(unmatched, "{0} song|{0} songs")) : ""));
             }
             catch (Exception ex) { Notify(ex.Message, isError: true); }
         }
@@ -244,10 +249,10 @@ public sealed partial class MainWindow : Window
             var r = App.Get<ImportService>().Import(music);
             if (r.Added.Count > 0)
             {
-                Notify($"Added {Plural(r.Added.Count, "song")} to My music." + (r.Skipped.Count > 0 ? $" {Plural(r.Skipped.Count, "file")} couldn't be read." : ""));
+                Notify(L.F("Added {0} to My music.", L.P(r.Added.Count, "{0} song|{0} songs")) + (r.Skipped.Count > 0 ? " " + L.F("{0} couldn't be read.", L.P(r.Skipped.Count, "{0} file|{0} files")) : ""));
                 OpenSong(r.Added[0].Id);
             }
-            else Notify("Those files couldn't be read as music.", isError: true);
+            else Notify(L.T("Those files couldn't be read as music."), isError: true);
         }
     }
 
@@ -273,7 +278,6 @@ public sealed partial class MainWindow : Window
         });
     }
 
-    public static string Plural(int n, string word) => n == 1 ? $"1 {word}" : $"{n} {word}s";
 
     // ---------------- window ----------------
     public void ApplyTheme()

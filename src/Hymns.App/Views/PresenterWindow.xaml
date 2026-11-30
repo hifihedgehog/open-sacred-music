@@ -3,9 +3,10 @@
     x:Class="Hymns.App.Views.PresenterWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:Hymns.App"
     xmlns:controls="using:Microsoft.UI.Xaml.Controls"
     Title="Open Sacred Music — Presenter">
     <Grid Background="Black">
-        <controls:WebView2 x:Name="Viewer" DefaultBackgroundColor="Black" AutomationProperties.Name="Presented song" />
+        <controls:WebView2 x:Name="Viewer" FlowDirection="LeftToRight" DefaultBackgroundColor="Black" l:Tr.Name="Presented song" />
     </Grid>
 </Window>

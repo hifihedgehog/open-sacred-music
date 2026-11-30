@@ -71,7 +71,13 @@ public sealed class ViewerHost
         try { msg = JsonNode.Parse(args.WebMessageAsJson) as JsonObject; } catch { return; }
         if (msg == null) return;
         string type = msg["type"]?.GetValue<string>() ?? "";
-        if (type == "ready") { ready.TrySetResult(); return; }
+        if (type == "ready")
+        {
+            // The viewer's own words in the app's language, before anything else is sent.
+            if (Hymns.Core.Text.L.Count > 0) sender.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "strings", table = Hymns.Core.Text.L.Table }));
+            ready.TrySetResult();
+            return;
+        }
         if (type == "result" && msg["id"] is JsonNode idn && pending.Remove(idn.GetValue<int>(), out var tcs))
         {
             tcs.TrySetResult(msg);

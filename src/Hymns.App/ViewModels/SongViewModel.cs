@@ -87,9 +87,9 @@ public sealed class SongViewModel
         {
             if (Song == null) return "";
             var parts = new List<string>();
-            if (Song.Collection == Collection.Mine) parts.Add("My music");
+            if (Song.Collection == Collection.Mine) parts.Add(L.T("My music"));
             else if (Song.Number.Length > 0)
-                parts.Add(Song.Collection == "childrens-songbook" ? $"{CollectionTitle}, page {Song.Number}" : $"{CollectionTitle}, no. {Song.Number}");
+                parts.Add(Song.Collection == "childrens-songbook" ? L.F("{0}, page {1}", CollectionTitle, Song.Number) : L.F("{0}, no. {1}", CollectionTitle, Song.Number));
             else parts.Add(CollectionTitle);
             if (Song.Section.Length > 0) parts.Add(Song.Section);
             if (Score != null) parts.Add(Score.Info.KeyName);
@@ -130,10 +130,10 @@ public sealed class SongViewModel
     public IReadOnlyList<Keys.KeyChoice> KeyChoices =>
         Score == null ? [] : Keys.Choices(Score.Written.KeyFifths, Score.Written.Minor);
 
-    public string KeyLabel => Score == null ? "Key"
+    public string KeyLabel => Score == null ? L.T("Key")
         : Prefs.Transpose != 0 || Prefs.TransposeOctave != 0
-            ? $"Key: {Score.Info.KeyName} (written in {Score.Written.KeyName})"
-            : $"Key: {Score.Info.KeyName}";
+            ? L.F("Key: {0} (written in {1})", Score.Info.KeyName, Score.Written.KeyName)
+            : L.F("Key: {0}", Score.Info.KeyName);
 
     /// <summary>Moves the key up or down a semitone.</summary>
     public void StepKey(int semitones)
@@ -193,11 +193,11 @@ public sealed class SongViewModel
         if (PlaybackScore() != null)
         {
             foreach (var e in Instruments.Ensembles) list.Add(new PlaySource(e.Id, e.Name));
-            list.Add(new PlaySource("custom", "Your choice of instruments"));
+            list.Add(new PlaySource("custom", L.T("Your choice of instruments")));
         }
-        if (Song?.AccompanimentUrl is { Length: > 0 }) list.Add(new PlaySource("accompaniment", "Recording: accompaniment"));
-        if (Song?.VocalUrl is { Length: > 0 }) list.Add(new PlaySource("vocal", "Recording: with voices"));
-        if (Opened?.AudioPath is { } && Midi == null) list.Add(new PlaySource("file", "Your recording"));
+        if (Song?.AccompanimentUrl is { Length: > 0 }) list.Add(new PlaySource("accompaniment", L.T("Recording: accompaniment")));
+        if (Song?.VocalUrl is { Length: > 0 }) list.Add(new PlaySource("vocal", L.T("Recording: with voices")));
+        if (Opened?.AudioPath is { } && Midi == null) list.Add(new PlaySource("file", L.T("Your recording")));
         return list;
     }
 
@@ -225,11 +225,11 @@ public sealed class SongViewModel
     public IReadOnlyList<string> Changes()
     {
         var list = new List<string>();
-        if (Prefs.Transpose != 0 || Prefs.TransposeOctave != 0) list.Add("key");
-        if (Prefs.Parts != "all") list.Add("parts");
-        if (Prefs.Verses != null) list.Add("verses");
-        if (Prefs.TempoPercent != 100) list.Add("tempo");
-        if (!Prefs.Fit) list.Add("size");
+        if (Prefs.Transpose != 0 || Prefs.TransposeOctave != 0) list.Add(L.T("key"));
+        if (Prefs.Parts != "all") list.Add(L.T("parts"));
+        if (Prefs.Verses != null) list.Add(L.T("verses"));
+        if (Prefs.TempoPercent != 100) list.Add(L.T("tempo"));
+        if (!Prefs.Fit) list.Add(L.T("size"));
         return list;
     }
 

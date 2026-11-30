@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Hymns.Core;
 using Hymns.Core.Data;
+using Hymns.Core.Text;
 
 namespace Hymns.App.ViewModels;
 
@@ -11,14 +12,16 @@ public sealed class SetlistRow(Setlist s)
     public long Id => Setlist.Id;
     public string Name => Setlist.Name;
     public string Detail =>
-        (Setlist.Date is { } d ? d.ToString("ddd, MMM d, yyyy") + "  ·  " : "") + (Setlist.Items.Count == 1 ? "1 song" : $"{Setlist.Items.Count} songs");
+        (Setlist.Date is { } d ? d.ToString("ddd, MMM d, yyyy") + "  ·  " : "") + L.P(Setlist.Items.Count, "{0} song|{0} songs");
 }
 
-public sealed record RoleChoice(ProgramRole Role, string Name)
+public sealed record RoleChoice(ProgramRole Role)
 {
+    /// <summary>The role's name, looked up each time so it follows the current language.</summary>
+    public string Name => Role == ProgramRole.Other ? L.T("Other") : ProgramRoles.Name(Role);
     public override string ToString() => Name;
     public static readonly IReadOnlyList<RoleChoice> All =
-        Enum.GetValues<ProgramRole>().Select(r => new RoleChoice(r, r == ProgramRole.Other ? "Other" : ProgramRoles.Name(r))).ToList();
+        Enum.GetValues<ProgramRole>().Select(r => new RoleChoice(r)).ToList();
 }
 
 /// <summary>One song in the setlist being edited.</summary>
@@ -27,7 +30,7 @@ public sealed partial class SetlistItemRow : ObservableObject
     public required SetlistItem Item { get; init; }
     public required Song? Song { get; init; }
     public string Number => Song?.Number ?? "";
-    public string Title => Song?.Title ?? "(Song not found)";
+    public string Title => Song?.Title ?? L.T("(Song not found)");
     public string Book { get; init; } = "";
     public IReadOnlyList<RoleChoice> Roles => RoleChoice.All;
     public RoleChoice Role

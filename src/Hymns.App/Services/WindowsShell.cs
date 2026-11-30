@@ -1,3 +1,4 @@
+using Hymns.Core.Text;
 using Microsoft.UI.Xaml;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -119,6 +120,6 @@ public sealed class WindowsShell
     {
         foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
         name = name.Replace('“', '\'').Replace('”', '\'').Trim();
-        return string.IsNullOrWhiteSpace(name) ? "Hymn" : name;
+        return string.IsNullOrWhiteSpace(name) ? L.T("Hymn") : name;
     }
 }

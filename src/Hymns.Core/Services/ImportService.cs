@@ -71,7 +71,7 @@ public sealed class ImportService(LibraryDb db)
     public void AttachAudio(string songId, string file)
     {
         string ext = Path.GetExtension(file).ToLowerInvariant();
-        if (ext is not (".mp3" or ".mid" or ".midi")) throw new InvalidDataException("Choose an MP3 or MIDI file.");
+        if (ext is not (".mp3" or ".mid" or ".midi")) throw new InvalidDataException(L.T("Choose an MP3 or MIDI file."));
         Directory.CreateDirectory(db.Paths.MusicFolder);
         db.SetFiles(songId, audio: Copy(file, File.ReadAllBytes(file)));
     }

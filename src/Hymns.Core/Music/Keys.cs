@@ -1,3 +1,5 @@
+using Hymns.Core.Text;
+
 namespace Hymns.Core.Music;
 
 /// <summary>Key signatures: names and the choices offered for transposing.</summary>
@@ -10,7 +12,8 @@ public static class Keys
     public static string Name(int fifths, bool minor = false)
     {
         fifths = Math.Clamp(fifths, -7, 7);
-        return (minor ? Minor : Major)[fifths + 7] + (minor ? " minor" : " major");
+        string tonic = (minor ? Minor : Major)[fifths + 7];
+        return minor ? L.F("{0} minor", tonic) : L.F("{0} major", tonic);
     }
 
     /// <summary>How many semitones a change of key by <paramref name="fifthsDelta"/> moves the music

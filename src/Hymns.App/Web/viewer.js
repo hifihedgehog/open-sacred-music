@@ -1,3 +1,4 @@
+  // The app's words in its language (sent by the app as "strings"); English is the key and the fallback.
 /* Hymns score viewer. The Windows app owns all data; this page only draws, plays and takes pen marks.
    Messages from the app:  load, set, play, pause, stop, seek, export, ink, recording
    Messages to the app:    ready, rendered, size, playstate, ink, key, result, error */
@@ -8,6 +9,9 @@
   const MODE = params.get("mode") || "main";           // main | present
   const wv = window.chrome && window.chrome.webview;
   const post = (m) => { if (wv) wv.postMessage(m); else console.log("→ app", m); };
+  // The app's words in its language (sent by the app as "strings"); English is the key and the fallback.
+  let words_ = {};
+  const tr = (s, ...a) => (words_[s] || s).replace(/\{(\d+)\}/g, (_, i) => String(a[+i] ?? ""));
 
   const stage = $("#stage"), page = $("#page"), music = $("#music"), words = $("#words"), pdf = $("#pdf"), inkSvg = $("#ink");
   if (MODE === "present") document.body.classList.add("present");
@@ -36,6 +40,7 @@
 
   async function handle(m) {
     switch (m.type) {
+      case "strings": { words_ = m.table || {}; const pen = document.getElementById("inkRestore"); if (pen) pen.textContent = tr("Show pen marks"); return; }
       case "load": return load(m);
       case "set": return set(m);
       case "cursor": return Player.show(m.m, m.o);
@@ -111,13 +116,13 @@
     words.replaceChildren();
     const all = (st.song && st.song.verses) || [];
     const main = all.filter((v) => !v.chorus), chorus = all.filter((v) => v.chorus);
-    if (!all.length) { words.append(el("p", { class: "none" }, "No words are stored for this song.")); return; }
+    if (!all.length) { words.append(el("p", { class: "none" }, tr("No words are stored for this song."))); return; }
     const sel = st.verseSel.length ? st.verseSel.filter((i) => i < main.length) : main.map((_, i) => i);
     const line = (t) => el("div", {}, el("span", {}, t));
     if (sel.length === 1) {
       const v = main[sel[0]] || main[0];
       const d = el("div", { class: "verse single" });
-      if (main.length > 1) d.append(el("div", { class: "vn" }, el("span", {}, `Verse ${sel[0] + 1} of ${main.length}`)));
+      if (main.length > 1) d.append(el("div", { class: "vn" }, el("span", {}, tr("Verse {0} of {1}", sel[0] + 1, main.length))));
       for (const t of v.lines) d.append(line(t));
       words.append(d);
       for (const ch of chorus) {
@@ -400,7 +405,7 @@
       ensureOsmd();
       if (reload || st.loadedXml !== s.xml) {
         try { await osmd.load(s.xml); }
-        catch (e) { setStatus("This song's music couldn't be drawn. " + e.message, true); st.loadedXml = null; return; }
+        catch (e) { setStatus(tr("This song's music couldn't be drawn. {0}", e.message), true); st.loadedXml = null; return; }
         st.loadedXml = s.xml;
         Player.cursorSteps = null;
       }
@@ -544,7 +549,7 @@
   const Recording = (() => {
     const a = $("#recording");
     a.addEventListener("ended", () => post({ type: "playstate", playing: false, ended: true, recording: true }));
-    a.addEventListener("error", () => post({ type: "playstate", playing: false, recording: true, message: "The recording couldn't be played." }));
+    a.addEventListener("error", () => post({ type: "playstate", playing: false, recording: true, message: tr("The recording couldn't be played.") }));
     // Where the recording is, for the app's seek bar (a few times a second while it plays).
     let lastPos = 0;
     const pos = () => post({ type: "recpos", t: a.currentTime || 0, d: isFinite(a.duration) ? a.duration : 0 });

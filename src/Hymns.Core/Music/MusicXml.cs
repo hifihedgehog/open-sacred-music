@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using Hymns.Core.Text;
 
 namespace Hymns.Core.Music;
 
@@ -25,7 +26,7 @@ public static class MusicXml
             var entry = (root != null ? zip.GetEntry(root) : null)
                 ?? zip.Entries.FirstOrDefault(e => !e.FullName.StartsWith("META-INF", StringComparison.OrdinalIgnoreCase)
                                                    && (e.FullName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) || e.FullName.EndsWith(".musicxml", StringComparison.OrdinalIgnoreCase)))
-                ?? throw new InvalidDataException("No MusicXML score inside this file.");
+                ?? throw new InvalidDataException(L.T("No MusicXML score inside this file."));
             using var es = entry.Open();
             using var sr = new StreamReader(es, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
             return sr.ReadToEnd();
@@ -43,8 +44,8 @@ public static class MusicXml
         var doc = XDocument.Load(r, LoadOptions.PreserveWhitespace);
         if (doc.Root == null || (doc.Root.Name.LocalName != "score-partwise"))
             throw new InvalidDataException(doc.Root?.Name.LocalName == "score-timewise"
-                ? "Timewise MusicXML isn't supported. Export the score as partwise MusicXML."
-                : "This file isn't a MusicXML score.");
+                ? L.T("Timewise MusicXML isn't supported. Export the score as partwise MusicXML.")
+                : L.T("This file isn't a MusicXML score."));
         return doc;
     }
 

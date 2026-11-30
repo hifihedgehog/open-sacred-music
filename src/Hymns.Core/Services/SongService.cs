@@ -22,11 +22,11 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     /// <summary>Opens a song, fetching it from the Church music library first if it isn't stored yet.</summary>
     public async Task<OpenedSong> OpenAsync(string id, IProgress<string>? progress = null, CancellationToken ct = default)
     {
-        var song = db.GetSong(id) ?? throw new KeyNotFoundException("This song is no longer in the library.");
+        var song = db.GetSong(id) ?? throw new KeyNotFoundException(L.T("This song is no longer in the library."));
         var (music, pdf, text, audio) = db.GetFiles(id);
         if (NeedsDownload(song) && song.Collection != Collection.Mine)
         {
-            progress?.Report("Getting this song from the Church music library…");
+            progress?.Report(L.T("Getting this song from the Church music library…"));
             await DownloadAsync(song, ct);
             (music, pdf, text, audio) = db.GetFiles(id);
             song = db.GetSong(id)!;
@@ -34,7 +34,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         // A song may be a recording only (no sheet music in the Church's library): its words show, and it plays.
         bool recordingOnly = song.Kind == SongKind.Audio && (song.AccompanimentUrl != null || song.VocalUrl != null);
         if ((music == null || !File.Exists(music)) && (pdf == null || !File.Exists(pdf)) && (audio == null || !File.Exists(audio)) && !recordingOnly)
-            throw new FileNotFoundException("The music for this song isn't available.");
+            throw new FileNotFoundException(L.T("The music for this song isn't available."));
 
         string? xml = null;
         ScoreInfo? written = null;
@@ -88,7 +88,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         if (dl.PdfUrl != null) { pdfPath = Path.Combine(dir, song.Slug + ".pdf"); await library.DownloadAsync(dl.PdfUrl, pdfPath, ct); }
         bool recording = dl.AccompanimentUrl != null || dl.VocalUrl != null;
         if (musicPath == null && pdfPath == null && !recording)
-            throw new FileNotFoundException("The Church music library has no sheet music or recording for this song.");
+            throw new FileNotFoundException(L.T("The Church music library has no sheet music or recording for this song."));
         db.CompleteDownload(song.Id, musicPath, pdfPath, textPath, dl.AccompanimentUrl, dl.VocalUrl);
     }
 
@@ -114,7 +114,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         title ??= await library.GetBookTitleAsync(book, lang, ct);
         if (string.IsNullOrWhiteSpace(title)) title = book;
         var list = await library.GetCollectionAsync(book, title, ShortTitle(title), ct, lang, key);
-        if (list.Songs.Count == 0) throw new InvalidOperationException("This collection has no songs in that language.");
+        if (list.Songs.Count == 0) throw new InvalidOperationException(L.T("This collection has no songs in that language."));
         db.MergeCatalog(list, lang, optional: true, category);
         return list.Songs.Count;
     }
@@ -152,7 +152,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     public async Task<string> GetRecordingAsync(Song song, bool vocal, CancellationToken ct = default, int parts = 1, Action<long>? onBytes = null)
     {
         string? url = vocal ? song.VocalUrl : song.AccompanimentUrl;
-        if (string.IsNullOrEmpty(url)) throw new FileNotFoundException("There's no recording for this song.");
+        if (string.IsNullOrEmpty(url)) throw new FileNotFoundException(L.T("There's no recording for this song."));
         string path = RecordingPath(song, vocal);
         if (!File.Exists(path)) await library.DownloadAsync(url, path, ct, parts, onBytes);
         return path;

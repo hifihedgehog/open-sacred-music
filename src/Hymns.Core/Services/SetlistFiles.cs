@@ -52,10 +52,10 @@ public static class SetlistFiles
     public static (Setlist setlist, int unmatched) Import(string json, LibraryDb db)
     {
         var f = JsonSerializer.Deserialize<FileSetlist>(json, Options);
-        if (f == null || f.Format != "hymns-setlist") throw new InvalidDataException("That file isn't a Open Sacred Music setlist.");
+        if (f == null || f.Format != "hymns-setlist") throw new InvalidDataException(L.T("That file isn't an Open Sacred Music setlist."));
         var s = new Setlist
         {
-            Name = string.IsNullOrWhiteSpace(f.Name) ? "Imported setlist" : f.Name,
+            Name = string.IsNullOrWhiteSpace(f.Name) ? L.T("Imported setlist") : f.Name,
             Date = DateTime.TryParse(f.Date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null,
             Notes = f.Notes,
         };
@@ -85,7 +85,7 @@ public static class SetlistFiles
             if (song == null) continue;
             string role = ProgramRoles.Name(it.Role, it.Label);
             string cite = Citation.For(song, titles.GetValueOrDefault(song.Collection, ""));
-            string verses = it.Verses is { Length: > 0 } v ? "  (verses " + string.Join(", ", v.Select(i => i + 1)) + ")" : "";
+            string verses = it.Verses is { Length: > 0 } v ? "  " + L.F("(verses {0})", string.Join(", ", v.Select(i => i + 1))) : "";
             sb.AppendLine($"{role}: {cite}{verses}");
             if (!string.IsNullOrWhiteSpace(it.Note)) sb.AppendLine("    " + it.Note.Trim());
         }
@@ -113,11 +113,11 @@ public static class SetlistFiles
             var song = db.GetSong(it.SongId);
             if (song == null) continue;
             string book = titles.GetValueOrDefault(song.Collection, "");
-            string num = song.Collection == Collection.Mine || song.Number.Length == 0 ? "" : (song.Collection == "childrens-songbook" ? $"{book}, {song.Number}" : $"{book}, no. {song.Number}");
+            string num = song.Collection == Collection.Mine || song.Number.Length == 0 ? "" : (song.Collection == "childrens-songbook" ? L.F("{0}, {1}", book, song.Number) : L.F("{0}, no. {1}", book, song.Number));
             sb.Append("<tr><td class=\"role\">").Append(E(ProgramRoles.Name(it.Role, it.Label))).Append("</td><td>")
               .Append("“").Append(E(song.Title)).Append("”");
             if (num.Length > 0) sb.Append("<small>").Append(E(num)).Append("</small>");
-            if (it.Verses is { Length: > 0 } v) sb.Append("<small>Verses ").Append(E(string.Join(", ", v.Select(i => i + 1)))).Append("</small>");
+            if (it.Verses is { Length: > 0 } v) sb.Append("<small>").Append(E(L.F("Verses {0}", string.Join(", ", v.Select(i => i + 1))))).Append("</small>");
             if (!string.IsNullOrWhiteSpace(it.Note)) sb.Append("<small>").Append(E(it.Note.Trim())).Append("</small>");
             sb.Append("</td></tr>");
         }

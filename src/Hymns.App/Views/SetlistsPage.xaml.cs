@@ -3,6 +3,7 @@ using Hymns.App.ViewModels;
 using Hymns.Core;
 using Hymns.Core.Data;
 using Hymns.Core.Services;
+using Hymns.Core.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -47,7 +48,7 @@ public sealed partial class SetlistsPage : Page
         return d.AddDays(((int)DayOfWeek.Sunday - (int)d.DayOfWeek + 7) % 7);
     }
 
-    static string NewName() => "Sacrament meeting";
+    static string NewName() => L.T("Sacrament meeting");
 
     void LoadLists(long select = 0)
     {
@@ -80,7 +81,7 @@ public sealed partial class SetlistsPage : Page
         loading = true;
         var fresh = db.GetSetlist(s.Id) ?? s;
         editor = new SetlistEditor { Setlist = fresh };
-        var books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Title);
+        var books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Lang == "eng" ? L.T(c.Title) : c.Title);
         foreach (var it in fresh.Items)
         {
             var song = db.GetSong(it.SongId);
@@ -133,7 +134,7 @@ public sealed partial class SetlistsPage : Page
     void Name_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (loading || editor == null) return;
-        editor.Setlist.Name = NameBox.Text.Trim().Length == 0 ? "Untitled setlist" : NameBox.Text.Trim();
+        editor.Setlist.Name = NameBox.Text.Trim().Length == 0 ? L.T("Untitled setlist") : NameBox.Text.Trim();
         SaveSoon();
     }
 
@@ -177,12 +178,12 @@ public sealed partial class SetlistsPage : Page
     {
         if (editor == null) return;
         var song = args.ChosenSuggestion is SongSuggestion s ? db.GetSong(s.Id) : db.Search(args.QueryText.Trim(), limit: 1).FirstOrDefault();
-        if (song == null) { App.Window!.Notify("No song matches that."); return; }
+        if (song == null) { App.Window!.Notify(L.T("No song matches that.")); return; }
         // Suggest the next role in a typical sacrament meeting.
         var used = editor.Items.Select(i => i.Item.Role).ToHashSet();
         var role = new[] { ProgramRole.OpeningHymn, ProgramRole.SacramentHymn, ProgramRole.IntermediateHymn, ProgramRole.ClosingHymn }.FirstOrDefault(r => !used.Contains(r), ProgramRole.Other);
         var item = new SetlistItem { SongId = song.Id, Role = role };
-        var books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Title);
+        var books = db.GetCollections().ToDictionary(c => c.Slug, c => c.Lang == "eng" ? L.T(c.Title) : c.Title);
         var row = new SetlistItemRow { Item = item, Song = song, Book = books.GetValueOrDefault(song.Collection, "") };
         row.Changed = SaveSoon;
         editor.Items.Add(row);
@@ -210,7 +211,7 @@ public sealed partial class SetlistsPage : Page
             var (s, unmatched) = SetlistFiles.Import(await File.ReadAllTextAsync(files[0]), db);
             long id = db.SaveSetlist(s);
             LoadLists(id);
-            App.Window!.Notify($"Imported “{s.Name}”." + (unmatched > 0 ? $" {MainWindow.Plural(unmatched, "song")} couldn't be found in your library." : ""));
+            App.Window!.Notify(L.F("Imported “{0}”.", s.Name) + (unmatched > 0 ? " " + L.F("{0} couldn't be found in your library.", L.P(unmatched, "{0} song|{0} songs")) : ""));
         }
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
     }
@@ -219,10 +220,10 @@ public sealed partial class SetlistsPage : Page
     {
         if (editor == null) return;
         SaveNow();
-        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, "Open Sacred Music setlist", ".hymnset");
+        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, L.T("Open Sacred Music setlist"), ".hymnset");
         if (path == null) return;
         await File.WriteAllTextAsync(path, SetlistFiles.Export(editor.Setlist, db));
-        App.Window!.Notify("Saved " + Path.GetFileName(path));
+        App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
     }
 
     void Duplicate_Click(object sender, RoutedEventArgs e)
@@ -232,7 +233,7 @@ public sealed partial class SetlistsPage : Page
         var src = editor.Setlist;
         var copy = new Setlist
         {
-            Name = src.Name + " (copy)", Date = src.Date, Notes = src.Notes,
+            Name = L.F("{0} (copy)", src.Name), Date = src.Date, Notes = src.Notes,
             Items = src.Items.Select(i => new SetlistItem { SongId = i.SongId, Role = i.Role, Label = i.Label, Verses = i.Verses, Note = i.Note }).ToList(),
         };
         LoadLists(db.SaveSetlist(copy));
@@ -243,8 +244,8 @@ public sealed partial class SetlistsPage : Page
         if (editor == null) return;
         var d = new ContentDialog
         {
-            XamlRoot = XamlRoot, Title = $"Delete “{editor.Setlist.Name}”?", Content = "The setlist is removed. The songs stay in your library.",
-            PrimaryButtonText = "Delete", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
+            XamlRoot = XamlRoot, Title = L.F("Delete “{0}”?", editor.Setlist.Name), Content = L.T("The setlist is removed. The songs stay in your library."),
+            PrimaryButtonText = L.T("Delete"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Close,
         };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
         db.DeleteSetlist(editor.Setlist.Id);
@@ -270,16 +271,16 @@ public sealed partial class SetlistsPage : Page
         var dl = App.Get<OfflineDownloader>();
         var songs = editor.Items.Where(i => i.Song != null).Select(i => i.Song!).ToList();
         var plan = dl.PlanFor(songs, accompaniment: true, vocal: true);
-        if (plan.IsEmpty) { App.Window!.Notify($"“{editor.Setlist.Name}” is ready to use offline."); return; }
-        if (!dl.Start(plan, $"“{editor.Setlist.Name}”")) { App.Window!.Notify("Another download for offline is still running. It's shown at the top of the window."); return; }
-        App.Window!.Notify($"Downloading {MainWindow.Plural(plan.Items.Count, "file")} for “{editor.Setlist.Name}”. You can keep working.");
+        if (plan.IsEmpty) { App.Window!.Notify(L.F("“{0}” is ready to use offline.", editor.Setlist.Name)); return; }
+        if (!dl.Start(plan, $"“{editor.Setlist.Name}”")) { App.Window!.Notify(L.T("Another download for offline is still running. It's shown at the top of the window.")); return; }
+        App.Window!.Notify(L.F("Downloading {0} for “{1}”. You can keep working.", L.P(plan.Items.Count, "{0} file|{0} files"), editor.Setlist.Name));
     }
     void Prelude_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;
         SaveNow();
         var first = editor.Items.FirstOrDefault(i => i.Song != null);
-        if (first == null) { App.Window!.Notify("Add some songs first."); return; }
+        if (first == null) { App.Window!.Notify(L.T("Add some songs first.")); return; }
         App.Window!.OpenSong(first.Song!.Id, editor.Setlist.Id, editor.Items.IndexOf(first), prelude: true);
     }
     void OpenFirst_Click(object sender, RoutedEventArgs e)
@@ -312,13 +313,13 @@ public sealed partial class SetlistsPage : Page
     async void PdfProgram_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;
-        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, "PDF document", ".pdf");
+        var path = await shell.PickSaveFileAsync(editor.Setlist.Name, L.T("PDF document"), ".pdf");
         if (path == null) return;
         var core = await RenderProgramAsync();
         var ps = core.Environment.CreatePrintSettings();
         ps.ShouldPrintHeaderAndFooter = false;
-        if (await core.PrintToPdfAsync(path, ps)) App.Window!.Notify("Saved " + Path.GetFileName(path));
-        else App.Window!.Notify("The PDF couldn't be written.", isError: true);
+        if (await core.PrintToPdfAsync(path, ps)) App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
+        else App.Window!.Notify(L.T("The PDF couldn't be written."), isError: true);
     }
 
     void ShareProgram_Click(object sender, RoutedEventArgs e)
@@ -333,6 +334,6 @@ public sealed partial class SetlistsPage : Page
         if (editor == null) return;
         SaveNow();
         WindowsShell.CopyText(SetlistFiles.ProgramText(editor.Setlist, db));
-        App.Window!.Notify("Program copied.");
+        App.Window!.Notify(L.T("Program copied."));
     }
 }

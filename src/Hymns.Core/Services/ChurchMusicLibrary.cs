@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Hymns.Core.Data;
+using Hymns.Core.Text;
 
 namespace Hymns.Core.Services;
 
@@ -153,7 +154,7 @@ public sealed class ChurchMusicLibrary(HttpClient http)
                 using var req = new HttpRequestMessage(HttpMethod.Get, url);
                 req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(from, to);
                 using var r = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-                if (r.StatusCode != HttpStatusCode.PartialContent) throw new IOException($"The Church music library didn't send part of the file ({(int)r.StatusCode}).");
+                if (r.StatusCode != HttpStatusCode.PartialContent) throw new IOException(L.F("The Church music library didn't send part of the file ({0}).", (int)r.StatusCode));
                 await using var src = await r.Content.ReadAsStreamAsync(ct);
                 await using var dst = new FileStream(tmp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
                 dst.Position = from;
@@ -166,7 +167,7 @@ public sealed class ChurchMusicLibrary(HttpClient http)
                     want -= n;
                     onBytes?.Invoke(n);
                 }
-                if (want != 0) throw new IOException("A download was cut short.");
+                if (want != 0) throw new IOException(L.T("A download was cut short."));
             }));
         }
         else
@@ -198,8 +199,8 @@ public sealed class ChurchMusicLibrary(HttpClient http)
         for (int attempt = 0; ; attempt++)
         {
             try { r = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct); }
-            catch (HttpRequestException) { throw new IOException("Couldn't reach the Church music library. Check your internet connection."); }
-            catch (TaskCanceledException) when (!ct.IsCancellationRequested) { throw new IOException("The Church music library didn't answer in time. Try again later."); }
+            catch (HttpRequestException) { throw new IOException(L.T("Couldn't reach the Church music library. Check your internet connection.")); }
+            catch (TaskCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(L.T("The Church music library didn't answer in time. Try again later.")); }
             if (r.IsSuccessStatusCode) return r;
             if ((int)r.StatusCode is 502 or 503 or 504 && attempt < 3)
             {
@@ -212,8 +213,8 @@ public sealed class ChurchMusicLibrary(HttpClient http)
         int code = (int)r.StatusCode;
         r.Dispose();
         throw new IOException(code is 403 or 429
-            ? $"The Church music library declined the request ({code}). Try again later."
-            : $"The Church music library returned an error ({code}).");
+            ? L.F("The Church music library declined the request ({0}). Try again later.", code)
+            : L.F("The Church music library returned an error ({0}).", code));
     }
 
     static string Str(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";

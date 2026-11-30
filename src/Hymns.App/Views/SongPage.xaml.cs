@@ -5,6 +5,7 @@ using Hymns.Core;
 using Hymns.Core.Data;
 using Hymns.Core.Music;
 using Hymns.Core.Services;
+using Hymns.Core.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -84,7 +85,7 @@ public sealed partial class SongPage : Page
         current = nav;
         ErrorPanel.Visibility = Visibility.Collapsed;
         Busy.Visibility = Visibility.Visible;
-        BusyText.Text = "Opening…";
+        BusyText.Text = L.T("Opening…");
         var song = db.GetSong(nav.Id);
         TitleText.Text = song?.Title ?? "";
         SubtitleText.Text = "";
@@ -104,7 +105,7 @@ public sealed partial class SongPage : Page
         catch (Exception ex)
         {
             if (current != nav) return;
-            ErrorText.Text = "This song couldn't be opened. " + ex.Message;
+            ErrorText.Text = L.F("This song couldn't be opened. {0}", ex.Message);
             ErrorPanel.Visibility = Visibility.Visible;
         }
         finally
@@ -128,7 +129,7 @@ public sealed partial class SongPage : Page
         FavoriteIcon.Glyph = fav ? "" : "";
         var (note, rating) = db.GetNote(s.Id);
         NotesIcon.Glyph = note.Length > 0 || rating > 0 ? "" : "";
-        ToolTipService.SetToolTip(NotesButton, note.Length > 0 ? "Notes: " + (note.Length > 120 ? note[..120] + "…" : note) : "Notes, rating and tags");
+        ToolTipService.SetToolTip(NotesButton, note.Length > 0 ? L.F("Notes: {0}", note.Length > 120 ? note[..120] + "…" : note) : L.T("Notes, rating and tags"));
 
         ViewMusic.Visibility = vm.HasMusic ? Visibility.Visible : Visibility.Collapsed;
         ViewWords.Visibility = vm.HasWords ? Visibility.Visible : Visibility.Collapsed;
@@ -153,7 +154,7 @@ public sealed partial class SongPage : Page
         SectionText.Text = "";
         loopFrom = loopTo = null;
         LoopButton.IsChecked = false;
-        LoopText.Text = "Repeat";
+        LoopText.Text = L.T("Repeat");
         if (vm.Score != null) { LoopFrom.Maximum = LoopTo.Maximum = vm.Score.Info.WrittenMeasureCount; LoopFrom.Value = 1; LoopTo.Value = vm.Score.Info.WrittenMeasureCount; }
 
         // Setlist strip
@@ -161,7 +162,7 @@ public sealed partial class SongPage : Page
         {
             SetlistBar.Visibility = Visibility.Visible;
             SetlistRole.Text = vm.SetlistRoleText ?? "";
-            SetlistPos.Text = $"{vm.Setlist.Name} · {vm.SetlistIndex + 1} of {vm.Setlist.Items.Count}";
+            SetlistPos.Text = L.F("{0} · {1} of {2}", vm.Setlist.Name, vm.SetlistIndex + 1, vm.Setlist.Items.Count);
             PrevSongButton.IsEnabled = vm.Neighbor(-1) != null;
             NextSongButton.IsEnabled = vm.Neighbor(1) != null;
         }
@@ -210,7 +211,7 @@ public sealed partial class SongPage : Page
 
     void UpdatePresenterButtons()
     {
-        PresentText.Text = presenter.IsOpen ? "Stop presenting" : "Present";
+        PresentText.Text = presenter.IsOpen ? L.T("Stop presenting") : L.T("Present");
         AutomationProperties.SetName(PresentButton, PresentText.Text);
         BlackButton.Visibility = presenter.IsOpen ? Visibility.Visible : Visibility.Collapsed;
         BlackButton.IsChecked = presenter.IsBlack;
@@ -257,7 +258,7 @@ public sealed partial class SongPage : Page
                 HandleKey(m["key"]?.GetValue<string>() ?? "", m["ctrl"]?.GetValue<bool>() ?? false, m["shift"]?.GetValue<bool>() ?? false, m["alt"]?.GetValue<bool>() ?? false);
                 break;
             case "error":
-                App.Window!.Notify(m["message"]?.GetValue<string>() ?? "The viewer had a problem.", isError: true);
+                App.Window!.Notify(m["message"]?.GetValue<string>() ?? L.T("The viewer had a problem."), isError: true);
                 break;
             case "log":
 #if DEBUG
@@ -329,7 +330,7 @@ public sealed partial class SongPage : Page
             {
                 var song = db.FindByNumber(vm.Song!.Collection == Collection.Mine ? "hymns" : vm.Song!.Collection, numberBuffer);
                 if (song != null) App.Window!.OpenSong(song.Id);
-                else App.Window!.Notify($"There's no song {numberBuffer} in {vm.CollectionTitle}.");
+                else App.Window!.Notify(L.F("There's no song {0} in {1}.", numberBuffer, vm.CollectionTitle));
                 numberBuffer = "";
                 return true;
             }
@@ -361,7 +362,7 @@ public sealed partial class SongPage : Page
         if (numberBuffer.Length == 0) return;
         var book = vm.Song!.Collection == Collection.Mine ? "hymns" : vm.Song!.Collection;
         var song = db.FindByNumber(book, numberBuffer);
-        App.Window!.Notify(song != null ? $"{numberBuffer}  {song.Title} — press Enter to open" : $"{numberBuffer} — no song with this number");
+        App.Window!.Notify(song != null ? L.F("{0}  {1} — press Enter to open", numberBuffer, song.Title) : L.F("{0} — no song with this number", numberBuffer));
         numberTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
         numberTimer.Tick -= ClearNumber; numberTimer.Tick += ClearNumber;
         numberTimer.Stop(); numberTimer.Start();
@@ -395,16 +396,16 @@ public sealed partial class SongPage : Page
         int n = vm.VerseCount;
         if (n < 2) return;
         var sel = vm.Prefs.Verses;
-        var all = new ToggleButton { Content = "All", Style = (Style)Resources["ToolToggle"], IsChecked = sel == null };
-        ToolTipService.SetToolTip(all, "All verses (A)");
+        var all = new ToggleButton { Content = L.T("All"), Style = (Style)Resources["ToolToggle"], IsChecked = sel == null };
+        ToolTipService.SetToolTip(all, L.T("All verses (A)"));
         all.Click += (_, _) => SetVerses(null);
         VerseButtons.Children.Add(all);
         for (int i = 0; i < n; i++)
         {
             int idx = i;
             var b = new ToggleButton { Content = (i + 1).ToString(), Style = (Style)Resources["ToolToggle"], IsChecked = sel != null && sel.Contains(i) };
-            ToolTipService.SetToolTip(b, $"Verse {i + 1} (Ctrl+click to add; ← → to step)");
-            AutomationProperties.SetName(b, $"Verse {i + 1}");
+            ToolTipService.SetToolTip(b, L.F("Verse {0} (Ctrl+click to add; ← → to step)", i + 1));
+            AutomationProperties.SetName(b, L.F("Verse {0}", i + 1));
             b.Click += (_, _) =>
             {
                 bool add = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down)
@@ -511,7 +512,9 @@ public sealed partial class SongPage : Page
         {
             var item = new RadioMenuFlyoutItem
             {
-                Text = k.FifthsDelta == 0 ? k.Name + " (as written)" : $"{k.Name}  ({(k.Semitones > 0 ? "up " : "down ")}{Math.Abs(k.Semitones)} {(Math.Abs(k.Semitones) == 1 ? "semitone" : "semitones")})",
+                Text = k.FifthsDelta == 0 ? L.F("{0} (as written)", k.Name)
+                    : k.Semitones > 0 ? L.F("{0}  (up {1})", k.Name, L.P(Math.Abs(k.Semitones), "{0} semitone|{0} semitones"))
+                    : L.F("{0}  (down {1})", k.Name, L.P(Math.Abs(k.Semitones), "{0} semitone|{0} semitones")),
                 GroupName = "key", IsChecked = k.FifthsDelta == current,
             };
             var choice = k;
@@ -519,11 +522,11 @@ public sealed partial class SongPage : Page
             KeyMenu.Items.Add(item);
         }
         KeyMenu.Items.Add(new MenuFlyoutSeparator());
-        var up = new MenuFlyoutItem { Text = "Up an octave" };
+        var up = new MenuFlyoutItem { Text = L.T("Up an octave") };
         up.Click += async (_, _) => { vm.Prefs.TransposeOctave = Math.Min(1, vm.Prefs.TransposeOctave + 1); await ApplyScoreChange(); };
-        var down = new MenuFlyoutItem { Text = "Down an octave" };
+        var down = new MenuFlyoutItem { Text = L.T("Down an octave") };
         down.Click += async (_, _) => { vm.Prefs.TransposeOctave = Math.Max(-1, vm.Prefs.TransposeOctave - 1); await ApplyScoreChange(); };
-        var reset = new MenuFlyoutItem { Text = "Back to the written key", IsEnabled = vm.Prefs.Transpose != 0 || vm.Prefs.TransposeOctave != 0 };
+        var reset = new MenuFlyoutItem { Text = L.T("Back to the written key"), IsEnabled = vm.Prefs.Transpose != 0 || vm.Prefs.TransposeOctave != 0 };
         reset.Click += async (_, _) => { vm.Prefs.Transpose = 0; vm.Prefs.TransposeOctave = 0; await ApplyScoreChange(); };
         KeyMenu.Items.Add(up); KeyMenu.Items.Add(down); KeyMenu.Items.Add(reset);
     }
@@ -556,35 +559,35 @@ public sealed partial class SongPage : Page
             item.Click += async (_, _) => { vm.Prefs.Parts = id; await ApplyScoreChange(); };
             PartsMenu.Items.Add(item);
         }
-        Add("all", "All parts");
-        Add("melody", "Melody and words only");
+        Add("all", L.T("All parts"));
+        Add("melody", L.T("Melody and words only"));
         if (satb)
         {
             PartsMenu.Items.Add(new MenuFlyoutSeparator());
-            PartsMenu.Items.Add(new MenuFlyoutItem { Text = "Show only", IsEnabled = false });
-            Add("only:SA", "Women's parts (soprano and alto)");
-            Add("only:TB", "Men's parts (tenor and bass)");
-            Add("only:S", "Soprano");
-            Add("only:A", "Alto");
-            Add("only:T", "Tenor");
-            Add("only:B", "Bass");
+            PartsMenu.Items.Add(new MenuFlyoutItem { Text = L.T("Show only"), IsEnabled = false });
+            Add("only:SA", L.T("Women's parts (soprano and alto)"));
+            Add("only:TB", L.T("Men's parts (tenor and bass)"));
+            Add("only:S", L.T("Soprano"));
+            Add("only:A", L.T("Alto"));
+            Add("only:T", L.T("Tenor"));
+            Add("only:B", L.T("Bass"));
             PartsMenu.Items.Add(new MenuFlyoutSeparator());
-            PartsMenu.Items.Add(new MenuFlyoutItem { Text = "Highlight one part", IsEnabled = false });
-            Add("S", "Soprano");
-            Add("A", "Alto");
-            Add("T", "Tenor");
-            Add("B", "Bass");
+            PartsMenu.Items.Add(new MenuFlyoutItem { Text = L.T("Highlight one part"), IsEnabled = false });
+            Add("S", L.T("Soprano"));
+            Add("A", L.T("Alto"));
+            Add("T", L.T("Tenor"));
+            Add("B", L.T("Bass"));
         }
         PartsButton.Content = PartsLabel(vm.Prefs.Parts);
     }
 
     static string PartsLabel(string parts) => parts switch
     {
-        "melody" => "Melody only",
-        "only:SA" => "Women's parts", "only:TB" => "Men's parts",
-        "only:S" => "Soprano only", "only:A" => "Alto only", "only:T" => "Tenor only", "only:B" => "Bass only",
-        "S" => "Soprano highlighted", "A" => "Alto highlighted", "T" => "Tenor highlighted", "B" => "Bass highlighted",
-        _ => "All parts",
+        "melody" => L.T("Melody only"),
+        "only:SA" => L.T("Women's parts"), "only:TB" => L.T("Men's parts"),
+        "only:S" => L.T("Soprano only"), "only:A" => L.T("Alto only"), "only:T" => L.T("Tenor only"), "only:B" => L.T("Bass only"),
+        "S" => L.T("Soprano highlighted"), "A" => L.T("Alto highlighted"), "T" => L.T("Tenor highlighted"), "B" => L.T("Bass highlighted"),
+        _ => L.T("All parts"),
     };
 
     // ---------------------------------------------------------------- playback
@@ -648,11 +651,11 @@ public sealed partial class SongPage : Page
         MixPanel.Children.Clear();
         bool satb = vm.Layout == "satb" && vm.Score != null;
         var parts = satb
-            ? new[] { (0, 1, "Soprano"), (1, 2, "Alto"), (2, 4, "Tenor"), (3, 8, "Bass") }
-            : vm.Score != null ? new[] { (0, 1, "Melody"), (4, 16, "Accompaniment") } : new[] { (0, 0xFF, "Music") };
+            ? new[] { (0, 1, L.T("Soprano")), (1, 2, L.T("Alto")), (2, 4, L.T("Tenor")), (3, 8, L.T("Bass")) }
+            : vm.Score != null ? new[] { (0, 1, L.T("Melody")), (4, 16, L.T("Accompaniment")) } : new[] { (0, 0xFF, L.T("Music")) };
         var res = Application.Current.Resources;
-        MixPanel.Children.Add(new TextBlock { Text = "Instruments and parts", Style = (Style)res["SectionHeaderStyle"] });
-        MixPanel.Children.Add(new TextBlock { Text = "Choose an instrument for each part. Mute a part, or solo one to hear it alone while you practice.", Style = (Style)res["DescriptionStyle"] });
+        MixPanel.Children.Add(new TextBlock { Text = L.T("Instruments and parts"), Style = (Style)res["SectionHeaderStyle"] });
+        MixPanel.Children.Add(new TextBlock { Text = L.T("Choose an instrument for each part. Mute a part, or solo one to hear it alone while you practice."), Style = (Style)res["DescriptionStyle"] });
         var programs = CurrentPrograms();
         foreach (var (channel, bit, name) in parts)
         {
@@ -664,7 +667,7 @@ public sealed partial class SongPage : Page
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.Children.Add(new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center });
             var pick = new ComboBox { ItemsSource = Instruments.All, SelectedItem = Instruments.Get(programs[channel]), HorizontalAlignment = HorizontalAlignment.Stretch, MaxDropDownHeight = 480 };
-            AutomationProperties.SetName(pick, name + " instrument");
+            AutomationProperties.SetName(pick, L.F("{0} instrument", name));
             int ch = channel;
             pick.SelectionChanged += (_, _) =>
             {
@@ -683,11 +686,11 @@ public sealed partial class SongPage : Page
                 if (!playing) _ = PreviewAsync(ch);
             };
             var vol = new Slider { Minimum = 0, Maximum = 127, Value = 100, VerticalAlignment = VerticalAlignment.Center };
-            AutomationProperties.SetName(vol, name + " volume");
+            AutomationProperties.SetName(vol, L.F("{0} volume", name));
             vol.ValueChanged += (_, e) => engine.SetPartVolume(ch, (int)e.NewValue);
-            var m = new ToggleButton { Content = "Mute", Style = (Style)Resources["ToolToggle"], IsChecked = (mute & bit) != 0 };
-            var s = new ToggleButton { Content = "Solo", Style = (Style)Resources["ToolToggle"], IsChecked = (solo & bit) != 0 };
-            AutomationProperties.SetName(m, "Mute " + name); AutomationProperties.SetName(s, "Solo " + name);
+            var m = new ToggleButton { Content = L.T("Mute"), Style = (Style)Resources["ToolToggle"], IsChecked = (mute & bit) != 0 };
+            var s = new ToggleButton { Content = L.T("Solo"), Style = (Style)Resources["ToolToggle"], IsChecked = (solo & bit) != 0 };
+            AutomationProperties.SetName(m, L.F("Mute {0}", name)); AutomationProperties.SetName(s, L.F("Solo {0}", name));
             int b = bit;
             m.Click += (_, _) => { mute = m.IsChecked == true ? mute | b : mute & ~b; engine.Sequencer.Mute = mute; UpdateMixLabel(); };
             s.Click += (_, _) => { solo = s.IsChecked == true ? solo | b : solo & ~b; engine.Sequencer.Solo = solo; UpdateMixLabel(); };
@@ -698,10 +701,10 @@ public sealed partial class SongPage : Page
         var reverbRow = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 6, 0, 0) };
         reverbRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(92) });
         reverbRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        reverbRow.Children.Add(new TextBlock { Text = "Hall", VerticalAlignment = VerticalAlignment.Center });
+        reverbRow.Children.Add(new TextBlock { Text = L.T("Hall"), VerticalAlignment = VerticalAlignment.Center });
         var reverb = new Slider { Minimum = 0, Maximum = 127, Value = source == "custom" ? settings.Reverb : Instruments.GetEnsemble(source).Reverb };
-        AutomationProperties.SetName(reverb, "Reverb");
-        ToolTipService.SetToolTip(reverb, "From a dry room to a large chapel");
+        AutomationProperties.SetName(reverb, L.T("Reverb"));
+        ToolTipService.SetToolTip(reverb, L.T("From a dry room to a large chapel"));
         reverb.ValueChanged += (_, e) => { settings.Reverb = (int)e.NewValue; engine.SetInstruments(CurrentPrograms(), settings.Reverb); };
         Grid.SetColumn(reverb, 1);
         reverbRow.Children.Add(reverb);
@@ -712,10 +715,10 @@ public sealed partial class SongPage : Page
     async Task PreviewAsync(int channel)
     {
         try { await engine.EnsureReadyAsync(); engine.Preview(channel, channel switch { 0 => 72, 1 => 67, 2 => 60, 3 => 48, _ => 64 }); }
-        catch (Exception ex) { App.Window!.Notify("The instruments couldn't be loaded: " + ex.Message, isError: true); }
+        catch (Exception ex) { App.Window!.Notify(L.F("The instruments couldn't be loaded: {0}", ex.Message), isError: true); }
     }
 
-    void UpdateMixLabel() => MixButton.Content = solo != 0 ? "Instruments: solo" : mute != 0 ? "Instruments: muted" : "Instruments";
+    void UpdateMixLabel() => MixButton.Content = solo != 0 ? L.T("Instruments: solo") : mute != 0 ? L.T("Instruments: muted") : L.T("Instruments");
 
     async void Play_Click(object sender, RoutedEventArgs e)
     {
@@ -730,19 +733,19 @@ public sealed partial class SongPage : Page
     async void Play(string from)
     {
         var score = vm.PlaybackScore();
-        if (score == null) { App.Window!.Notify("There are no notes to play in this song."); return; }
+        if (score == null) { App.Window!.Notify(L.T("There are no notes to play in this song.")); return; }
         try
         {
             if (!engine.IsReady)
             {
-                BusyText.Text = "Getting the instruments ready…";
+                BusyText.Text = L.T("Getting the instruments ready…");
                 Busy.Visibility = Visibility.Visible;
             }
             await engine.EnsureReadyAsync();
         }
         catch (Exception ex)
         {
-            App.Window!.Notify("Sound couldn't start: " + ex.Message, isError: true);
+            App.Window!.Notify(L.F("Sound couldn't start: {0}", ex.Message), isError: true);
             return;
         }
         finally { Busy.Visibility = Visibility.Collapsed; }
@@ -800,7 +803,7 @@ public sealed partial class SongPage : Page
     {
         try
         {
-            BusyText.Text = "Getting the recording…";
+            BusyText.Text = L.T("Getting the recording…");
             Busy.Visibility = Visibility.Visible;
             string url = await vm.RecordingUrlAsync(source);
             host!.Send(new { type = "recording", cmd = "play", url, tempo = TempoSlider.Value / 100, volume = VolumeSlider.Value / 100 });
@@ -870,8 +873,8 @@ public sealed partial class SongPage : Page
         PlayIcon.Glyph = isPlaying ? "\uE769" : "\uE768";
         if (vm.Song != null) media.Show(isPlaying, vm.Title, vm.CitationText);
         KeepAwake.Set("playing", isPlaying);
-        ToolTipService.SetToolTip(PlayButton, isPlaying ? "Pause (Space)" : "Play (Space)");
-        AutomationProperties.SetName(PlayButton, isPlaying ? "Pause" : "Play");
+        ToolTipService.SetToolTip(PlayButton, isPlaying ? L.T("Pause (Space)") : L.T("Play (Space)"));
+        AutomationProperties.SetName(PlayButton, isPlaying ? L.T("Pause") : L.T("Play"));
     }
 
     void Tempo_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
@@ -891,8 +894,8 @@ public sealed partial class SongPage : Page
         double pct = TempoSlider.Value;
         if (IsRecording || bpm == 0) TempoText.Text = $"{pct:0}%";
         else if (Math.Abs(pct - 100) < 0.5) TempoText.Text = $"♩ = {Math.Round(bpm)}";
-        else TempoText.Text = $"♩ = {Math.Round(bpm * pct / 100)} (written {Math.Round(bpm)})";
-        ToolTipService.SetToolTip(TempoSlider, $"{pct:0}% of the written tempo");
+        else TempoText.Text = L.F("♩ = {0} (written {1})", Math.Round(bpm * pct / 100), Math.Round(bpm));
+        ToolTipService.SetToolTip(TempoSlider, L.F("{0:0}% of the written tempo", pct));
     }
 
     void Volume_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
@@ -904,7 +907,7 @@ public sealed partial class SongPage : Page
 
     void Loop_Click(object sender, RoutedEventArgs e)
     {
-        LoopText.Text = LoopButton.IsChecked == true && loopFrom != null ? $"Repeat {loopFrom}–{loopTo}" : "Repeat";
+        LoopText.Text = LoopButton.IsChecked == true && loopFrom != null ? L.F("Repeat {0}–{1}", loopFrom, loopTo) : L.T("Repeat");
         if (playing) { StopAll(); Play("start"); }
     }
 
@@ -937,8 +940,8 @@ public sealed partial class SongPage : Page
     void UpdateFullHymnText()
     {
         int n = VersesToPlay().Count;
-        string verses = n == 1 ? "1 verse" : $"{n} verses";
-        FullHymnText.Text = vm.HasIntroduction ? $"Introduction + {verses}" : $"Full hymn: {verses}";
+        string verses = L.P(n, "{0} verse|{0} verses");
+        FullHymnText.Text = vm.HasIntroduction ? L.F("Introduction + {0}", verses) : L.F("Full hymn: {0}", verses);
     }
 
     void FullHymn_Click(object sender, RoutedEventArgs e)
@@ -954,10 +957,10 @@ public sealed partial class SongPage : Page
     void OnSection(int section) => DispatcherQueue.TryEnqueue(() =>
     {
         if (!playing) return;
-        if (prelude) { SectionText.Text = $"Prelude · {vm.SetlistIndex + 1} of {vm.Setlist?.Items.Count}"; return; }
+        if (prelude) { SectionText.Text = L.F("Prelude · {0} of {1}", vm.SetlistIndex + 1, vm.Setlist?.Items.Count); return; }
         var verses = VersesToPlay();
-        if (section < 0) SectionText.Text = "Introduction";
-        else if (vm.VerseCount > 1) SectionText.Text = $"Verse {section + 1} of {vm.VerseCount}";
+        if (section < 0) SectionText.Text = L.T("Introduction");
+        else if (vm.VerseCount > 1) SectionText.Text = L.F("Verse {0} of {1}", section + 1, vm.VerseCount);
         else SectionText.Text = "";
         if (section < 0 || vm.VerseCount < 2 || FullHymnButton.IsChecked != true) return;
         sectionsShowing = true;
@@ -981,8 +984,8 @@ public sealed partial class SongPage : Page
     {
         building = true;
         var items = new List<string>();
-        if (vm.HasIntroduction) items.Add("Introduction");
-        foreach (int v in VersesToPlay()) items.Add(vm.VerseCount > 1 ? $"Verse {v + 1}" : "Beginning");
+        if (vm.HasIntroduction) items.Add(L.T("Introduction"));
+        foreach (int v in VersesToPlay()) items.Add(vm.VerseCount > 1 ? L.F("Verse {0}", v + 1) : L.T("Beginning"));
         StartAtBox.ItemsSource = items;
         StartAtBox.SelectedIndex = 0;
         StartAtBox.Visibility = FullHymnButton.IsChecked == true && items.Count > 1 && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
@@ -1023,7 +1026,7 @@ public sealed partial class SongPage : Page
         }
         paused = false;
         seekPos = pm.Start;
-        SectionText.Text = $"From measure {measure + 1}";
+        SectionText.Text = L.F("From measure {0}", measure + 1);
     }
 
     // ---------------------------------------------------------------- save as audio
@@ -1034,7 +1037,7 @@ public sealed partial class SongPage : Page
     {
         PracticeTrackItem.Items.Clear();
         bool satb = vm.Layout == "satb" && vm.Score != null;
-        var parts = satb ? new[] { (0, "Soprano"), (1, "Alto"), (2, "Tenor"), (3, "Bass") } : new[] { (0, "Melody") };
+        var parts = satb ? new[] { (0, L.T("Soprano")), (1, L.T("Alto")), (2, L.T("Tenor")), (3, L.T("Bass")) } : new[] { (0, L.T("Melody")) };
         foreach (var (ch, name) in parts)
         {
             var item = new MenuFlyoutItem { Text = name + "…" };
@@ -1047,24 +1050,26 @@ public sealed partial class SongPage : Page
     async void SaveAudio(int? emphasis, string? partName)
     {
         var score = vm.PlaybackScore();
-        if (score == null) { App.Window!.Notify("This song has no music to record."); return; }
+        if (score == null) { App.Window!.Notify(L.T("This song has no music to record.")); return; }
         bool full = FullHymnButton.IsChecked == true;
-        string suffix = (partName != null ? $" ({partName.ToLowerInvariant()} practice)" : "") + (full ? (vm.HasIntroduction ? " (introduction and verses)" : " (all verses)") : "");
-        var path = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, "WAV audio", ".wav", Windows.Storage.Pickers.PickerLocationId.MusicLibrary);
+        string fileName = vm.FileBaseName;
+        if (partName != null) fileName = L.F("{0} ({1} practice)", fileName, partName.ToLowerInvariant());
+        if (full) fileName = vm.HasIntroduction ? L.F("{0} (introduction and verses)", fileName) : L.F("{0} (all verses)", fileName);
+        var path = await shell.PickSaveFileAsync(fileName, L.T("WAV audio"), ".wav", Windows.Storage.Pickers.PickerLocationId.MusicLibrary);
         if (path == null) return;
         string ensemble = IsRecording ? settings.Instrument : source;
         int[] programs = ensemble == "custom" ? (settings.CustomInstruments is { Length: 5 } c ? c : [19, 19, 19, 19, 19]) : Instruments.GetEnsemble(ensemble).Programs;
         int reverb = ensemble == "custom" ? settings.Reverb : Instruments.GetEnsemble(ensemble).Reverb;
         Busy.Visibility = Visibility.Visible;
-        BusyText.Text = "Recording the accompaniment…";
+        BusyText.Text = L.T("Recording the accompaniment…");
         try
         {
             await AudioExport.RenderWavAsync(engine.BankPath, score,
                 new AudioExport.Options(programs, reverb, TempoSlider.Value / 100, mute, solo, full ? PlayFrom.FullHymn : PlayFrom.Start, full ? VersesToPlay() : null, emphasis),
-                path, new Progress<double>(p => BusyText.Text = $"Recording the accompaniment… {p:P0}"));
-            App.Window!.Notify("Saved " + Path.GetFileName(path) + ". It plays on any phone, speaker or computer.");
+                path, new Progress<double>(p => BusyText.Text = L.F("Recording the accompaniment… {0:P0}", p)));
+            App.Window!.Notify(L.F("Saved {0}. It plays on any phone, speaker or computer.", Path.GetFileName(path)));
         }
-        catch (Exception ex) { App.Window!.Notify("The recording couldn't be saved: " + ex.Message, isError: true); }
+        catch (Exception ex) { App.Window!.Notify(L.F("The recording couldn't be saved: {0}", ex.Message), isError: true); }
         finally { Busy.Visibility = Visibility.Collapsed; }
     }
     // ---------------------------------------------------------------- media keys, setlists and prelude
@@ -1099,7 +1104,7 @@ public sealed partial class SongPage : Page
         if (playing || current != nav) return;
         var song = db.GetSong(n.Id);
         Open(n);
-        App.Window!.Notify($"Ready: {ProgramRoles.Name(list.Items[n.Index].Role, list.Items[n.Index].Label)} — {song?.Title}. Press Play when it's time.");
+        App.Window!.Notify(L.F("Ready: {0} — {1}. Press Play when it's time.", ProgramRoles.Name(list.Items[n.Index].Role, list.Items[n.Index].Label), song?.Title));
     }
 
     /// <summary>Prelude: each hymn once through, softly, then the next.</summary>
@@ -1107,7 +1112,7 @@ public sealed partial class SongPage : Page
     {
         if (vm.PlaybackScore() == null) { AfterSong(); return; }
         Play("start");
-        SectionText.Text = $"Prelude · {vm.SetlistIndex + 1} of {vm.Setlist!.Items.Count}";
+        SectionText.Text = L.F("Prelude · {0} of {1}", vm.SetlistIndex + 1, vm.Setlist!.Items.Count);
     }
     // ---------------------------------------------------------------- back to the original
     void UpdateReset()
@@ -1115,8 +1120,10 @@ public sealed partial class SongPage : Page
         var changes = vm.Changes();
         ResetButton.IsEnabled = changes.Count > 0;
         ToolTipService.SetToolTip(ResetButton, changes.Count == 0
-            ? "This is the song as written"
-            : $"Back to the song as written ({string.Join(", ", changes)}): {vm.WrittenKeyName}" + (vm.WrittenBpm > 0 ? $", ♩ = {Math.Round(vm.WrittenBpm)}" : ""));
+            ? L.T("This is the song as written")
+            : vm.WrittenBpm > 0
+                ? L.F("Back to the song as written ({0}): {1}, ♩ = {2}", string.Join(", ", changes), vm.WrittenKeyName, Math.Round(vm.WrittenBpm))
+                : L.F("Back to the song as written ({0}): {1}", string.Join(", ", changes), vm.WrittenKeyName));
     }
 
     async void Reset_Click(object sender, RoutedEventArgs e)
@@ -1141,7 +1148,9 @@ public sealed partial class SongPage : Page
         PushToPresenter();
         SubtitleText.Text = vm.Subtitle;
         UpdateReset();
-        App.Window!.Notify($"Back to the song as written: {vm.WrittenKeyName}" + (vm.WrittenBpm > 0 ? $", ♩ = {Math.Round(vm.WrittenBpm)}." : "."));
+        App.Window!.Notify(vm.WrittenBpm > 0
+            ? L.F("Back to the song as written: {0}, ♩ = {1}.", vm.WrittenKeyName, Math.Round(vm.WrittenBpm))
+            : L.F("Back to the song as written: {0}.", vm.WrittenKeyName));
     }
     // ---------------------------------------------------------------- pen
     void Pen_Click(object sender, RoutedEventArgs e) => SetPen(PenButton.IsChecked == true);
@@ -1166,8 +1175,8 @@ public sealed partial class SongPage : Page
     {
         var d = new ContentDialog
         {
-            XamlRoot = XamlRoot, Title = "Clear all pen marks?", Content = "Pen marks on this song in this layout are deleted.",
-            PrimaryButtonText = "Clear", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
+            XamlRoot = XamlRoot, Title = L.T("Clear all pen marks?"), Content = L.T("Pen marks on this song in this layout are deleted."),
+            PrimaryButtonText = L.T("Clear"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Close,
         };
         if (await d.ShowAsync() == ContentDialogResult.Primary) host?.Send(new { type = "ink", clear = true });
     }
@@ -1195,13 +1204,13 @@ public sealed partial class SongPage : Page
     {
         if (vm.Song == null) return;
         var (text, rating) = db.GetNote(vm.Song.Id);
-        var notes = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 140, Header = "Notes", PlaceholderText = "Tempo, registration, who's singing…" };
+        var notes = new TextBox { Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 140, Header = L.T("Notes"), PlaceholderText = L.T("Tempo, registration, who's singing…") };
         var stars = new RatingControl { Value = rating == 0 ? -1 : rating, IsClearEnabled = true, HorizontalAlignment = HorizontalAlignment.Left, Caption = "" };
-        var tags = new TextBox { Text = string.Join(", ", db.GetUserTags(vm.Song.Id)), Header = "Your tags (separate with commas)", PlaceholderText = "Easter, ward choir" };
+        var tags = new TextBox { Text = string.Join(", ", db.GetUserTags(vm.Song.Id)), Header = L.T("Your tags (separate with commas)"), PlaceholderText = L.T("Easter, ward choir") };
         var panel = new StackPanel { Spacing = 12, MinWidth = 380 };
-        panel.Children.Add(new TextBlock { Text = "Rating", Style = (Style)Application.Current.Resources["DescriptionStyle"] });
+        panel.Children.Add(new TextBlock { Text = L.T("Rating"), Style = (Style)Application.Current.Resources["DescriptionStyle"] });
         panel.Children.Add(stars); panel.Children.Add(notes); panel.Children.Add(tags);
-        var d = new ContentDialog { XamlRoot = XamlRoot, Title = vm.Title, Content = panel, PrimaryButtonText = "Save", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Primary };
+        var d = new ContentDialog { XamlRoot = XamlRoot, Title = vm.Title, Content = panel, PrimaryButtonText = L.T("Save"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Primary };
         if (await d.ShowAsync() != ContentDialogResult.Primary) return;
         db.SetNote(vm.Song.Id, notes.Text, stars.Value < 0 ? 0 : (int)stars.Value);
         db.SetUserTags(vm.Song.Id, tags.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
@@ -1215,9 +1224,9 @@ public sealed partial class SongPage : Page
     async Task<byte[]?> Picture()
     {
         if (host == null) return null;
-        if (vm.Prefs.View == "pdf") { App.Window!.Notify("Switch to Music or Words to make a picture."); return null; }
+        if (vm.Prefs.View == "pdf") { App.Window!.Notify(L.T("Switch to Music or Words to make a picture.")); return null; }
         try { return await host.ExportPngAsync(2); }
-        catch (Exception ex) { App.Window!.Notify("The picture couldn't be made: " + ex.Message, isError: true); return null; }
+        catch (Exception ex) { App.Window!.Notify(L.F("The picture couldn't be made: {0}", ex.Message), isError: true); return null; }
     }
 
     async void SharePicture_Click(object sender, RoutedEventArgs e)
@@ -1232,19 +1241,19 @@ public sealed partial class SongPage : Page
 
     async void CopyPicture_Click(object sender, RoutedEventArgs e)
     {
-        if (await Picture() is { } png) { await shell.CopyImageAsync(png); App.Window!.Notify("Picture copied. Paste it into a message, document or slide."); }
+        if (await Picture() is { } png) { await shell.CopyImageAsync(png); App.Window!.Notify(L.T("Picture copied. Paste it into a message, document or slide.")); }
     }
 
-    void CopyWords_Click(object sender, RoutedEventArgs e) { WindowsShell.CopyText(vm.WordsText); App.Window!.Notify("Words copied."); }
-    void CopyCitation_Click(object sender, RoutedEventArgs e) { WindowsShell.CopyText(vm.CitationText); App.Window!.Notify("Citation copied: " + vm.CitationText); }
+    void CopyWords_Click(object sender, RoutedEventArgs e) { WindowsShell.CopyText(vm.WordsText); App.Window!.Notify(L.T("Words copied.")); }
+    void CopyCitation_Click(object sender, RoutedEventArgs e) { WindowsShell.CopyText(vm.CitationText); App.Window!.Notify(L.F("Citation copied: {0}", vm.CitationText)); }
 
     async void SavePicture_Click(object sender, RoutedEventArgs e)
     {
         if (await Picture() is not { } png) return;
-        var path = await shell.PickSaveFileAsync(vm.FileBaseName, "PNG picture", ".png", Windows.Storage.Pickers.PickerLocationId.PicturesLibrary);
+        var path = await shell.PickSaveFileAsync(vm.FileBaseName, L.T("PNG picture"), ".png", Windows.Storage.Pickers.PickerLocationId.PicturesLibrary);
         if (path == null) return;
         await File.WriteAllBytesAsync(path, png);
-        App.Window!.Notify("Saved " + Path.GetFileName(path));
+        App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
     }
 
     void SavePdf_Click(object sender, RoutedEventArgs e) => ShowPrintDialog(pdf: true);
@@ -1260,11 +1269,11 @@ public sealed partial class SongPage : Page
         if (vm.Prefs.View == "pdf" || vm.Score == null)
         {
             // The Church's printed page: print it from the PDF reader, or save a copy.
-            if (vm.Opened.PdfPath == null) { App.Window!.Notify("This song has no music to print."); return; }
+            if (vm.Opened.PdfPath == null) { App.Window!.Notify(L.T("This song has no music to print.")); return; }
             if (pdf)
             {
-                var copyTo = await shell.PickSaveFileAsync(vm.FileBaseName, "PDF document", ".pdf");
-                if (copyTo != null) { File.Copy(vm.Opened.PdfPath, copyTo, overwrite: true); App.Window!.Notify("Saved " + Path.GetFileName(copyTo)); }
+                var copyTo = await shell.PickSaveFileAsync(vm.FileBaseName, L.T("PDF document"), ".pdf");
+                if (copyTo != null) { File.Copy(vm.Opened.PdfPath, copyTo, overwrite: true); App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(copyTo))); }
             }
             else await Launcher.LaunchFileAsync(await Windows.Storage.StorageFile.GetFileFromPathAsync(vm.Opened.PdfPath));
             return;
@@ -1272,49 +1281,49 @@ public sealed partial class SongPage : Page
 
         var res = Application.Current.Resources;
         var panel = new StackPanel { Spacing = 14, MinWidth = 420 };
-        string verses = vm.Prefs.Verses is { Length: > 0 } v ? "Verses " + string.Join(", ", v.Select(i => i + 1)) : (vm.VerseCount > 1 ? "All verses" : "");
+        string verses = vm.Prefs.Verses is { Length: > 0 } v ? L.F("Verses {0}", string.Join(", ", v.Select(i => i + 1))) : (vm.VerseCount > 1 ? L.T("All verses") : "");
         panel.Children.Add(new TextBlock
         {
-            Text = string.Join("  ·  ", new[] { vm.Score!.Info.KeyName, verses }.Where(s => s.Length > 0)) + ". Change the key or verses on the song page first if you need to.",
+            Text = L.F("{0}. Change the key or verses on the song page first if you need to.", string.Join("  ·  ", new[] { vm.Score!.Info.KeyName, verses }.Where(s => s.Length > 0))),
             Style = (Style)res["DescriptionStyle"],
         });
-        var what = new RadioButtons { Header = "Print", MaxColumns = 2 };
-        what.Items.Add("Music"); what.Items.Add("Words only");
+        var what = new RadioButtons { Header = L.T("Print"), MaxColumns = 2 };
+        what.Items.Add(L.T("Music")); what.Items.Add(L.T("Words only"));
         what.SelectedIndex = vm.Prefs.View == "words" ? 1 : 0;
         panel.Children.Add(what);
-        var parts = new ComboBox { Header = "Parts", HorizontalAlignment = HorizontalAlignment.Stretch };
-        var partChoices = new List<(string id, string name)> { (vm.Prefs.Parts, "As shown: " + PartsLabel(vm.Prefs.Parts)) };
+        var parts = new ComboBox { Header = L.T("Parts"), HorizontalAlignment = HorizontalAlignment.Stretch };
+        var partChoices = new List<(string id, string name)> { (vm.Prefs.Parts, L.F("As shown: {0}", PartsLabel(vm.Prefs.Parts))) };
         if (vm.Score.Written.Layout == "satb")
         {
             foreach (var p in new[] { "all", "only:SA", "only:TB", "only:S", "only:A", "only:T", "only:B", "melody" })
-                if (p != vm.Prefs.Parts) partChoices.Add((p, p == "all" ? "All parts" : PartsLabel(p)));
+                if (p != vm.Prefs.Parts) partChoices.Add((p, p == "all" ? L.T("All parts") : PartsLabel(p)));
         }
         else
         {
-            if (vm.Prefs.Parts != "all") partChoices.Add(("all", "All parts"));
-            if (vm.Prefs.Parts != "melody") partChoices.Add(("melody", "Melody only"));
+            if (vm.Prefs.Parts != "all") partChoices.Add(("all", L.T("All parts")));
+            if (vm.Prefs.Parts != "melody") partChoices.Add(("melody", L.T("Melody only")));
         }
         foreach (var (_, name) in partChoices) parts.Items.Add(name);
         parts.SelectedIndex = 0;
         panel.Children.Add(parts);
         var sizeLabel = new TextBlock { Style = (Style)res["DescriptionStyle"] };
-        var size = new Slider { Header = "Size of the music", Minimum = 60, Maximum = 170, StepFrequency = 5, Value = 100 };
-        void SizeText() => sizeLabel.Text = size.Value < 90 ? $"{size.Value:0}%: smaller notes, more on a page" : size.Value > 110 ? $"{size.Value:0}%: larger notes, easier to read" : $"{size.Value:0}%: hymnbook size";
+        var size = new Slider { Header = L.T("Size of the music"), Minimum = 60, Maximum = 170, StepFrequency = 5, Value = 100 };
+        void SizeText() => sizeLabel.Text = size.Value < 90 ? L.F("{0:0}%: smaller notes, more on a page", size.Value) : size.Value > 110 ? L.F("{0:0}%: larger notes, easier to read", size.Value) : L.F("{0:0}%: hymnbook size", size.Value);
         size.ValueChanged += (_, _) => SizeText();
         SizeText();
         panel.Children.Add(size); panel.Children.Add(sizeLabel);
-        var fitPage = new CheckBox { Content = "Fit on one page (as large as it can be)" };
+        var fitPage = new CheckBox { Content = L.T("Fit on one page (as large as it can be)") };
         fitPage.Checked += (_, _) => { size.IsEnabled = false; sizeLabel.Opacity = 0.5; };
         fitPage.Unchecked += (_, _) => { size.IsEnabled = true; sizeLabel.Opacity = 1; };
         panel.Children.Add(fitPage);
-        var paper = new RadioButtons { Header = "Paper", MaxColumns = 2 };
-        paper.Items.Add("Letter (8½ × 11 in)"); paper.Items.Add("A4");
+        var paper = new RadioButtons { Header = L.T("Paper"), MaxColumns = 2 };
+        paper.Items.Add(L.T("Letter (8½ × 11 in)")); paper.Items.Add("A4");
         paper.SelectedIndex = System.Globalization.RegionInfo.CurrentRegion.IsMetric ? 1 : 0;
         panel.Children.Add(paper);
         var d = new ContentDialog
         {
-            XamlRoot = XamlRoot, Title = "Print “" + vm.Title + "”", Content = new ScrollViewer { Content = panel, MaxHeight = 560 },
-            PrimaryButtonText = "Print…", SecondaryButtonText = "Save as PDF…", CloseButtonText = "Cancel",
+            XamlRoot = XamlRoot, Title = L.F("Print “{0}”", vm.Title), Content = new ScrollViewer { Content = panel, MaxHeight = 560 },
+            PrimaryButtonText = L.T("Print…"), SecondaryButtonText = L.T("Save as PDF…"), CloseButtonText = L.T("Cancel"),
             DefaultButton = pdf ? ContentDialogButton.Secondary : ContentDialogButton.Primary,
         };
         var choice = await d.ShowAsync();
@@ -1326,12 +1335,12 @@ public sealed partial class SongPage : Page
         if (choice == ContentDialogResult.Secondary)
         {
             string suffix = partsId.StartsWith("only:") ? $" ({PartsLabel(partsId).ToLowerInvariant()})" : "";
-            savePath = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, "PDF document", ".pdf");
+            savePath = await shell.PickSaveFileAsync(vm.FileBaseName + suffix, L.T("PDF document"), ".pdf");
             if (savePath == null) return;
         }
         try
         {
-            BusyText.Text = "Laying out the page…";
+            BusyText.Text = L.T("Laying out the page…");
             Busy.Visibility = Visibility.Visible;
             var core = await LayoutForPrintAsync(what.SelectedIndex == 1 ? "words" : "music", partsId, size.Value / 100, a4, fitPage.IsChecked == true);
             var ps = core.Environment.CreatePrintSettings();
@@ -1342,12 +1351,12 @@ public sealed partial class SongPage : Page
             ps.ScaleFactor = 1;
             if (savePath != null)
             {
-                if (!await core.PrintToPdfAsync(savePath, ps)) throw new IOException("The PDF couldn't be written.");
-                App.Window!.Notify("Saved " + Path.GetFileName(savePath));
+                if (!await core.PrintToPdfAsync(savePath, ps)) throw new IOException(L.T("The PDF couldn't be written."));
+                App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(savePath)));
             }
             else core.ShowPrintUI(CoreWebView2PrintDialogKind.Browser);
         }
-        catch (Exception ex) { App.Window!.Notify("Printing didn't work: " + ex.Message, isError: true); }
+        catch (Exception ex) { App.Window!.Notify(L.F("Printing didn't work: {0}", ex.Message), isError: true); }
         finally { Busy.Visibility = Visibility.Collapsed; }
     }
 
@@ -1409,12 +1418,12 @@ public sealed partial class SongPage : Page
             {
                 sl.Items.Add(new SetlistItem { SongId = vm.Song!.Id, Role = ProgramRole.Other, Verses = vm.Prefs.Verses });
                 db.SaveSetlist(sl);
-                App.Window!.Notify($"Added to {sl.Name}.");
+                App.Window!.Notify(L.F("Added to {0}.", sl.Name));
             };
             AddToSetlistItem.Items.Add(item);
         }
         if (AddToSetlistItem.Items.Count > 0) AddToSetlistItem.Items.Add(new MenuFlyoutSeparator());
-        var create = new MenuFlyoutItem { Text = "New setlist…" };
+        var create = new MenuFlyoutItem { Text = L.T("New setlist…") };
         create.Click += (_, _) => App.Window!.Navigate("setlists", "new:" + vm.Song!.Id);
         AddToSetlistItem.Items.Add(create);
         foreach (var r in MoreMenu.Items.OfType<MenuFlyoutSubItem>().SelectMany(s => s.Items.OfType<RadioMenuFlyoutItem>()))
@@ -1429,7 +1438,7 @@ public sealed partial class SongPage : Page
         try
         {
             App.Get<ImportService>().AttachAudio(vm.Song.Id, files[0]);
-            App.Window!.Notify("Recording attached. Choose “Your recording” in the playback bar.");
+            App.Window!.Notify(L.T("Recording attached. Choose “Your recording” in the playback bar."));
             if (current != null) Open(current);
         }
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
@@ -1459,25 +1468,25 @@ public sealed partial class SongPage : Page
     {
         var lines = new (string keys, string what)[]
         {
-            ("Number, then Enter", "Open that song in the same book"),
-            ("← →  or  Page Up / Page Down", "Previous or next verse"),
-            ("A  or  Home", "All verses"),
-            ("M  /  W", "Music  /  words"),
-            ("F", "Fit to the screen"),
-            ("Ctrl + =  /  Ctrl + −  /  Ctrl + 0", "Bigger, smaller, actual size (or Ctrl + mouse wheel)"),
-            ("Ctrl + ↑  /  Ctrl + ↓", "Key up or down a semitone"),
-            ("Space", "Play or pause"),
-            ("I", "Play the introduction"),
-            ("L", "Repeat on or off"),
-            ("P", "Pen on or off;  Ctrl + Z undoes a mark"),
-            ("F5", "Present on a second screen"),
-            ("B", "Black screen while presenting"),
-            ("Ctrl + ←  /  Ctrl + →", "Previous or next song in a setlist"),
-            ("Ctrl + P  /  Ctrl + S", "Print  /  save as PDF"),
-            ("Ctrl + Shift + C", "Copy a picture of the song"),
-            ("Ctrl + E", "Search"),
-            ("F11", "Full screen"),
-            ("Alt + ←", "Back"),
+            (L.T("Number, then Enter"), L.T("Open that song in the same book")),
+            (L.T("← →  or  Page Up / Page Down"), L.T("Previous or next verse")),
+            (L.T("A  or  Home"), L.T("All verses")),
+            ("M  /  W", L.T("Music  /  words")),
+            ("F", L.T("Fit to the screen")),
+            ("Ctrl + =  /  Ctrl + −  /  Ctrl + 0", L.T("Bigger, smaller, actual size (or Ctrl + mouse wheel)")),
+            ("Ctrl + ↑  /  Ctrl + ↓", L.T("Key up or down a semitone")),
+            (L.T("Space"), L.T("Play or pause")),
+            ("I", L.T("Play the introduction")),
+            ("L", L.T("Repeat on or off")),
+            ("P", L.T("Pen on or off;  Ctrl + Z undoes a mark")),
+            ("F5", L.T("Present on a second screen")),
+            ("B", L.T("Black screen while presenting")),
+            ("Ctrl + ←  /  Ctrl + →", L.T("Previous or next song in a setlist")),
+            ("Ctrl + P  /  Ctrl + S", L.T("Print  /  save as PDF")),
+            ("Ctrl + Shift + C", L.T("Copy a picture of the song")),
+            ("Ctrl + E", L.T("Search")),
+            ("F11", L.T("Full screen")),
+            ("Alt + ←", L.T("Back")),
         };
         var grid = new Grid { ColumnSpacing = 24, RowSpacing = 6 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -1490,7 +1499,7 @@ public sealed partial class SongPage : Page
             Grid.SetRow(k, i); Grid.SetRow(w, i); Grid.SetColumn(w, 1);
             grid.Children.Add(k); grid.Children.Add(w);
         }
-        await new ContentDialog { XamlRoot = XamlRoot, Title = "Keyboard shortcuts", Content = new ScrollViewer { Content = grid, MaxHeight = 520 }, CloseButtonText = "Close" }.ShowAsync();
+        await new ContentDialog { XamlRoot = XamlRoot, Title = L.T("Keyboard shortcuts"), Content = new ScrollViewer { Content = grid, MaxHeight = 520 }, CloseButtonText = L.T("Close") }.ShowAsync();
     }
 
     public void OnClosing() => StopAll();

@@ -11,3 +11,6 @@ TestResults/
 prototype/
 .claude/
 /Hymn Sheet Music - *.zip
+
+src/Hymns.App/Strings/pseudo.json
+src/Hymns.App/Web/_test/

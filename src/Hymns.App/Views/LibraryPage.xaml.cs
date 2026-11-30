@@ -41,7 +41,7 @@ public sealed partial class LibraryPage : Page
         {
             Vm.Start(param);
             BuildBooks();
-            TopicBox.ItemsSource = new[] { "Any topic" }.Concat(Vm.Topics).ToList();
+            TopicBox.ItemsSource = new[] { L.T("Any topic") }.Concat(Vm.Topics).ToList();
             TopicBox.SelectedIndex = 0;
             FilterBox.Text = ""; PersonBox.Text = "";
         }
@@ -98,7 +98,7 @@ public sealed partial class LibraryPage : Page
             var song = Vm.FindByNumber(numberBuffer);
             HideNumberHint();
             if (song != null) App.Window!.OpenSong(song.Id);
-            else App.Window!.Notify($"There's no song {numberBuffer} in this book.");
+            else App.Window!.Notify(L.F("There's no song {0} in this book.", numberBuffer));
             e.Handled = true;
         }
         if (e.Key == Windows.System.VirtualKey.Escape && numberBuffer.Length > 0) { HideNumberHint(); e.Handled = true; }
@@ -111,7 +111,7 @@ public sealed partial class LibraryPage : Page
         if (numberBuffer.Length == 0) { HideNumberHint(); return; }
         var song = Vm.FindByNumber(numberBuffer);
         NumberHintText.Text = numberBuffer;
-        NumberHintTitle.Text = song != null ? song.Title + "  ·  Enter to open" : "No song with this number";
+        NumberHintTitle.Text = song != null ? song.Title + "  ·  " + L.T("Enter to open") : L.T("No song with this number");
         NumberHint.Visibility = Visibility.Visible;
         numberTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
         numberTimer.Tick -= NumberTimer_Tick;
@@ -139,13 +139,16 @@ public sealed partial class LibraryPage : Page
         loading = true;
         Books.Items.Clear();
         foreach (var c in Vm.Collections.Where(c => !c.Optional || c.Slug == Vm.Collection))
-            Books.Items.Add(new SelectorBarItem { Text = c.Title, Tag = c.Slug, IsSelected = c.Slug == Vm.Collection });
+            Books.Items.Add(new SelectorBarItem { Text = DisplayTitle(c), Tag = c.Slug, IsSelected = c.Slug == Vm.Collection });
         bool added = Vm.Collections.Any(c => c.Optional);
-        var more = new SelectorBarItem { Text = added ? "More" : "More music", Tag = MoreTag };
-        ToolTipService.SetToolTip(more, added ? "Collections you've added, and more from the Church's music library" : "Add collections and other languages from the Church's music library");
+        var more = new SelectorBarItem { Text = added ? L.T("More") : L.T("More music"), Tag = MoreTag };
+        ToolTipService.SetToolTip(more, added ? L.T("Collections you've added, and more from the Church's music library") : L.T("Add collections and other languages from the Church's music library"));
         Books.Items.Add(more);
         loading = was;
     }
+
+    /// <summary>A collection's title as shown: English names the app owns are translated; titles in other languages stay as they are.</summary>
+    static string DisplayTitle(Collection c) => c.Lang == "eng" ? L.T(c.Title) : c.Title;
 
     void Books_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
     {
@@ -171,7 +174,7 @@ public sealed partial class LibraryPage : Page
         bool chosen = false;
         MenuFlyoutItem Item(Collection c)
         {
-            var i = new MenuFlyoutItem { Text = c.Title };
+            var i = new MenuFlyoutItem { Text = DisplayTitle(c) };
             i.Click += (_, _) => { chosen = true; OpenCollection(c.Slug); };
             return i;
         }
@@ -185,7 +188,7 @@ public sealed partial class LibraryPage : Page
                 menu.Items.Add(sub);
             }
         if (added.Count > 0) menu.Items.Add(new MenuFlyoutSeparator());
-        var manage = new MenuFlyoutItem { Text = "Add or remove collections and languages…", Icon = new FontIcon { Glyph = "" } };
+        var manage = new MenuFlyoutItem { Text = L.T("Add or remove collections and languages…"), Icon = new FontIcon { Glyph = "" } };
         manage.Click += (_, _) => { chosen = true; App.Window!.Navigate("church"); };
         menu.Items.Add(manage);
         // Closed without a choice: the tab of the collection you're in stays selected.
@@ -267,7 +270,7 @@ public sealed partial class LibraryPage : Page
         {
             int added = await App.Get<SongService>().UpdateSongListAsync();
             Vm.Reload();
-            App.Window!.Notify(added == 0 ? "Your song list is up to date." : $"Added {MainWindow.Plural(added, "new song")}. They're downloaded when you first open them.");
+            App.Window!.Notify(added == 0 ? L.T("Your song list is up to date.") : L.F("Added {0}. They're downloaded when you first open them.", L.P(added, "{0} new song|{0} new songs")));
         }
         catch (Exception ex) { App.Window!.Notify(ex.Message, isError: true); }
         finally { UpdateListButton.IsEnabled = true; }
@@ -294,8 +297,8 @@ public sealed partial class LibraryPage : Page
         var r = App.Get<ImportService>().Import(files);
         if (Vm.Mode != "mine") App.Window!.Navigate("mine"); else Vm.Reload();
         if (r.Added.Count > 0)
-            App.Window!.Notify($"Added {MainWindow.Plural(r.Added.Count, "song")} to My music." + (r.Skipped.Count > 0 ? $" Couldn't read: {string.Join(", ", r.Skipped)}." : ""));
-        else App.Window!.Notify("Those files couldn't be read as music.", isError: true);
+            App.Window!.Notify(L.F("Added {0} to My music.", L.P(r.Added.Count, "{0} song|{0} songs")) + (r.Skipped.Count > 0 ? " " + L.F("Couldn't read: {0}.", string.Join(", ", r.Skipped)) : ""));
+        else App.Window!.Notify(L.T("Those files couldn't be read as music."), isError: true);
     }
 
     // ---------------- drag and drop ----------------
@@ -303,7 +306,7 @@ public sealed partial class LibraryPage : Page
     {
         if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return;
         e.AcceptedOperation = DataPackageOperation.Copy;
-        e.DragUIOverride.Caption = "Add to My music";
+        e.DragUIOverride.Caption = L.T("Add to My music");
         DropHint.Visibility = Visibility.Visible;
     }
 
@@ -324,9 +327,9 @@ public sealed partial class LibraryPage : Page
         if ((sender as FrameworkElement)?.DataContext is not SongRow row) return;
         args.Handled = true;
         var menu = new MenuFlyout();
-        menu.Items.Add(Item("Open", "", () => App.Window!.OpenSong(row.Id)));
-        menu.Items.Add(Item(row.IsFavorite ? "Remove from favorites" : "Add to favorites", row.IsFavorite ? "" : "", () => Vm.ToggleFavorite(row)));
-        var add = new MenuFlyoutSubItem { Text = "Add to setlist", Icon = new FontIcon { Glyph = "" } };
+        menu.Items.Add(Item(L.T("Open"),"", () => App.Window!.OpenSong(row.Id)));
+        menu.Items.Add(Item(row.IsFavorite ? L.T("Remove from favorites") : L.T("Add to favorites"),row.IsFavorite ? "" : "", () => Vm.ToggleFavorite(row)));
+        var add = new MenuFlyoutSubItem { Text = L.T("Add to setlist"), Icon = new FontIcon { Glyph = "" } };
         foreach (var s in db.GetSetlists().Take(12))
         {
             var sl = s;
@@ -334,34 +337,34 @@ public sealed partial class LibraryPage : Page
             {
                 sl.Items.Add(new SetlistItem { SongId = row.Id, Role = ProgramRole.Other });
                 db.SaveSetlist(sl);
-                App.Window!.Notify($"Added “{row.Title}” to {sl.Name}.");
+                App.Window!.Notify(L.F("Added “{0}” to {1}.", row.Title, sl.Name));
             }));
         }
         if (add.Items.Count > 0) add.Items.Add(new MenuFlyoutSeparator());
-        add.Items.Add(Item("New setlist…", "", () => App.Window!.Navigate("setlists", "new:" + row.Id)));
+        add.Items.Add(Item(L.T("New setlist…"),"", () => App.Window!.Navigate("setlists", "new:" + row.Id)));
         menu.Items.Add(add);
-        menu.Items.Add(Item("Copy citation", "", () =>
+        menu.Items.Add(Item(L.T("Copy citation"),"", () =>
         {
             var title = db.GetCollections().FirstOrDefault(c => c.Slug == row.Song.Collection)?.Title ?? "";
             WindowsShell.CopyText(Citation.For(row.Song, title));
-            App.Window!.Notify("Citation copied.");
+            App.Window!.Notify(L.T("Citation copied."));
         }));
         if (row.Song.Collection == Collection.Mine)
         {
             menu.Items.Add(new MenuFlyoutSeparator());
-            menu.Items.Add(Item("Rename…", "", async () =>
+            menu.Items.Add(Item(L.T("Rename…"),"", async () =>
             {
                 var box = new TextBox { Text = row.Title, AcceptsReturn = false };
-                var d = new ContentDialog { XamlRoot = XamlRoot, Title = "Rename", Content = box, PrimaryButtonText = "Rename", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Primary };
+                var d = new ContentDialog { XamlRoot = XamlRoot, Title = L.T("Rename"), Content = box, PrimaryButtonText = L.T("Rename"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Primary };
                 if (await d.ShowAsync() == ContentDialogResult.Primary && box.Text.Trim().Length > 0) { db.RenameUserSong(row.Id, box.Text.Trim()); Vm.Reload(); }
             }));
-            menu.Items.Add(Item("Remove from My music", "", async () =>
+            menu.Items.Add(Item(L.T("Remove from My music"),"", async () =>
             {
                 var d = new ContentDialog
                 {
-                    XamlRoot = XamlRoot, Title = $"Remove “{row.Title}”?",
-                    Content = "The file you added, your notes and pen marks for it are deleted. This can't be undone.",
-                    PrimaryButtonText = "Remove", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close,
+                    XamlRoot = XamlRoot, Title = L.F("Remove “{0}”?", row.Title),
+                    Content = L.T("The file you added, your notes and pen marks for it are deleted. This can't be undone."),
+                    PrimaryButtonText = L.T("Remove"), CloseButtonText = L.T("Cancel"), DefaultButton = ContentDialogButton.Close,
                 };
                 if (await d.ShowAsync() == ContentDialogResult.Primary) { db.RemoveUserSong(row.Id); Vm.Reload(); }
             }));

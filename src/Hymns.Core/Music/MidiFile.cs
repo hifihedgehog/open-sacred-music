@@ -1,3 +1,5 @@
+using Hymns.Core.Text;
+
 namespace Hymns.Core.Music;
 
 /// <summary>Reads Standard MIDI Files into the same note events the score player uses
@@ -16,13 +18,13 @@ public static class MidiFile
         int U32() { int v = data[p] << 24 | data[p + 1] << 16 | data[p + 2] << 8 | data[p + 3]; p += 4; return v; }
         int U16() { int v = data[p] << 8 | data[p + 1]; p += 2; return v; }
 
-        if (data.Length < 14 || Chunk() != "MThd") throw new InvalidDataException("Not a MIDI file.");
+        if (data.Length < 14 || Chunk() != "MThd") throw new InvalidDataException(L.T("Not a MIDI file."));
         int hlen = U32();
         int start = p;
         U16(); // format
         int tracks = U16();
         int division = U16();
-        if ((division & 0x8000) != 0) throw new InvalidDataException("SMPTE-timed MIDI files aren't supported.");
+        if ((division & 0x8000) != 0) throw new InvalidDataException(L.T("SMPTE-timed MIDI files aren't supported."));
         double ppq = Math.Max(1, division);
         p = start + hlen;
 

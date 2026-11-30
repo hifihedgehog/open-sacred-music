@@ -1,4 +1,5 @@
 using Hymns.App.Services;
+using Hymns.Core.Text;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 
@@ -17,7 +18,8 @@ public sealed partial class PresenterWindow : Window
     {
         InitializeComponent();
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Hymns.ico"));
-        AppWindow.Title = "Open Sacred Music — Presenter";
+        Title = L.T("Open Sacred Music — Presenter");
+        AppWindow.Title = Title;
         host = new ViewerHost(Viewer, env, "present");
         host.Message += m =>
         {

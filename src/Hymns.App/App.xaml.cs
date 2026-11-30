@@ -24,7 +24,7 @@ public partial class App : Application
         UnhandledException += (_, e) =>
         {
             e.Handled = true;
-            Window?.Notify("Something went wrong: " + e.Exception.Message, isError: true);
+            Window?.Notify(Hymns.Core.Text.L.F("Something went wrong: {0}", e.Exception.Message), isError: true);
         };
     }
 
@@ -52,6 +52,7 @@ public partial class App : Application
         builder.Services.AddSingleton<OfflineService>();
         builder.Services.AddSingleton<OfflineDownloader>();
         host = builder.Build();
+        AppLanguage.Apply(Environment.GetEnvironmentVariable("HYMNS_LANG") ?? Get<AppSettings>().AppLanguage);
 
         Window = new MainWindow();
         Get<WindowsShell>().Attach(Window);

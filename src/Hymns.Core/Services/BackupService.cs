@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text.Json;
 using Hymns.Core.Data;
+using Hymns.Core.Text;
 
 namespace Hymns.Core.Services;
 
@@ -38,7 +39,7 @@ public static class BackupService
     {
         using var zip = ZipFile.OpenRead(zipPath);
         if (zip.GetEntry(Marker) == null || zip.GetEntry("library.db") == null)
-            throw new InvalidDataException("That file isn't a Open Sacred Music library backup.");
+            throw new InvalidDataException(L.T("That file isn't an Open Sacred Music library backup."));
         string staging = Path.Combine(dataFolder, "restore-pending");
         if (Directory.Exists(staging)) Directory.Delete(staging, true);
         Directory.CreateDirectory(staging);

@@ -114,9 +114,10 @@ public static class Citation
 {
     public static string For(Song song, string collectionTitle)
     {
-        if (song.Collection == Collection.Mine || string.IsNullOrEmpty(song.Number)) return $"“{song.Title}”";
+        if (song.Collection == Collection.Mine || string.IsNullOrEmpty(song.Number)) return L.F("“{0}”", song.Title);
         // The Children's Songbook is cited by page; the hymnbooks by number.
-        string where = song.Collection == "childrens-songbook" ? $"{collectionTitle}, {song.Number}" : $"{collectionTitle}, no. {song.Number}";
-        return $"“{song.Title},” {where}";
+        return song.Collection == "childrens-songbook"
+            ? L.F("“{0},” {1}, {2}", song.Title, collectionTitle, song.Number)
+            : L.F("“{0},” {1}, no. {2}", song.Title, collectionTitle, song.Number);
     }
 }

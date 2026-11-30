@@ -2,7 +2,8 @@
 <Page
     x:Class="Hymns.App.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:Hymns.App">
 
     <Page.Resources>
         <Style x:Key="Card" TargetType="Grid">
@@ -25,131 +26,140 @@
 
     <ScrollViewer>
         <StackPanel Padding="32,20,32,40" Spacing="4" MaxWidth="900" HorizontalAlignment="Left">
-            <TextBlock Text="Settings" Style="{StaticResource PageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock l:Tr.Text="Settings" Style="{StaticResource PageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
 
             <!-- Appearance -->
-            <TextBlock Text="Appearance" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock l:Tr.Text="Appearance" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="App theme" Style="{StaticResource CardTitle}" /><TextBlock Text="Light or dark. Windows contrast themes are always followed." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="ThemeBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Theme_Changed" AutomationProperties.Name="App theme">
-                    <ComboBoxItem Content="Use Windows setting" Tag="system" /><ComboBoxItem Content="Light" Tag="light" /><ComboBoxItem Content="Dark" Tag="dark" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="AppLanguageTitle" Style="{StaticResource CardTitle}" />
+                    <TextBlock x:Name="AppLanguageNote" Style="{StaticResource DescriptionStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox x:Name="AppLanguageBox" Grid.Column="1" MinWidth="240" MaxDropDownHeight="520" VerticalAlignment="Center"
+                          SelectionChanged="AppLanguage_Changed" l:Tr.Name="App language" />
+            </Grid>
+            <Grid Style="{StaticResource Card}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="App theme" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Light or dark. Windows contrast themes are always followed." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="ThemeBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Theme_Changed" l:Tr.Name="App theme">
+                    <ComboBoxItem l:Tr.Content="Use Windows setting" Tag="system" /><ComboBoxItem l:Tr.Content="Light" Tag="light" /><ComboBoxItem l:Tr.Content="Dark" Tag="dark" />
                 </ComboBox>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Paper" Style="{StaticResource CardTitle}" /><TextBlock Text="The color behind the music and words." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="PaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Paper_Changed" AutomationProperties.Name="Paper">
-                    <ComboBoxItem Content="Match app theme" Tag="auto" /><ComboBoxItem Content="White" Tag="light" /><ComboBoxItem Content="Sepia" Tag="sepia" /><ComboBoxItem Content="Dark" Tag="dark" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Paper" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="The color behind the music and words." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="PaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="Paper_Changed" l:Tr.Name="Paper">
+                    <ComboBoxItem l:Tr.Content="Match app theme" Tag="auto" /><ComboBoxItem l:Tr.Content="White" Tag="light" /><ComboBoxItem l:Tr.Content="Sepia" Tag="sepia" /><ComboBoxItem l:Tr.Content="Dark" Tag="dark" />
                 </ComboBox>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Large print" Style="{StaticResource CardTitle}" /><TextBlock Text="Keeps music and words large; scroll to see the rest of a song." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ToggleSwitch x:Name="LargePrintSwitch" Grid.Column="1" Toggled="LargePrint_Toggled" OnContent="On" OffContent="Off" AutomationProperties.Name="Large print" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Large print" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Keeps music and words large; scroll to see the rest of a song." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ToggleSwitch x:Name="LargePrintSwitch" Grid.Column="1" Toggled="LargePrint_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Large print" />
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Open songs showing" Style="{StaticResource CardTitle}" /><TextBlock Text="For songs you haven't opened before." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="DefaultViewBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="DefaultView_Changed" AutomationProperties.Name="Open songs showing">
-                    <ComboBoxItem Content="Music" Tag="music" /><ComboBoxItem Content="Words" Tag="words" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Open songs showing" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="For songs you haven't opened before." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="DefaultViewBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="DefaultView_Changed" l:Tr.Name="Open songs showing">
+                    <ComboBoxItem l:Tr.Content="Music" Tag="music" /><ComboBoxItem l:Tr.Content="Words" Tag="words" />
                 </ComboBox>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Show first lines in lists" Style="{StaticResource CardTitle}" /><TextBlock Text="Helps when a hymn is known by its first line." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ToggleSwitch x:Name="FirstLinesSwitch" Grid.Column="1" Toggled="FirstLines_Toggled" OnContent="On" OffContent="Off" AutomationProperties.Name="Show first lines" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Show first lines in lists" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Helps when a hymn is known by its first line." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ToggleSwitch x:Name="FirstLinesSwitch" Grid.Column="1" Toggled="FirstLines_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Show first lines" />
             </Grid>
 
             <!-- Playback -->
-            <TextBlock Text="Playback" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock l:Tr.Text="Playback" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Instruments" Style="{StaticResource CardTitle}" /><TextBlock Text="Sampled instruments used when playing from the music. Choose an instrument for each part from the Instruments button while a song plays." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="InstrumentBox" Grid.Column="1" MinWidth="240" MaxDropDownHeight="520" VerticalAlignment="Center" SelectionChanged="Instrument_Changed" AutomationProperties.Name="Sound" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Instruments" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Sampled instruments used when playing from the music. Choose an instrument for each part from the Instruments button while a song plays." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="InstrumentBox" Grid.Column="1" MinWidth="240" MaxDropDownHeight="520" VerticalAlignment="Center" SelectionChanged="Instrument_Changed" l:Tr.Name="Sound" />
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Count-in" Style="{StaticResource CardTitle}" /><TextBlock Text="Click one measure before the music starts." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ToggleSwitch x:Name="CountInSwitch" Grid.Column="1" Toggled="CountIn_Toggled" OnContent="On" OffContent="Off" AutomationProperties.Name="Count-in" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Count-in" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Click one measure before the music starts." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ToggleSwitch x:Name="CountInSwitch" Grid.Column="1" Toggled="CountIn_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Count-in" />
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Metronome" Style="{StaticResource CardTitle}" /><TextBlock Text="Click every beat while playing." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ToggleSwitch x:Name="MetronomeSwitch" Grid.Column="1" Toggled="Metronome_Toggled" OnContent="On" OffContent="Off" AutomationProperties.Name="Metronome" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Metronome" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Click every beat while playing." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ToggleSwitch x:Name="MetronomeSwitch" Grid.Column="1" Toggled="Metronome_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Metronome" />
             </Grid>
 
             <!-- Presenter -->
-            <TextBlock Text="Presenter" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock l:Tr.Text="Presenter" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Present on" Style="{StaticResource CardTitle}" /><TextBlock Text="The screen, projector or TV that shows the song." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="DisplayBox" Grid.Column="1" MinWidth="260" VerticalAlignment="Center" SelectionChanged="Display_Changed" AutomationProperties.Name="Present on" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Present on" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="The screen, projector or TV that shows the song." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="DisplayBox" Grid.Column="1" MinWidth="260" VerticalAlignment="Center" SelectionChanged="Display_Changed" l:Tr.Name="Present on" />
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Show" Style="{StaticResource CardTitle}" /><TextBlock Text="Words are easiest to read from across a room." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="PresenterContentBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterContent_Changed" AutomationProperties.Name="Presenter shows">
-                    <ComboBoxItem Content="Words" Tag="words" /><ComboBoxItem Content="Music" Tag="music" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Show" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Words are easiest to read from across a room." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="PresenterContentBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterContent_Changed" l:Tr.Name="Presenter shows">
+                    <ComboBoxItem l:Tr.Content="Words" Tag="words" /><ComboBoxItem l:Tr.Content="Music" Tag="music" />
                 </ComboBox>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Presenter colors" Style="{StaticResource CardTitle}" /><TextBlock Text="Light text on black suits darker rooms." Style="{StaticResource DescriptionStyle}" /></StackPanel>
-                <ComboBox x:Name="PresenterPaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterPaper_Changed" AutomationProperties.Name="Presenter colors">
-                    <ComboBoxItem Content="Light on black" Tag="dark" /><ComboBoxItem Content="Dark on white" Tag="light" /><ComboBoxItem Content="Sepia" Tag="sepia" />
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Presenter colors" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Light text on black suits darker rooms." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <ComboBox x:Name="PresenterPaperBox" Grid.Column="1" MinWidth="200" VerticalAlignment="Center" SelectionChanged="PresenterPaper_Changed" l:Tr.Name="Presenter colors">
+                    <ComboBoxItem l:Tr.Content="Light on black" Tag="dark" /><ComboBoxItem l:Tr.Content="Dark on white" Tag="light" /><ComboBoxItem l:Tr.Content="Sepia" Tag="sepia" />
                 </ComboBox>
             </Grid>
 
             <!-- Library -->
-            <TextBlock Text="Library" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock l:Tr.Text="Library" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Watch a folder" Style="{StaticResource CardTitle}" /><TextBlock x:Name="WatchText" Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Watch a folder" Style="{StaticResource CardTitle}" /><TextBlock x:Name="WatchText" Style="{StaticResource DescriptionStyle}" /></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button Content="Choose folder…" Click="WatchPick_Click" />
-                    <Button x:Name="WatchClear" Content="Stop watching" Click="WatchClear_Click" />
+                    <Button l:Tr.Content="Choose folder…" Click="WatchPick_Click" />
+                    <Button x:Name="WatchClear" l:Tr.Content="Stop watching" Click="WatchClear_Click" />
                 </StackPanel>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Library location" Style="{StaticResource CardTitle}" /><TextBlock x:Name="LocationText" Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Library location" Style="{StaticResource CardTitle}" /><TextBlock x:Name="LocationText" Style="{StaticResource DescriptionStyle}" /></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button Content="Move…" Click="Move_Click" />
-                    <Button x:Name="LocationReset" Content="Use default" Click="LocationReset_Click" />
+                    <Button l:Tr.Content="Move…" Click="Move_Click" />
+                    <Button x:Name="LocationReset" l:Tr.Content="Use default" Click="LocationReset_Click" />
                 </StackPanel>
             </Grid>
             <Grid Style="{StaticResource Card}">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center"><TextBlock Text="Backup" Style="{StaticResource CardTitle}" /><TextBlock Text="Favorites, notes, setlists, pen marks, settings and the music you've added, in one .zip file." Style="{StaticResource DescriptionStyle}" /></StackPanel>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Backup" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Favorites, notes, setlists, pen marks, settings and the music you've added, in one .zip file." Style="{StaticResource DescriptionStyle}" /></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button Content="Back up…" Click="Backup_Click" />
-                    <Button Content="Restore…" Click="Restore_Click" />
+                    <Button l:Tr.Content="Back up…" Click="Backup_Click" />
+                    <Button l:Tr.Content="Restore…" Click="Restore_Click" />
                 </StackPanel>
             </Grid>
 
             <!-- Offline -->
-            <TextBlock x:Name="OfflineHeader" Text="Offline" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock x:Name="OfflineHeader" l:Tr.Text="Offline" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Border x:Name="OfflineCard" Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="12">
-                    <TextBlock Style="{StaticResource BodyStyle}" Text="For chapels and homes with weak or no Internet." />
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="The music, words and printed pages of every bundled song, and all the instruments, are always on this PC. Download the Church's recordings (and any newly released hymns) here so they play without a connection too." />
+                    <TextBlock Style="{StaticResource BodyStyle}" l:Tr.Text="For chapels and homes with weak or no Internet." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" l:Tr.Text="The music, words and printed pages of every bundled song, and all the instruments, are always on this PC. Download the Church's recordings (and any newly released hymns) here so they play without a connection too." />
                     <Grid ColumnSpacing="12" RowSpacing="8">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                        <TextBlock Text="Songs" VerticalAlignment="Center" />
-                        <ComboBox x:Name="OfflineScope" Grid.Column="1" MinWidth="320" SelectionChanged="OfflineOptions_Changed" AutomationProperties.Name="Songs to download" />
-                        <TextBlock Grid.Row="1" Text="Download" VerticalAlignment="Center" />
+                        <TextBlock l:Tr.Text="Songs" VerticalAlignment="Center" />
+                        <ComboBox x:Name="OfflineScope" Grid.Column="1" MinWidth="320" SelectionChanged="OfflineOptions_Changed" l:Tr.Name="Songs to download" />
+                        <TextBlock Grid.Row="1" l:Tr.Text="Download" VerticalAlignment="Center" />
                         <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="16">
-                            <CheckBox x:Name="OfflineMusic" Content="Music and words" IsChecked="True" Click="OfflineOptions_Changed"
-                                      ToolTipService.ToolTip="Built in for every bundled song; this downloads hymns released since the app was installed" />
-                            <CheckBox x:Name="OfflineAccompaniment" Content="Accompaniment recordings" IsChecked="True" Click="OfflineOptions_Changed" />
-                            <CheckBox x:Name="OfflineVocal" Content="Recordings with voices" Click="OfflineOptions_Changed" />
+                            <CheckBox x:Name="OfflineMusic" l:Tr.Content="Music and words" IsChecked="True" Click="OfflineOptions_Changed"
+                                      l:Tr.ToolTip="Built in for every bundled song; this downloads hymns released since the app was installed" />
+                            <CheckBox x:Name="OfflineAccompaniment" l:Tr.Content="Accompaniment recordings" IsChecked="True" Click="OfflineOptions_Changed" />
+                            <CheckBox x:Name="OfflineVocal" l:Tr.Content="Recordings with voices" Click="OfflineOptions_Changed" />
                         </StackPanel>
-                        <TextBlock Grid.Row="2" Text="At once" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="2" l:Tr.Text="At once" VerticalAlignment="Center" />
                         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="12">
                             <Slider x:Name="OfflineConcurrency" Minimum="1" Maximum="8" StepFrequency="1" TickFrequency="1" TickPlacement="BottomRight" Width="200"
-                                    ValueChanged="OfflineConcurrency_Changed" AutomationProperties.Name="Files downloaded at once" />
+                                    ValueChanged="OfflineConcurrency_Changed" l:Tr.Name="Files downloaded at once" />
                             <TextBlock x:Name="OfflineConcurrencyText" VerticalAlignment="Center" Style="{StaticResource DescriptionStyle}" />
                         </StackPanel>
                     </Grid>
@@ -159,18 +169,18 @@
                         <TextBlock x:Name="OfflineProgressText" Style="{StaticResource DescriptionStyle}" AutomationProperties.LiveSetting="Polite" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="OfflineStart" Style="{StaticResource AccentButtonStyle}" Click="OfflineStart_Click" AutomationProperties.Name="Download for offline">
-                            <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE896;" FontSize="14" /><TextBlock Text="Download for offline" /></StackPanel>
+                        <Button x:Name="OfflineStart" Style="{StaticResource AccentButtonStyle}" Click="OfflineStart_Click" l:Tr.Name="Download for offline">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE896;" FontSize="14" /><TextBlock l:Tr.Text="Download for offline" /></StackPanel>
                         </Button>
-                        <Button x:Name="OfflineCancel" Content="Stop" Click="OfflineCancel_Click" Visibility="Collapsed" />
-                        <DropDownButton x:Name="OfflineRemove" Content="Remove downloads" AutomationProperties.Name="Remove downloads">
+                        <Button x:Name="OfflineCancel" l:Tr.Content="Stop" Click="OfflineCancel_Click" Visibility="Collapsed" />
+                        <DropDownButton x:Name="OfflineRemove" l:Tr.Content="Remove downloads" l:Tr.Name="Remove downloads">
                             <DropDownButton.Flyout>
                                 <MenuFlyout Placement="Bottom" Opening="OfflineRemoveMenu_Opening">
-                                    <MenuFlyoutItem x:Name="RemoveRecordingsItem" Text="Remove downloaded recordings…" Tag="recordings" Click="OfflineRemove_Click" />
-                                    <MenuFlyoutItem x:Name="RemoveMusicItem" Text="Remove downloaded music and words…" Tag="music" Click="OfflineRemove_Click" />
-                                    <MenuFlyoutItem x:Name="RemoveAllItem" Text="Remove all downloads…" Tag="all" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutItem x:Name="RemoveRecordingsItem" l:Tr.Text="Remove downloaded recordings…" Tag="recordings" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutItem x:Name="RemoveMusicItem" l:Tr.Text="Remove downloaded music and words…" Tag="music" Click="OfflineRemove_Click" />
+                                    <MenuFlyoutItem x:Name="RemoveAllItem" l:Tr.Text="Remove all downloads…" Tag="all" Click="OfflineRemove_Click" />
                                     <MenuFlyoutSeparator />
-                                    <MenuFlyoutItem x:Name="BuiltInItem" Text="About the built-in music and words…" Tag="builtin" Click="BuiltIn_Click" />
+                                    <MenuFlyoutItem x:Name="BuiltInItem" l:Tr.Text="About the built-in music and words…" Tag="builtin" Click="BuiltIn_Click" />
                                 </MenuFlyout>
                             </DropDownButton.Flyout>
                         </DropDownButton>
@@ -178,17 +188,17 @@
                 </StackPanel>
             </Border>
             <!-- About -->
-            <TextBlock Text="About" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock l:Tr.Text="About" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="10">
                     <TextBlock x:Name="VersionText" Style="{StaticResource CardTitle}" />
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Open Sacred Music is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus Christ of Latter-day Saints." />
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Songs, words and recordings come from the Church's music library and are for noncommercial church and home use. Any copyright notice shown with a song applies to every copy you print or share, and stays on pictures and PDFs made in this app." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" l:Tr.Text="Open Sacred Music is a personal, noncommercial app. It isn't made, sponsored or endorsed by The Church of Jesus Christ of Latter-day Saints." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" l:Tr.Text="Songs, words and recordings come from the Church's music library and are for noncommercial church and home use. Any copyright notice shown with a song applies to every copy you print or share, and stays on pictures and PDFs made in this app." />
                     <StackPanel Orientation="Horizontal" Spacing="16">
-                        <HyperlinkButton Content="Church music library" NavigateUri="https://www.churchofjesuschrist.org/media/music?lang=eng" Padding="0" />
-                        <HyperlinkButton Content="Terms of use" NavigateUri="https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng" Padding="0" />
+                        <HyperlinkButton l:Tr.Content="Church music library" NavigateUri="https://www.churchofjesuschrist.org/media/music?lang=eng" Padding="0" />
+                        <HyperlinkButton l:Tr.Content="Terms of use" NavigateUri="https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng" Padding="0" />
                     </StackPanel>
-                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Music engraving: OpenSheetMusicDisplay (BSD 3-Clause License). Instruments: GeneralUser GS sound bank by S. Christian Collins (GeneralUser GS License v2.0), played with MeltySynth by Nobuaki Tanaka (MIT License); audio output by NAudio (MIT License)." />
+                    <TextBlock Style="{StaticResource DescriptionStyle}" l:Tr.Text="Music engraving: OpenSheetMusicDisplay (BSD 3-Clause License). Instruments: GeneralUser GS sound bank by S. Christian Collins (GeneralUser GS License v2.0), played with MeltySynth by Nobuaki Tanaka (MIT License); audio output by NAudio (MIT License)." />
                 </StackPanel>
             </Border>
         </StackPanel>

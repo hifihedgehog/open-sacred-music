@@ -1,3 +1,5 @@
+using Hymns.Core.Text;
+
 namespace Hymns.Core;
 
 /// <summary>A book or collection of songs in one language, or the user's own imported music ("mine").
@@ -130,12 +132,12 @@ public static class ProgramRoles
 {
     public static string Name(ProgramRole r, string custom = "") => r switch
     {
-        ProgramRole.OpeningHymn => "Opening hymn",
-        ProgramRole.SacramentHymn => "Sacrament hymn",
-        ProgramRole.IntermediateHymn => "Intermediate hymn",
-        ProgramRole.RestHymn => "Rest hymn",
-        ProgramRole.ClosingHymn => "Closing hymn",
-        ProgramRole.MusicalNumber => "Musical number",
-        _ => string.IsNullOrWhiteSpace(custom) ? "Song" : custom.Trim(),
+        ProgramRole.OpeningHymn => L.T("Opening hymn"),
+        ProgramRole.SacramentHymn => L.T("Sacrament hymn"),
+        ProgramRole.IntermediateHymn => L.T("Intermediate hymn"),
+        ProgramRole.RestHymn => L.T("Rest hymn"),
+        ProgramRole.ClosingHymn => L.T("Closing hymn"),
+        ProgramRole.MusicalNumber => L.T("Musical number"),
+        _ => string.IsNullOrWhiteSpace(custom) ? L.T("Song") : custom.Trim(),
     };
 }

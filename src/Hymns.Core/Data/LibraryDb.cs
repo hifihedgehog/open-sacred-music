@@ -177,7 +177,7 @@ public sealed class LibraryDb : IDisposable
     {
         var list = Query("SELECT slug,title,short,sort,lang,optional,category FROM collections WHERE slug <> 'mine' ORDER BY sort",
             r => new Collection(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetString(4), r.GetInt32(5) != 0, r.GetString(6)));
-        list.Add(new Collection(Collection.Mine, "My music", "My music", 1000));
+        list.Add(new Collection(Collection.Mine, L.T("My music"), L.T("My music"), 1000));
         return list;
     }
 

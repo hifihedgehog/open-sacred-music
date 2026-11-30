@@ -1,4 +1,5 @@
 using Hymns.App.Views;
+using Hymns.Core.Text;
 using Microsoft.UI.Windowing;
 
 namespace Hymns.App.Services;
@@ -28,7 +29,7 @@ public sealed class PresenterService(AppEnvironment env, AppSettings settings)
             var a = areas[i];
             var b = a.OuterBounds;
             bool primary = a.DisplayId.Value == DisplayArea.Primary.DisplayId.Value;
-            list.Add(new Display(a.DisplayId.Value.ToString(), $"Display {i + 1}{(primary ? " (main)" : "")} — {b.Width}×{b.Height}", primary));
+            list.Add(new Display(a.DisplayId.Value.ToString(), primary ? L.F("Display {0} (main) — {1}×{2}", i + 1, b.Width, b.Height) : L.F("Display {0} — {1}×{2}", i + 1, b.Width, b.Height), primary));
         }
         return list;
     }
@@ -56,7 +57,7 @@ public sealed class PresenterService(AppEnvironment env, AppSettings settings)
         window.SetBlack(black);
         if (lastLoad != null) window.Send(lastLoad);
         StateChanged?.Invoke();
-        if (sameScreen) App.Window?.Notify("Only one display is connected, so the presenter opened in a window. Connect a projector or TV to present full screen.");
+        if (sameScreen) App.Window?.Notify(L.T("Only one display is connected, so the presenter opened in a window. Connect a projector or TV to present full screen."));
     }
 
     public void Close() { window?.Close(); window = null; }
