@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="96" alt="" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/icon-dark.png" />
+  <img src="docs/images/icon.png" width="96" alt="" />
+</picture>
 
 # Open Sacred Music
 
@@ -12,7 +15,7 @@
 [![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square)](#install)
 [![x64, ARM64, x86](https://img.shields.io/badge/PCs-x64%20%7C%20ARM64%20%7C%20x86-555?style=flat-square)](#install)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square)](#build-from-source)
-[![MIT license](https://img.shields.io/github/license/hifihedgehog/open-sacred-music?style=flat-square&color=555)](LICENSE)
+[![MIT license](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
 ### [⬇&nbsp; Download for Windows](https://github.com/hifihedgehog/open-sacred-music/releases/latest)
 
