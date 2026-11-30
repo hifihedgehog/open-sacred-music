@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ништа са овог списка не може да се пусти, па је прелудијум заустављен.",
+  "That folder can't be read, so it isn't being watched.": "Та фасцикла не може да се прочита, па се не прати.",
+  "The presenter couldn't open: {0}": "Пројекција није могла да се отвори: {0}",
+  "That didn't work: {0}": "То није успело: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Менији и дугмад апликације. Овај језик је машински преведен као груба прва верзија, па многе речи могу бити погрешне; исправке члана који течно говори овај језик су добродошле. Песме су на језицима које додате из Црквене музике.",
   "@culture": "sr-Cyrl",
   "@name": "Српски",

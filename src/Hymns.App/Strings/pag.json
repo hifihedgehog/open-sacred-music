@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Anggapo ed saya ya listaan so natogtog, kanian inmunda so prelude.",
+  "That folder can't be read, so it isn't being watched.": "Ag nabasa itan ya folder, kanian ag ya bantayan.",
+  "The presenter couldn't open: {0}": "Ag nalukasan so presenter: {0}",
+  "That didn't work: {0}": "Ag nayari itan: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Saray menu tan button na app. Say saya ya lengguahe et impatalos na makina bilang unonan borador ya ag ni ayos, kanian dakel ya salita et nayarin mali; ilalo mi so saray panangiyayos na sakey a miembro ya maabig ya mansalita na saya. Say saray kanta et walad saray lengguahe ya intamba mo manlapu ed Musika na Simbaan.",
   "@culture": "pag",
   "@name": "Pangasinan",

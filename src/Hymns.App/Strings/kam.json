@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Vai kĩndũ kĩ lisiti-nĩ ĩno kĩtonya kũthaũkwa, kwoou mũsiki wa mbee nĩwaũngama.",
+  "That folder can't be read, so it isn't being watched.": "Folida ĩsu ndĩtonya kũsomwa, kwoou ndĩĩsyawa.",
+  "The presenter couldn't open: {0}": "Kĩonany'o kĩtiatonya kũvingũka: {0}",
+  "That didn't work: {0}": "Ũu ndũkwaeka: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu na mathũkũ ma apu. Lugha ĩno yaalyũlwa nĩ kompyuta ta kĩandĩko kya mbee kĩtanatũngĩwa nesa, kwoou ndeto mbingĩ no syĩthĩwe itaĩle; nĩtũmũkĩlĩte ũlũngalyo kuma kwa mũndũ wa Kanisa wĩsĩ lugha ĩno nesa. Mbathi syũkaa na lugha ila woongela kuma Mũsiki wa Kanisa.",
   "@culture": "kam",
   "@name": "Kikamba",

@@ -76,7 +76,7 @@ public static class SetlistFiles
     {
         var sb = new StringBuilder();
         sb.AppendLine(s.Name);
-        if (s.Date is { } date) sb.AppendLine(date.ToString("dddd, MMMM d, yyyy", CultureInfo.CurrentCulture));
+        if (s.Date is { } date) sb.AppendLine(date.ToString("D", L.Culture));
         sb.AppendLine();
         var titles = db.GetCollections().ToDictionary(c => c.Slug, c => c.Title);
         foreach (var it in s.Items)
@@ -99,21 +99,21 @@ public static class SetlistFiles
         static string E(string x) => WebUtility.HtmlEncode(x);
         var titles = db.GetCollections().ToDictionary(c => c.Slug, c => c.Title);
         var sb = new StringBuilder();
-        sb.Append("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>").Append(E(s.Name)).Append("</title><style>")
+        sb.Append("<!DOCTYPE html><html lang=\"").Append(L.Culture.Name.Length > 0 ? L.Culture.Name : "en").Append("\"><head><meta charset=\"utf-8\"><title>").Append(E(s.Name)).Append("</title><style>")
           .Append("@page{margin:0.75in}body{font-family:Georgia,'Noto Serif',serif;color:#212225;margin:0;}")
           .Append("h1{font-weight:400;font-size:28px;margin:0 0 4px}p.date{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#53575B;margin:0 0 28px;font-size:15px}")
           .Append("table{border-collapse:collapse;width:100%}td{padding:10px 0;border-bottom:1px solid #E0E2E2;vertical-align:top;font-size:17px}")
           .Append("td.role{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#53575B;font-size:14px;width:34%;padding-right:16px}")
           .Append("small{display:block;color:#53575B;font-size:13px;margin-top:2px}.notes{margin-top:28px;white-space:pre-wrap;font-size:15px}</style></head><body>");
         sb.Append("<h1>").Append(E(s.Name)).Append("</h1>");
-        if (s.Date is { } date) sb.Append("<p class=\"date\">").Append(E(date.ToString("dddd, MMMM d, yyyy", CultureInfo.CurrentCulture))).Append("</p>");
+        if (s.Date is { } date) sb.Append("<p class=\"date\">").Append(E(date.ToString("D", L.Culture))).Append("</p>");
         sb.Append("<table>");
         foreach (var it in s.Items)
         {
             var song = db.GetSong(it.SongId);
             if (song == null) continue;
             string book = titles.GetValueOrDefault(song.Collection, "");
-            string num = song.Collection == Collection.Mine || song.Number.Length == 0 ? "" : (song.Collection == "childrens-songbook" ? L.F("{0}, {1}", book, song.Number) : L.F("{0}, no. {1}", book, song.Number));
+            string num = song.Collection == Collection.Mine || song.Number.Length == 0 ? "" : (Hymns.Core.Collection.ByPage(song.Collection) ? L.F("{0}, {1}", book, song.Number) : L.F("{0}, no. {1}", book, song.Number));
             sb.Append("<tr><td class=\"role\">").Append(E(ProgramRoles.Name(it.Role, it.Label))).Append("</td><td>")
               .Append("“").Append(E(song.Title)).Append("”");
             if (num.Length > 0) sb.Append("<small>").Append(E(num)).Append("</small>");

@@ -23,7 +23,7 @@ sealed class SetupForm : Form
     readonly CheckBox option = new();
     readonly Button primary = new(), secondary = new();
     readonly CancellationTokenSource cts = new();
-    bool busy, finished;
+    bool busy, finished, closeWhenDone;
 
     static readonly Color Brand = Color.FromArgb(0x00, 0x61, 0x84);
 
@@ -160,7 +160,7 @@ sealed class SetupForm : Form
             secondary.Visible = false;
             primary.Focus();
         }
-        catch (OperationCanceledException) { Close(); }
+        catch (OperationCanceledException) { closeWhenDone = true; }
         catch (Exception ex)
         {
             title.Text = "Open Sacred Music wasn't installed";
@@ -174,12 +174,25 @@ sealed class SetupForm : Form
             primary.Enabled = true;
             secondary.Visible = false;
         }
-        finally { busy = false; }
+        finally
+        {
+            busy = false;
+            if (closeWhenDone) BeginInvoke(new Action(Close));
+        }
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        if (busy) cts.Cancel();
+        // Mid-install, Cancel stops the install and the window closes once it has stopped and tidied up.
+        if (busy)
+        {
+            e.Cancel = true;
+            closeWhenDone = true;
+            cts.Cancel();
+            secondary.Enabled = false;
+            status.Text = "Cancelling…";
+            return;
+        }
         base.OnFormClosing(e);
     }
 

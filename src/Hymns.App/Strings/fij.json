@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "E sega ni dua na ka ena lisi oqo e rawa ni vakatagitaki, sa mani vakacegu na ivakatagi ni vakarau.",
+  "That folder can't be read, so it isn't being watched.": "E sega ni rawa ni wiliki na fola oqo, sa sega kina ni vakaraici.",
+  "The presenter couldn't open: {0}": "E sega ni rawa ni dolavi na Vakaraitaki: {0}",
+  "That didn't work: {0}": "E sega ni rawa: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Na menu kei na bateni ni app. Na vosa oqo e vakadewataki ena misini me ivakatagedegede taumada, kena vuna e levu na vosa e rawa ni cala; e ciqomi vakamarau na veivakadodonutaki mai vua e dua na lewe ni Lotu e kila vinaka na vosa oqo. Na sere era lako mai ena vosa o vakuria mai na Sere ni Lotu.",
   "@culture": "fj",
   "@name": "Vosa vakaviti",

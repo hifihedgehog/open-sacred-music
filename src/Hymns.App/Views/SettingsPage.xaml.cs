@@ -106,7 +106,7 @@ public sealed partial class SettingsPage : Page
         var folder = await shell.PickFolderAsync();
         if (folder == null) return;
         s.WatchFolder = folder;
-        App.Get<FolderWatcher>().Start();
+        if (!App.Get<FolderWatcher>().Start()) App.Window!.Notify(L.T("That folder can't be read, so it isn't being watched."), isError: true);
         UpdateWatch();
     }
 
@@ -149,7 +149,7 @@ public sealed partial class SettingsPage : Page
             {
                 Directory.CreateDirectory(target);
                 db.BackupTo(Path.Combine(target, "library.db"));
-                foreach (var sub in new[] { "Music", "Downloads" })
+                foreach (var sub in new[] { "Music", "Downloads", "Audio" })   // Audio: recordings kept for offline
                 {
                     string src = Path.Combine(env.DataFolder, sub);
                     if (!Directory.Exists(src)) continue;
@@ -220,7 +220,7 @@ public sealed partial class SettingsPage : Page
     // ---------------- backup ----------------
     async void Backup_Click(object sender, RoutedEventArgs e)
     {
-        var path = await shell.PickSaveFileAsync(L.F("Open Sacred Music backup {0}", DateTime.Now.ToString("yyyy-MM-dd")), L.T("Open Sacred Music backup"), ".zip");
+        var path = await shell.PickSaveFileAsync(L.F("Open Sacred Music backup {0}", DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)), L.T("Open Sacred Music backup"), ".zip");
         if (path == null) return;
         try
         {
@@ -259,9 +259,15 @@ public sealed partial class SettingsPage : Page
 
     void BuildOfflineScopes()
     {
-        bool added = db.GetCollections().Any(c => c.Optional);
-        string all = added ? L.T("Every collection in your library") : L.T("All three books");
-        var scopes = new List<Scope> { new(all, all, () => db.GetAllSongs().Where(s => s.Collection != Hymns.Core.Collection.Mine)) };
+        // First the three built-in books (what "Download all for offline" in the library promises), then everything.
+        var builtIn = db.GetCollections().Where(c => !c.Optional && !c.IsMine).Select(c => c.Slug).ToHashSet();
+        string three = L.T("All three books");
+        var scopes = new List<Scope> { new(three, three, () => db.GetAllSongs().Where(s => builtIn.Contains(s.Collection))) };
+        if (db.GetCollections().Any(c => c.Optional))
+        {
+            string all = L.T("Every collection in your library");
+            scopes.Add(new(all, all, () => db.GetAllSongs().Where(s => s.Collection != Hymns.Core.Collection.Mine)));
+        }
         foreach (var c in db.GetCollections().Where(c => !c.IsMine)) { var slug = c.Slug; scopes.Add(new(c.Title, c.Title, () => db.GetSongs(slug))); }
         string favorites = L.T("Favorites");
         scopes.Add(new(favorites, favorites, () => db.GetFavorites()));

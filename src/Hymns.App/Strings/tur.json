@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Bu listede çalınabilecek hiçbir şey yok, bu yüzden prelüd durdu.",
+  "That folder can't be read, so it isn't being watched.": "O klasör okunamıyor, bu yüzden izlenmiyor.",
+  "The presenter couldn't open: {0}": "Sunum ekranı açılamadı: {0}",
+  "That didn't work: {0}": "Bu işlem başarısız oldu: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Uygulamanın menüleri ve düğmeleri. Bu dil, kaba bir ilk taslak olarak makine çevirisiyle hazırlandı, bu yüzden birçok kelime yanlış olabilir; dili akıcı konuşan bir üyenin düzeltmeleri memnuniyetle karşılanır. Şarkılar, Kilise müziği bölümünden eklediğiniz dillerde gelir.",
   "@culture": "tr",
   "@name": "Türkçe",

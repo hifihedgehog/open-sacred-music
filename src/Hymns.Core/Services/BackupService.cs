@@ -55,29 +55,50 @@ public static class BackupService
         return staging;
     }
 
-    /// <summary>Called at start-up, before the database opens: applies a staged restore.</summary>
+    /// <summary>Called at start-up, before the database opens: applies a staged restore. The current library
+    /// is set aside first and put back if anything can't be moved (a file open in another app, say),
+    /// so a restore either happens completely or not at all; it's tried again on the next start.</summary>
     public static bool ApplyPending(string dataFolder)
     {
         string staging = Path.Combine(dataFolder, "restore-pending");
         if (!Directory.Exists(staging) || !File.Exists(Path.Combine(staging, "library.db"))) return false;
-        foreach (var name in new[] { "library.db", "library.db-wal", "library.db-shm" })
+        string aside = Path.Combine(dataFolder, "restore-previous");
+        if (Directory.Exists(aside)) Directory.Delete(aside, true);
+        Directory.CreateDirectory(aside);
+
+        var incoming = Directory.EnumerateFileSystemEntries(staging).Select(Path.GetFileName).OfType<string>()
+            .Where(n => n != Marker)
+            .OrderBy(n => n == "library.db" ? 1 : 0)   // the database goes in last
+            .ToList();
+        // Folders first: they're the likeliest to be in use, and nothing has changed yet if they are.
+        var replaced = new[] { "Music", "Downloads" }.Concat(incoming.Where(n => n is not ("Music" or "Downloads")))
+            .Concat(["library.db", "library.db-wal", "library.db-shm"]).Distinct().ToList();
+
+        var setAside = new List<string>();
+        var movedIn = new List<string>();
+        try
         {
-            string f = Path.Combine(dataFolder, name);
-            if (File.Exists(f)) File.Delete(f);
+            foreach (var n in replaced)
+                if (Move(Path.Combine(dataFolder, n), Path.Combine(aside, n))) setAside.Add(n);
+            foreach (var n in incoming)
+                if (Move(Path.Combine(staging, n), Path.Combine(dataFolder, n))) movedIn.Add(n);
         }
-        foreach (var sub in new[] { "Music", "Downloads" })
+        catch
         {
-            string d = Path.Combine(dataFolder, sub);
-            if (Directory.Exists(d)) Directory.Delete(d, true);
+            // Put everything back as it was, and keep the staged backup for the next try.
+            foreach (var n in movedIn) try { Move(Path.Combine(dataFolder, n), Path.Combine(staging, n)); } catch { }
+            foreach (var n in setAside) try { Move(Path.Combine(aside, n), Path.Combine(dataFolder, n)); } catch { }
+            throw;
         }
-        foreach (var f in Directory.EnumerateFiles(staging, "*", SearchOption.AllDirectories))
-        {
-            string dest = Path.Combine(dataFolder, Path.GetRelativePath(staging, f));
-            if (Path.GetFileName(f) == Marker) continue;
-            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-            File.Move(f, dest, overwrite: true);
-        }
-        Directory.Delete(staging, true);
+        try { Directory.Delete(staging, true); } catch { }
+        try { Directory.Delete(aside, true); } catch { }
         return true;
+    }
+
+    static bool Move(string from, string to)
+    {
+        if (Directory.Exists(from)) { Directory.Move(from, to); return true; }
+        if (File.Exists(from)) { File.Move(from, to); return true; }
+        return false;
     }
 }

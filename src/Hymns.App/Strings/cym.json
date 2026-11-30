@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Does dim byd yn y rhestr hon y gellir ei chwarae, felly mae'r preliwd wedi stopio.",
+  "That folder can't be read, so it isn't being watched.": "Methu darllen y ffolder honno, felly nid yw'n cael ei gwylio.",
+  "The presenter couldn't open: {0}": "Methu agor y cyflwynydd: {0}",
+  "That didn't work: {0}": "Ni weithiodd hynny: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Dewislenni a botymau'r ap. Cafodd yr iaith hon ei chyfieithu gan beiriant fel drafft cyntaf bras, felly gall llawer o eiriau fod yn anghywir; croesewir cywiriadau gan aelod sy'n rhugl yn yr iaith. Daw caneuon yn yr ieithoedd rydych yn eu hychwanegu o Gerddoriaeth yr Eglwys.",
   "@culture": "cy",
   "@name": "Cymraeg",

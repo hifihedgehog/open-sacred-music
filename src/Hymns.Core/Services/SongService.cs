@@ -27,7 +27,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         if (NeedsDownload(song) && song.Collection != Collection.Mine)
         {
             progress?.Report(L.T("Getting this song from the Church music library…"));
-            await DownloadAsync(song, ct);
+            await DownloadSongAsync(song, ct);
             (music, pdf, text, audio) = db.GetFiles(id);
             song = db.GetSong(id)!;
         }
@@ -72,7 +72,18 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
     }
 
     /// <summary>Fetches a song's words and music from the Church music library and stores them.</summary>
-    public Task DownloadSongAsync(Song song, CancellationToken ct = default) => DownloadAsync(song, ct);
+    public Task DownloadSongAsync(Song song, CancellationToken ct = default) => Once("song:" + song.Id, () => DownloadAsync(song, ct));
+
+    // A song or recording being fetched (by the offline download and by opening it, say) is fetched once;
+    // everyone asking waits for the same download.
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<Task>> inFlight = new();
+
+    async Task Once(string key, Func<Task> start)
+    {
+        var job = inFlight.GetOrAdd(key, _ => new Lazy<Task>(start));
+        try { await job.Value; }
+        finally { inFlight.TryRemove(new KeyValuePair<string, Lazy<Task>>(key, job)); }
+    }
 
     async Task DownloadAsync(Song song, CancellationToken ct)
     {
@@ -82,7 +93,9 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         string dir = Path.Combine(db.Paths.DownloadsFolder, song.Collection);
         Directory.CreateDirectory(dir);
         string textPath = Path.Combine(dir, song.Slug + ".json");
-        await File.WriteAllTextAsync(textPath, dl.DetailsJson, ct);
+        string textTmp = textPath + "." + Guid.NewGuid().ToString("N")[..8] + ".part";
+        await File.WriteAllTextAsync(textTmp, dl.DetailsJson, ct);
+        File.Move(textTmp, textPath, overwrite: true);
         string? musicPath = null, pdfPath = null;
         if (dl.MxlUrl != null) { musicPath = Path.Combine(dir, song.Slug + ".mxl"); await library.DownloadAsync(dl.MxlUrl, musicPath, ct); }
         if (dl.PdfUrl != null) { pdfPath = Path.Combine(dir, song.Slug + ".pdf"); await library.DownloadAsync(dl.PdfUrl, pdfPath, ct); }
@@ -154,7 +167,7 @@ public sealed class SongService(LibraryDb db, ChurchMusicLibrary library)
         string? url = vocal ? song.VocalUrl : song.AccompanimentUrl;
         if (string.IsNullOrEmpty(url)) throw new FileNotFoundException(L.T("There's no recording for this song."));
         string path = RecordingPath(song, vocal);
-        if (!File.Exists(path)) await library.DownloadAsync(url, path, ct, parts, onBytes);
+        if (!File.Exists(path)) await Once("rec:" + path, () => File.Exists(path) ? Task.CompletedTask : library.DownloadAsync(url, path, ct, parts, onBytes));
         return path;
     }
 }

@@ -20,6 +20,7 @@ public sealed partial class LibraryPage : Page
     string numberBuffer = "";
     DispatcherTimer? numberTimer, filterTimer;
     bool loading;
+    string? shownParam, shownBooks;
 
     public LibraryPage()
     {
@@ -33,7 +34,12 @@ public sealed partial class LibraryPage : Page
         base.OnNavigatedTo(e);
         string param = e.Parameter as string ?? "library";
         loading = true;
-        if (e.NavigationMode == NavigationMode.Back && Vm.Mode == (param.StartsWith("search:") ? "search" : param))
+        // Back to the same list (the page is kept): just refresh it. A different search, or collections
+        // added or removed meanwhile, start it over.
+        string books = string.Join("|", App.Get<Hymns.Core.Data.LibraryDb>().GetCollections().Select(c => c.Slug));
+        bool same = e.NavigationMode == NavigationMode.Back && param == shownParam && books == shownBooks;
+        shownParam = param; shownBooks = books;
+        if (same)
         {
             Vm.Reload();   // favorites may have changed
         }
@@ -288,8 +294,12 @@ public sealed partial class LibraryPage : Page
 
     async void AddMusic_Click(object sender, RoutedEventArgs e)
     {
-        var files = await App.Get<WindowsShell>().PickFilesAsync(ImportService.Extensions);
-        if (files.Count > 0) Import(files);
+        try
+        {
+            var files = await App.Get<WindowsShell>().PickFilesAsync(ImportService.Extensions);
+            if (files.Count > 0) Import(files);
+        }
+        catch (Exception ex) { App.Window!.Notify(L.F("That didn't work: {0}", ex.Message), isError: true); }
     }
 
     void Import(IReadOnlyList<string> files)
@@ -316,9 +326,13 @@ public sealed partial class LibraryPage : Page
     {
         DropHint.Visibility = Visibility.Collapsed;
         if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return;
-        var items = await e.DataView.GetStorageItemsAsync();
-        var paths = items.OfType<StorageFile>().Select(f => f.Path).Where(p => !string.IsNullOrEmpty(p)).ToList();
-        if (paths.Count > 0) App.Window!.OpenFiles(paths);
+        try
+        {
+            var items = await e.DataView.GetStorageItemsAsync();
+            var paths = items.OfType<StorageFile>().Select(f => f.Path).Where(p => !string.IsNullOrEmpty(p)).ToList();
+            if (paths.Count > 0) App.Window!.OpenFiles(paths);
+        }
+        catch (Exception ex) { App.Window!.Notify(L.F("That didn't work: {0}", ex.Message), isError: true); }
     }
 
     // ---------------- context menu ----------------

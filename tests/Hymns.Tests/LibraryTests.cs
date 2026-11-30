@@ -343,7 +343,7 @@ public class LibraryTests(LibraryFixture f) : IClassFixture<LibraryFixture>
     }
 }
 
-public class TextTests
+public class TextTests(LibraryFixture f) : IClassFixture<LibraryFixture>
 {
     [Fact]
     public void ParsesVerseHtml()
@@ -376,5 +376,88 @@ public class TextTests
     [InlineData("\"shadows flee\"", "\"shadows flee\"")]
     [InlineData("Zion’s", "\"Zion's\"*")]
     [InlineData("  ", "")]
+    [InlineData("Latter-day", "\"Latter\"* AND \"day\"*")]          // punctuation separates words, as in the index
+    [InlineData("हिंदी", "\"हिंदी\"*")]                               // vowel signs stay in the word
     public void BuildsSearchQueries(string input, string expected) => Assert.Equal(expected, LibraryDb.FtsQuery(input));
+
+    [Fact]
+    public void SearchesAcrossPunctuationAndOddCharacters()
+    {
+        Assert.NotEmpty(f.Db.Search("Latter-day"));
+        // Topics and names with an apostrophe, an ampersand or an accent (stored escaped in JSON) still filter.
+        foreach (var tag in f.Db.AllTags().Where(t => t.Any(ch => ch is '\'' or '&' || ch > 127)).Take(5))
+            Assert.NotEmpty(f.Db.Search("", new LibraryDb.SearchFilter(Tag: tag)));
+        foreach (var person in f.Db.AllPeople().Where(t => t.Any(ch => ch is '\'' || ch > 127)).Take(5))
+            Assert.NotEmpty(f.Db.Search("", new LibraryDb.SearchFilter(Person: person)));
+        Assert.Contains(f.Db.Search("", new LibraryDb.SearchFilter(Person: "parley p. pratt")), s => s.Id == "hymns/the-morning-breaks");
+    }
+}
+
+/// <summary>A library of its own, for tests that change it.</summary>
+public sealed class LibraryUpdateTests : IDisposable
+{
+    readonly string folder = Path.Combine(Path.GetTempPath(), "hymns-tests-" + Guid.NewGuid().ToString("N"));
+    readonly LibraryDb db;
+
+    public LibraryUpdateTests()
+    {
+        db = new LibraryDb(new LibraryPaths(TestData.SeedFolder, folder));
+        db.EnsureSeed();
+    }
+
+    public void Dispose()
+    {
+        db.Dispose();
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        try { Directory.Delete(folder, true); } catch { }
+    }
+
+    [Fact]
+    public void AnAppUpdateKeepsWhatTheUserAdded()
+    {
+        // A recording attached to a built-in hymn, and a new release added by "Check for new songs".
+        string mp3 = Path.Combine(folder, "Music", "mine.mp3");
+        Directory.CreateDirectory(Path.GetDirectoryName(mp3)!);
+        File.WriteAllBytes(mp3, [1, 2, 3]);
+        db.SetFiles("hymns/the-morning-breaks", audio: mp3);
+        db.MergeCatalog(new SeedCollection { Slug = "hymns", Title = "Hymns", Short = "Hymns", Songs = [new SeedSong { Number = "9999", Title = "A New Release", Slug = "a-new-release" }] });
+        db.SetFavorite("hymns/a-new-release", true);
+
+        db.SetMeta("seed_version", "older");
+        Assert.True(db.EnsureSeed());
+
+        Assert.Equal(mp3, db.GetFiles("hymns/the-morning-breaks").audio);
+        Assert.NotNull(db.GetSong("hymns/a-new-release"));
+        Assert.True(db.IsFavorite("hymns/a-new-release"));
+        Assert.Equal(341, db.GetSongs("hymns").Count(s => s.Slug != "a-new-release"));
+    }
+
+    [Fact]
+    public void RemovingDownloadsTakesTheirWordsOutOfSearch()
+    {
+        db.MergeCatalog(new SeedCollection { Slug = "hymns", Title = "Hymns", Short = "Hymns", Songs = [new SeedSong { Number = "9998", Title = "Downloaded Song", Slug = "downloaded-song" }] });
+        string text = Path.Combine(folder, "Downloads", "hymns", "downloaded-song.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(text)!);
+        File.WriteAllText(text, File.ReadAllText(Path.Combine(TestData.SeedFolder, "hymns", "the-morning-breaks.json")).Replace("shadows flee", "zebras quietly wander"));
+        db.CompleteDownload("hymns/downloaded-song", null, null, text);
+        Assert.Contains(db.Search("zebras quietly wander"), s => s.Id == "hymns/downloaded-song");
+
+        db.ForgetDownloadedSongs();
+        Assert.DoesNotContain(db.Search("zebras quietly wander"), s => s.Id == "hymns/downloaded-song");
+        Assert.NotNull(db.GetSong("hymns/downloaded-song"));
+    }
+
+    [Fact]
+    public void DownloadsFromManyThreadsAtOnce()
+    {
+        // The offline downloader finishes songs on many threads while the window reads the library.
+        var ids = db.GetSongs("childrens-songbook").Take(40).Select(s => s.Id).ToList();
+        Parallel.ForEach(ids, new ParallelOptions { MaxDegreeOfParallelism = 8 }, id =>
+        {
+            db.CompleteDownload(id, null, null, null);
+            db.Search("child");
+            db.SaveSetlist(new Setlist { Name = "t" });
+        });
+        Assert.Equal(40, db.GetSetlists().Count(s => s.Name == "t"));
+    }
 }

@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ii list me koi gaana nahi baj sake, isliye prelude ruk gais.",
+  "That folder can't be read, so it isn't being watched.": "Uu folder padha nahi jaae sake, isliye ouske nahi dekha jaat hai.",
+  "The presenter couldn't open: {0}": "Dikhaane waala screen nahi khul sakis: {0}",
+  "That didn't work: {0}": "Uu kaam nahi karis: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "App ke menu aur button. Ii bhasha machine se pahila kachcha draft ke roop me anuvaad kara gais, isliye bahut shabd galat ho sake hai; koi member jon ii bhasha achchha se bole, uske sudhaar ke swagat hai. Gaana un bhasha me aawe hai jo aap Girja ke sangeet se jodo.",
   "@culture": "hif",
   "@name": "Fiji Hindi",

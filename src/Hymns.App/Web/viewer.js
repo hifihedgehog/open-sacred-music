@@ -389,7 +389,9 @@
   async function doRender(reload) {
     const s = st.song;
     if (!s) return;
-    const isPdf = st.view === "pdf" || (!s.xml && s.pdfUrl);
+    // The printed page shows when it's asked for, or in place of music the song doesn't have.
+    // Words always show the words.
+    const isPdf = !!s.pdfUrl && (st.view === "pdf" || (st.view === "music" && !s.xml));
     page.hidden = !!isPdf;
     pdf.hidden = !isPdf;
     document.body.classList.toggle("words-view", st.view === "words");
@@ -582,13 +584,14 @@
     // so the marks sit on their notes. Otherwise the music reflows freely and marks show only when
     // the layout happens to match; a button offers to switch to the marks' layout.
     const self = { lw: 0, pinned: false };
-    let strokes = [], on = false, tool = "pen", color = "#B00504", drawing = null, saveTimer = null;
+    let strokes = [], on = false, tool = "pen", color = "#B00504", drawing = null, saveTimer = null, unsaved = null;
     const NS = "http://www.w3.org/2000/svg";
     const widths = { pen: 2.2, highlighter: 14 };
     const restoreBtn = $("#inkRestore");
     restoreBtn.addEventListener("click", () => { self.pinned = true; restoreBtn.hidden = true; render(); });
 
     function load(ink) {
+      flush();   // marks just made belong to the song and layout being left
       strokes = []; self.lw = 0; self.pinned = false;
       restoreBtn.hidden = true;
       if (ink && ink.json) {
@@ -637,9 +640,15 @@
       const pr = page.getBoundingClientRect(), o = origin(), k = scale();
       return [Math.round(((e.clientX - pr.left - o.x) / k) * 10) / 10, Math.round(((e.clientY - pr.top - o.y) / k) * 10) / 10];
     }
+    // Saved a moment after the last change, for the song and layout they were made on.
     function save() {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => post({ type: "ink", layoutKey: st.layoutKey, json: strokes.length ? JSON.stringify({ lw: self.lw, strokes }) : "" }), 400);
+      unsaved = { type: "ink", songId: st.song ? st.song.id : "", layoutKey: st.layoutKey, json: strokes.length ? JSON.stringify({ lw: self.lw, strokes }) : "" };
+      saveTimer = setTimeout(flush, 400);
+    }
+    function flush() {
+      clearTimeout(saveTimer);
+      if (unsaved) { post(unsaved); unsaved = null; }
     }
     function eraseAt(x, y) {
       const r = 8 / scale();
@@ -687,7 +696,7 @@
       if (m.tool) { tool = m.tool; document.body.classList.toggle("erasing", tool === "eraser"); }
       if (m.color) color = m.color;
       if (m.clear) { strokes = []; self.lw = 0; self.pinned = false; draw(); save(); render(); }
-      if (m.undo) { strokes.pop(); if (!strokes.length) self.lw = 0; draw(); save(); }
+      if (m.undo && on && strokes.length) { strokes.pop(); if (!strokes.length) self.lw = 0; draw(); save(); }
     };
     return self;
   })();

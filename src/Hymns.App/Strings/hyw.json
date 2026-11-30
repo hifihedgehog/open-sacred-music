@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Այս ցանկին մէջ ոչինչ կարելի չէ նուագել, ուստի նախերգանքը դադրեցաւ։",
+  "That folder can't be read, so it isn't being watched.": "Այդ թղթապանակը կարելի չէ կարդալ, ուստի չի հսկուիր։",
+  "The presenter couldn't open: {0}": "Ցուցադրիչը չկրցաւ բացուիլ՝ {0}",
+  "That didn't work: {0}": "Չյաջողեցաւ՝ {0}",
   "@culture": "hyw",
   "@name": "արեւմտահայերէն",
   "@machine": true,

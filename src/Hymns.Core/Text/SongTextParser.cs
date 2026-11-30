@@ -116,7 +116,7 @@ public static class Citation
     {
         if (song.Collection == Collection.Mine || string.IsNullOrEmpty(song.Number)) return L.F("“{0}”", song.Title);
         // The Children's Songbook is cited by page; the hymnbooks by number.
-        return song.Collection == "childrens-songbook"
+        return Hymns.Core.Collection.ByPage(song.Collection)
             ? L.F("“{0},” {1}, {2}", song.Title, collectionTitle, song.Number)
             : L.F("“{0},” {1}, no. {2}", song.Title, collectionTitle, song.Number);
     }

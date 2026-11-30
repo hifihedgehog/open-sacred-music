@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Majun ta jun ri nitikïr nitzij pa re cholajem re', rma ri' xtane' ri preludio.",
+  "That folder can't be read, so it isn't being watched.": "Man nitikïr ta nisik'ïx ri yakwuj ri', rma ri' man nitzu' ta.",
+  "The presenter couldn't open: {0}": "Man xtikïr ta xjaq ri presentador: {0}",
+  "That didn't work: {0}": "Man xel ta: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ri taq rumenú chuqa' taq rupitz'b'al ri chokoy. Re ch'ab'äl re' xjalwachïx rik'in jun ch'akulab'äl achi'el jun nab'ey tz'ib'anïk, rumal ri' k'ïy taq tzij rik'in jub'a' yesach; ütz ri taq ch'ojinïk nub'än jun rachi'il ri Iglesia ri ütz nich'on pa re ch'ab'äl re'. Ri taq b'ix e k'o pa ri taq ch'ab'äl natz'aqatisaj pa Q'ojom richin ri Iglesia.",
   "@culture": "cak",
   "@name": "Cakchiquel",

@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "لا يمكن تشغيل أي شيء في هذه القائمة، لذا توقفت الموسيقى التمهيدية.",
+  "That folder can't be read, so it isn't being watched.": "تعذّرت قراءة هذا المجلد، لذا لا تتم مراقبته.",
+  "The presenter couldn't open: {0}": "تعذّر فتح شاشة العرض: {0}",
+  "That didn't work: {0}": "لم ينجح ذلك: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "قوائم التطبيق وأزراره. تُرجمت هذه اللغة آليًا كمسودة أولى تقريبية، لذا قد تكون كلمات كثيرة خاطئة؛ ونرحّب بتصحيحات أي عضو يتقن هذه اللغة. تأتي الأغاني باللغات التي تضيفها من «موسيقى الكنيسة».",
   "@culture": "ar",
   "@name": "العربية",

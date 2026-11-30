@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Akukho okungadlalwa kulolu hlu, ngalokho umculo wokungena umile.",
+  "That folder can't be read, so it isn't being watched.": "Ifolda leyo ayikghoni ukufundwa, ngalokho ayiqaphelwa.",
+  "The presenter couldn't open: {0}": "Isibonisi sehlulekile ukuvuleka: {0}",
+  "That didn't work: {0}": "Kwehlulekile: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Amamenyu lezinkinobho ze-app. Lolu limi luhumutshwe ngomtshina njengesibhalo sokuthoma esingakalungiswa, ngakho amazwi amanengi angaba akasilo; ukulungiswa lilunga elikhuluma ilimi leli kuhle kwamukelekile. Izingoma ziza ngezilimi ozengeza kuMculo weBandla.",
   "@culture": "nr",
   "@name": "isiNdebele",

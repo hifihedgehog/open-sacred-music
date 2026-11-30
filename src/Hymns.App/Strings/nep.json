@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "यो सूचीमा बजाउन मिल्ने केही छैन, त्यसैले प्रारम्भिक संगीत रोकियो।",
+  "That folder can't be read, so it isn't being watched.": "त्यो फोल्डर पढ्न सकिएन, त्यसैले त्यसलाई हेरिँदैन।",
+  "The presenter couldn't open: {0}": "प्रस्तुतकर्ता खोल्न सकिएन: {0}",
+  "That didn't work: {0}": "त्यो सफल भएन: {0}",
   "@culture": "ne",
   "@name": "नेपाली",
   "@machine": true,

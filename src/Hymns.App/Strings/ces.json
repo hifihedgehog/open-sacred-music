@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nic z tohoto seznamu nelze přehrát, proto se předehra zastavila.",
+  "That folder can't be read, so it isn't being watched.": "Tuto složku nelze přečíst, proto se nesleduje.",
+  "The presenter couldn't open: {0}": "Prezentaci se nepodařilo otevřít: {0}",
+  "That didn't work: {0}": "Nepodařilo se: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Nabídky a tlačítka aplikace. Tento jazyk byl přeložen strojově jako hrubý první návrh, takže mnoho slov může být špatně; opravy od člena, který jazyk plynně ovládá, uvítáme. Písně jsou v jazycích, které přidáte z Hudby Církve.",
   "@culture": "cs",
   "@name": "Česky",

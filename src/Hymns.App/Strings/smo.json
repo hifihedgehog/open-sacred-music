@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "E leai se mea i lenei lisi e mafai ona taina, o lea ua taofi ai le musika amata.",
+  "That folder can't be read, so it isn't being watched.": "E le mafai ona faitau lena pusa faila, o lea e le o matamata ai.",
+  "The presenter couldn't open: {0}": "E le mafai ona tatala le faaaliga: {0}",
+  "That didn't work: {0}": "E lei manuia lena: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "O lisi filifiliga ma faamau o le polokalame. O lenei gagana na faaliliu e se masini o se ata muamua faataitai, o lea e ono sese le tele o upu; e talia ma le fiafia faasa'oga a se tagata o le Ekalesia e tautala lelei i le gagana. E maua pese i gagana e te faaopoopo mai le Musika a le Ekalesia.",
   "@culture": "sm",
   "@name": "Gagana Samoa",

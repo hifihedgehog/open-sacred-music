@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Baba n̄kpọ ke udịm emi ikemeke ndibre, ntre ikwọ mbemiso mbono ama atre.",
+  "That folder can't be read, so it isn't being watched.": "Ikemeke ndikot fọlda oro, ntre ẹkpeseke enye.",
+  "The presenter couldn't open: {0}": "Ikemeke ndiberede skrin ndiwụt: {0}",
+  "That didn't work: {0}": "Oro ikanamke utom: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Mme menu ye button app. Masịn ekekabade usem emi nte akpa uwetn̄wed oro mîfọnke, ntre ediwak ikọ ẹkeme ndidue; imọ ikama ndinen̄ede emi andibuana ke Ufọk Abasi oro ọfiọkde usem emi nti anamde. Mme ikwọ ẹdi ke usem oro afo adiande ke Ikwọ Ufọk Abasi.",
   "@culture": "efi",
   "@name": "Efik",

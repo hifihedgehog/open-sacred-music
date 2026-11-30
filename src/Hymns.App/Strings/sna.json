@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Hapana chiri murondedzero iyi chinogona kuridzwa, saka mimhanzi yekutanga yamira.",
+  "That folder can't be read, so it isn't being watched.": "Foodha iyoyo hairi kuverengeka, saka hairi kutariswa.",
+  "The presenter couldn't open: {0}": "Chiratidziri hachina kukwanisa kuvhurwa: {0}",
+  "That didn't work: {0}": "Hazvina kushanda: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Mamenu nemabhatani eapp. Mutauro uyu wakashandurwa nemuchina sedhirafiti yekutanga isina kukwana, saka mazwi mazhinji angave asina kururama; kugadzirisa kwenhengo inogona mutauro uyu zvakanaka kunogamuchirwa. Nziyo dzinouya mumitauro yaunowedzera kubva muMimhanzi yeChechi.",
   "@culture": "sn",
   "@name": "Shona",

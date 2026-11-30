@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Xejn f'din il-lista ma jista' jindaqq, għalhekk il-preludju waqaf.",
+  "That folder can't be read, so it isn't being watched.": "Dak il-folder ma jistax jinqara, għalhekk mhux qed jiġi osservat.",
+  "The presenter couldn't open: {0}": "Il-preżentatur ma setax jinfetaħ: {0}",
+  "That didn't work: {0}": "Ma ħadimx: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Il-menus u l-buttuni tal-app. Din il-lingwa ġiet tradotta bil-magna bħala abbozz inizjali mhux irfinut, għalhekk ħafna kliem jista' jkun ħażin; korrezzjonijiet minn membru li jitkellem il-lingwa sew huma milqugħa. Il-kanzunetti jiġu bil-lingwi li żżid minn Mużika tal-Knisja.",
   "@culture": "mt",
   "@name": "Malti",

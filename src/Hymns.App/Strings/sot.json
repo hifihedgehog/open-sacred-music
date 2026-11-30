@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ha ho letho lenaneng lena le ka letswang, ka hona mmino wa pele ho seboka o emile.",
+  "That folder can't be read, so it isn't being watched.": "Foltara eo ha e balehe, ka hona ha e shebellwe.",
+  "The presenter couldn't open: {0}": "Pontsho ha e a kgona ho bulwa: {0}",
+  "That didn't work: {0}": "Hoo ha ho a sebetsa: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Dimenyu le dikonopo tsa app. Puo ena e fetoletswe ka motjhini e le moralo wa pele o sa phethahalang, kahoo mantswe a mangata a ka nna a fosahetse; ditokiso tsa setho se tsebang puo ena hantle di a amohelwa. Dipina di tla ka dipuo tseo o di kenyang ho tswa ho Mmino wa Kereke.",
   "@culture": "st",
   "@name": "Sesotho",

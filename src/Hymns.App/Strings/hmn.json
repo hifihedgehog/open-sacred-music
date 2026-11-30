@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Tsis muaj ib yam hauv daim npe no tso tau, yog li cov nkauj ua ntej kev sib ntsib nres lawm.",
+  "That folder can't be read, so it isn't being watched.": "Nyeem tsis tau lub nplaub tshev ntawd, yog li tsis saib xyuas nws.",
+  "The presenter couldn't open: {0}": "Qhib tsis tau lub tso saib: {0}",
+  "That didn't work: {0}": "Ua tsis tau: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Lub app cov ntawv qhia thiab cov khawm. Yam lus no yog tshuab txhais ua thawj daim qauv xwb, yog li ntau lo lus yuav tsis yog; peb txais tos ib tug tswv cuab uas hais tau yam lus no zoo los pab kho. Cov nkauj yog ua cov lus uas koj ntxiv los ntawm Nkauj Lub Koom Txoos.",
   "@culture": "hmn",
   "@name": "Hmoob",

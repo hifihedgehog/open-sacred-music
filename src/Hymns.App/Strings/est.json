@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Selles nimekirjas pole midagi, mida saaks esitada, seega eelmäng peatus.",
+  "That folder can't be read, so it isn't being watched.": "Seda kausta ei saa lugeda, seega seda ei jälgita.",
+  "The presenter couldn't open: {0}": "Esitlusekraani ei saanud avada: {0}",
+  "That didn't work: {0}": "See ei õnnestunud: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Rakenduse menüüd ja nupud. See keel on masintõlgitud esialgse toore mustandina, seega võivad paljud sõnad olla valed; ootame parandusi liikmelt, kes räägib seda keelt soravalt. Laulud on keeltes, mille lisate jaotisest Kiriku muusika.",
   "@culture": "et",
   "@name": "Eesti",

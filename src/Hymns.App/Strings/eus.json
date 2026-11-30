@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Zerrenda honetako ezer ezin da jo, beraz preludioa gelditu egin da.",
+  "That folder can't be read, so it isn't being watched.": "Karpeta hori ezin da irakurri, beraz ez da zaintzen ari.",
+  "The presenter couldn't open: {0}": "Ezin izan da aurkezpena ireki: {0}",
+  "That didn't work: {0}": "Horrek ez du funtzionatu: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Aplikazioaren menuak eta botoiak. Hizkuntza hau itzulpen automatikoz itzuli da lehen zirriborro zakar gisa; beraz, hitz asko okerrak izan daitezke, eta hizkuntza ondo dakien kide baten zuzenketak ongi etorriak dira. Abestiak Elizako musikatik gehitzen dituzun hizkuntzetan datoz.",
   "@culture": "eu",
   "@name": "Euskera",

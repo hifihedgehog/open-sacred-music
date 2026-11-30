@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Không có bài nào trong danh sách này phát được, nên nhạc dạo đầu đã dừng.",
+  "That folder can't be read, so it isn't being watched.": "Không đọc được thư mục đó, nên thư mục này không được theo dõi.",
+  "The presenter couldn't open: {0}": "Không mở được màn hình trình chiếu: {0}",
+  "That didn't work: {0}": "Không thực hiện được: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu và nút của ứng dụng. Ngôn ngữ này được dịch bằng máy như một bản nháp đầu tiên còn thô nên nhiều từ có thể bị sai; chúng tôi hoan nghênh những chỉnh sửa từ một tín hữu thông thạo ngôn ngữ này. Bài hát có trong các ngôn ngữ bạn thêm từ Âm nhạc của Giáo Hội.",
   "@culture": "vi",
   "@name": "Tiếng Việt",

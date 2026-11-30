@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Kò sí ohun kan nínú àtòjọ yìí tí a lè dún, nítorí náà orin ìṣáájú ti dúró.",
+  "That folder can't be read, so it isn't being watched.": "A kò lè ka fódà yẹn, nítorí náà a kò ṣọ́ ọ.",
+  "The presenter couldn't open: {0}": "Afihàn kò lè ṣí: {0}",
+  "That didn't work: {0}": "Ìyẹn kò ṣiṣẹ́: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Àwọn àkójọ àṣàyàn àti bọ́tìnnì ohun èlò. Ẹ̀rọ ló túmọ̀ èdè yìí gẹ́gẹ́ bí àkọsílẹ̀ àkọ́kọ́ tí kò pé, nítorí náà ọ̀pọ̀ ọ̀rọ̀ lè má tọ̀nà; a fi tayọ̀tayọ̀ gba àtúnṣe láti ọ̀dọ̀ ọmọ ìjọ tó gbọ́ èdè náà dáadáa. Àwọn orin máa ń wá ní àwọn èdè tí o fi kún un láti Orin Ìjọ.",
   "@culture": "yo",
   "@name": "Èdè Yorùbá",

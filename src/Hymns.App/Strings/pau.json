@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Diak a ngii er a lis er tia el sebechel el plei, me a prelud a mlo tmuu.",
+  "That folder can't be read, so it isn't being watched.": "Ng diak sebechel el omes a folder er tia, me ng diak el omes er ngii.",
+  "The presenter couldn't open: {0}": "Ng diak sebechel el mengob a olecholt: {0}",
+  "That didn't work: {0}": "Ng diak el mle ungil: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "A ulekoi me a baten er a app. A tekoi er tia a mla meruul er a masin el uchei el rrom, e a betok el tekoi a sebechel el diak el ungil; ng mesisiich a ullekerreu er a chad er a Ekelesia el medengelii a tekoi. A chelitakl a me er a tekoi el mekesiu er kau er a Musika er a Ekelesia.",
     "@culture":  "pau",
     "@name":  "Palauan",

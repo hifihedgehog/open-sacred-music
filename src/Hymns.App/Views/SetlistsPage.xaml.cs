@@ -19,14 +19,18 @@ public sealed partial class SetlistsPage : Page
     bool loading;
     DispatcherTimer? saveTimer;
 
+    static long lastShown;   // the setlist open when the page was left
+
     public SetlistsPage() => InitializeComponent();
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
-        long select = 0;
-        if (e.Parameter is long id) select = id;
-        else if (e.Parameter is string s && s.StartsWith("new:", StringComparison.Ordinal))
+        // Coming back (from a song, say) shows the setlist that was open; only a new visit makes a new one.
+        bool back = e.NavigationMode != NavigationMode.New;
+        long select = back ? lastShown : 0;
+        if (!back && e.Parameter is long id) select = id;
+        else if (!back && e.Parameter is string s && s.StartsWith("new:", StringComparison.Ordinal))
         {
             var song = db.GetSong(s[4..]);
             var created = new Setlist { Name = NewName(), Date = NextSunday() };
@@ -71,6 +75,7 @@ public sealed partial class SetlistsPage : Page
 
     void ShowEditor(Setlist? s)
     {
+        lastShown = s?.Id ?? 0;
         if (s == null)
         {
             editor = null;
@@ -222,8 +227,12 @@ public sealed partial class SetlistsPage : Page
         SaveNow();
         var path = await shell.PickSaveFileAsync(editor.Setlist.Name, L.T("Open Sacred Music setlist"), ".hymnset");
         if (path == null) return;
-        await File.WriteAllTextAsync(path, SetlistFiles.Export(editor.Setlist, db));
-        App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
+        try
+        {
+            await File.WriteAllTextAsync(path, SetlistFiles.Export(editor.Setlist, db));
+            App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
+        }
+        catch (Exception ex) { App.Window!.Notify(L.F("That didn't work: {0}", ex.Message), isError: true); }
     }
 
     void Duplicate_Click(object sender, RoutedEventArgs e)
@@ -259,7 +268,8 @@ public sealed partial class SetlistsPage : Page
         SaveNow();
         var first = editor.Items.FirstOrDefault(i => i.Song != null);
         if (first == null) return;
-        await App.Get<PresenterService>().OpenAsync();
+        try { await App.Get<PresenterService>().OpenAsync(); }
+        catch (Exception ex) { App.Window!.Notify(L.F("The presenter couldn't open: {0}", ex.Message), isError: true); return; }
         App.Window!.OpenSong(first.Song!.Id, editor.Setlist.Id, editor.Items.IndexOf(first));
     }
 
@@ -307,7 +317,8 @@ public sealed partial class SetlistsPage : Page
     async void PrintProgram_Click(object sender, RoutedEventArgs e)
     {
         if (editor == null) return;
-        (await RenderProgramAsync()).ShowPrintUI(CoreWebView2PrintDialogKind.Browser);
+        try { (await RenderProgramAsync()).ShowPrintUI(CoreWebView2PrintDialogKind.Browser); }
+        catch (Exception ex) { App.Window!.Notify(L.F("That didn't work: {0}", ex.Message), isError: true); }
     }
 
     async void PdfProgram_Click(object sender, RoutedEventArgs e)
@@ -315,11 +326,15 @@ public sealed partial class SetlistsPage : Page
         if (editor == null) return;
         var path = await shell.PickSaveFileAsync(editor.Setlist.Name, L.T("PDF document"), ".pdf");
         if (path == null) return;
-        var core = await RenderProgramAsync();
-        var ps = core.Environment.CreatePrintSettings();
-        ps.ShouldPrintHeaderAndFooter = false;
-        if (await core.PrintToPdfAsync(path, ps)) App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
-        else App.Window!.Notify(L.T("The PDF couldn't be written."), isError: true);
+        try
+        {
+            var core = await RenderProgramAsync();
+            var ps = core.Environment.CreatePrintSettings();
+            ps.ShouldPrintHeaderAndFooter = false;
+            if (await core.PrintToPdfAsync(path, ps)) App.Window!.Notify(L.F("Saved {0}", Path.GetFileName(path)));
+            else App.Window!.Notify(L.T("The PDF couldn't be written."), isError: true);
+        }
+        catch (Exception ex) { App.Window!.Notify(L.F("That didn't work: {0}", ex.Message), isError: true); }
     }
 
     void ShareProgram_Click(object sender, RoutedEventArgs e)

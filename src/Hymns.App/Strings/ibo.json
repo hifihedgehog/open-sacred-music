@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ọ dịghị ihe dị na ndepụta a a ga-akpọ, ya mere egwu tupu nzukọ kwụsịrị.",
+  "That folder can't be read, so it isn't being watched.": "Enweghị ike ịgụ folda ahụ, ya mere a naghị ele ya anya.",
+  "The presenter couldn't open: {0}": "Enweghị ike imepe Ngosi: {0}",
+  "That didn't work: {0}": "Nke ahụ arụghị ọrụ: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu na bọtịnụ ngwa a. Igwe sụgharịrị asụsụ a dịka nsụgharị mbụ na-ezughị ezu, ya mere ọtụtụ okwu nwere ike ọ gaghị ezi; anyị na-anabata mmezi sitere n'aka onye otu nke maara asụsụ a nke ọma. Abụ na-abịa n'asụsụ ị tinyere site n'Egwu Nzukọ-nsọ.",
   "@culture": "ig",
   "@name": "Igbo",

@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "တအိၣ်တၢ်နီတမံၤ လၢစရီအံၤအပူၤလၢ ဒုသ့ဘၣ်, ဒ်အံၤအယိ တၢ်ဒုလၢညါ ဆိကတိၢ်တ့ၢ်လံ.",
+  "That folder can't be read, so it isn't being watched.": "ဖ့ၣ်လ်ဒၢအန့ၣ် ဖးတသ့ဘၣ်, ဒ်အံၤအယိ တကွၢ်ထွဲအီၤဘၣ်.",
+  "The presenter couldn't open: {0}": "တၢ်ဒုးနဲၣ်စခရံၣ် အိးထီၣ်တသ့ဘၣ်: {0}",
+  "That didn't work: {0}": "တၢ်အံၤ တကဲထီၣ်ဘၣ်: {0}",
   "@culture": "ksw",
   "@name": "ကညီလံာ်ခီၣ်ထံ",
   "@machine": true,

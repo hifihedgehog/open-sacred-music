@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Taya' siña ma tokka gi este na listan kånta, enao na para i preludio.",
+  "That folder can't be read, so it isn't being watched.": "Ti siña ma taitai ayu na katpeta, enao na ti ma aatan.",
+  "The presenter couldn't open: {0}": "Ti siña ma baba i prisentadot: {0}",
+  "That didn't work: {0}": "Ti mamaolek enao: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "I menu yan buton siha gi aplikasion. Este na fino' ma tradusi ni mákina komo un fino'na na borador, enao mina' meggai palåbra siña ti tunas; ma resibi ni minagof i kinorihen un miembro ni tumungo' gumuaiya este na fino'. I kånta siha gaigi gi fino' siha ni un nå'ye ginen Músikan i Iglesia.",
   "@culture": "ch",
   "@name": "Chamoru",

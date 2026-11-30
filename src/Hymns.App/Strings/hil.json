@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Wala sing bisan ano sa sini nga listahan nga matokar, gani nag-untat ang prelude.",
+  "That folder can't be read, so it isn't being watched.": "Indi mabasa ina nga folder, gani wala ini ginabantayan.",
+  "The presenter couldn't open: {0}": "Indi mabuksan ang Presentasyon: {0}",
+  "That didn't work: {0}": "Wala nag-obra ina: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ang mga menu kag mga button sang app. Ini nga lenguahe ginbadbad sang makina subong nga una nga borador, gani madamo nga tinaga basi sala; ginabaton namon ang mga pagtadlong sang isa ka miyembro nga maayo maghambal sini. Ang mga ambahanon yara sa mga lenguahe nga imo gindugang halin sa Musika sang Simbahan.",
   "@culture": "hil",
   "@name": "Hiligaynon",

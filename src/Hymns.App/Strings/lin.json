@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Eloko moko te na liste oyo ekoki kobetama, yango wana prélude etelemi.",
+  "That folder can't be read, so it isn't being watched.": "Dosie wana ekoki kotangama te, yango wana ezali kolandelama te.",
+  "The presenter couldn't open: {0}": "Ekran ya kolakisa ekokaki kofungwama te: {0}",
+  "That didn't work: {0}": "Yango esalaki te: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ba menu mpe ba bouton ya aplikasio. Lokota oyo ebongolamaki na masini lokola ebandeli ya mosala oyo esili naino te, yango wana maloba mingi ekoki kozala mabe; tokosepela na bobongisi ya mosangani ya Eklezia oyo ayebi lokota oyo malamu. Banzembo eyaka na minoko oyo obakisi uta na Miziki ya Eklezia.",
   "@culture": "ln",
   "@name": "Lingála",

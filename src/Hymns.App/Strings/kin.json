@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nta na kimwe kuri uru rutonde gishobora gucurangwa, bityo umuziki ubanziriza inama wahagaze.",
+  "That folder can't be read, so it isn't being watched.": "Ubwo bubiko ntibushobora gusomwa, bityo ntibukurikiranwa.",
+  "The presenter couldn't open: {0}": "Ntibyashobotse gufungura Iyerekana: {0}",
+  "That didn't work: {0}": "Ntibyakunze: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu na buto bya porogaramu. Uru rurimi rwahinduwe na mudasobwa nk'umushinga wa mbere utanoze, bityo amagambo menshi ashobora kuba arimo amakosa; ikosora ry'umunyamuryango urumenya neza rirakirwa neza. Indirimbo ziza mu ndimi wongeyemo uvanye mu Muziki w'Itorero.",
   "@culture": "rw",
   "@name": "Kinyarwanda",

@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ane lista inai lalonai gau ta ba hagaia diba lasi, unai dainai hebou guna ane ia doko.",
+  "That folder can't be read, so it isn't being watched.": "Folda unai ia duahia diba lasi, unai dainai ita itaia lasi.",
+  "The presenter couldn't open: {0}": "Hahedinarai sikrin ia kehoa diba lasi: {0}",
+  "That didn't work: {0}": "Ia gaukara lasi: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ap ena menu bona baten. Gado inai be masini ese ia hanaia ginigunana torea bamona, unai dainai hereva momo be idia kerere diba; Ekalesia membana ta gado inai ia diba namonamo ese ia hamaoromaoroa be namo. Ane be Ekalesia ena miusiki amo oi atoa gado ai idia mai.",
   "@culture": "meu",
   "@name": "Motu",

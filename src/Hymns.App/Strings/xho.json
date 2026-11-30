@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Akukho nto kolu luhlu enokudlalwa, ngoko umculo wokwandulela umisiwe.",
+  "That folder can't be read, so it isn't being watched.": "Loo folda ayifundeki, ngoko ayijongwa.",
+  "The presenter couldn't open: {0}": "Isiboniso asikwazanga ukuvuleka: {0}",
+  "That didn't work: {0}": "Oko akuphumelelanga: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Iimenyu namaqhosha e-app. Olu lwimi luguqulelwe ngoomatshini njengoyilo lokuqala olungagqibekanga, ngoko amagama amaninzi asenokuba ayimpazamo; ukulungiswa lilungu elithetha olu lwimi kakuhle kwamkelekile. Iingoma ziza ngeelwimi ozongezayo ukusuka kuMculo weBandla.",
   "@culture": "xh",
   "@name": "isiXhosa",

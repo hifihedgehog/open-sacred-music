@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ekkert á þessum lista er hægt að spila, svo forspilið stöðvaðist.",
+  "That folder can't be read, so it isn't being watched.": "Ekki er hægt að lesa þá möppu, svo hún er ekki vöktuð.",
+  "The presenter couldn't open: {0}": "Ekki tókst að opna sýningarskjáinn: {0}",
+  "That didn't work: {0}": "Þetta tókst ekki: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Valmyndir og hnappar forritsins. Þetta tungumál var vélþýtt sem gróft fyrsta uppkast svo mörg orð kunna að vera röng; leiðréttingar frá meðlimi sem talar málið reiprennandi eru vel þegnar. Lög eru á þeim tungumálum sem þú bætir við úr Tónlist kirkjunnar.",
   "@culture": "is",
   "@name": "íslenska",

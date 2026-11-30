@@ -172,10 +172,8 @@ static class Installer
                 if (!CertificateTrusted(p)) throw new InvalidOperationException("The certificate wasn't trusted, so Open Sacred Music can't be installed.");
             }
 
-            // 3) Replace the earlier non-MSIX install, keeping its library to bring over.
+            // 3) Note an earlier non-MSIX install, to replace once this one is in (keeping its library).
             bool hadOld = OldInstallPresent;
-            if (hadOld) { progress("Replacing the earlier version…", 0.32); RemoveOldInstall(); }
-
             // 4) Install the MSIX with its runtime.
             ct.ThrowIfCancellationRequested();
             progress("Installing…", 0.35);
@@ -194,6 +192,9 @@ static class Installer
             DeploymentResult result = Task.Run(() => op.AsTask(ct, reporter)).GetAwaiter().GetResult();
             if (result.ExtendedErrorCode != null)
                 throw new InvalidOperationException(result.ErrorText + (result.ExtendedErrorCode != null ? $" (0x{result.ExtendedErrorCode.HResult:X8})" : ""));
+
+            // The earlier version is removed only once the new one is in, so a failed install leaves it working.
+            if (hadOld) { progress("Replacing the earlier version…", 0.96); RemoveOldInstall(); }
 
             // 5) Bring the earlier library (favorites, setlists, notes, settings) into the new install.
             progress("Finishing…", 0.97);

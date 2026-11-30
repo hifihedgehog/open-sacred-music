@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ga go na selo lenaneong le seo se ka bapalwago, ka gona mmino wa pele ga kopano o emišitšwe.",
+  "That folder can't be read, so it isn't being watched.": "Sephuthi seo ga se balege, ka gona ga se lebelelwe.",
+  "The presenter couldn't open: {0}": "Sebontšhi ga se sa kgona go bulwa: {0}",
+  "That didn't work: {0}": "Seo ga se sa šoma: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Dimenyu le dikonopo tša tirišo. Polelo ye e fetoletšwe ke motšhene bjalo ka sethalwa sa mathomo se se sa phethagalago, ka gona mantšu a mantši a ka ba a fošagetše; ditlhabollo go tšwa go setho seo se bolelago polelo ye gabotse di a amogelwa. Dikoša di tla ka maleme ao o a okeditšego go tšwa go Mmino wa Kereke.",
   "@culture": "nso",
   "@name": "sePêdi",

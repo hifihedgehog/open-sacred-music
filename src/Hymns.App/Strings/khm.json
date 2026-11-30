@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "គ្មានអ្វីក្នុងបញ្ជីនេះអាចលេងបានទេ ដូច្នេះតន្ត្រីមុនការប្រជុំបានឈប់។",
+  "That folder can't be read, so it isn't being watched.": "មិនអាចអានថតនោះបានទេ ដូច្នេះវាមិនត្រូវបានតាមដានទេ។",
+  "The presenter couldn't open: {0}": "មិនអាចបើកអេក្រង់បង្ហាញបានទេ៖ {0}",
+  "That didn't work: {0}": "វាមិនដំណើរការទេ៖ {0}",
   "@culture": "km",
   "@name": "ភាសាខ្មែរ",
   "@machine": true,

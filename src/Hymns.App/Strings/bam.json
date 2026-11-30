@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Foyi tɛ se ka fɔ nin lisi la, o de kosɔn lajɛ ɲɛfɛ mizik jɔra.",
+  "That folder can't be read, so it isn't being watched.": "O dosiye tɛ se ka kalan, o de kosɔn a tɛ kɔlɔsi.",
+  "The presenter couldn't open: {0}": "Jiralan ma se ka da wuli: {0}",
+  "That didn't work: {0}": "O ma se ka kɛ: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Lojisiyɛli ka menuw ni butɔnw. Nin kan bayɛlɛmana ni masin ye i n'a fɔ sɛbɛn fɔlɔ min ma dafa, o la kuma caman bɛ se ka fili; Egilisi mɔgɔ min bɛ kan in fɔ ka ɲɛ, o ka latilenniw bisimilalen don. Dɔnkiliw bɛ na i bɛ kan minnu fara a kan ka bɔ Egilisi ka mizik la.",
   "@culture": "bm",
   "@name": "Bamanankan",

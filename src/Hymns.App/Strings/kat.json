@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "ამ სიაში არაფრის დაკვრა არ შეიძლება, ამიტომ პრელუდია შეჩერდა.",
+  "That folder can't be read, so it isn't being watched.": "იმ საქაღალდის წაკითხვა შეუძლებელია, ამიტომ მას თვალყური არ ედევნება.",
+  "The presenter couldn't open: {0}": "ჩვენების ეკრანის გახსნა ვერ მოხერხდა: {0}",
+  "That didn't work: {0}": "ეს ვერ მოხერხდა: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "აპის მენიუები და ღილაკები. ეს ენა მანქანურად არის თარგმნილი, როგორც უხეში პირველი მონახაზი, ამიტომ ბევრი სიტყვა შეიძლება არასწორი იყოს; მივესალმებით ამ ენის კარგად მცოდნე წევრის შესწორებებს. სიმღერები იმ ენებზეა, რომლებსაც „საეკლესიო მუსიკიდან“ დაამატებთ.",
   "@culture": "ka",
   "@name": "ქართული",

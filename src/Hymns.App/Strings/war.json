@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Waray bisan ano dinhi nga listahan nga matokar, salit inundang an prelude.",
+  "That folder can't be read, so it isn't being watched.": "Diri mabasa ito nga folder, salit diri ini ginbabantayan.",
+  "The presenter couldn't open: {0}": "Diri nabuksan an presentasyon: {0}",
+  "That didn't work: {0}": "Diri ito nahimo: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "An mga menu ngan mga button han app. Ini nga yinaknan ginhubad han makina sugad nga siyahan nga borador, salit damo nga pulong bangin sayop; ginkakarawat an mga pagtadong han usa nga miyembro nga maupay magyinaknan hini. An mga kanta naabot ha mga yinaknan nga imo gindugang tikang ha Musika han Simbahan.",
   "@culture": "war",
   "@name": "Waray Waray",

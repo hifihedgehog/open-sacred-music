@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Alang atugtug king listaan a iti, nya mipundi ing prelude.",
+  "That folder can't be read, so it isn't being watched.": "E mabasa ing folder a ita, nya e ya babantayan.",
+  "The presenter couldn't open: {0}": "E mibuklat ing pamag-present: {0}",
+  "That didn't work: {0}": "E migana ita: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Deng menu at buton ning app. Ing amanu a iti makina ing minyalin bilang mumunang borador a ali pa ayus, kaya malyaring dakal a amanu ing mali; malugud mi tanggapan deng pamanuli ning metung a miembro a mayap magsalita kaniti. Deng kanta datang la king amanu a idagdag mu manibat king Musika ning Simbaan.",
   "@culture": "pam",
   "@name": "Pampango",

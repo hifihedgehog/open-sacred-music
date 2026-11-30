@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "E seai se mea i te lisi tenei e mafai o taa, tela la ne fakagata ei te musika muamua.",
+  "That folder can't be read, so it isn't being watched.": "E se mafai o faitau te pusa faila tenā, tela la e se onoono ki ei.",
+  "The presenter couldn't open: {0}": "Ne se mafai o tatala te sikulini fakaasi: {0}",
+  "That didn't work: {0}": "Ne se manuia tenā: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu mo mea pā o te polokalame. Ne fakaliliu te gana tenei ne se masini e pelā me se tusiga muamua fuli, tela e mafai o sē tonu a muna e uke; e fiafia matou ki fakatonuga mai se tino o te Ekalesia telā e iloa lelei te gana tenei. E omai a pese i gana e fakaopoopo ne koe mai Musika a te Ekalesia.",
   "@culture": "tvl",
   "@name": "gana Tuvalu",

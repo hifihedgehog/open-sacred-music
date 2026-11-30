@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "මෙම ලැයිස්තුවේ කිසිවක් වාදනය කළ නොහැක, එබැවින් පෙරවදන නතර විය.",
+  "That folder can't be read, so it isn't being watched.": "එම ෆෝල්ඩරය කියවිය නොහැක, එබැවින් එය නිරීක්ෂණය නොකෙරේ.",
+  "The presenter couldn't open: {0}": "ප්‍රදර්ශකය විවෘත කළ නොහැකි විය: {0}",
+  "That didn't work: {0}": "එය සාර්ථක වූයේ නැත: {0}",
   "@culture": "si",
   "@name": "සිංහල",
   "@machine": true,

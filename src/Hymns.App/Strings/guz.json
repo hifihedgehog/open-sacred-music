@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Tari egento ase orodha eye kiri ogokubwa, korende muziki bw'ogotang'ania bwatigire.",
+  "That folder can't be read, so it isn't being watched.": "Efolda eye teyasomeka, korende tiyerokwa.",
+  "The presenter couldn't open: {0}": "Ekeonia tikianyarete ogotengeka: {0}",
+  "That didn't work: {0}": "Ekio tikiakorekire: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Chimenyu na ebibonyo bi'eapu. Orurimi oru rwaborwa na mashini ere ekeandiko kia mbere egesigaranu, gaika amang'ana amange nonya atabe ya ime; ogosemeka kw'omomenyi bw'Ekanisa oyomanyete orurimi oru buya nigokwenwa. Chinyimbo nchiiya ase chinderimi oongera korwa ase Muziki bw'Ekanisa.",
   "@culture": "guz",
   "@name": "EkeGusii",

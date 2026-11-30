@@ -12,6 +12,8 @@ public sealed record Collection(string Slug, string Title, string Short, int Sor
     public bool IsMine => Slug == Mine;
     /// <summary>The Church's name for the book ("hymns"), without the language.</summary>
     public string Book => CollectionKey.Parse(Slug).Book;
+    /// <summary>The Children's Songbook (in any language) is cited by page, not by number.</summary>
+    public static bool ByPage(string slug) => CollectionKey.Parse(slug).Book == "childrens-songbook";
 }
 
 /// <summary>Collection keys: "hymns" (English) or "hymns@spa" (another language).</summary>

@@ -21,6 +21,9 @@ public class KeyTests
     [InlineData(1, 0, -3, -5)]   // C → G: down a fourth (nearest)
     [InlineData(1, 1, 4, 7)]     // C → G, forced up: up a fifth
     [InlineData(0, 1, 7, 12)]    // same key, up an octave
+    [InlineData(-7, 0, 0, -1)]   // G → G♭: the same letter, down a semitone
+    [InlineData(7, 0, 0, 1)]     // C → C♯: the same letter, up a semitone
+    [InlineData(-5, 0, 1, 1)]    // C → D♭: the next letter, up a semitone
     public void Intervals(int delta, int octave, int letters, int semis) =>
         Assert.Equal((letters, semis), Keys.Interval(delta, octave));
 
@@ -33,6 +36,25 @@ public class KeyTests
         Assert.Contains(choices, c => c.FifthsDelta == 0 && c.Semitones == 0 && c.Name == "F major");
         Assert.All(choices, c => Assert.InRange(c.TargetFifths, -6, 5));
     }
+
+    [Fact]
+    public void EveryIntervalIsSpelledSensibly()
+    {
+        // The letters moved and the semitones moved must agree (no G with eleven sharps).
+        int[] scale = [0, 2, 4, 5, 7, 9, 11];
+        for (int d = -12; d <= 12; d++)
+            foreach (int octave in new[] { -1, 0, 1 })
+            {
+                var (letters, semis) = Keys.Interval(d, octave);
+                int byLetters = (int)Math.Floor(letters / 7.0) * 12 + scale[((letters % 7) + 7) % 7];
+                Assert.InRange(semis - byLetters, -2, 2);
+            }
+    }
+
+    [Theory]
+    [InlineData(6)] [InlineData(7)] [InlineData(-7)]
+    public void WrittenKeyIsAlwaysOffered(int fifths) =>
+        Assert.Contains(Keys.Choices(fifths), c => c.FifthsDelta == 0 && c.Semitones == 0);
 }
 
 public class TransformTests

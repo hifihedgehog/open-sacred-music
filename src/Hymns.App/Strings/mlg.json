@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Tsy misy azo alefa ao amin'ity lisitra ity, ka nijanona ny mozika fiandrasana.",
+  "That folder can't be read, so it isn't being watched.": "Tsy azo vakiana io lahatahiry io, ka tsy arahina maso.",
+  "The presenter couldn't open: {0}": "Tsy nisokatra ny Fampisehoana: {0}",
+  "That didn't work: {0}": "Tsy nandeha izany: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ny menu sy ny bokotry ny fampiharana. Milina no nandika ity fiteny ity ho drafitra voalohany tsy mbola voahamina, ka mety ho diso ny teny maro; raisina tsara ny fanitsiana ataon'ny mpikambana mahay tsara ity fiteny ity. Tonga amin'ireo fiteny ampianao avy amin'ny Mozikan'ny Fiangonana ny hira.",
   "@culture": "mg",
   "@name": "Malagasy",

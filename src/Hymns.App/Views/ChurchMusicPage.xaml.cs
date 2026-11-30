@@ -79,20 +79,30 @@ public sealed partial class ChurchMusicPage : Page
         {
             probe = new Probe { Checked = DateTime.UtcNow };
             var books = catalog.AllCollections().ToList();
-            int done = 0;
+            int done = 0, failed = 0;
+            Exception? firstError = null;
             CheckingPanel.Visibility = Visibility.Visible;
             CheckingText.Text = L.F("Checking what the Church's music library has in {0}…", catalog.LanguageName(lang));
             try
             {
                 await Parallel.ForEachAsync(books, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cts.Token }, async (book, ct) =>
                 {
-                    var (n, title) = await songs.ProbeCollectionAsync(book, lang, ct);
-                    lock (probe) probe.Books[book] = new Probe.Entry { Songs = n, Title = title };
+                    // One collection that can't be checked doesn't stop the others.
+                    try
+                    {
+                        var (n, title) = await songs.ProbeCollectionAsync(book, lang, ct);
+                        lock (probe) probe.Books[book] = new Probe.Entry { Songs = n, Title = title };
+                    }
+                    catch (Exception ex) when (!ct.IsCancellationRequested)
+                    {
+                        Interlocked.Increment(ref failed);
+                        Interlocked.CompareExchange(ref firstError, ex, null);
+                    }
                     int d = Interlocked.Increment(ref done);
                     DispatcherQueue.TryEnqueue(() => { if (!cts.IsCancellationRequested) CheckingText.Text = L.F("Checking {0} of {1} collections…", d, books.Count); });
                 });
             }
-            catch (OperationCanceledException) { return; }
+            catch (OperationCanceledException) when (cts.IsCancellationRequested) { return; }
             catch (Exception ex)
             {
                 CheckingPanel.Visibility = Visibility.Collapsed;
@@ -100,8 +110,15 @@ public sealed partial class ChurchMusicPage : Page
                 RecheckButton.Visibility = Visibility.Visible;
                 return;
             }
-            cache[lang] = probe;
-            SaveCache(cache);
+            if (failed == books.Count && firstError != null)
+            {
+                CheckingPanel.Visibility = Visibility.Collapsed;
+                Categories.Children.Add(new TextBlock { Text = L.F("The Church's music library couldn't be reached: {0}", firstError.Message), TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["BodyStyle"] });
+                RecheckButton.Visibility = Visibility.Visible;
+                return;
+            }
+            // Remembered only when every collection was checked, so the missing ones are tried again next time.
+            if (failed == 0) { cache[lang] = probe; SaveCache(cache); }
         }
         if (cts.IsCancellationRequested) return;
         CheckingPanel.Visibility = Visibility.Collapsed;
@@ -188,7 +205,7 @@ public sealed partial class ChurchMusicPage : Page
                     {
                         int n = await songs.AddCollectionAsync(book, lang, category, title);
                         App.Window!.Notify(L.F("Added {0} ({1}). Its songs download as you open them.", shown, L.P(n, "{0} song|{0} songs")), actionLabel: L.T("Open"),
-                            action: () => { settings.LibraryCollection = key; App.Window!.Navigate("library"); });
+                            action: () => { settings.LibraryCollection = key; App.Window!.Navigate("library", force: true); });
                     }
                     catch (Exception ex) { App.Window!.Notify(L.F("It couldn't be added: {0}", ex.Message), isError: true); }
                     Refresh();
@@ -201,6 +218,7 @@ public sealed partial class ChurchMusicPage : Page
                 AutomationName(remove, L.F("Remove {0}", shown));
                 remove.Click += async (_, _) =>
                 {
+                    if (App.Get<OfflineDownloader>().IsRunning) { App.Window!.Notify(L.T("Stop the download first.")); return; }
                     var d = new ContentDialog
                     {
                         XamlRoot = XamlRoot, Title = L.F("Remove {0}?", shown),

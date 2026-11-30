@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Бұл тізімдегі ешнәрсені ойнату мүмкін емес, сондықтан прелюдия тоқтады.",
+  "That folder can't be read, so it isn't being watched.": "Ол қалтаны оқу мүмкін емес, сондықтан ол бақыланбайды.",
+  "The presenter couldn't open: {0}": "Көрсету экранын ашу мүмкін болмады: {0}",
+  "That didn't work: {0}": "Бұл сәтсіз аяқталды: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Қолданбаның мәзірлері мен түймелері. Бұл тіл алғашқы өңделмеген нұсқа ретінде машиналық жолмен аударылған, сондықтан көптеген сөздер қате болуы мүмкін; тілді жетік білетін мүшенің түзетулерін қуана қабылдаймыз. Әндер сіз «Шіркеу музыкасы» бөлімінен қосқан тілдерде болады.",
   "@culture": "kk",
   "@name": "ÒšÐ°Ð·Ð°Ò›",

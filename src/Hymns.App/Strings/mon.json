@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Энэ жагсаалтад тоглуулах боломжтой зүйл алга тул удиртгал хөгжим зогслоо.",
+  "That folder can't be read, so it isn't being watched.": "Тэр хавтсыг уншиж чадсангүй тул ажиглахгүй байна.",
+  "The presenter couldn't open: {0}": "Үзүүлэгчийг нээж чадсангүй: {0}",
+  "That didn't work: {0}": "Амжилтгүй боллоо: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Аппын цэс ба товчнууд. Энэ хэлийг машинаар анхны бүдүүвч ноорог болгон орчуулсан тул олон үг буруу байж магадгүй; энэ хэлийг чөлөөтэй ярьдаг гишүүний засварыг талархан хүлээн авна. Дуунууд таны Сүмийн хөгжмөөс нэмсэн хэлүүдээр ирнэ.",
   "@culture": "mn",
   "@name": "Монгол",

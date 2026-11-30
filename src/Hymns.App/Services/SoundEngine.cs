@@ -28,7 +28,11 @@ public sealed class SoundEngine : IDisposable
     public SoundEngine(AppEnvironment env) => this.env = env;
 
     /// <summary>Loads the sound bank (about half a second, once) and opens the audio device.</summary>
-    public Task EnsureReadyAsync() => loading ??= Task.Run(() =>
+    public Task EnsureReadyAsync()
+    {
+        // A start that failed (no audio device yet, say) is tried again the next time.
+        if (loading is { IsFaulted: true } or { IsCanceled: true }) loading = null;
+        return loading ??= Task.Run(() =>
     {
         string bank = Path.Combine(env.InstallFolder, "Sounds", "GeneralUser-GS.sf2");
         var s = new Synthesizer(bank, new SynthesizerSettings(SampleRate) { EnableReverbAndChorus = true, MaximumPolyphony = 128 });
@@ -43,6 +47,7 @@ public sealed class SoundEngine : IDisposable
         player.Play();
         output = player;
     });
+    }
 
     /// <summary>Chooses the instrument for each part (soprano, alto, tenor, bass, accompaniment) and the reverb (0–127).</summary>
     public void SetInstruments(IReadOnlyList<int> programsPerPart, int reverbAmount)

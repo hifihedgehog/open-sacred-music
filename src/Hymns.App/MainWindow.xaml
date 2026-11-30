@@ -94,7 +94,7 @@
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem x:Name="PresenterNavItem" l:Tr.Content="Presenter" Tag="presenter" SelectsOnInvoked="False" Tapped="Presenter_Tapped"
+                <NavigationViewItem x:Name="PresenterNavItem" l:Tr.Content="Presenter" Tag="presenter" SelectsOnInvoked="False"
                                     l:Tr.ToolTip="Open or close the presenter (a second screen)">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE7F4;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>

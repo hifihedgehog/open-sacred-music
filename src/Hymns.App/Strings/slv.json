@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ničesar na tem seznamu ni mogoče predvajati, zato se je preludij ustavil.",
+  "That folder can't be read, so it isn't being watched.": "Te mape ni mogoče prebrati, zato se ne spremlja.",
+  "The presenter couldn't open: {0}": "Predstavitvenega zaslona ni bilo mogoče odpreti: {0}",
+  "That didn't work: {0}": "To ni uspelo: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Meniji in gumbi aplikacije. Ta jezik je bil strojno preveden kot grob prvi osnutek, zato je lahko veliko besed napačnih; popravki člana, ki tekoče govori jezik, so dobrodošli. Pesmi so v jezikih, ki jih dodate v razdelku Cerkvena glasba.",
   "@culture": "sl",
   "@name": "Slovenščina",

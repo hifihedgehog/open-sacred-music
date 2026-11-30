@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Нищо от този списък не може да бъде възпроизведено, затова прелюдията спря.",
+  "That folder can't be read, so it isn't being watched.": "Тази папка не може да бъде прочетена, затова не се наблюдава.",
+  "The presenter couldn't open: {0}": "Прожекцията не можа да се отвори: {0}",
+  "That didn't work: {0}": "Това не успя: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Менютата и бутоните на приложението. Този език е преведен машинно като груба първа чернова, затова много думи може да са грешни; поправките от член, който владее езика свободно, са добре дошли. Песните са на езиците, които добавите от „Църковна музика“.",
   "@culture": "bg",
   "@name": "Български",

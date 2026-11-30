@@ -80,6 +80,8 @@ public static class ScoreAnalyzer
         var fermataMarks = new List<(int measure, double start, double dur)>();
         var lyricNums = new SortedSet<string>(Comparer<string>.Create(CompareVerse));
         var stacked = new HashSet<string>();   // lyric lines that share notes with another line: the verses
+        // The introduction brackets are on the hymn's own first part (a descant above it is its own part).
+        int introPart = Math.Max(0, parts.FindIndex(p => !ScoreTransforms.IsDescant(p)));
 
         for (int pi = 0; pi < parts.Count; pi++)
         {
@@ -146,19 +148,24 @@ public static class ScoreAnalyzer
                             maxT = Math.Max(maxT, t);
                             break;
                         case "direction":
-                            if (pi == 0)
+                            if (pi == introPart)
                                 foreach (var w in el.Descendants("words"))
                                 {
                                     if (w.Value.Contains(IntroStart)) introMarks.Add((mi, t, true));
                                     if (w.Value.Contains(IntroEnd)) introMarks.Add((mi, t, false));
                                 }
-                            if (bpm == null && el.Element("sound")?.Attribute("tempo") is { } tempo) bpm = MusicXml.ParseDouble(tempo.Value);
-                            if (bpm == null && el.Descendants("metronome").FirstOrDefault() is { } met
-                                && met.Element("beat-unit")?.Value == "quarter" && met.Element("per-minute") is { } pm)
-                                bpm = MusicXml.ParseDouble(pm.Value.Split('-')[0]);
+                            if (bpm == null && el.Element("sound")?.Attribute("tempo") is { } tempo && MusicXml.ParseDouble(tempo.Value) is > 0 and var tv) bpm = tv;
+                            if (bpm == null && el.Descendants("metronome").FirstOrDefault() is { } met && met.Element("per-minute") is { } pm)
+                            {
+                                // "♩ = 63–72" (an en dash in the hymnbooks), in quarters; a dotted or half-note beat is longer.
+                                double unit = met.Element("beat-unit")?.Value switch { "quarter" => 1, "half" => 2, "eighth" => 0.5, "whole" => 4, _ => 0 };
+                                if (met.Element("beat-unit-dot") != null) unit *= 1.5;
+                                double per = MusicXml.ParseDouble(pm.Value.Split('-', '–', '—')[0].Trim());
+                                if (unit > 0 && per > 0) bpm = per * unit;
+                            }
                             break;
                         case "sound":
-                            if (bpm == null && el.Attribute("tempo") is { } st) bpm = MusicXml.ParseDouble(st.Value);
+                            if (bpm == null && el.Attribute("tempo") is { } st && MusicXml.ParseDouble(st.Value) is > 0 and var sv) bpm = sv;
                             break;
                     }
                 }

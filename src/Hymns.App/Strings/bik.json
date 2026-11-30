@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Mayong puedeng itugtog sa listahan na ini, kaya nagpundo an prelude.",
+  "That folder can't be read, so it isn't being watched.": "Dai mabasa an folder na iyan, kaya dai ini binabantayan.",
+  "The presenter couldn't open: {0}": "Dai nabukas an presenter: {0}",
+  "That didn't work: {0}": "Dai iyan nag-andar: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "An mga menu asin buton kan app. An tataramon na ini makina an nagtradusir bilang sarong magaspang na enot na borador, kaya dakol na tataramon pwedeng sala; inaabangan an mga pagtadong kan sarong miembro na matatas sa tataramon na ini. An mga kanta yaon sa mga tataramon na idinugang mo gikan sa Musika kan Simbahan.",
   "@culture": "bik",
   "@name": "Bikol",

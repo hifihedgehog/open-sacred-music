@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "此歌單中沒有可播放的項目，因此序樂已停止。",
+  "That folder can't be read, so it isn't being watched.": "無法讀取該資料夾，因此不會監看它。",
+  "The presenter couldn't open: {0}": "無法開啟投影畫面：{0}",
+  "That didn't work: {0}": "操作失敗：{0}",
   "@culture": "yue",
   "@name": "繁體中文 - 廣東話",
   "@machine": true,

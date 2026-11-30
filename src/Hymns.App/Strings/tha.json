@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "ไม่มีเพลงใดในรายการนี้ที่เล่นได้ เพลงนำจึงหยุดลง",
+  "That folder can't be read, so it isn't being watched.": "อ่านโฟลเดอร์นั้นไม่ได้ จึงไม่ได้ติดตามโฟลเดอร์นั้น",
+  "The presenter couldn't open: {0}": "เปิดจอนำเสนอไม่ได้: {0}",
+  "That didn't work: {0}": "ไม่สำเร็จ: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "เมนูและปุ่มของแอป ภาษานี้แปลด้วยเครื่องเป็นฉบับร่างแรกแบบคร่าวๆ คำหลายคำจึงอาจไม่ถูกต้อง ยินดีรับการแก้ไขจากสมาชิกที่ใช้ภาษานี้ได้คล่อง เพลงจะเป็นภาษาที่คุณเพิ่มจาก ดนตรีของศาสนจักร",
   "@culture": "th",
   "@name": "ภาษาไทย",

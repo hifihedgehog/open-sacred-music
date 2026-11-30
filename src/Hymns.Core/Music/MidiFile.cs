@@ -28,8 +28,10 @@ public static class MidiFile
         double ppq = Math.Max(1, division);
         p = start + hlen;
 
-        var events = new List<NoteEvent>();
-        double? bpm = null; int beats = 4, beatType = 4;
+        // Notes are collected in ticks, then timed with every tempo change (a ritardando, a held last chord).
+        var notes = new List<(long from, long to, int note)>();
+        var tempos = new List<(long tick, double usPerQuarter)>();
+        int beats = 4, beatType = 4;
         for (int t = 0; t < tracks && p + 8 <= data.Length; t++)
         {
             if (Chunk() != "MTrk") break;
@@ -37,7 +39,7 @@ public static class MidiFile
             int end = Math.Min(data.Length, p + len);
             long tick = 0;
             int status = 0;
-            var on = new Dictionary<(int ch, int note), (long tick, int vel)>();
+            var on = new Dictionary<(int ch, int note), long>();
             while (p < end)
             {
                 tick += VarLen(data, ref p);
@@ -48,8 +50,8 @@ public static class MidiFile
                 {
                     int meta = data[p++];
                     int mlen = (int)VarLen(data, ref p);
-                    if (meta == 0x51 && mlen == 3 && bpm == null) bpm = 60_000_000.0 / (data[p] << 16 | data[p + 1] << 8 | data[p + 2]);
-                    if (meta == 0x58 && mlen >= 2 && tick == 0) { beats = data[p]; beatType = 1 << data[p + 1]; }
+                    if (meta == 0x51 && mlen == 3) tempos.Add((tick, Math.Max(1, data[p] << 16 | data[p + 1] << 8 | data[p + 2])));
+                    if (meta == 0x58 && mlen >= 2 && tick == 0) { beats = Math.Max(1, (int)data[p]); beatType = 1 << Math.Min(6, (int)data[p + 1]); }
                     p += mlen;
                     if (meta == 0x2F) break;
                 }
@@ -58,12 +60,9 @@ public static class MidiFile
                 {
                     int note = data[p++], vel = data[p++];
                     var key = (ch, note);
-                    if (type == 0x90 && vel > 0) { on[key] = (tick, vel); }
-                    else if (on.Remove(key, out var o) && ch != 9)
-                    {
-                        double s = o.tick / ppq, d = (tick - o.tick) / ppq;
-                        if (d > 0) events.Add(new NoteEvent(Math.Round(s, 4), Math.Round(d, 4), note, 0xFF, (int)(s / (beats * 4.0 / beatType)), 0));
-                    }
+                    // A key struck again before it was let go ends the first note there.
+                    if (on.Remove(key, out var from) && ch != 9 && tick > from) notes.Add((from, tick, note));
+                    if (type == 0x90 && vel > 0) on[key] = tick;
                 }
                 else if (type is 0xA0 or 0xB0 or 0xE0) p += 2;
                 else if (type is 0xC0 or 0xD0) p += 1;
@@ -71,8 +70,31 @@ public static class MidiFile
             }
             p = end;
         }
+
+        // Times are in quarter notes at the opening tempo, so a later change of tempo shows up as
+        // notes that are longer or shorter.
+        tempos.Sort((a, b) => a.tick.CompareTo(b.tick));
+        double first = tempos.Count > 0 && tempos[0].tick == 0 ? tempos[0].usPerQuarter : 600_000;
+        double Quarters(long tick)
+        {
+            double us = 0, rate = 600_000; long at = 0;
+            if (tempos.Count > 0 && tempos[0].tick == 0) rate = tempos[0].usPerQuarter;
+            foreach (var (tt, r) in tempos)
+            {
+                if (tt >= tick) break;
+                us += (tt - at) / ppq * rate; at = tt; rate = r;
+            }
+            us += (tick - at) / ppq * rate;
+            return us / first;
+        }
+        double bar = beats * 4.0 / beatType;
+        var events = notes.Select(n =>
+        {
+            double s = Quarters(n.from), e = Quarters(n.to);
+            return new NoteEvent(Math.Round(s, 4), Math.Round(e - s, 4), n.note, 0xFF, (int)(s / bar), 0);
+        }).Where(e => e.D > 0).ToList();
         events.Sort((a, b) => a.T.CompareTo(b.T));
-        return new Song(events, bpm ?? 100, beats, beatType);
+        return new Song(events, 60_000_000.0 / first, beats, beatType);
     }
 
     static long VarLen(byte[] d, ref int p)

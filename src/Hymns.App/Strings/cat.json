@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "No es pot reproduir res d'aquesta llista, així que el preludi s'ha aturat.",
+  "That folder can't be read, so it isn't being watched.": "No es pot llegir aquesta carpeta, així que no s'està supervisant.",
+  "The presenter couldn't open: {0}": "No s'ha pogut obrir el presentador: {0}",
+  "That didn't work: {0}": "No ha funcionat: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Els menús i botons de l'aplicació. Aquest idioma s'ha traduït automàticament com a primer esborrany aproximat, per això moltes paraules poden ser incorrectes; les correccions d'un membre que el parli amb fluïdesa són benvingudes. Les cançons vénen en els idiomes que afegiu des de Música de l'Església.",
   "@culture": "ca",
   "@name": "Català",

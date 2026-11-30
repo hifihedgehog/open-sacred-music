@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "We namakket lista-gi ibi suli tocar ittosa, degi preludio gwichisa.",
+  "That folder can't be read, so it isn't being watched.": "We carpeta suli leer ittosa, degi suli takke.",
+  "The presenter couldn't open: {0}": "Presentador suli abrir ittosa: {0}",
+  "That didn't work: {0}": "Suli nuedgi: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "App menúmar bel botónmar. We gaya máquina-ba traducido, borrador bakid nanaggi, e-ga sunmakked bimbi suli nuedgi; Iglesia miembro, we gaya nuegan sunmakkedi, e correcciones nuedgi. Namakketmar, be Iglesia música-gi gayamar añadisa, e-gi dagoe.",
   "@culture": "cuk",
   "@name": "Dulegaya",

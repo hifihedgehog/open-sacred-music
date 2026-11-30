@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "A lista egyik eleme sem játszható le, ezért az előjáték leállt.",
+  "That folder can't be read, so it isn't being watched.": "A mappa nem olvasható, ezért nem figyeljük.",
+  "The presenter couldn't open: {0}": "A kivetítőt nem sikerült megnyitni: {0}",
+  "That didn't work: {0}": "Ez nem sikerült: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Az alkalmazás menüi és gombjai. Ez a nyelv gépi fordítás, csak egy durva első változat, ezért sok szó hibás lehet; szívesen fogadjuk egy folyékonyan beszélő egyháztag javításait. A dalok az Egyházi zene oldalon hozzáadott nyelveken érhetők el.",
   "@culture": "hu",
   "@name": "Magyar",

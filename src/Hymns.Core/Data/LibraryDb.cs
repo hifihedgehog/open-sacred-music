@@ -96,15 +96,21 @@ public sealed class LibraryDb : IDisposable
         var catalog = SeedCatalog.Load(catalogPath);
         if (GetMeta("seed_version") == catalog.Version && Scalar<long>("SELECT COUNT(*) FROM songs WHERE collection <> 'mine'") > 0) return false;
 
-        using var tx = db.BeginTransaction();
+        using var tx = Begin();
         // Only the bundled books are replaced; collections the user added (other books, other languages) stay.
         var bundled = catalog.Collections.Select(c => c.Slug).ToList();
         string inList = string.Join(",", bundled.Select((_, i) => "$b" + i));
         var bundledArgs = bundled.Select((b, i) => ("$b" + i, (object?)b)).ToArray();
-        // Songs downloaded later (Downloads) keep their files; bundled rows are replaced.
-        var downloaded = Query($"SELECT id, music_file, pdf_file, text_file FROM songs WHERE collection IN ({inList}) AND (music_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%')",
-            r => (id: r.GetString(0), music: Str(r, 1), pdf: Str(r, 2), text: Str(r, 3)), bundledArgs).ToDictionary(x => x.id);
-        Exec($"DELETE FROM song_fts WHERE id IN (SELECT id FROM songs WHERE collection IN ({inList})); DELETE FROM songs WHERE collection IN ({inList}); DELETE FROM collections WHERE slug IN ({inList});", bundledArgs);
+        // What the user added to these books stays: files downloaded later (Downloads), recordings they
+        // attached, and songs added by "Update song list" since this version of the app was made.
+        var previous = Query($"SELECT id, music_file, pdf_file, text_file, audio_file, acc_url, vocal_url FROM songs WHERE collection IN ({inList})",
+            r => (id: r.GetString(0), music: Str(r, 1), pdf: Str(r, 2), text: Str(r, 3), audio: Str(r, 4), acc: Str(r, 5), voc: Str(r, 6)), bundledArgs).ToDictionary(x => x.id);
+        static string? Dl(string? f) => f != null && f.StartsWith("data:Downloads/", StringComparison.Ordinal) ? f : null;
+        var seeded = catalog.Collections.SelectMany(c => c.Songs.Select(s => SongId.Of(c.Slug, s.Slug))).ToHashSet();
+        // Rows for songs the new song list no longer has are removed only if they came from the old bundled files.
+        foreach (var p in previous.Values.Where(p => !seeded.Contains(p.id) && new[] { p.music, p.pdf, p.text }.Any(f => f?.StartsWith("seed:", StringComparison.Ordinal) == true)))
+            Exec("DELETE FROM song_fts WHERE id=$id; DELETE FROM songs WHERE id=$id;", ("$id", p.id));
+        Exec($"DELETE FROM collections WHERE slug IN ({inList});", bundledArgs);
         int sort = 0;
         foreach (var c in catalog.Collections)
         {
@@ -117,9 +123,11 @@ public sealed class LibraryDb : IDisposable
                 string? textFile = s.HasWords ? "seed:" + dir + ".json" : null;
                 string? music = s.HasMusic ? "seed:" + dir + ".mxl" : null;
                 string? pdf = s.HasPdf ? "seed:" + dir + ".pdf" : null;
-                if (downloaded.TryGetValue(c.Slug + "/" + s.Slug, out var dl))
+                string? audio = null, acc = s.Audio?.Accompaniment, voc = s.Audio?.Vocal;
+                if (previous.TryGetValue(SongId.Of(c.Slug, s.Slug), out var old))
                 {
-                    music ??= dl.music; pdf ??= dl.pdf; textFile ??= dl.text;
+                    music ??= Dl(old.music); pdf ??= Dl(old.pdf); textFile ??= Dl(old.text);
+                    audio = old.audio; acc ??= old.acc; voc ??= old.voc;
                 }
                 if (paths.Resolve(textFile) is { } tf && File.Exists(tf))
                 {
@@ -132,9 +140,9 @@ public sealed class LibraryDb : IDisposable
                     Authors = s.Authors, Composers = s.Composers, Tags = s.Tags, Scriptures = text?.Scriptures ?? [],
                     Kind = music != null ? SongKind.MusicXml : SongKind.Pdf,
                     HasMusic = music != null, HasPdf = pdf != null,
-                    AccompanimentUrl = s.Audio?.Accompaniment, VocalUrl = s.Audio?.Vocal, Position = pos++,
+                    AccompanimentUrl = acc, VocalUrl = voc, Position = pos++,
                 };
-                InsertSong(song, music, pdf, textFile, null, text);
+                InsertSong(song, music, pdf, textFile, audio, text);
             }
         }
         SetMeta("seed_version", catalog.Version);
@@ -227,7 +235,7 @@ public sealed class LibraryDb : IDisposable
     public int MergeCatalog(SeedCollection collection, string lang = CollectionKey.English, bool optional = false, string category = "")
     {
         int added = 0;
-        using var tx = db.BeginTransaction();
+        using var tx = Begin();
         if (Scalar<long>("SELECT COUNT(*) FROM collections WHERE slug=$s", ("$s", collection.Slug)) == 0)
             Exec("INSERT INTO collections(slug,title,short,sort,lang,optional,category) VALUES($s,$t,$h,(SELECT IFNULL(MAX(sort),0)+1 FROM collections WHERE slug<>'mine'),$l,$o,$c)",
                 ("$s", collection.Slug), ("$t", collection.Title), ("$h", collection.Short), ("$l", lang), ("$o", optional ? 1 : 0), ("$c", category));
@@ -262,7 +270,7 @@ public sealed class LibraryDb : IDisposable
     {
         if (Scalar<long>("SELECT COUNT(*) FROM collections WHERE slug=$s AND optional=1", ("$s", slug)) == 0) return [];
         var ids = Query("SELECT id FROM songs WHERE collection=$c", r => r.GetString(0), ("$c", slug));
-        using var tx = db.BeginTransaction();
+        using var tx = Begin();
         Exec("""
             DELETE FROM favorites WHERE song_id IN (SELECT id FROM songs WHERE collection=$c);
             DELETE FROM recents WHERE song_id IN (SELECT id FROM songs WHERE collection=$c);
@@ -277,6 +285,8 @@ public sealed class LibraryDb : IDisposable
     /// <summary>Records files fetched for a song that wasn't bundled, and indexes its words.</summary>
     public void CompleteDownload(string id, string? musicPath, string? pdfPath, string? textPath, string? accompanimentUrl = null, string? vocalUrl = null)
     {
+        // All or nothing, so a failure can't leave a song recorded as downloaded but missing from search.
+        using var tx = Begin();
         SetFiles(id, musicPath, pdfPath, textPath);
         var song = GetSong(id);
         if (song == null) return;
@@ -294,6 +304,7 @@ public sealed class LibraryDb : IDisposable
         };
         var (m, p, t, a) = Query("SELECT music_file,pdf_file,text_file,audio_file FROM songs WHERE id=$id", r => (Str(r, 0), Str(r, 1), Str(r, 2), Str(r, 3)), ("$id", id)).First();
         InsertSong(updated, m, p, t, a, text);
+        tx.Commit();
     }
 
     /// <summary>How many songs have music, words or printed pages downloaded (not built in).</summary>
@@ -304,6 +315,9 @@ public sealed class LibraryDb : IDisposable
     /// those songs are fetched again when next opened. Built-in songs aren't affected.</summary>
     public void ForgetDownloadedSongs()
     {
+        using var tx = Begin();
+        // Their words are gone, so search shouldn't find them by their words until they're fetched again.
+        Exec("UPDATE song_fts SET words='', first_line='', scriptures='' WHERE id IN (SELECT id FROM songs WHERE text_file LIKE 'data:Downloads/%')");
         Exec("""
             UPDATE songs SET has_music = CASE WHEN music_file LIKE 'data:Downloads/%' THEN 0 ELSE has_music END,
                              has_pdf = CASE WHEN pdf_file LIKE 'data:Downloads/%' THEN 0 ELSE has_pdf END,
@@ -312,10 +326,12 @@ public sealed class LibraryDb : IDisposable
                              text_file = CASE WHEN text_file LIKE 'data:Downloads/%' THEN NULL ELSE text_file END
             WHERE music_file LIKE 'data:Downloads/%' OR pdf_file LIKE 'data:Downloads/%' OR text_file LIKE 'data:Downloads/%'
             """);
+        tx.Commit();
     }
     // ---------------- imported music ("My music") ----------------
     public Song AddUserSong(string title, SongKind kind, string? musicPath, string? pdfPath, string? audioPath, SongText? text = null, string? number = null)
     {
+        using var tx = Begin();
         string slug = "u" + DateTime.UtcNow.Ticks.ToString("x", CultureInfo.InvariantCulture);
         int pos = (int)Scalar<long>("SELECT IFNULL(MAX(position),0)+1 FROM songs WHERE collection='mine'");
         var song = new Song
@@ -326,6 +342,7 @@ public sealed class LibraryDb : IDisposable
         };
         InsertSong(song, musicPath == null ? null : paths.ToData(musicPath), pdfPath == null ? null : paths.ToData(pdfPath),
             null, audioPath == null ? null : paths.ToData(audioPath), text);
+        tx.Commit();
         return song;
     }
 
@@ -354,9 +371,10 @@ public sealed class LibraryDb : IDisposable
         var where = new List<string>();
         var args = new List<(string, object?)>();
         if (filter.Collection != null) { where.Add("s.collection=$c"); args.Add(("$c", filter.Collection)); }
-        if (filter.Tag != null) { where.Add("(s.tags LIKE $tag OR EXISTS(SELECT 1 FROM user_tags u WHERE u.song_id=s.id AND u.tag=$tagx))"); args.Add(("$tag", "%\"" + filter.Tag.Replace("\"", "") + "\"%")); args.Add(("$tagx", filter.Tag)); }
-        if (filter.Person != null) { where.Add("(s.authors LIKE $per OR s.composers LIKE $per)"); args.Add(("$per", "%\"" + filter.Person.Replace("\"", "") + "\"%")); }
-        if (filter.Scripture != null) { where.Add("s.scriptures LIKE $scr"); args.Add(("$scr", "%" + filter.Scripture + "%")); }
+        // Lists are stored as JSON (with ' & and accented letters escaped), so match their decoded values.
+        if (filter.Tag != null) { where.Add("(EXISTS(SELECT 1 FROM json_each(s.tags) WHERE value=$tagx COLLATE NOCASE) OR EXISTS(SELECT 1 FROM user_tags u WHERE u.song_id=s.id AND u.tag=$tagx COLLATE NOCASE))"); args.Add(("$tagx", filter.Tag)); }
+        if (filter.Person != null) { where.Add("(EXISTS(SELECT 1 FROM json_each(s.authors) WHERE value=$per COLLATE NOCASE) OR EXISTS(SELECT 1 FROM json_each(s.composers) WHERE value=$per COLLATE NOCASE))"); args.Add(("$per", filter.Person)); }
+        if (filter.Scripture != null) { where.Add("EXISTS(SELECT 1 FROM json_each(s.scriptures) WHERE instr(lower(value), lower($scr)) > 0)"); args.Add(("$scr", filter.Scripture)); }
         string extra = where.Count > 0 ? " AND " + string.Join(" AND ", where) : "";
 
         if (q.Length == 0)
@@ -392,7 +410,11 @@ public sealed class LibraryDb : IDisposable
         bool inQuote = false;
         void Flush()
         {
-            string t = new string(sb.ToString().Where(ch => char.IsLetterOrDigit(ch) || ch == ' ' || ch == '\'' || ch == '’').ToArray()).Trim();
+            // Punctuation (as in "Latter-day") separates words, as it does in the index. Vowel signs and
+            // other combining marks belong to their word (Hindi, Thai, Tamil and many more).
+            string t = new string(sb.ToString().Select(ch => char.IsLetterOrDigit(ch) || ch == '\'' || ch == '’'
+                || char.GetUnicodeCategory(ch) is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark
+                ? ch : ' ').ToArray()).Trim();
             sb.Clear();
             if (t.Length == 0) return;
             t = t.Replace("’", "'");
@@ -451,7 +473,7 @@ public sealed class LibraryDb : IDisposable
 
     public void SetUserTags(string id, IEnumerable<string> tags)
     {
-        using var tx = db.BeginTransaction();
+        using var tx = Begin();
         Exec("DELETE FROM user_tags WHERE song_id=$id", ("$id", id));
         foreach (var t in tags.Select(t => t.Trim()).Where(t => t.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase))
             Exec("INSERT INTO user_tags(song_id,tag) VALUES($id,$t)", ("$id", id), ("$t", t));
@@ -502,7 +524,7 @@ public sealed class LibraryDb : IDisposable
 
     public long SaveSetlist(Setlist s)
     {
-        using var tx = db.BeginTransaction();
+        using var tx = Begin();
         s.Modified = DateTime.UtcNow;
         string? date = s.Date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         if (s.Id == 0)
@@ -536,7 +558,7 @@ public sealed class LibraryDb : IDisposable
         if (File.Exists(path)) File.Delete(path);
         using var dest = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
         dest.Open();
-        db.BackupDatabase(dest);
+        lock (gate) db.BackupDatabase(dest);
     }
 
     static DateTime? ParseDate(string? s) =>
@@ -557,25 +579,52 @@ public sealed class LibraryDb : IDisposable
         return c;
     }
 
+    // One connection serves the whole app, and downloads finish on background threads, so every
+    // statement and every transaction holds this lock (it's re-entrant, so a transaction's own
+    // statements run inside it).
+    readonly object gate = new();
+
+    sealed class Tx(SqliteTransaction t, object gate) : IDisposable
+    {
+        public void Commit() => t.Commit();
+        public void Dispose() { try { t.Dispose(); } finally { Monitor.Exit(gate); } }
+    }
+
+    Tx Begin()
+    {
+        Monitor.Enter(gate);
+        try { return new Tx(db.BeginTransaction(), gate); }
+        catch { Monitor.Exit(gate); throw; }
+    }
+
     void Exec(string sql, params (string, object?)[] args)
     {
-        using var c = Cmd(sql, args);
-        c.ExecuteNonQuery();
+        lock (gate)
+        {
+            using var c = Cmd(sql, args);
+            c.ExecuteNonQuery();
+        }
     }
 
     T Scalar<T>(string sql, params (string, object?)[] args)
     {
-        using var c = Cmd(sql, args);
-        var v = c.ExecuteScalar();
-        return v == null || v is DBNull ? default! : (T)Convert.ChangeType(v, typeof(T), CultureInfo.InvariantCulture);
+        lock (gate)
+        {
+            using var c = Cmd(sql, args);
+            var v = c.ExecuteScalar();
+            return v == null || v is DBNull ? default! : (T)Convert.ChangeType(v, typeof(T), CultureInfo.InvariantCulture);
+        }
     }
 
     List<T> Query<T>(string sql, Func<SqliteDataReader, T> read, params (string, object?)[] args)
     {
-        using var c = Cmd(sql, args);
-        using var r = c.ExecuteReader();
-        var list = new List<T>();
-        while (r.Read()) list.Add(read(r));
-        return list;
+        lock (gate)
+        {
+            using var c = Cmd(sql, args);
+            using var r = c.ExecuteReader();
+            var list = new List<T>();
+            while (r.Read()) list.Add(read(r));
+            return list;
+        }
     }
 }

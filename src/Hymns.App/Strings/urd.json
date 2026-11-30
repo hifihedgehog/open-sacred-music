@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "اس فہرست میں کوئی چیز چلائی نہیں جا سکتی، اس لیے ابتدائی موسیقی رک گئی۔",
+  "That folder can't be read, so it isn't being watched.": "وہ فولڈر پڑھا نہیں جا سکتا، اس لیے اس کی نگرانی نہیں ہو رہی۔",
+  "The presenter couldn't open: {0}": "پریزنٹر نہیں کھل سکا: {0}",
+  "That didn't work: {0}": "یہ کام نہیں ہو سکا: {0}",
   "@culture": "ur",
   "@name": "اردو",
   "@machine": true,

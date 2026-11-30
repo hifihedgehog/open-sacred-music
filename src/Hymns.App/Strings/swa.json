@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Hakuna kitu katika orodha hii kinachoweza kuchezwa, kwa hiyo muziki wa utangulizi umesimama.",
+  "That folder can't be read, so it isn't being watched.": "Folda hiyo haiwezi kusomwa, kwa hiyo haifuatiliwi.",
+  "The presenter couldn't open: {0}": "Kionyeshi hakikuweza kufunguka: {0}",
+  "That didn't work: {0}": "Hilo halikufanikiwa: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menyu na vitufe vya programu. Lugha hii imetafsiriwa kwa mashine kama rasimu ya kwanza isiyo kamili, kwa hiyo maneno mengi yanaweza kuwa na makosa; marekebisho kutoka kwa muumini anayeijua lugha hii vizuri yanakaribishwa. Nyimbo huja katika lugha unazoongeza kutoka Muziki wa Kanisa.",
   "@culture": "sw",
   "@name": "Kiswahili",

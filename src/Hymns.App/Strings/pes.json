@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "هیچ‌چیز در این فهرست قابل پخش نیست، بنابراین پیش‌درآمد متوقف شد.",
+  "That folder can't be read, so it isn't being watched.": "آن پوشه خوانده نمی‌شود، بنابراین زیر نظر نیست.",
+  "The presenter couldn't open: {0}": "نمایشگر ارائه باز نشد: {0}",
+  "That didn't work: {0}": "انجام نشد: {0}",
   "@culture": "fa",
   "@name": "فارسی",
   "@machine": true,

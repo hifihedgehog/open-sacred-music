@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Pa gen anyen nan lis sa a ki ka jwe, kidonk prelid la kanpe.",
+  "That folder can't be read, so it isn't being watched.": "Nou pa ka li dosye sa a, kidonk nou pa siveye l.",
+  "The presenter couldn't open: {0}": "Ekran prezantasyon an pa t ka louvri: {0}",
+  "That didn't work: {0}": "Sa pa t mache: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Meni ak bouton aplikasyon an. Se yon machin ki tradui lang sa a kòm yon premye bouyon ki pa fin bon, kidonk anpil mo ka pa kòrèk; nou akeyi koreksyon yon manm ki pale lang lan byen. Chante yo vini nan lang ou ajoute nan Mizik Legliz.",
   "@culture": "ht",
   "@name": "Kreyòl Ayisyen",

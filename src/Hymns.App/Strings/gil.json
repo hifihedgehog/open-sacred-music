@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Akea te bwai n te baairen aei ae kona n katangaki, mangaia are e a toki te katangitang imwain te botaki.",
+  "That folder can't be read, so it isn't being watched.": "E aki kona n wareaki te boorta anne, mangaia are e aki tarataraaki.",
+  "The presenter couldn't open: {0}": "E aki kona n uki te Kaotioti: {0}",
+  "That didn't work: {0}": "E aki tau anne: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ana menu ao ana bati te burokuraem. E rairaki te taetae aei iroun te mitin bwa moan te kanoa ae aki tau, ma ngaia are tao a bati taeka aika bure; ti kukurei n reken kaetieti mairoun te kaain te Ekaretia ae rabakau n te taetae aei. A roko anene n taetae aika ko kaataii mai Katangitang n te Ekaretia.",
   "@culture": "gil",
   "@name": "Kiribati",

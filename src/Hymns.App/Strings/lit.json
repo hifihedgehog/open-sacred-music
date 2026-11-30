@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nieko iš šio sąrašo negalima groti, todėl preliudija sustabdyta.",
+  "That folder can't be read, so it isn't being watched.": "Šio aplanko nepavyksta perskaityti, todėl jis nestebimas.",
+  "The presenter couldn't open: {0}": "Nepavyko atidaryti pristatymo: {0}",
+  "That didn't work: {0}": "Nepavyko: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Programėlės meniu ir mygtukai. Ši kalba išversta mašininiu vertimu kaip apytikslis pirmasis juodraštis, todėl daug žodžių gali būti klaidingi; laukiame šia kalba laisvai kalbančio nario pataisymų. Giesmės pateikiamos kalbomis, kurias pridedate iš „Bažnyčios muzika“.",
   "@culture": "lt",
   "@name": "Lietuvių",

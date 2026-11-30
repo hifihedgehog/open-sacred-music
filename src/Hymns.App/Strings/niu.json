@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nakai fai mena he lisi nai ka maeke ke fakatagi, ti kua taofi e lologo fakamua.",
+  "That folder can't be read, so it isn't being watched.": "Nakai maeke ke totou e pusa faila ia, ti nakai kitekite ki ai.",
+  "The presenter couldn't open: {0}": "Nakai maeke ke fakaava e Puipui fakakite: {0}",
+  "That didn't work: {0}": "Nakai gahua: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Tau lisi fifili mo e tau patene he polokalama. Ko e vagahau nai ne fakaliliu he komupiuta ko e tohi fakamua ne nakai fakamitaki, ti liga hehe e loga e kupu; kua fiafia lahi ke he tau fakatonuaga he taha tagata he Ekalesia ne iloa mitaki e vagahau. Ko e tau lologo kua mai he tau vagahau ne lafi e koe mai he Tau lologo he Ekalesia.",
   "@culture": "niu",
   "@name": "Vagahau Niue",

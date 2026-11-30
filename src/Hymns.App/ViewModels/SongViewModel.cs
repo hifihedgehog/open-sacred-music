@@ -24,6 +24,7 @@ public sealed class SongViewModel
     public OpenedSong? Opened { get; private set; }
     public Song? Song => Opened?.Song;
     public SongPrefs Prefs { get; private set; } = new();
+    int[]? ownVerses, setlistVerses;
     public PreparedScore? Score { get; private set; }
     public MidiFile.Song? Midi { get; private set; }
     public Setlist? Setlist { get; private set; }
@@ -45,12 +46,15 @@ public sealed class SongViewModel
         Prefs = db.GetPrefs(nav.Id);
         Setlist = nav.SetlistId != 0 ? db.GetSetlist(nav.SetlistId) : null;
         SetlistIndex = nav.Index;
+        // A setlist's verses apply while it's open from the setlist; the song's own choice is kept for other times.
+        ownVerses = Prefs.Verses; setlistVerses = null;
         if (Setlist != null && SetlistIndex < Setlist.Items.Count && Setlist.Items[SetlistIndex].Verses is { Length: > 0 } sv)
-            Prefs.Verses = sv;
+            Prefs.Verses = setlistVerses = sv;
         if (Prefs.Verses != null && Prefs.Verses.Any(v => v >= VerseCount)) Prefs.Verses = null;
         // A view the song can't show falls back to one it can.
         if (Prefs.View == "music" && !HasMusic) Prefs.View = HasPdf ? "pdf" : "words";
         if (Prefs.View == "pdf" && !HasPdf) Prefs.View = HasMusic ? "music" : "words";
+        if (Prefs.View == "words" && !HasWords) Prefs.View = HasMusic ? "music" : HasPdf ? "pdf" : "words";
         if (!db.GetMeta("prefs_seen:" + nav.Id)?.Equals("1") ?? true)
         {
             if (settings.DefaultView == "words" && HasWords) Prefs.View = "words";
@@ -74,7 +78,10 @@ public sealed class SongViewModel
     public void SavePrefs()
     {
         if (Song == null) return;
-        db.SavePrefs(Song.Id, Prefs);
+        var keep = Prefs;
+        if (setlistVerses != null && Prefs.Verses != null && Prefs.Verses.SequenceEqual(setlistVerses))
+            keep = new SongPrefs { Size = Prefs.Size, Fit = Prefs.Fit, View = Prefs.View, Verses = ownVerses, Transpose = Prefs.Transpose, TransposeOctave = Prefs.TransposeOctave, Parts = Prefs.Parts, TempoPercent = Prefs.TempoPercent };
+        db.SavePrefs(Song.Id, keep);
         db.SetMeta("prefs_seen:" + Song.Id, "1");
     }
 
@@ -89,7 +96,7 @@ public sealed class SongViewModel
             var parts = new List<string>();
             if (Song.Collection == Collection.Mine) parts.Add(L.T("My music"));
             else if (Song.Number.Length > 0)
-                parts.Add(Song.Collection == "childrens-songbook" ? L.F("{0}, page {1}", CollectionTitle, Song.Number) : L.F("{0}, no. {1}", CollectionTitle, Song.Number));
+                parts.Add(Hymns.Core.Collection.ByPage(Song.Collection) ? L.F("{0}, page {1}", CollectionTitle, Song.Number) : L.F("{0}, no. {1}", CollectionTitle, Song.Number));
             else parts.Add(CollectionTitle);
             if (Song.Section.Length > 0) parts.Add(Song.Section);
             if (Score != null) parts.Add(Score.Info.KeyName);
@@ -157,7 +164,7 @@ public sealed class SongViewModel
     {
         var o = Opened!;
         string view = Prefs.View;
-        if (mode == "present") view = settings.PresenterContent == "music" && HasMusic ? "music" : (HasWords ? "words" : (HasMusic ? "music" : "pdf"));
+        if (mode == "present") view = settings.PresenterContent == "music" && (HasMusic || HasPdf) ? (HasMusic ? "music" : "pdf") : (HasWords ? "words" : (HasMusic ? "music" : "pdf"));
         var info = Score?.Info;
         string? ink = mode == "main" && Song != null ? db.GetInk(Song.Id, LayoutKey) : null;
         return new
@@ -165,6 +172,7 @@ public sealed class SongViewModel
             type = "load",
             song = new
             {
+                id = Song!.Id,
                 title = Title,
                 number = Song!.Collection == Collection.Mine ? "" : Song.Number,
                 credits = o.Text.Credits.Select(c => new { label = c.Label, text = c.Text }),
@@ -198,14 +206,17 @@ public sealed class SongViewModel
         if (Song?.AccompanimentUrl is { Length: > 0 }) list.Add(new PlaySource("accompaniment", L.T("Recording: accompaniment")));
         if (Song?.VocalUrl is { Length: > 0 }) list.Add(new PlaySource("vocal", L.T("Recording: with voices")));
         if (Opened?.AudioPath is { } && Midi == null) list.Add(new PlaySource("file", L.T("Your recording")));
+        // An attached MIDI file plays when chosen (with the first set of instruments).
+        if (Midi is { Events.Count: > 0 }) list.Add(new PlaySource("midi", L.T("Your recording")));
         return list;
     }
 
-    /// <summary>The notes to play: from the score (with the chosen key and parts), or an attached MIDI file.</summary>
-    public PlaybackScore? PlaybackScore()
+    /// <summary>The notes to play: the score with the chosen key and parts, or an attached MIDI file (when
+    /// <paramref name="midi"/> asks for it as the source, or the song has no score).</summary>
+    public PlaybackScore? PlaybackScore(bool midi = false)
     {
-        if (Score is { } s && s.Info.Events.Count > 0) return Hymns.Core.Music.PlaybackScore.From(s.Info);
-        if (Midi is { } m && m.Events.Count > 0)
+        bool hasScore = Score is { } sc0 && sc0.Info.Events.Count > 0;
+        if ((midi || !hasScore) && Midi is { } m && m.Events.Count > 0)
         {
             double bar = m.Beats * 4.0 / m.BeatType;
             int count = Math.Max(1, (int)Math.Ceiling(m.Length / bar));
@@ -215,6 +226,7 @@ public sealed class SongViewModel
                 Measures = Enumerable.Range(0, count).Select(i => new PlayedMeasure(i, i * bar, bar)).ToList(),
             };
         }
+        if (Score is { } s && s.Info.Events.Count > 0) return Hymns.Core.Music.PlaybackScore.From(s.Info);
         return null;
     }
 

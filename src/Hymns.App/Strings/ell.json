@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Τίποτα σε αυτήν τη λίστα δεν μπορεί να αναπαραχθεί, οπότε το προανάκρουσμα σταμάτησε.",
+  "That folder can't be read, so it isn't being watched.": "Αυτός ο φάκελος δεν μπορεί να διαβαστεί, οπότε δεν παρακολουθείται.",
+  "The presenter couldn't open: {0}": "Δεν ήταν δυνατό το άνοιγμα της οθόνης παρουσίασης: {0}",
+  "That didn't work: {0}": "Αυτό δεν λειτούργησε: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Τα μενού και τα κουμπιά της εφαρμογής. Αυτή η γλώσσα μεταφράστηκε αυτόματα ως πρόχειρο πρώτο σχέδιο, οπότε πολλές λέξεις μπορεί να είναι λανθασμένες· οι διορθώσεις από ένα μέλος που μιλά άπταιστα τη γλώσσα είναι ευπρόσδεκτες. Τα τραγούδια διατίθενται στις γλώσσες που προσθέτετε από τη Μουσική της Εκκλησίας.",
   "@culture": "el",
   "@name": "Ελληνικά",

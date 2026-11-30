@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Tidak ada lagu dalam daftar ini yang dapat diputar, jadi prelude berhenti.",
+  "That folder can't be read, so it isn't being watched.": "Folder itu tidak dapat dibaca, jadi tidak dipantau.",
+  "The presenter couldn't open: {0}": "Layar tayang tidak dapat dibuka: {0}",
+  "That didn't work: {0}": "Tindakan itu gagal: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menu dan tombol aplikasi. Bahasa ini diterjemahkan oleh mesin sebagai draf kasar pertama, jadi banyak kata mungkin salah; koreksi dari anggota yang fasih sangat kami harapkan. Lagu tersedia dalam bahasa yang Anda tambahkan dari Musik Gereja.",
   "@culture": "id",
   "@name": "Bahasa Indonesia",

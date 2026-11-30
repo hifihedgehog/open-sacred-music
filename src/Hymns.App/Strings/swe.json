@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Inget i den här listan kan spelas upp, så preludiet stoppades.",
+  "That folder can't be read, so it isn't being watched.": "Mappen kan inte läsas, så den bevakas inte.",
+  "The presenter couldn't open: {0}": "Presentationen kunde inte öppnas: {0}",
+  "That didn't work: {0}": "Det fungerade inte: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Appens menyer och knappar. Det här språket har maskinöversatts som ett grovt första utkast, så många ord kan vara fel; rättelser från en medlem som talar språket flytande är välkomna. Sångerna finns på de språk du lägger till från Kyrkans musik.",
   "@culture": "sv",
   "@name": "Svenska",

@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "এই তালিকার কিছুই বাজানো যায় না, তাই প্রারম্ভিক সংগীত থেমে গেছে।",
+  "That folder can't be read, so it isn't being watched.": "ওই ফোল্ডারটি পড়া যায় না, তাই এতে নজর রাখা হচ্ছে না।",
+  "The presenter couldn't open: {0}": "প্রেজেন্টার খোলা যায়নি: {0}",
+  "That didn't work: {0}": "এটি কাজ করেনি: {0}",
   "@culture": "bn",
   "@name": "বাংলা",
   "@machine": true,

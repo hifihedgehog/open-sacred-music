@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nimic din această listă nu poate fi redat, așa că preludiul s-a oprit.",
+  "That folder can't be read, so it isn't being watched.": "Folderul respectiv nu poate fi citit, așa că nu este urmărit.",
+  "The presenter couldn't open: {0}": "Prezentatorul nu a putut fi deschis: {0}",
+  "That didn't work: {0}": "Nu a funcționat: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Meniurile și butoanele aplicației. Această limbă a fost tradusă automat ca o primă ciornă, așa că multe cuvinte pot fi greșite; corecturile unui membru care vorbește fluent limba sunt binevenite. Cântecele sunt în limbile pe care le adăugați din Muzica Bisericii.",
   "@culture": "ro",
   "@name": "Română",

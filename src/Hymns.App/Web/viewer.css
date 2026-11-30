@@ -72,7 +72,9 @@ body.inking.erasing #ink { cursor: cell; }
 img[id^="cursorImg"] { opacity: 1; }
 
 /* Presenter */
-body.present { --desk: #000; }
+/* The screen is the page: white, sepia, or black for light-on-dark. */
+body.present { --desk: var(--paper); }
+body.present.paper-dark { --desk: #000; }
 body.present #stage { padding: 2vh 2vw; scroll-behavior: auto; }
 body.present #page { box-shadow: none; background: transparent; }
 body.present.paper-dark #page, body.present.paper-dark { background: #000; }

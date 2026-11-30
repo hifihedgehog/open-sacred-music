@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Walay matokar niini nga listahan, mao nga mihunong ang pasiunang musika.",
+  "That folder can't be read, so it isn't being watched.": "Dili mabasa kana nga folder, mao nga wala kini bantayi.",
+  "The presenter couldn't open: {0}": "Dili maablihan ang presentasyon: {0}",
+  "That didn't work: {0}": "Wala kana molampos: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Ang mga menu ug mga buton sa app. Kini nga pinulongan gihubad sa makina isip usa ka bagis nga unang draft, busa daghang pulong mahimong sayop; giabiabi ang mga pagtul-id gikan sa usa ka miyembro nga hanas niini nga pinulongan. Ang mga awit moabot sa mga pinulongan nga imong idugang gikan sa Musika sa Simbahan.",
   "@culture": "ceb",
   "@name": "Cebuano",

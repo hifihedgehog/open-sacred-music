@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nti' jun toj tcholb'il lu b'a'n tz'ok b'itzin, tu'ntzun ma kub' tenin preludio.",
+  "That folder can't be read, so it isn't being watched.": "Mlay u'jin carpeta lu, tu'ntzun mlay tz'ok ka'yin.",
+  "The presenter couldn't open: {0}": "Mlay jaq'in Presentador: {0}",
+  "That didn't work: {0}": "Mlay tz'ok: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menú ex botón te aplicación. Yol lu ma tz'ok traducir tu'n máquina ik'il jun tnejel borrador, tu'npetzi' nim yol nya' b'a'n tok; b'a'n tu'n tok b'inchet tu'n jun miembro aj nyolin b'a'n toj yol lu. B'itz ntzaj toj yol ntz'aqb'aj toj Música te Iglesia.",
   "@culture": "mam",
   "@name": "Mam",

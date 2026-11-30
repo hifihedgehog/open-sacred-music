@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "此曲目单中没有可播放的内容，因此序乐已停止。",
+  "That folder can't be read, so it isn't being watched.": "无法读取该文件夹，因此不会监视它。",
+  "The presenter couldn't open: {0}": "无法打开演示屏幕：{0}",
+  "That didn't work: {0}": "操作失败：{0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "应用的菜单和按钮。此语言为机器翻译的粗略初稿，许多用词可能有误；欢迎精通此语言的成员提供修正。歌曲的语言取决于你从“教会音乐”中添加的语言。",
   "@culture": "zh-Hans",
   "@name": "简体中文 - 普通话",

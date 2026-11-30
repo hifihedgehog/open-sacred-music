@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Awan ti uray maysa iti daytoy a listaan a maitokar, isu a nagsardeng ti prelude.",
+  "That folder can't be read, so it isn't being watched.": "Saan a mabasa dayta a folder, isu a saan a mabambantayan.",
+  "The presenter couldn't open: {0}": "Saan a nalukatan ti Presenter: {0}",
+  "That didn't work: {0}": "Saan a nagballigi dayta: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Dagiti menu ken buton ti app. Makina ti nangipatarus iti daytoy a pagsasao kas immuna a borador, isu a mabalin a biddut ti adu a sao; naragsak a maawat dagiti panangkorehir ti maysa a kameng a nalaing iti daytoy a pagsasao. Dagiti kanta ket umay kadagiti pagsasao nga inayonmo manipud iti Musika ti Simbaan.",
   "@culture": "ilo",
   "@name": "Ilokano",

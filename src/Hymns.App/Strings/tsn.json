@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Ga go na sepe mo lenaaneng leno se se ka letswang, ka jalo mmino wa tshimologo o emisitswe.",
+  "That folder can't be read, so it isn't being watched.": "Foldara eo ga e balege, ka jalo ga e lebelelwe.",
+  "The presenter couldn't open: {0}": "Setlhagisi ga se a kgona go bulega: {0}",
+  "That didn't work: {0}": "Seo ga se a dira: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Mamenu le dikonopo tsa app. Puo eno e ranotswe ke motšhine jaaka kgatiso ya ntlha e e sa feleletsang, ka jalo mafoko a mantsi a ka nna a fositse; dipaakanyo tsa leloko le le buang puo eno sentle di a amogelwa. Dipina di tla ka dipuo tse o di tsenyang go tswa mo Mminong wa Kereke.",
   "@culture": "tn",
   "@name": "Setswana",

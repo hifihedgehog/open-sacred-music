@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "ဤစာရင်းထဲတွင် ဖွင့်၍ရသည့်အရာ မရှိသဖြင့် အဖွင့်တီးလုံး ရပ်သွားပါပြီ။",
+  "That folder can't be read, so it isn't being watched.": "ထိုဖိုင်တွဲကို ဖတ်၍ မရသဖြင့် စောင့်ကြည့်မထားပါ။",
+  "The presenter couldn't open: {0}": "တင်ပြမျက်နှာပြင်ကို ဖွင့်၍ မရပါ- {0}",
+  "That didn't work: {0}": "မအောင်မြင်ပါ- {0}",
   "@culture": "my",
   "@name": "ဗမာစာ",
   "@machine": true,

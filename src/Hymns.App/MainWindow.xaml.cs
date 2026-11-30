@@ -108,14 +108,14 @@ public sealed partial class MainWindow : Window
         }
         Loading.Visibility = Visibility.Collapsed;
         ready = true;
-        App.Get<FolderWatcher>().Start();
         Navigate("library");
+        App.Get<FolderWatcher>().Start();   // after the library is showing: a folder that can't be read just isn't watched
         if (files.Count > 0) OpenFiles(files);
         else if (firstRun) Notify(L.T("Welcome! Type a hymn number and press Enter, or search above."));
     }
 
     // ---------------- navigation ----------------
-    public void Navigate(string tag, object? parameter = null)
+    public void Navigate(string tag, object? parameter = null, bool force = false)
     {
         if (!ready) return;
         Type page = tag switch
@@ -127,7 +127,7 @@ public sealed partial class MainWindow : Window
             _ => typeof(LibraryPage),
         };
         object param = parameter ?? tag;
-        if (ContentFrame.Content is FrameworkElement current && current.GetType() == page && Equals(currentParam, param)) return;
+        if (!force && ContentFrame.Content is FrameworkElement current && current.GetType() == page && Equals(currentParam, param)) return;
         currentParam = param;
         ContentFrame.Navigate(page, param, new EntranceNavigationTransitionInfo());
     }
@@ -175,20 +175,22 @@ public sealed partial class MainWindow : Window
     void Nav_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
         if (args.IsSettingsInvoked) { Navigate("settings"); return; }
+        if (args.InvokedItemContainer is NavigationViewItem { Tag: "presenter" }) { TogglePresenter(); return; }   // mouse, keyboard or screen reader
         if (args.InvokedItemContainer is NavigationViewItem item && item.Tag is string tag && item.SelectsOnInvoked) Navigate(tag);
     }
 
     void Nav_PaneChanged(NavigationView sender, object args) => settings.NavPaneOpen = sender.IsPaneOpen;
 
-    async void Presenter_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+    async void TogglePresenter()
     {
         var p = App.Get<PresenterService>();
-        if (p.IsOpen) p.Close();
-        else
+        if (p.IsOpen) { p.Close(); return; }
+        try
         {
             await p.OpenAsync();
             if (ContentFrame.Content is SongPage sp) sp.PushToPresenter();
         }
+        catch (Exception ex) { Notify(L.F("The presenter couldn't open: {0}", ex.Message), isError: true); }
     }
 
     // ---------------- search ----------------

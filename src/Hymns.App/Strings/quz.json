@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Kay listapi mana imapas tocakuyta atinchu, chayrayku preludioqa sayarqan.",
+  "That folder can't be read, so it isn't being watched.": "Chay carpetaqa mana ñawinchakunchu, chayrayku mana qhawakunchu.",
+  "The presenter couldn't open: {0}": "Rikuchiqqa mana kichakuyta atikurqanchu: {0}",
+  "That didn't work: {0}": "Chayqa mana atikurqanchu: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Aplicaciónpa menúkunan botónninkunapas. Kay simiqa máquinawan tikrasqa ñawpaq qillqasqa hina, chayrayku achka simikuna pantasqa kanman; Iglesiamanta huk miembro allinta rimaq allichasqanqa allinmi chaskisqa kanqa. Takikunaqa Iglesiap músicanmanta yapasqayki simikunapim hamun.",
   "@culture": "quz",
   "@name": "Yunkay Quechua",

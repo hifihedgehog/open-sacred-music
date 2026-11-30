@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "'Aita e mea i roto i teie tāpura e nehenehe e ha'utihia, nō reira ua fa'aea te upa'upa nā mua.",
+  "That folder can't be read, so it isn't being watched.": "'Aita e nehenehe e tai'o i terā pū'ohu, nō reira 'aita te reira e hi'opo'ahia ra.",
+  "The presenter couldn't open: {0}": "'Aita te fa'a'itera'a i nehenehe e matara: {0}",
+  "That didn't work: {0}": "'Aita te reira i manuia: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Te mau tāpura e te mau pitopito o te pōrōtarama. Ua iritihia teie reo e te hō'ē mātini ei hāmani mātāmua noa, nō reira peneia'e e rave rahi mau parau e hape; e fāri'ihia ma te 'oa'oa te mau fa'aaifaitora'a a te hō'ē melo e paraparau maita'i i teie reo. E tae mai te mau hīmene i roto i te mau reo tā 'oe e tu'u nā roto i Upa'upa a te Ekalesia.",
   "@culture": "ty",
   "@name": "Reo Tahiti",

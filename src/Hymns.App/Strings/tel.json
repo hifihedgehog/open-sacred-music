@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "ఈ జాబితాలో ఏదీ వాయించలేము, కాబట్టి ఆరంభ సంగీతం ఆగిపోయింది.",
+  "That folder can't be read, so it isn't being watched.": "ఆ ఫోల్డర్‌ను చదవలేము, కాబట్టి దానిని గమనించడం లేదు.",
+  "The presenter couldn't open: {0}": "ప్రదర్శన తెరుచుకోలేదు: {0}",
+  "That didn't work: {0}": "అది పని చేయలేదు: {0}",
   "@culture": "te",
   "@name": "తెలుగు",
   "@machine": true,

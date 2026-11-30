@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Nada nesta lista pode ser tocado, então o prelúdio parou.",
+  "That folder can't be read, so it isn't being watched.": "Não é possível ler essa pasta, então ela não está sendo monitorada.",
+  "The presenter couldn't open: {0}": "Não foi possível abrir a apresentação: {0}",
+  "That didn't work: {0}": "Não deu certo: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Os menus e botões do aplicativo. Este idioma foi traduzido automaticamente como um primeiro rascunho, por isso muitas palavras podem estar erradas; correções de um membro fluente são bem-vindas. As músicas vêm nos idiomas que você adicionar em Música da Igreja.",
   "@culture": "pt-BR",
   "@name": "Português (Brasil)",

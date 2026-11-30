@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Mitään tämän listan kappaleista ei voi soittaa, joten alkusoitto pysähtyi.",
+  "That folder can't be read, so it isn't being watched.": "Kansiota ei voi lukea, joten sitä ei seurata.",
+  "The presenter couldn't open: {0}": "Esitysnäyttöä ei voitu avata: {0}",
+  "That didn't work: {0}": "Se ei onnistunut: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Sovelluksen valikot ja painikkeet. Tämä kieli on konekäännetty karkeaksi ensimmäiseksi luonnokseksi, joten monet sanat voivat olla vääriä; kieltä sujuvasti puhuvan jäsenen korjaukset ovat tervetulleita. Laulut ovat niillä kielillä, jotka lisäät kohdasta Kirkon musiikki.",
   "@culture": "fi",
   "@name": "Suomi",

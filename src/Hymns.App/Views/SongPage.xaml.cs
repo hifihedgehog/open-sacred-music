@@ -28,6 +28,7 @@ public sealed partial class SongPage : Page
     readonly SoundEngine engine = App.Get<SoundEngine>();
     readonly MediaKeys media = App.Get<MediaKeys>();
     bool prelude;
+    static int preludeSkipped;   // songs in a row the prelude found nothing to play in
     double resumeAt;
     bool paused, lastFull;
     double? seekPos;
@@ -168,7 +169,7 @@ public sealed partial class SongPage : Page
         }
         else SetlistBar.Visibility = Visibility.Collapsed;
         PenButton.IsChecked = false;
-        PenTools.Visibility = Visibility.Collapsed;
+        SetPen(false);   // the viewer's pen too, or it would keep drawing on the next song
         UpdateReset();
         building = false;
     }
@@ -242,6 +243,7 @@ public sealed partial class SongPage : Page
                 bool rec = m["recording"]?.GetValue<bool>() ?? false;
                 if (rec) recordingPlaying = isPlaying; else playing = isPlaying;
                 SetPlayIcon(playing || recordingPlaying);
+                if (rec && m["ended"]?.GetValue<bool>() == true) AfterSong();
                 if (m["message"]?.GetValue<string>() is { Length: > 0 } msg) App.Window!.Notify(msg, isError: true);
                 break;
             }
@@ -252,7 +254,7 @@ public sealed partial class SongPage : Page
                 ShowRecordingPosition(m["t"]?.GetValue<double>() ?? 0, m["d"]?.GetValue<double>() ?? 0);
                 break;
             case "ink":
-                if (vm.Song != null) db.SaveInk(vm.Song.Id, m["layoutKey"]?.GetValue<string>() ?? vm.LayoutKey, m["json"]?.GetValue<string>());
+                if ((m["songId"]?.GetValue<string>() is { Length: > 0 } inkSong ? inkSong : vm.Song?.Id) is { } inkId) db.SaveInk(inkId, m["layoutKey"]?.GetValue<string>() ?? vm.LayoutKey, m["json"]?.GetValue<string>());
                 break;
             case "key":
                 HandleKey(m["key"]?.GetValue<string>() ?? "", m["ctrl"]?.GetValue<bool>() ?? false, m["shift"]?.GetValue<bool>() ?? false, m["alt"]?.GetValue<bool>() ?? false);
@@ -310,7 +312,7 @@ public sealed partial class SongPage : Page
                 case "ArrowLeft": PrevSong_Click(this, new RoutedEventArgs()); return true;
                 case "p": Print_Click(this, new RoutedEventArgs()); return true;
                 case "s": SavePdf_Click(this, new RoutedEventArgs()); return true;
-                case "z": host?.Send(new { type = "ink", undo = true }); return true;
+                case "z" when PenButton.IsChecked == true: host?.Send(new { type = "ink", undo = true }); return true;
                 case "e" or "f": App.Window!.FocusSearch(); return true;
                 case "l": App.Window!.Navigate("library"); return true;
             }
@@ -340,7 +342,7 @@ public sealed partial class SongPage : Page
             case "ArrowLeft" or "PageUp": StepVerse(-1); return true;
             case "Home" or "a": SetVerses(null); return true;
             case "f": SetFit(); return true;
-            case "m" when vm.HasMusic: SetView("music"); return true;
+            case "m" when vm.HasMusic || vm.HasPdf: SetView(vm.HasMusic ? "music" : "pdf"); return true;
             case "w" when vm.HasWords: SetView("words"); return true;
             case "i" when vm.HasIntroduction: Intro_Click(this, new RoutedEventArgs()); return true;
             case "l": LoopButton.IsChecked = LoopButton.IsChecked != true; Loop_Click(this, new RoutedEventArgs()); return true;
@@ -452,7 +454,8 @@ public sealed partial class SongPage : Page
     /// <summary>Sends the re-prepared score (verses, key, parts) to the viewer and presenter.</summary>
     void SendScoreUpdate()
     {
-        StopAll();
+        // The notes change, so the instruments stop; a recording plays on (an operator steps verses along with it).
+        if (!recordingPlaying) StopAll();
         SubtitleText.Text = vm.Subtitle;
         KeyButton.Content = vm.KeyLabel;
         BuildMixer();
@@ -595,13 +598,13 @@ public sealed partial class SongPage : Page
     // Church recordings and the user's own MP3s play in the viewer's audio element.
     void BuildSources()
     {
-        building = true;
+        bool wasBuilding = building; building = true;
         var sources = vm.Sources();
         SourceBox.ItemsSource = sources;
         var pick = sources.FirstOrDefault(s => s.Id == settings.Instrument) ?? sources.FirstOrDefault();
         SourceBox.SelectedItem = pick;
         source = pick?.Id ?? "organ";
-        building = false;
+        building = wasBuilding;
         UpdatePlayControls();
     }
 
@@ -732,7 +735,7 @@ public sealed partial class SongPage : Page
 
     async void Play(string from)
     {
-        var score = vm.PlaybackScore();
+        var score = vm.PlaybackScore(source == "midi");
         if (score == null) { App.Window!.Notify(L.T("There are no notes to play in this song.")); return; }
         try
         {
@@ -982,14 +985,14 @@ public sealed partial class SongPage : Page
     /// <summary>"Start at": the introduction or any verse being played.</summary>
     void BuildStartAt()
     {
-        building = true;
+        bool wasBuilding = building; building = true;
         var items = new List<string>();
         if (vm.HasIntroduction) items.Add(L.T("Introduction"));
         foreach (int v in VersesToPlay()) items.Add(vm.VerseCount > 1 ? L.F("Verse {0}", v + 1) : L.T("Beginning"));
         StartAtBox.ItemsSource = items;
         StartAtBox.SelectedIndex = 0;
         StartAtBox.Visibility = FullHymnButton.IsChecked == true && items.Count > 1 && !IsRecording ? Visibility.Visible : Visibility.Collapsed;
-        building = false;
+        building = wasBuilding;
     }
 
     (int verse, bool introduction) StartAtChoice()
@@ -1009,7 +1012,7 @@ public sealed partial class SongPage : Page
     /// <summary>A measure was clicked: play from there (now if playing, otherwise when Play is pressed).</summary>
     void Seek(int measure)
     {
-        var score = vm.PlaybackScore();
+        var score = vm.PlaybackScore(source == "midi");
         var pm = score?.Measures.FirstOrDefault(x => x.Index == measure);
         if (score == null || pm == null || IsRecording) return;
         if (playing)
@@ -1044,12 +1047,12 @@ public sealed partial class SongPage : Page
             item.Click += (_, _) => SaveAudio(ch, name);
             PracticeTrackItem.Items.Add(item);
         }
-        PracticeTrackItem.Visibility = vm.PlaybackScore() != null ? Visibility.Visible : Visibility.Collapsed;
+        PracticeTrackItem.Visibility = vm.PlaybackScore(source == "midi") != null ? Visibility.Visible : Visibility.Collapsed;
     }
 
     async void SaveAudio(int? emphasis, string? partName)
     {
-        var score = vm.PlaybackScore();
+        var score = vm.PlaybackScore(source == "midi");
         if (score == null) { App.Window!.Notify(L.T("This song has no music to record.")); return; }
         bool full = FullHymnButton.IsChecked == true;
         string fileName = vm.FileBaseName;
@@ -1110,8 +1113,20 @@ public sealed partial class SongPage : Page
     /// <summary>Prelude: each hymn once through, softly, then the next.</summary>
     void StartPrelude()
     {
-        if (vm.PlaybackScore() == null) { AfterSong(); return; }
-        Play("start");
+        if (vm.PlaybackScore(source == "midi") == null && !IsRecording)
+        {
+            // Nothing to play here: go on to the next, unless nothing in the whole list can be played.
+            if (++preludeSkipped >= vm.Setlist!.Items.Count)
+            {
+                prelude = false; preludeSkipped = 0;
+                App.Window!.Notify(L.T("Nothing in this list can be played, so the prelude stopped."));
+                return;
+            }
+            AfterSong();
+            return;
+        }
+        preludeSkipped = 0;
+        if (IsRecording) _ = PlayRecording(); else Play("start");
         SectionText.Text = L.F("Prelude · {0} of {1}", vm.SetlistIndex + 1, vm.Setlist!.Items.Count);
     }
     // ---------------------------------------------------------------- back to the original
@@ -1266,7 +1281,9 @@ public sealed partial class SongPage : Page
     async void ShowPrintDialog(bool pdf)
     {
         if (vm.Opened == null) return;
-        if (vm.Prefs.View == "pdf" || vm.Score == null)
+        // Words print as words, even for a song whose music is only a printed page.
+        bool wordsOnly = vm.Score == null;
+        if (vm.Prefs.View == "pdf" || wordsOnly && vm.Prefs.View != "words")
         {
             // The Church's printed page: print it from the PDF reader, or save a copy.
             if (vm.Opened.PdfPath == null) { App.Window!.Notify(L.T("This song has no music to print.")); return; }
@@ -1284,16 +1301,16 @@ public sealed partial class SongPage : Page
         string verses = vm.Prefs.Verses is { Length: > 0 } v ? L.F("Verses {0}", string.Join(", ", v.Select(i => i + 1))) : (vm.VerseCount > 1 ? L.T("All verses") : "");
         panel.Children.Add(new TextBlock
         {
-            Text = L.F("{0}. Change the key or verses on the song page first if you need to.", string.Join("  ·  ", new[] { vm.Score!.Info.KeyName, verses }.Where(s => s.Length > 0))),
+            Text = L.F("{0}. Change the key or verses on the song page first if you need to.", string.Join("  ·  ", new[] { vm.Score?.Info.KeyName ?? "", verses }.Where(s => s.Length > 0))),
             Style = (Style)res["DescriptionStyle"],
         });
         var what = new RadioButtons { Header = L.T("Print"), MaxColumns = 2 };
         what.Items.Add(L.T("Music")); what.Items.Add(L.T("Words only"));
         what.SelectedIndex = vm.Prefs.View == "words" ? 1 : 0;
-        panel.Children.Add(what);
+        if (!wordsOnly) panel.Children.Add(what);
         var parts = new ComboBox { Header = L.T("Parts"), HorizontalAlignment = HorizontalAlignment.Stretch };
         var partChoices = new List<(string id, string name)> { (vm.Prefs.Parts, L.F("As shown: {0}", PartsLabel(vm.Prefs.Parts))) };
-        if (vm.Score.Written.Layout == "satb")
+        if (vm.Score?.Written.Layout == "satb")
         {
             foreach (var p in new[] { "all", "only:SA", "only:TB", "only:S", "only:A", "only:T", "only:B", "melody" })
                 if (p != vm.Prefs.Parts) partChoices.Add((p, p == "all" ? L.T("All parts") : PartsLabel(p)));
@@ -1305,9 +1322,9 @@ public sealed partial class SongPage : Page
         }
         foreach (var (_, name) in partChoices) parts.Items.Add(name);
         parts.SelectedIndex = 0;
-        panel.Children.Add(parts);
+        if (!wordsOnly) panel.Children.Add(parts);
         var sizeLabel = new TextBlock { Style = (Style)res["DescriptionStyle"] };
-        var size = new Slider { Header = L.T("Size of the music"), Minimum = 60, Maximum = 170, StepFrequency = 5, Value = 100 };
+        var size = new Slider { Header = wordsOnly ? L.T("Size") : L.T("Size of the music"), Minimum = 60, Maximum = 170, StepFrequency = 5, Value = 100 };
         void SizeText() => sizeLabel.Text = size.Value < 90 ? L.F("{0:0}%: smaller notes, more on a page", size.Value) : size.Value > 110 ? L.F("{0:0}%: larger notes, easier to read", size.Value) : L.F("{0:0}%: hymnbook size", size.Value);
         size.ValueChanged += (_, _) => SizeText();
         SizeText();
@@ -1342,7 +1359,7 @@ public sealed partial class SongPage : Page
         {
             BusyText.Text = L.T("Laying out the page…");
             Busy.Visibility = Visibility.Visible;
-            var core = await LayoutForPrintAsync(what.SelectedIndex == 1 ? "words" : "music", partsId, size.Value / 100, a4, fitPage.IsChecked == true);
+            var core = await LayoutForPrintAsync(wordsOnly || what.SelectedIndex == 1 ? "words" : "music", partsId, size.Value / 100, a4, fitPage.IsChecked == true);
             var ps = core.Environment.CreatePrintSettings();
             ps.ShouldPrintHeaderAndFooter = false;
             ps.ShouldPrintBackgrounds = false;
@@ -1370,8 +1387,8 @@ public sealed partial class SongPage : Page
             await printHost.InitializeAsync();
         }
         await printReady;
-        string xml = vm.Score!.Xml;
-        if (partsId != vm.Prefs.Parts)
+        string xml = vm.Score?.Xml ?? "";
+        if (vm.Score != null && partsId != vm.Prefs.Parts)
         {
             var prefs = new SongPrefs { Verses = vm.Prefs.Verses, Transpose = vm.Prefs.Transpose, TransposeOctave = vm.Prefs.TransposeOctave, Parts = partsId };
             xml = (await Task.Run(() => ScoreBuilder.Prepare(vm.Opened!.WrittenXml!, prefs))).Xml;

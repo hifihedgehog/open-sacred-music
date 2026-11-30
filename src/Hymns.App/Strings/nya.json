@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Palibe chilichonse mu mndandanda uwu chomwe chingaimbidwe, choncho nyimbo zoyambirira zaima.",
+  "That folder can't be read, so it isn't being watched.": "Foda imeneyo siingawerengedwe, choncho sikuyang'aniridwa.",
+  "The presenter couldn't open: {0}": "Chowonetsera sichinathe kutseguka: {0}",
+  "That didn't work: {0}": "Sizinatheke: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Mamenyu ndi mabatani a pulogalamu. Chilankhulochi chinamasuliridwa ndi makina ngati kalembedwe koyamba kosakonzedwa, choncho mawu ambiri angakhale olakwika; tikulandira bwino zokonza kuchokera kwa membala wodziwa bwino chilankhulochi. Nyimbo zimabwera m'zilankhulo zomwe mwawonjezera kuchokera ku Nyimbo za Mpingo.",
   "@culture": "ny",
   "@name": "Chichewa",

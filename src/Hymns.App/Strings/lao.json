@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "ບໍ່ມີຫຍັງໃນລາຍການນີ້ທີ່ຫຼິ້ນໄດ້, ສະນັ້ນດົນຕີກ່ອນການປະຊຸມຈຶ່ງຢຸດ.",
+  "That folder can't be read, so it isn't being watched.": "ອ່ານໂຟນເດີນັ້ນບໍ່ໄດ້, ສະນັ້ນຈຶ່ງບໍ່ໄດ້ຕິດຕາມມັນ.",
+  "The presenter couldn't open: {0}": "ເປີດຈໍສະແດງບໍ່ໄດ້: {0}",
+  "That didn't work: {0}": "ບໍ່ສຳເລັດ: {0}",
   "@culture": "lo",
   "@name": "ພາສາລາວ",
   "@machine": true,

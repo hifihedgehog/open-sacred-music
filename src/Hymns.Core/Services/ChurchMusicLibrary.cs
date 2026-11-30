@@ -125,65 +125,70 @@ public sealed class ChurchMusicLibrary(HttpClient http)
     public async Task DownloadAsync(string url, string path, CancellationToken ct = default, int parts = 1, Action<long>? onBytes = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        string tmp = path + ".part";
-        long length = 0;
-        bool ranges = false;
-        if (parts > 1)
+        // A name of its own, so two downloads of the same file at once don't write over each other.
+        string tmp = path + "." + Guid.NewGuid().ToString("N")[..8] + ".part";
+        try
         {
-            try
+            long length = 0;
+            bool ranges = false;
+            if (parts > 1)
             {
-                using var head = new HttpRequestMessage(HttpMethod.Head, url);
-                using var hr = await http.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, ct);
-                if (hr.IsSuccessStatusCode)
+                try
                 {
-                    length = hr.Content.Headers.ContentLength ?? 0;
-                    ranges = hr.Headers.AcceptRanges.Contains("bytes");
+                    using var head = new HttpRequestMessage(HttpMethod.Head, url);
+                    using var hr = await http.SendAsync(head, HttpCompletionOption.ResponseHeadersRead, ct);
+                    if (hr.IsSuccessStatusCode)
+                    {
+                        length = hr.Content.Headers.ContentLength ?? 0;
+                        ranges = hr.Headers.AcceptRanges.Contains("bytes");
+                    }
                 }
+                catch (HttpRequestException) { /* fall back to one piece */ }
             }
-            catch (HttpRequestException) { /* fall back to one piece */ }
-        }
-
-        if (ranges && length > 2_000_000)
-        {
-            await using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.ReadWrite)) f.SetLength(length);
-            long size = (length + parts - 1) / parts;
-            await Task.WhenAll(Enumerable.Range(0, parts).Select(async i =>
+    
+            if (ranges && length > 2_000_000)
             {
-                long from = i * size, to = Math.Min(length, from + size) - 1;
-                if (from > to) return;
-                using var req = new HttpRequestMessage(HttpMethod.Get, url);
-                req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(from, to);
-                using var r = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-                if (r.StatusCode != HttpStatusCode.PartialContent) throw new IOException(L.F("The Church music library didn't send part of the file ({0}).", (int)r.StatusCode));
-                await using var src = await r.Content.ReadAsStreamAsync(ct);
-                await using var dst = new FileStream(tmp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
-                dst.Position = from;
-                var buffer = new byte[81920];
-                long want = to - from + 1;
-                int n;
-                while (want > 0 && (n = await src.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, want)), ct)) > 0)
+                await using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.ReadWrite)) f.SetLength(length);
+                long size = (length + parts - 1) / parts;
+                await Task.WhenAll(Enumerable.Range(0, parts).Select(async i =>
                 {
-                    await dst.WriteAsync(buffer.AsMemory(0, n), ct);
-                    want -= n;
+                    long from = i * size, to = Math.Min(length, from + size) - 1;
+                    if (from > to) return;
+                    using var req = new HttpRequestMessage(HttpMethod.Get, url);
+                    req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(from, to);
+                    using var r = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+                    if (r.StatusCode != HttpStatusCode.PartialContent) throw new IOException(L.F("The Church music library didn't send part of the file ({0}).", (int)r.StatusCode));
+                    await using var src = await r.Content.ReadAsStreamAsync(ct);
+                    await using var dst = new FileStream(tmp, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+                    dst.Position = from;
+                    var buffer = new byte[81920];
+                    long want = to - from + 1;
+                    int n;
+                    while (want > 0 && (n = await src.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, want)), ct)) > 0)
+                    {
+                        await dst.WriteAsync(buffer.AsMemory(0, n), ct);
+                        want -= n;
+                        onBytes?.Invoke(n);
+                    }
+                    if (want != 0) throw new IOException(L.T("A download was cut short."));
+                }));
+            }
+            else
+            {
+                using var r = await SendAsync(url, ct);
+                await using var src = await r.Content.ReadAsStreamAsync(ct);
+                await using var f = File.Create(tmp);
+                var buffer = new byte[81920];
+                int n;
+                while ((n = await src.ReadAsync(buffer, ct)) > 0)
+                {
+                    await f.WriteAsync(buffer.AsMemory(0, n), ct);
                     onBytes?.Invoke(n);
                 }
-                if (want != 0) throw new IOException(L.T("A download was cut short."));
-            }));
-        }
-        else
-        {
-            using var r = await SendAsync(url, ct);
-            await using var src = await r.Content.ReadAsStreamAsync(ct);
-            await using var f = File.Create(tmp);
-            var buffer = new byte[81920];
-            int n;
-            while ((n = await src.ReadAsync(buffer, ct)) > 0)
-            {
-                await f.WriteAsync(buffer.AsMemory(0, n), ct);
-                onBytes?.Invoke(n);
             }
+            File.Move(tmp, path, overwrite: true);
         }
-        File.Move(tmp, path, overwrite: true);
+        finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch (IOException) { } }
     }
 
     async Task<string> GetStringAsync(string url, CancellationToken ct)

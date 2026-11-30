@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "በዚህ ዝርዝር ውስጥ ሊጫወት የሚችል ምንም ነገር የለም፤ ስለዚህ ቅድመ-ስብሰባ ሙዚቃው ቆሟል።",
+  "That folder can't be read, so it isn't being watched.": "ያንን አቃፊ ማንበብ አይቻልም፤ ስለዚህ ክትትል እየተደረገበት አይደለም።",
+  "The presenter couldn't open: {0}": "አቅራቢውን መክፈት አልተቻለም፦ {0}",
+  "That didn't work: {0}": "ያ አልተሳካም፦ {0}",
   "@culture": "am",
   "@name": "አማርኛ",
   "@machine": true,

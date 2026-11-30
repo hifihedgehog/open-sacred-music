@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Neko no šī saraksta nevar atskaņot, tāpēc prelūdija tika apturēta.",
+  "That folder can't be read, so it isn't being watched.": "Šo mapi nevar nolasīt, tāpēc tā netiek vērota.",
+  "The presenter couldn't open: {0}": "Prezentācijas ekrānu nevarēja atvērt: {0}",
+  "That didn't work: {0}": "Tas neizdevās: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Lietotnes izvēlnes un pogas. Šī valoda ir tulkota mašīntulkojumā kā aptuvens pirmais melnraksts, tāpēc daudzi vārdi var būt kļūdaini; laipni gaidīti labojumi no locekļa, kurš brīvi pārvalda šo valodu. Dziesmas ir pieejamas valodās, ko pievienojat sadaļā „Baznīcas mūzika”.",
   "@culture": "lv",
   "@name": "Latviešu",

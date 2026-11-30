@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "இந்தப் பட்டியலில் எதையும் இசைக்க முடியவில்லை, எனவே முன்னிசை நிறுத்தப்பட்டது.",
+  "That folder can't be read, so it isn't being watched.": "அந்தக் கோப்புறையைப் படிக்க முடியவில்லை, எனவே அது கண்காணிக்கப்படவில்லை.",
+  "The presenter couldn't open: {0}": "வழங்கும் திரையைத் திறக்க முடியவில்லை: {0}",
+  "That didn't work: {0}": "அது வேலை செய்யவில்லை: {0}",
   "@culture": "ta",
   "@name": "தமிழ்",
   "@machine": true,

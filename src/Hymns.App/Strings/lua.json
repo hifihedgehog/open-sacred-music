@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Kakuena tshintu nansha tshimue mu mulongo eu tshia kuimbisha, nunku prélude mmuimana.",
+  "That folder can't be read, so it isn't being watched.": "Kakuena mushindu wa kubala dossier eu, nunku katuena tumulama to.",
+  "The presenter couldn't open: {0}": "Kakuvua mushindu wa kubulula Écran wa dileja: {0}",
+  "That didn't work: {0}": "Kabiakenda to: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Menus ne ma-bouton a application. Muakulu eu wakakudimunyibua kudi machine bu mudimu wa kumpala kauyi muimpe, nunku mêyi a bungi adi mua kuikala ne bilema; tudi tuakidila bimpe malongolola a muena Ekeleziya udi umanye muakulu eu bimpe. Misambu idi ilua mu miakulu iudi usakidila kufuma ku Musiki wa Ekeleziya.",
   "@culture": "lua",
   "@name": "Tshiluba",

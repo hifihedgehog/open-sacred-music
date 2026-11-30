@@ -1,4 +1,8 @@
 {
+  "Nothing in this list can be played, so the prelude stopped.": "Niks in hierdie liedlys kan gespeel word nie, dus het die voorspel gestop.",
+  "That folder can't be read, so it isn't being watched.": "Daardie vouer kan nie gelees word nie, dus word dit nie dopgehou nie.",
+  "The presenter couldn't open: {0}": "Die aanbiedingskerm kon nie oopmaak nie: {0}",
+  "That didn't work: {0}": "Dit het nie gewerk nie: {0}",
   "The app's menus and buttons. This language was machine translated as a rough first draft, so many words may be wrong; a fluent member's corrections are welcome. Songs come in the languages you add from Church music.": "Die toepassing se kieslyste en knoppies. Hierdie taal is masjienvertaal as 'n rowwe eerste konsep, so baie woorde kan verkeerd wees; regstellings van 'n lid wat die taal vlot praat, is welkom. Liedere kom in die tale wat jy uit Kerkmusiek byvoeg.",
   "@culture": "af",
   "@name": "Afrikaans",
