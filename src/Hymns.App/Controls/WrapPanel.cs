@@ -25,7 +25,10 @@ public sealed partial class WrapPanel : Panel
     protected override Size ArrangeOverride(Size final)
     {
         double y = 0;
-        foreach (var r in Rows(final.Width))
+        var hidden = new List<UIElement>();
+        var rows = Rows(final.Width, hidden);
+        foreach (var c in hidden) c.Arrange(new Rect(0, 0, 0, 0));   // left out: arranged at no size
+        foreach (var r in rows)
         {
             double x = 0;
             foreach (var c in r.Items)
@@ -41,7 +44,11 @@ public sealed partial class WrapPanel : Panel
 
     sealed record Row(List<UIElement> Items) { public double Width, Height; }
 
-    List<Row> Rows(double width)
+    /// <summary>A divider (a Rectangle) only separates things within a row: one that would begin or end a
+    /// row isn't shown.</summary>
+    static bool IsDivider(UIElement c) => c is Microsoft.UI.Xaml.Shapes.Rectangle;
+
+    List<Row> Rows(double width, List<UIElement>? hidden = null)
     {
         var rows = new List<Row>();
         Row? row = null;
@@ -50,11 +57,25 @@ public sealed partial class WrapPanel : Panel
             if (c.Visibility == Visibility.Collapsed) continue;
             var d = c.DesiredSize;
             if (row == null || (row.Items.Count > 0 && row.Width + HorizontalSpacing + d.Width > width))
+            {
+                if (row != null) TrimDivider(row, hidden);
+                if (IsDivider(c)) { hidden?.Add(c); continue; }
                 rows.Add(row = new Row([]));
+            }
             row.Width += (row.Items.Count > 0 ? HorizontalSpacing : 0) + d.Width;
             row.Height = Math.Max(row.Height, d.Height);
             row.Items.Add(c);
         }
+        if (row != null) TrimDivider(row, hidden);
         return rows;
+    }
+
+    void TrimDivider(Row row, List<UIElement>? hidden)
+    {
+        if (row.Items.Count == 0 || !IsDivider(row.Items[^1])) return;
+        var last = row.Items[^1];
+        row.Items.RemoveAt(row.Items.Count - 1);
+        row.Width -= last.DesiredSize.Width + (row.Items.Count > 0 ? HorizontalSpacing : 0);
+        hidden?.Add(last);
     }
 }
