@@ -25,11 +25,12 @@ public sealed class ChurchMusicLibrary(HttpClient http)
         string lang = CollectionKey.English, string? key = null)
     {
         var c = new SeedCollection { Slug = key ?? CollectionKey.Of(book, lang), Title = title, Short = shortName };
-        // Large collections come in pages of 500.
-        for (int offset = 0; ; offset += 500)
+        // Songs come in pages of 100 (larger pages can time out on the library's side).
+        const int Page = 100;
+        for (int offset = 0; ; offset += Page)
         {
-            string ident = JsonSerializer.Serialize(new { lang, limit = 500, offset, orderByKey = new[] { "bookSongPosition" }, bookQueryList = new[] { book } });
-            string url = $"{Api}?type=songsFilteredList&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(ident)}&batchSize=500";
+            string ident = JsonSerializer.Serialize(new { lang, limit = Page, offset, orderByKey = new[] { "bookSongPosition" }, bookQueryList = new[] { book } });
+            string url = $"{Api}?type=songsFilteredList&lang={Uri.EscapeDataString(lang)}&identifier={Uri.EscapeDataString(ident)}&batchSize={Page}";
             using var doc = JsonDocument.Parse(await GetStringAsync(url, ct));
             int count = 0;
             foreach (var s in doc.RootElement.GetProperty("data").EnumerateArray())
@@ -49,7 +50,7 @@ public sealed class ChurchMusicLibrary(HttpClient http)
                 if (song.Slug.Length > 0) c.Songs.Add(song);
             }
             int total = doc.RootElement.TryGetProperty("total", out var tt) && tt.ValueKind == JsonValueKind.Number ? tt.GetInt32() : 0;
-            if (count < 500 || offset + count >= total) break;
+            if (count < Page || offset + count >= total) break;
         }
         return c;
     }
@@ -193,10 +194,21 @@ public sealed class ChurchMusicLibrary(HttpClient http)
     async Task<HttpResponseMessage> SendAsync(string url, CancellationToken ct)
     {
         HttpResponseMessage r;
-        try { r = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct); }
-        catch (HttpRequestException) { throw new IOException("Couldn't reach the Church music library. Check your internet connection."); }
-        catch (TaskCanceledException) when (!ct.IsCancellationRequested) { throw new IOException("The Church music library didn't answer in time. Try again later."); }
-        if (r.IsSuccessStatusCode) return r;
+        // The library's gateway sometimes times out or is briefly busy (502, 503, 504): try again a few times.
+        for (int attempt = 0; ; attempt++)
+        {
+            try { r = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct); }
+            catch (HttpRequestException) { throw new IOException("Couldn't reach the Church music library. Check your internet connection."); }
+            catch (TaskCanceledException) when (!ct.IsCancellationRequested) { throw new IOException("The Church music library didn't answer in time. Try again later."); }
+            if (r.IsSuccessStatusCode) return r;
+            if ((int)r.StatusCode is 502 or 503 or 504 && attempt < 3)
+            {
+                r.Dispose();
+                await Task.Delay(TimeSpan.FromSeconds(1 + attempt * 2), ct);
+                continue;
+            }
+            break;
+        }
         int code = (int)r.StatusCode;
         r.Dispose();
         throw new IOException(code is 403 or 429

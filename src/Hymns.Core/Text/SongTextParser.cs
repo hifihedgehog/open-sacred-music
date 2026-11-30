@@ -42,6 +42,8 @@ public static partial class SongTextParser
             var im = Italic().Match(p);
             string label = im.Success ? PlainText(im.Groups[1].Value) : "";
             string rest = PlainText(im.Success ? p.Remove(im.Index, im.Length) : p);
+            // Some collections put the colon after the italic label: "<i>Text</i>: name".
+            if (label.Length > 0 && !label.EndsWith(':') && rest.StartsWith(':')) { label += ":"; rest = rest[1..].TrimStart(); }
             if (label.Length == 0 && rest.Length == 0) continue;
             list.Add(new Credit(label, rest));
         }

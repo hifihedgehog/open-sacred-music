@@ -637,6 +637,8 @@ public sealed partial class SongPage : Page
         CountInButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         MetronomeButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         IntroButton.Visibility = synth && vm.HasIntroduction ? Visibility.Visible : Visibility.Collapsed;
+        // "Full hymn" is about playing the written music; a recording plays as recorded.
+        FullHymnButton.Visibility = synth ? Visibility.Visible : Visibility.Collapsed;
         UpdateTempoText();
     }
 
