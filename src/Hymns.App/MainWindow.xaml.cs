@@ -179,12 +179,9 @@ public sealed partial class MainWindow : Window
                 "favorites" => "favorites", "recent" => "recent", "mine" => "mine", "library" => "library", _ => null,
             }
             : null;
-        syncingNav = true;
         if (tag == "settings") Nav.SelectedItem = Nav.SettingsItem;
         else Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == tag);
-        syncingNav = false;
     }
-    bool syncingNav;
 
     /// <summary>Every click on the pane navigates, even if that item already looks selected.</summary>
     void Nav_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)

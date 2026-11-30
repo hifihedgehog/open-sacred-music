@@ -73,14 +73,14 @@ public sealed partial class SettingsPage : Page
     static void Select(ComboBox box, string tag) =>
         box.SelectedItem = box.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == tag) ?? box.Items.OfType<ComboBoxItem>().FirstOrDefault();
 
-    static string Tag(ComboBox box) => (box.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
+    static string SelectedTag(ComboBox box) => (box.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
 
-    void Theme_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.AppTheme = Tag(ThemeBox); }
-    void Paper_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.Paper = Tag(PaperBox); }
-    void DefaultView_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.DefaultView = Tag(DefaultViewBox); }
-    void Instrument_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.Instrument = Tag(InstrumentBox); }
-    void PresenterContent_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.PresenterContent = Tag(PresenterContentBox); }
-    void PresenterPaper_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.PresenterPaper = Tag(PresenterPaperBox); }
+    void Theme_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.AppTheme = SelectedTag(ThemeBox); }
+    void Paper_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.Paper = SelectedTag(PaperBox); }
+    void DefaultView_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.DefaultView = SelectedTag(DefaultViewBox); }
+    void Instrument_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.Instrument = SelectedTag(InstrumentBox); }
+    void PresenterContent_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.PresenterContent = SelectedTag(PresenterContentBox); }
+    void PresenterPaper_Changed(object sender, SelectionChangedEventArgs e) { if (!loading) s.PresenterPaper = SelectedTag(PresenterPaperBox); }
     void LargePrint_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.LargePrint = LargePrintSwitch.IsOn; }
     void FirstLines_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.ShowFirstLines = FirstLinesSwitch.IsOn; }
     void CountIn_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.CountIn = CountInSwitch.IsOn; }
@@ -203,7 +203,7 @@ public sealed partial class SettingsPage : Page
     async void AppLanguage_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (loading) return;
-        string want = Tag(AppLanguageBox);
+        string want = SelectedTag(AppLanguageBox);
         if (want == s.AppLanguage) return;
         s.AppLanguage = want;
         App.Get<SettingsService>().Save();
