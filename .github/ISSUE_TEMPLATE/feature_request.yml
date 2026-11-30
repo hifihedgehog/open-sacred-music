@@ -1,0 +1,16 @@
+name: An idea or request
+description: Suggest something that would make the app more useful
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would help
+      description: What you're trying to do (for example in sacrament meeting, Primary, choir practice or at home), and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it might work
+      description: Optional. Any idea of how it could look or behave.

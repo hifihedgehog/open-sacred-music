@@ -1,4 +1,4 @@
-# Hymns: handoff
+# Development notes
 
 ## Status (2026-11-29)
 Hymns 2 is built end to end on the stack the original handoff chose. `README.md` describes the

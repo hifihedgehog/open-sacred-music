@@ -1,0 +1,43 @@
+name: Something isn't working
+description: Report a problem with Open Sacred Music
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. The more exact the steps, the faster it can be fixed.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in Settings › About.
+      placeholder: "2.7.3"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and PC
+      placeholder: "Windows 11 24H2, ARM64 laptop"
+  - type: input
+    id: song
+    attributes:
+      label: Song
+      description: The book and number, if the problem is with a song.
+      placeholder: "Hymns, no. 1"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: Step by step, from opening the app.
+      placeholder: |
+        1. Opened …
+        2. Selected …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+      description: Screenshots help. If the app said "Something went wrong", please attach errors.log from the library folder (Settings shows where it is).
+    validations:
+      required: true
