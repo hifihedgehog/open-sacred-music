@@ -16,6 +16,15 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 - Search by number, title, first line, any line of any verse, topic, author, composer or scripture.
 - Type a number and press Enter to open that song, from the library or while viewing a song.
 - Favorites, recently opened songs, ratings, notes and your own tags.
+- **Church music**: add more of the Church's music library as optional downloads. That includes the
+  other collections (youth albums, Simplified Hymns, Music for Children, choir, instrumental, General
+  Conference and more) and the hymnbooks and songs in every language the Church publishes them in. The
+  app checks which collections exist in the language you choose. An added collection brings its song
+  list, and each song downloads when first opened, or all at once from Settings › Offline. Recording-only
+  albums play from their recordings. *Remove* takes an added collection away again, but the built-in
+  books always stay.
+- Descants show under the music as in the Church's apps. Their words and other notes (alternate words,
+  how to sing it) appear below the song.
 - **My music**: add MusicXML (`.mxl`, `.musicxml`), PDF, MIDI or MP3 files by dragging them in, with
   *Add music*, by opening them from File Explorer, or by watching a folder.
 
@@ -59,6 +68,15 @@ other sheet music. It runs on x86, x64 and ARM64 PCs.
 **Offline (for weak or no Internet)**
 - Every bundled song's music, words and printed page, and all the instruments, are always on the PC.
 - **Download all for offline** (Library, or Settings › Offline) gets the Church's recordings for all three books, one book, your favorites or a setlist, with a size estimate first. It downloads up to 8 files at once, each large file in 3 parts at once, shows speed and time left, runs in the background, can be stopped, and continues where it left off. Choose music and words, accompaniment recordings and recordings with voices separately; *Remove downloads* frees the space again (songs built into the app are never removed). A setlist's **…** menu has *Download for offline* for just its songs.
+
+**App language**
+- The app's menus, buttons and messages come in other languages (Settings › Appearance › *App
+  language*). The default follows Windows. These translations are machine-made and marked as such in the
+  app. Right-to-left languages mirror the app, but the music still reads left to right.
+- For translators: `tools/Extract-Strings.ps1` collects every English string into `tools/l10n/english.json`.
+  The translations are in `src/Hymns.App/Strings/<language code>.json`, and `tools/l10n/TRANSLATING.md`
+  has the rules. Run `Extract-Strings.ps1 -Check` to validate them, or `-Pseudo` to find text that isn't
+  translated.
 
 **Sharing and output**
 - Share a picture of the song or a link to it with the Windows share sheet; copy a picture, the words
