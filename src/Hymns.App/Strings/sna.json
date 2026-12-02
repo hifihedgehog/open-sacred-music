@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Hapana mudziyo wenzwi unogona kushandiswa izvozvi. Tarisa kuti masipika kana mahedifoni akabatanidzwa uye haasi kushandiswa neimwe app.",
+  "One verse at a time": "Ndima imwe panguva",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ratidza ndima iri kuimbwa chete, uchipfuurira kune inotevera kana mimhanzi yasvika pairi.",
+  "Follow along": "Imba uchitevera",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Jekesa sirabhi imwe neimwe painoimbwa, mimhanzi ichiridzwa kubva pamanoti (kwete rekodhi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Sarudza ndima dzinoratidzwa nekuridzwa: mumimhanzi, mumazwi, paChiratidziri uye murwiyo rwese",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Ridza sumo rebhuku renziyo ndima dzisati dzatanga (zvinorangarirwa parwiyo urwu)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Ridza sumo rebhuku renziyo ndima dzerwiyo rwese dzisati dzatanga. Rwiyo rumwe nerumwe runogona kugadzirwa zvakasiyana papeji yarwo.",

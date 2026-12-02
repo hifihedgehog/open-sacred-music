@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kakuena tshiamu tshia diyi tshidi mua kuenzela mudimu katataka. Tangila ne ba haut-parleurs anyi ba écouteurs mbalamate ne kabiena biamba kuenzejibua mudimu kudi application mukuabo.",
+  "One verse at a time": "Mvese umue umue",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Leja anu mvese udibu bimba, ne ubuela mu mvese udi ulonda padi musiki ufika kuawu.",
+  "Follow along": "Imba pamue",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Manyina tshitupa tshionso tshia muaku padibu tshimba, padi musiki wimbibua ku ba notes (ki enregistrement to).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Sungula mvese idibu baleja ne bimbisha: mu musiki, mu mêyi, pa Écran wa dileja ne mu musambu mujima",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Imbisha introduction wa mukanda wa misambu kumpala kua mvese (bidi bivulukibua bua musambu eu)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Imbisha introduction wa mukanda wa misambu kumpala kua mvese ya musambu mujima. Musambu yonso udi mua kulongolola mu mushindu mushilangane pa dibeji diawu.",

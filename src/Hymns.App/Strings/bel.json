@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Зараз нельга выкарыстаць ніводную аўдыяпрыладу. Праверце, ці падключаны дынамікі або навушнікі і ці не выкарыстоўвае іх іншая праграма.",
+  "One verse at a time": "Па адным куплеце",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Паказваць толькі куплет, які спяваецца, і пераходзіць да наступнага, калі да яго даходзіць музыка.",
+  "Follow along": "Спяваць разам",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Вылучаць кожны склад, калі ён спяваецца, а музыка прайграецца па нотах (не запіс).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Выберыце куплеты, якія паказваюцца і прайграюцца: у нотах, у словах, на дэманстрацыі і пры прайграванні ўсяго гімна",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Прайграваць уступ са зборніка гімнаў перад куплетамі (запамінаецца для гэтай песні)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Прайграваць уступ са зборніка гімнаў перад куплетамі пры прайграванні ўсяго гімна. Для кожнай песні гэта можна наладзіць асобна на яе старонцы.",

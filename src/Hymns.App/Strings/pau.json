@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ngdiak a klalo el ngerel el sebechel el usbechel er chelechang. Mesa el kmo a speaker me a headphones a ngar er ngii me ngdiak el ousbech er a bebil el app.",
+  "One verse at a time": "Ta el berse er a ta el taem",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Olecholt a berse el bo lolitakl, e mo er a ulekbong el berse er a lebo er ngii a musika.",
+  "Follow along": "Melitakl el obengkel",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Olecholt a bek el siláb er a bo lolitakl er ngii, me a musika a plei er a nota (diak el rekoding).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Melilt a berse el olecholt me a plei: er a musika, er a tekoi, er a Olecholt me er a rokui el chelitakl",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Plei a omuchel er a Buk er a Chelitakl er a uchei er a berse (mo ngar el kirel a chelitakl er tia)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Plei a omuchel er a Buk er a Chelitakl er a uchei er a berse er a rokui el chelitakl. A bek el chelitakl a sebechel el mo bek el beot er a babier er ngii.",

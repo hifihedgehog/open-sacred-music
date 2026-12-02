@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Pa gen okenn aparèy son ki ka sèvi kounye a. Verifye si opalè oswa kas yo konekte e si okenn lòt aplikasyon pa ap itilize yo.",
+  "One verse at a time": "Yon kouplè alafwa",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Montre sèlman kouplè y ap chante a, epi pase nan pwochen an lè mizik la rive ladan l.",
+  "Follow along": "Chante ansanm",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Make chak silab an koulè pandan y ap chante l, pandan mizik la ap jwe dapre nòt yo (pa yon anrejistreman).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Chwazi kouplè yo montre ak jwe: nan mizik la, nan pawòl yo, sou ekran prezantasyon an ak nan kantik la nèt",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Jwe entwodiksyon liv kantik la anvan kouplè yo (li sonje sa pou chante sa a)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Jwe entwodiksyon liv kantik la anvan kouplè kantik la nèt yo. Ou ka regle chak chante yon lòt jan sou paj pa li.",

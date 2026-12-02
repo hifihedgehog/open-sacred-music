@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Palibe chipangizo cha mawu chomwe chingagwiritsidwe ntchito pano. Onetsetsani kuti zokuzira mawu kapena mahedifoni alumikizidwa ndipo sakugwiritsidwa ntchito ndi pulogalamu ina.",
+  "One verse at a time": "Vesi limodzi panthawi",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Onetsani vesi lokhalo lomwe likuimbidwa, ndikupita ku lotsatira nyimbo ikafika pamenepo.",
+  "Follow along": "Imbani motsatira",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Wunikirani silabo iliyonse ikamaimbidwa, pamene nyimbo ikuimbidwa kuchokera m'manotsi (osati chojambulidwa).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Sankhani mavesi owonetsedwa ndi oimbidwa: m'manotsi, m'mawu, pa Chowonetsera ndi mu nyimbo yonse",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Imbani chiyambi cha buku la nyimbo musanayambe mavesi (zimakumbukiridwa pa nyimbo iyi)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Imbani chiyambi cha buku la nyimbo musanayambe mavesi a nyimbo yonse. Nyimbo iliyonse ingakonzedwe mosiyana patsamba lake.",

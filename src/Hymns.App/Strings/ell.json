@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Δεν είναι δυνατή η χρήση καμίας συσκευής ήχου αυτήν τη στιγμή. Ελέγξτε ότι τα ηχεία ή τα ακουστικά είναι συνδεδεμένα και δεν χρησιμοποιούνται από άλλη εφαρμογή.",
+  "One verse at a time": "Μία στροφή κάθε φορά",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Εμφάνιση μόνο της στροφής που τραγουδιέται, με μετάβαση στην επόμενη όταν τη φτάσει η μουσική.",
+  "Follow along": "Τραγούδι μαζί",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Επισήμανση κάθε συλλαβής καθώς τραγουδιέται, ενώ η μουσική παίζει από τις νότες (όχι από ηχογράφηση).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Επιλέξτε τις στροφές που εμφανίζονται και αναπαράγονται: στη μουσική, στους στίχους, στην οθόνη παρουσίασης και στον ολόκληρο ύμνο",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Αναπαραγωγή της εισαγωγής του υμνολογίου πριν από τις στροφές (απομνημονεύεται για αυτό το τραγούδι)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Αναπαραγωγή της εισαγωγής του υμνολογίου πριν από τις στροφές του ολόκληρου ύμνου. Κάθε τραγούδι μπορεί να ρυθμιστεί διαφορετικά στη δική του σελίδα.",

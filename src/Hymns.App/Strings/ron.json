@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Niciun dispozitiv audio nu poate fi folosit acum. Verificați dacă difuzoarele sau căștile sunt conectate și nu sunt folosite de altă aplicație.",
+  "One verse at a time": "O strofă pe rând",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Afișează doar strofa care se cântă și trece la următoarea când muzica ajunge la ea.",
+  "Follow along": "Urmărirea textului",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Evidențiază fiecare silabă pe măsură ce este cântată, în timp ce muzica este redată după note (nu dintr-o înregistrare).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Alegeți strofele afișate și redate: în muzică, în text, în prezentator și în imnul complet",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Redați introducerea din cartea de imnuri înainte de strofe (se reține pentru acest cântec)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Redați introducerea din cartea de imnuri înainte de strofele imnului complet. Fiecare cântec poate fi setat diferit pe pagina sa.",

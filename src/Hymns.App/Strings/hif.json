@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Abhi koi audio device kaam me nahi laae sakta. Check karo ki speaker ya headphone jorra hai aur koi dusra app oke use nahi kare hai.",
+  "One verse at a time": "Ek time pe ek pad",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Khaali uu pad dikhaao jon gawa jaawe hai, aur jab music agla pad tak pahunche tab agla pe jaao.",
+  "Follow along": "Saath me gaao",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Har akshar ke chamkaao jab uu gawa jaawe, jab music notes se baje hai (recording nahi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Chuno kon pad dikhe aur baje: sangeet me, shabd me, dikhaane waala screen pe aur poora bhajan me",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Pad se pahile bhajan pustak ke shuruaati dhun bajaao (ii gaana ke liye yaad rakha jaai)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Poora bhajan ke pad se pahile bhajan pustak ke shuruaati dhun bajaao. Har gaana ke uske page pe alag se set kar sakta hai.",

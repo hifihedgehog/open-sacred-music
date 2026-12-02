@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Қазір ешбір аудио құрылғыны пайдалану мүмкін емес. Динамиктердің немесе құлаққаптың қосылғанын және оларды басқа қолданба пайдаланбайтынын тексеріңіз.",
+  "One verse at a time": "Бір уақытта бір шумақ",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Тек айтылып жатқан шумақты көрсету, музыка келесісіне жеткенде соған ауысу.",
+  "Follow along": "Бірге айту",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Әр буынды айтылған сәтте ерекшелеу, ал музыка ноталардан ойнатылады (жазбадан емес).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Көрсетілетін және ойнатылатын шумақтарды таңдау: музыкада, сөздерде, көрсету экранында және толық әнұранда",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Шумақтар алдында әнұрандар кітабының кіріспесін ойнату (осы ән үшін есте сақталады)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Толық әнұранның шумақтары алдында әнұрандар кітабының кіріспесін ойнату. Әр әнді өз бетінде басқаша баптауға болады.",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kute sisetjentiswa semsindvo lesingasetjentiswa nyalo. Hlola kutsi tipikha nobe ema-headphone kuhlanganisiwe futsi akusetjentiswa lenye i-app.",
+  "One verse at a time": "Livesi linye ngesikhatsi",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Khombisa livesi lelihlatjelelwako kuphela, bese udlulela kulelilandzelako nangabe umculo ufika kulo.",
+  "Follow along": "Hlabelela ulandzela",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Gcamisa ingcenye ngayinye yeligama njengoba ihlatjelelwa, umculo ushaywa kusuka kumanothi (akusilo lirekhodi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Khetsa emavesi lakhonjiswako nalashaywako: emculweni, emagameni, kuSikhombisi nakusihlabelelo sonkhe",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Dlala singeniso sencwadzi yetihlabelelo ngembi kwemavesi (kuyakhunjulwa kulengoma)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Dlala singeniso sencwadzi yetihlabelelo ngembi kwemavesi esihlabelelo sonkhe. Ingoma ngayinye ingahlelwa ngendlela lehlukile ekhasini layo.",

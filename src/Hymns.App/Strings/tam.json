@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "இப்போது எந்த ஒலிச் சாதனத்தையும் பயன்படுத்த முடியவில்லை. ஸ்பீக்கர்கள் அல்லது ஹெட்ஃபோன்கள் இணைக்கப்பட்டுள்ளனவா, வேறொரு செயலி அவற்றைப் பயன்படுத்தவில்லையா என்பதைச் சரிபார்க்கவும்.",
+  "One verse at a time": "ஒரு நேரத்தில் ஒரு சரணம்",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "பாடப்படும் சரணத்தை மட்டும் காட்டு; இசை அடுத்த சரணத்தை அடையும்போது அதற்கு மாறும்.",
+  "Follow along": "கூடவே பாடு",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "ஒவ்வொரு அசையும் பாடப்படும்போது அதை முன்னிலைப்படுத்து; இசை பதிவிலிருந்து அல்ல, இசைக்குறிப்புகளிலிருந்து இசைக்கப்படும்.",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "காட்டப்படும் மற்றும் இசைக்கப்படும் சரணங்களைத் தேர்ந்தெடுக்கவும்: இசையில், வரிகளில், வழங்கும் திரையில் மற்றும் முழுப் பாடலில்",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "சரணங்களுக்கு முன் பாடல் புத்தகத்தின் முன்னுரை இசையை இசை (இந்தப் பாடலுக்கு நினைவில் வைக்கப்படும்)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "முழுப் பாடலின் சரணங்களுக்கு முன் பாடல் புத்தகத்தின் முன்னுரை இசையை இசை. ஒவ்வொரு பாடலையும் அதன் பக்கத்தில் வெவ்வேறாக அமைக்கலாம்.",

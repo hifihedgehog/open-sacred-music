@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ndze mfidie biara nnyi hɔ a wobotum dze edzi dwuma seseiara. Hwɛ dɛ kasaebɔ anaa asoa ndze mfidie no wɔ hɔ, na app foforo biara nnyi ho dwuma.",
+  "One verse at a time": "Ɛfa kor kor",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Da ɛfa a wɔreto no nko ara edzi, na kɔ ɛfa a ɔdzi ekyir no do bere a ndwom no du hɔ.",
+  "Follow along": "Dzi akyir to",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Hyɛ nsɛmfua mu fa biara nsew bere a wɔreto, bere a ndwom no bɔ fi nsɛnkyerɛnne no mu (ɔnnyɛ rekɔdin).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Paw mfa a ɔda edzi na wɔbɔ: wɔ ndwom nkyerɛwee mu, wɔ nsɛmfua mu, wɔ skrin a ɔda edzi no do na wɔ ndwom no nyina mu",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Bɔ ndwom nwoma no ahyɛse ansaana mfa no (wɔbɛkae ma ndwom yi)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Bɔ ndwom nwoma no ahyɛse ansaana ndwom no nyina mfa no. Wobotum ahyehyɛ ndwom biara ɔkwan foforo wɔ ne nkrataafa do.",

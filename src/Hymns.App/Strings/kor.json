@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "지금 사용할 수 있는 오디오 장치가 없습니다. 스피커나 헤드폰이 연결되어 있고 다른 앱에서 사용 중이 아닌지 확인하세요.",
+  "One verse at a time": "한 번에 한 절씩",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "부르고 있는 절만 표시하고, 음악이 다음 절에 이르면 다음 절로 넘깁니다.",
+  "Follow along": "따라 부르기",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "음악을 악보로 연주할 때(녹음이 아닐 때) 부르는 음절을 하나씩 강조 표시합니다.",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "표시하고 재생할 절 선택: 악보, 가사, 프레젠터, 찬송가 전체에 적용",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "절 앞에 찬송가집의 전주 재생(이 노래에 대해 기억됨)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "찬송가 전체의 절 앞에 찬송가집의 전주를 재생합니다. 각 노래는 해당 페이지에서 다르게 설정할 수 있습니다.",

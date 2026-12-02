@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ha ho sesebediswa sa modumo se ka sebediswang hona jwale. Netefatsa hore dibuela-hodimo kapa di-headphone di hoketswe mme ha di sebediswe ke app e nngwe.",
+  "One verse at a time": "Temana e le nngwe ka nako",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Bontsha feela temana e binwang, o fetele ho e latelang ha mmino o fihla ho yona.",
+  "Follow along": "Bina o latela",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Totobatsa senoko ka seng ha se binwa, ha mmino o letswa ho tswa dinoteng (e seng rekoto).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Kgetha ditemana tse bontshwang le tse letswang: mminong, mantsweng, ho Pontsho le sefeleng sohle",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Letsa kenyelletso ya buka ya difela pele ho ditemana (e a hopolwa bakeng sa pina ena)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Letsa kenyelletso ya buka ya difela pele ho ditemana tsa sefela sohle. Pina ka nngwe e ka hlophiswa ka tsela e fapaneng leqepheng la yona.",

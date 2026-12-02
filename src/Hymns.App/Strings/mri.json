@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kāore he pūrere oro e taea te whakamahi i tēnei wā. Tirohia kua honoa ngā tukuoro, ngā taringa whakarongo rānei, ā, kāore e whakamahia ana e tētahi atu taupānga.",
+  "One verse at a time": "Kotahi te whiti i te wā kotahi",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Whakaaturia ko te whiti anake e waiatatia ana, ka huri ki te whiti e whai ake ana ina tae te puoro ki reira.",
+  "Follow along": "Waiata tahi",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Miramiratia ia kūoro i a ia e waiatatia ana, i te wā e pūrei ana te puoro mai i ngā nota (ehara i te hopukanga).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Kōwhiria ngā whiti ka whakaaturia, ka pūreitia: i te puoro, i ngā kupu, i te kaiwhakaatu me te himene katoa",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Pūrei i te whakataki o te pukapuka himene i mua i ngā whiti (ka maumaharatia mō tēnei waiata)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Pūrei i te whakataki o te pukapuka himene i mua i ngā whiti o te himene katoa. Ka taea te whakarite rerekē ia waiata i tōna whārangi.",

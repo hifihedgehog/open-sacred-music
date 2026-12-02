@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "ამჟამად ვერცერთი აუდიომოწყობილობის გამოყენება ვერ ხერხდება. შეამოწმეთ, რომ დინამიკები ან ყურსასმენები მიერთებულია და მათ სხვა აპი არ იყენებს.",
+  "One verse at a time": "ერთ ჯერზე ერთი კუპლეტი",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "მხოლოდ მიმდინარე კუპლეტის ჩვენება და შემდეგზე გადასვლა, როცა მუსიკა მას მიაღწევს.",
+  "Follow along": "ერთად მღერა",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "თითოეული მარცვლის გამოკვეთა მისი მღერისას, როცა მუსიკა ნოტებიდან უკრავს (არა ჩანაწერიდან).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "ნაჩვენები და დასაკრავი კუპლეტების არჩევა: მუსიკაში, ტექსტში, ჩვენების ეკრანზე და სრულ საგალობელში",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "საგალობლების წიგნის შესავლის დაკვრა კუპლეტებამდე (ამ სიმღერისთვის დამახსოვრებულია)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "საგალობლების წიგნის შესავლის დაკვრა სრული საგალობლის კუპლეტებამდე. თითოეული სიმღერა შეიძლება სხვაგვარად დაყენდეს მის გვერდზე.",

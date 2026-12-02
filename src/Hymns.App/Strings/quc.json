@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Maj jun ch'ich' re ch'ab'al ri kakowin kokisaxik wakami. Chawilampe' we ri taq bocina o audífonos e tunum xuquje' maj jun chik app ri kukoj.",
+  "One verse at a time": "Jun chi jun ri estrofa",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Xa ri estrofa ri kab'ixax kak'utun, kik'ow che ri jun chik are chi ri k'ojom kopan chi rech.",
+  "Follow along": "Chatzeqelb'ej ri b'ix",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Kaq'alajisax ri jujun sílaba are kab'ixax, are chi ri k'ojom kak'ojomax pa ri taq nota (man are ta jun grabación).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Chacha' ri taq estrofa ri ke'k'utun xuquje' ke'k'ojomax: pa ri k'ojom, pa ri taq tzij, pa ri K'utub'al xuquje' pa ronojel ri himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Chak'ojomaj ri introducción re ri wuj re himno chuwach ri taq estrofa (kanataxik rech we b'ix ri')",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Chak'ojomaj ri introducción re ri wuj re himno chuwach ri taq estrofa re ronojel ri himno. Ronojel b'ix kuya' kab'an jalan pa ri ruxaq.",

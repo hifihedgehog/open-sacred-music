@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ezin da audio-gailurik erabili oraintxe. Egiaztatu bozgorailuak edo entzungailuak konektatuta daudela eta beste aplikazio batek ez dituela erabiltzen.",
+  "One verse at a time": "Ahapaldi bat aldi bakoitzean",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Abesten ari den ahapaldia soilik erakutsi, eta hurrengora pasatu musika hara iristen denean.",
+  "Follow along": "Jarraitu abestiari",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Nabarmendu silaba bakoitza abesten den heinean, musika notetatik jotzen den bitartean (ez grabazio batetik).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Aukeratu erakusten eta jotzen diren ahapaldiak: musikan, hitzetan, aurkezpenean eta himno osoan",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Jo himnoen liburuko sarrera ahapaldien aurretik (abesti honetarako gogoratzen da)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Jo himnoen liburuko sarrera himno osoaren ahapaldien aurretik. Abesti bakoitza bere orrian modu desberdinean ezar daiteke.",

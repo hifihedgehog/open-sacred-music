@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Tam sim no siv tsis tau ib lub cuab yeej suab li. Saib seb cov tso suab los yog cov mloog pob ntseg puas txuas lawm thiab tsis muaj lwm lub app tab tom siv lawv.",
+  "One verse at a time": "Ib nqe zuj zus",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Qhia tsuas yog nqe uas tab tom hu xwb, thiab hloov mus rau nqe tom ntej thaum lub suab nkauj mus txog.",
+  "Follow along": "Hu nrog",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ua kom txhua lub suab lus ci thaum hu txog, thaum lub suab nkauj tso los ntawm cov ntawv nkauj (tsis yog suab kaw).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Xaiv cov nqe uas yuav tso saib thiab tso suab: hauv ntawv nkauj, lus nkauj, ntawm lub tso saib thiab hauv tag nrho zaj nkauj qhuas",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Tso nqe qhib ntawm phau nkauj qhuas Vajtswv ua ntej cov nqe (nco ntsoov rau zaj nkauj no)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Tso nqe qhib ntawm phau nkauj qhuas Vajtswv ua ntej cov nqe ntawm tag nrho zaj nkauj qhuas. Txhua zaj nkauj teeb tau txawv ntawm nws nplooj.",

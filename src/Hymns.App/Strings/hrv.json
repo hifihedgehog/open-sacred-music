@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Trenutačno se ne može upotrijebiti nijedan audiouređaj. Provjerite jesu li zvučnici ili slušalice priključeni i ne upotrebljava li ih neka druga aplikacija.",
+  "One verse at a time": "Jedna po jedna kitica",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Prikaži samo kiticu koja se pjeva i prijeđi na sljedeću kad glazba dođe do nje.",
+  "Follow along": "Pjevaj uz tekst",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Istakni svaki slog dok se pjeva, a glazba se svira iz notnog zapisa (ne sa snimke).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Odaberi kitice koje se prikazuju i sviraju: u glazbi, u tekstu, na prezentaciji i u cijeloj himni",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Sviraj uvod iz pjesmarice prije kitica (pamti se za ovu pjesmu)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Sviraj uvod iz pjesmarice prije kitica cijele himne. Svaka se pjesma može drukčije postaviti na svojoj stranici.",

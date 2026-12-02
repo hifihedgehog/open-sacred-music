@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Esaleli moko ya mongongo ekoki kosalelama sikoyo te. Tala soki ba haut-parleur to ba écouteur ekangami mpe application mosusu ezali kosalela yango te.",
+  "One verse at a time": "Strofe moko na moko",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Lakisa kaka strofe oyo bazali koyemba, mpe kende na oyo elandi ntango miziki ekokoma kuna.",
+  "Follow along": "Yemba elongo",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Monisa eteni moko na moko ya liloba ntango bazali koyemba yango, wana miziki ezali kobeta uta na ba note (kasi enregistrement te).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pona ba strofe oyo emonisami mpe ebetami: na miziki, na maloba, na ekran ya kolakisa mpe na nzembo mobimba",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Beta introduction ya buku ya nzembo liboso ya ba strofe (ebombami mpo na nzembo oyo)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Beta introduction ya buku ya nzembo liboso ya ba strofe ya nzembo mobimba. Nzembo moko na moko ekoki kobongisama ndenge mosusu na lokasa na yango.",

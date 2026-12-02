@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Walang audio device na magagamit ngayon. Tiyaking nakakonekta ang mga speaker o headphone at hindi ginagamit ng ibang app.",
+  "One verse at a time": "Isang talata sa bawat pagkakataon",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ipakita lamang ang talatang inaawit, at lumipat sa susunod kapag naabot na ito ng musika.",
+  "Follow along": "Sumabay sa pag-awit",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "I-highlight ang bawat pantig habang inaawit ito, habang tinutugtog ang musika mula sa mga nota (hindi recording).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Piliin ang mga talatang ipapakita at ipe-play: sa musika, sa mga titik, sa presenter at sa buong himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "I-play ang introduksyon ng himnaryo bago ang mga talata (tatandaan para sa awiting ito)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "I-play ang introduksyon ng himnaryo bago ang mga talata ng buong himno. Maaaring itakda nang naiiba ang bawat awitin sa pahina nito.",

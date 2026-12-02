@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Emi audio dispositivo suli sobedi. Parlantemar o audífonomar conectasamala, aplicación seredi-gi suli sobedi, a dakmalo.",
+  "One verse at a time": "Estrofa gwensak-gwensak",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Estrofa namakmaladi a-bali odakko, música estrofa sordagwa-gi gakannoed-bali, a-gi nao.",
+  "Follow along": "Sordakke namakmalo",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Sílaba bela namakmaladi resaltar, música notamar-gi tocaoed (grabación suli).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Estrofamar takleged bel tocarged escoger: música-gi, sunmakked-gi, presentador-gi bel himno bela-gi",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Estrofamar abar, himnario-gi introducción tocar (we namakket-ga recordaoe)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Himno bela estrofamar abar, himnario-gi introducción tocar. Namakket bela e página-gi bakimar configurar sobi.",

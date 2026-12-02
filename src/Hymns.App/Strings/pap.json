@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "No tin ningun aparato di zonido ku por usa awor. Kontrolá ku e boksnan òf koptelefòn ta konektá i ku no ta otro app ta usando nan.",
+  "One verse at a time": "Un strofa pa biaha",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Mustra solamente e strofa ku ta wòrdu kantá, i pasa pa esun siguiente ora e músika yega einan.",
+  "Follow along": "Kanta huntu",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Resaltá kada sílaba ora e ta wòrdu kantá, miéntras e músika ta toka for di e nòtanan (no un grabashon).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Skohe e strofanan ku ta wòrdu mustrá i toka: den e músika, den e letra, riba e Presentadó i den e himno kompletu",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Toka e introdukshon di e buki di himno promé ku e strofanan (ta wòrdu kordá pa e kantika aki)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Toka e introdukshon di e buki di himno promé ku e strofanan di e himno kompletu. Bo por ahustá kada kantika diferente riba su página.",

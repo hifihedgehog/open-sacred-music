@@ -103,3 +103,6 @@ body.print-mode #head { margin-bottom: 4px; }
   body.paper-dark #page, body.paper-sepia #page { --text: #212225; --text2: #53575B; background: #fff; color: #212225; }
   .chip, #black, #pdf { display: none !important; }
 }
+
+/* Follow along (presenter): the syllable being sung */
+#words mark.sing { background: var(--accent); color: var(--paper); border-radius: .12em; box-shadow: 0 0 0 .06em var(--accent); }

@@ -242,7 +242,7 @@ public sealed partial class SongPage : Page
     public void PushToPresenter()
     {
         if (!presenter.IsOpen || vm.Opened == null) return;
-        presenter.Show(vm.Payload("present", settings.PresenterPaper, false));
+        presenter.Show(vm.Payload("present", settings.PresenterPaper, false, PresenterVerses(sectionsShowing && lastSection >= 0 ? [lastSection] : vm.Prefs.Verses)));
     }
 
     void UpdatePresenterButtons()
@@ -657,6 +657,17 @@ public sealed partial class SongPage : Page
     void Source_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (building || SourceBox.SelectedItem is not PlaySource s) return;
+        // From one set of instruments to another, the music carries on where it is in the new sound.
+        // A recording or an attached MIDI file is different music, so that change starts again.
+        if (IsEnsemble(source) && IsEnsemble(s.Id))
+        {
+            source = s.Id;
+            settings.Instrument = s.Id;
+            if (queueMode) listSource = s.Id;
+            ApplyInstruments();
+            BuildMixer();
+            return;
+        }
         bool wasPlaying = playing;
         StopAll();
         source = s.Id;
@@ -670,6 +681,9 @@ public sealed partial class SongPage : Page
     }
 
     bool IsRecording => source is "accompaniment" or "vocal" or "file";
+
+    /// <summary>A set of sampled instruments (an ensemble, or the user's own choice) playing the music.</summary>
+    static bool IsEnsemble(string id) => id is not ("accompaniment" or "vocal" or "file" or "midi");
 
     /// <summary>Instruments for soprano, alto, tenor, bass and accompaniment from the chosen ensemble (or the user's own choice).</summary>
     int[] CurrentPrograms() =>
@@ -736,7 +750,7 @@ public sealed partial class SongPage : Page
                 ApplyInstruments();
                 if (!playing) _ = PreviewAsync(ch);
             };
-            var vol = new Slider { Minimum = 0, Maximum = 127, Value = 100, VerticalAlignment = VerticalAlignment.Center };
+            var vol = new Slider { Minimum = 0, Maximum = 127, Value = engine.PartVolume(ch), VerticalAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(vol, L.F("{0} volume", name));
             vol.ValueChanged += (_, e) => engine.SetPartVolume(ch, (int)e.NewValue);
             var m = new ToggleButton { Content = L.T("Mute"), Style = (Style)Resources["ToolToggle"], IsChecked = (mute & bit) != 0 };
@@ -801,6 +815,8 @@ public sealed partial class SongPage : Page
             return;
         }
         finally { Busy.Visibility = Visibility.Collapsed; }
+        // No speakers just now (unplugged, or taken by another app): it plays as soon as they're back.
+        if (!engine.HasOutput) App.Window!.Notify(L.T("No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app."), isError: true);
         ApplyInstruments();
         var seq = engine.Sequencer;
         seq.Tempo = TempoSlider.Value / 100;
@@ -826,6 +842,7 @@ public sealed partial class SongPage : Page
         else if (start == PlayFrom.Start && seekPos is double sp2) { start = PlayFrom.Position; position = sp2; }
         seekPos = null;
         lastFull = start == PlayFrom.FullHymn;
+        lastStart = start;
         if (start == PlayFrom.Start) host?.Send(new { type = "stop" });
         engine.Play(score, start, position, loop,
             loop && loopFrom != null ? loopFrom - 1 : null, loop && loopTo != null ? loopTo - 1 : null,
@@ -845,14 +862,45 @@ public sealed partial class SongPage : Page
         SetPlayIcon(false);
     }
 
-    void OnNoteStarted(int measure, double offset) =>
-        DispatcherQueue.TryEnqueue(() => { if (playing) host?.Send(new { type = "cursor", m = measure, o = offset }); });
+    (int m, double o) lastSung = (-1, -1);
+
+    void OnNoteStarted(int measure, double offset) => DispatcherQueue.TryEnqueue(() =>
+    {
+        if (!playing) return;
+        host?.Send(new { type = "cursor", m = measure, o = offset });
+        // Follow along: the presenter highlights the syllable sung here (once per moment, though every part's notes start).
+        // (An attached MIDI file is laid out in its own bars, not the written measures: it can't be followed.)
+        if (!presenter.IsOpen || !settings.PresenterFollow || source == "midi" || lastSung == (measure, offset)) return;
+        lastSung = (measure, offset);
+        int verse = SungVerse();
+        var numbers = vm.Score?.Written.LyricNumbers;
+        string? n = verse >= 0 && numbers != null && verse < numbers.Count ? numbers[verse] : verse == 0 ? "1" : null;
+        presenter.Set(new { type = "sing", m = measure, o = offset, v = n == null ? -1 : verse, n });
+    });
+
+    PlayFrom lastStart;   // how the music now playing began
+
+    /// <summary>The verse being sung, or -1: none in the introduction (played on its own or in the full
+    /// hymn) or a prelude, which is only listened to.</summary>
+    int SungVerse()
+    {
+        if (prelude || lastStart == PlayFrom.Introduction) return -1;
+        if (lastFull) return lastSection;
+        return vm.Prefs.Verses is { Length: > 0 } v ? v[0] : 0;
+    }
+
+    void ClearSung()
+    {
+        lastSung = (-1, -1);
+        presenter.Set(new { type = "sing", v = -1 });   // no syllable is being sung
+    }
 
     void OnEnded() => DispatcherQueue.TryEnqueue(() =>
     {
         playing = false; paused = false; resumeAt = 0;
         SetPlayIcon(recordingPlaying);
         host?.Send(new { type = "stop" });
+        ClearSung();
         EndSections();
         AfterSong();
     });
@@ -932,6 +980,7 @@ public sealed partial class SongPage : Page
         host?.Send(new { type = "stop" });
         host?.Send(new { type = "recording", cmd = "stop" });
         recPlayId++;   // whatever the stopped recording still reports is about a play that's over
+        ClearSung();
         playing = recordingPlaying = false;
         paused = false;
         resumeAt = 0;
@@ -1055,6 +1104,15 @@ public sealed partial class SongPage : Page
     }
 
     bool sectionsShowing;
+    int lastSection = -1;   // the verse being played in the full hymn (-1: the introduction, or not playing)
+
+    /// <summary>The verses the presenter shows: those chosen, or with "One verse at a time", one of them.</summary>
+    int[] PresenterVerses(IReadOnlyList<int>? sel)
+    {
+        var s = sel?.ToArray() ?? [];
+        if (!settings.PresenterOneVerse || vm.VerseCount < 2 || s.Length == 1) return s;
+        return [s.Length > 0 ? s[0] : 0];
+    }
 
     /// <summary>A new section began: say which, and turn the presenter (and the words view) to that verse.</summary>
     void OnSection(int section) => DispatcherQueue.TryEnqueue(() =>
@@ -1065,7 +1123,16 @@ public sealed partial class SongPage : Page
         if (section < 0) SectionText.Text = L.T("Introduction");
         else if (vm.VerseCount > 1) SectionText.Text = L.F("Verse {0} of {1}", section + 1, vm.VerseCount);
         else SectionText.Text = "";
-        if (section < 0 || vm.VerseCount < 2 || FullHymnButton.IsChecked != true) return;
+        lastSection = section;
+        if (vm.VerseCount < 2 || FullHymnButton.IsChecked != true) return;
+        if (section < 0)
+        {
+            // The introduction: one verse at a time shows the verse about to be sung.
+            if (!settings.PresenterOneVerse || verses.Count == 0) return;
+            sectionsShowing = true;
+            presenter.Set(new { type = "set", verseSel = new[] { verses[Math.Clamp(StartAtChoice().verse, 0, verses.Count - 1)] } });
+            return;
+        }
         sectionsShowing = true;
         presenter.Set(new { type = "set", verseSel = new[] { section } });
         if (vm.Prefs.View == "words") host?.Send(new { type = "set", verseSel = new[] { section } });
@@ -1075,10 +1142,11 @@ public sealed partial class SongPage : Page
     void EndSections()
     {
         SectionText.Text = "";
+        lastSection = -1;
         if (!sectionsShowing) return;
         sectionsShowing = false;
         var sel = vm.Prefs.Verses ?? [];
-        presenter.Set(new { type = "set", verseSel = sel });
+        presenter.Set(new { type = "set", verseSel = PresenterVerses(sel) });
         if (vm.Prefs.View == "words") host?.Send(new { type = "set", verseSel = sel });
     }
     // ---------------------------------------------------------------- start anywhere
@@ -1149,7 +1217,7 @@ public sealed partial class SongPage : Page
                 int idx = score.StartIndex(pm.Start, verses, current);
                 engine.Play(score, PlayFrom.FullHymn, pm.Start, false, null, null, false, verses, idx, false);
             }
-            else engine.Play(score, PlayFrom.Position, pm.Start, loop, null, null, false);
+            else { lastStart = PlayFrom.Position; engine.Play(score, PlayFrom.Position, pm.Start, loop, null, null, false); }
             return;
         }
         paused = false;

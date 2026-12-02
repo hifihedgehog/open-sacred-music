@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Одоогоор ашиглах боломжтой аудио төхөөрөмж алга. Чанга яригч эсвэл чихэвч холбогдсон, өөр апп ашиглаагүй байгааг шалгана уу.",
+  "One verse at a time": "Нэг удаад нэг бадаг",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Зөвхөн дуулж буй бадгийг харуулж, хөгжим дараагийн бадагт хүрэхэд түүн рүү шилжинэ.",
+  "Follow along": "Дагаж дуулах",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Хөгжим нотоос тоглогдож байх үед (бичлэг биш) дуулагдаж буй үе бүрийг тодруулна.",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Харуулах, тоглуулах бадгуудаа сонгоно уу: ноот, үг, үзүүлэгч болон бүтэн дуулалд",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Бадгуудын өмнө дууллын номын оршлыг тоглуулах (энэ дуунд хадгалагдана)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Бүтэн дууллын бадгуудын өмнө дууллын номын оршлыг тоглуулах. Дуу бүрийг өөрийн хуудсан дээр өөрөөр тохируулж болно.",

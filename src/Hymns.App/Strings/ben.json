@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "এখন কোনো অডিও ডিভাইস ব্যবহার করা যাচ্ছে না। দেখে নিন যে স্পিকার বা হেডফোন সংযুক্ত আছে এবং অন্য কোনো অ্যাপ সেগুলো ব্যবহার করছে না।",
+  "One verse at a time": "একবারে একটি স্তবক",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "শুধু যে স্তবকটি গাওয়া হচ্ছে সেটিই দেখায়, আর সংগীত পরের স্তবকে পৌঁছালে সেটিতে চলে যায়।",
+  "Follow along": "সাথে সাথে গান",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "প্রতিটি অক্ষর গাওয়ার সময় চিহ্নিত করে, আর সংগীত স্বরলিপি থেকে বাজে (রেকর্ডিং নয়)।",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "যে স্তবকগুলো দেখানো ও বাজানো হবে তা বেছে নিন: সংগীতে, কথায়, প্রেজেন্টারে এবং সম্পূর্ণ স্তোত্রে",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "স্তবকের আগে স্তোত্রবইয়ের ভূমিকা বাজান (এই গানের জন্য মনে রাখা হয়)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "সম্পূর্ণ স্তোত্রের স্তবকের আগে স্তোত্রবইয়ের ভূমিকা বাজান। প্রতিটি গান তার নিজের পাতায় আলাদাভাবে সেট করা যায়।",

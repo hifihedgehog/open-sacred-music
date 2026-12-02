@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Teď nelze použít žádné zvukové zařízení. Zkontrolujte, že jsou reproduktory nebo sluchátka připojené a nepoužívá je jiná aplikace.",
+  "One verse at a time": "Jedna sloka najednou",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Zobrazí jen právě zpívanou sloku a přejde na další, když k ní hudba dojde.",
+  "Follow along": "Zpívat s textem",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Zvýrazní každou slabiku, když se zpívá, a hudba se přitom přehrává podle not (ne z nahrávky).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Vyberte sloky, které se zobrazí a přehrají: v hudbě, v textu, v prezentaci a v celé písni",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Přehrát úvod ze zpěvníku před slokami (pamatuje se pro tuto píseň)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Přehrát úvod ze zpěvníku před slokami celé písně. Každou píseň lze na její stránce nastavit jinak.",

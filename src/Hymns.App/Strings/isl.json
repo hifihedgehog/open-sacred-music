@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ekki er hægt að nota neitt hljóðtæki núna. Gakktu úr skugga um að hátalarar eða heyrnartól séu tengd og ekki í notkun í öðru forriti.",
+  "One verse at a time": "Eitt vers í einu",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Sýna aðeins versið sem er sungið og fara í það næsta þegar tónlistin kemur að því.",
+  "Follow along": "Syngja með",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Auðkenna hvert atkvæði um leið og það er sungið, á meðan tónlistin spilast eftir nótunum (ekki upptaka).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Veldu versin sem eru sýnd og spiluð: í tónlistinni, textanum, á sýningarskjánum og í öllum sálminum",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Spila inngang sálmabókarinnar á undan versunum (munað fyrir þetta lag)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Spila inngang sálmabókarinnar á undan versum alls sálmsins. Hægt er að stilla hvert lag öðruvísi á síðu þess.",

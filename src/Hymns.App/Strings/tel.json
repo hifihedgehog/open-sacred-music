@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "ప్రస్తుతం ఏ ఆడియో పరికరాన్నీ ఉపయోగించలేము. స్పీకర్లు లేదా హెడ్‌ఫోన్‌లు కనెక్ట్ అయి ఉన్నాయో, వేరే యాప్ వాటిని ఉపయోగించడం లేదో తనిఖీ చేయండి.",
+  "One verse at a time": "ఒక్కోసారి ఒక చరణం",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "పాడుతున్న చరణాన్ని మాత్రమే చూపించు; సంగీతం తర్వాతి చరణానికి చేరినప్పుడు దానికి మారుతుంది.",
+  "Follow along": "కలిసి పాడు",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "ప్రతి అక్షరాన్ని పాడుతున్నప్పుడు హైలైట్ చేయి; సంగీతం రికార్డింగ్ నుండి కాకుండా స్వరాల నుండి వాయించబడుతుంది.",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "చూపించే మరియు వాయించే చరణాలను ఎంచుకోండి: సంగీతంలో, పదాలలో, ప్రదర్శనలో మరియు పూర్తి కీర్తనలో",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "చరణాలకు ముందు కీర్తనల పుస్తకంలోని పరిచయాన్ని వాయించు (ఈ పాట కోసం గుర్తుంచుకోబడుతుంది)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "పూర్తి కీర్తన యొక్క చరణాలకు ముందు కీర్తనల పుస్తకంలోని పరిచయాన్ని వాయించు. ప్రతి పాటను దాని పేజీలో వేరుగా సెట్ చేయవచ్చు.",

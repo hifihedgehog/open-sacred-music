@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Šiuo metu negalima naudoti jokio garso įrenginio. Patikrinkite, ar prijungti garsiakalbiai ar ausinės ir ar jų nenaudoja kita programa.",
+  "One verse at a time": "Po vieną posmą",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Rodyti tik giedamą posmą ir pereiti prie kito, kai muzika jį pasiekia.",
+  "Follow along": "Giedoti kartu",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Paryškinti kiekvieną skiemenį, kai jis giedamas, kol muzika grojama pagal natas (ne įrašas).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pasirinkite rodomus ir grojamus posmus: natose, žodžiuose, pristatyme ir visoje giesmėje",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Groti giesmyno įžangą prieš posmus (įsimenama šiai giesmei)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Groti giesmyno įžangą prieš visos giesmės posmus. Kiekvienai giesmei tai galima nustatyti atskirai jos puslapyje.",

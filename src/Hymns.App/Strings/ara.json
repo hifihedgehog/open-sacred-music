@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "لا يمكن استخدام أي جهاز صوت الآن. تأكد من توصيل مكبرات الصوت أو سماعات الرأس وأنها غير مستخدمة من تطبيق آخر.",
+  "One verse at a time": "مقطع واحد في كل مرة",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "عرض المقطع الذي تتم ترنيمته فقط، والانتقال إلى المقطع التالي عندما تصل إليه الموسيقى.",
+  "Follow along": "الترنيم مع النص",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "تمييز كل مقطع لفظي أثناء ترنيمه، بينما تُعزف الموسيقى من النوتات (وليس من تسجيل).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "اختر المقاطع التي تُعرض وتُشغَّل: في الموسيقى والكلمات وعلى شاشة العرض وفي الترنيمة كاملة",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "تشغيل مقدمة كتاب الترانيم قبل المقاطع (يُحفظ لهذه الأغنية)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "تشغيل مقدمة كتاب الترانيم قبل مقاطع الترنيمة كاملة. يمكن ضبط كل أغنية بشكل مختلف في صفحتها.",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Hakuna kifaa cha sauti kinachoweza kutumika sasa hivi. Hakikisha kwamba spika au vipokea sauti vya masikioni vimeunganishwa na havitumiwi na programu nyingine.",
+  "One verse at a time": "Ubeti mmoja kwa wakati",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Onyesha tu ubeti unaoimbwa, ukiendelea kwa unaofuata muziki unapoufikia.",
+  "Follow along": "Imba ukifuatilia",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Angazia kila silabi inapoimbwa, huku muziki ukichezwa kutoka kwenye noti (si rekodi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Chagua beti zinazoonyeshwa na kuchezwa: kwenye muziki, kwenye maneno, kwenye Kionyeshi na kwenye wimbo mzima",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Cheza utangulizi wa kitabu cha nyimbo kabla ya beti (hukumbukwa kwa wimbo huu)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Cheza utangulizi wa kitabu cha nyimbo kabla ya beti za wimbo mzima. Kila wimbo unaweza kuwekwa tofauti kwenye ukurasa wake.",

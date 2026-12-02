@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kunanka mana ima uyarina antatapash ruraykachiyta ushanchu. Parlantekuna mana kashpaka audífonokuna tinkishka kakta, shuk appwan mana ruraykachishka kaktapash rikuy.",
+  "One verse at a time": "Shuk versolla shuk kutipi",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Takishka versollata rikuchiy, musika katik versoman chayakpika chayman riy.",
+  "Follow along": "Katishpa takiy",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Sapan silabata sinchiyachiy takishkapi, musika notakunamanta uyarikukpi (mana grabashkamantachu).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Rikuchishka uyachishka versokunata akllay: musikapi, shimikunapi, Rikuchinapi, tukuy himnopipash",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Himno kamupak kallarikta versokuna ñawpa uyachiy (kay takipak yuyarishka)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Himno kamupak kallarikta tukuy himnopak versokuna ñawpa uyachiy. Sapan takitaka paypak pankapi shikanta churayta ushanki.",

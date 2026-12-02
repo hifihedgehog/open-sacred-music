@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "अहिले कुनै पनि अडियो उपकरण प्रयोग गर्न सकिँदैन। स्पिकर वा हेडफोन जोडिएको छ र अर्को एपले प्रयोग गरिरहेको छैन भनी जाँच गर्नुहोस्।",
+  "One verse at a time": "एक पटकमा एउटा पद",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "गाइँदै गरेको पद मात्र देखाउँछ, र सङ्गीत अर्को पदमा पुग्दा त्यसमा सर्छ।",
+  "Follow along": "सँगै गाउनुहोस्",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "सङ्गीत नोटबाट बजिरहँदा (रेकर्डिङ होइन) गाइँदै गरेको प्रत्येक अक्षरलाई हाइलाइट गर्छ।",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "देखाइने र बजाइने पदहरू छान्नुहोस्: संगीतमा, शब्दहरूमा, प्रस्तुतकर्तामा र पूरा भजनमा",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "पदहरूअघि भजन पुस्तकको परिचय बजाउनुहोस् (यो गीतका लागि सम्झिइन्छ)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "पूरा भजनका पदहरूअघि भजन पुस्तकको परिचय बजाउनुहोस्। हरेक गीतलाई त्यसको पृष्ठमा फरक रूपमा सेट गर्न सकिन्छ।",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Wala sing audio device nga magamit subong. Tan-awa kon nakakonekta ang mga speaker ukon headphone kag wala ginagamit sang iban nga app.",
+  "One verse at a time": "Isa ka berso kada tion",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ipakita lamang ang berso nga ginakanta, kag magbalhin sa masunod kon abuton na ini sang musika.",
+  "Follow along": "Kanta upod",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "I-highlight ang kada silaba samtang ginakanta ini, samtang ginatokar ang musika halin sa mga nota (indi rekording).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pilia ang mga berso nga ipakita kag tokaron: sa musika, sa mga tinaga, sa Presentasyon kag sa bug-os nga himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Tokara ang pasiuna sang himnaryo antes sang mga berso (dumdumon para sa sini nga ambahanon)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Tokara ang pasiuna sang himnaryo antes sang mga berso sang bug-os nga himno. Ang kada ambahanon mahimo ma-set sing lain sa iya pahina.",

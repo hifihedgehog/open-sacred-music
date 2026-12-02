@@ -45,6 +45,8 @@ public sealed partial class SettingsPage : Page
         FirstLinesSwitch.IsOn = s.ShowFirstLines;
         CountInSwitch.IsOn = s.CountIn;
         IntroductionSwitch.IsOn = s.PlayIntroduction;
+        PresenterOneVerseSwitch.IsOn = s.PresenterOneVerse;
+        PresenterFollowSwitch.IsOn = s.PresenterFollow;
         MetronomeSwitch.IsOn = s.Metronome;
         var displays = PresenterService.Displays();
         DisplayBox.ItemsSource = new[] { L.T("Automatic (a screen other than the main one)") }.Concat(displays.Select(d => d.Name)).ToList();
@@ -86,6 +88,8 @@ public sealed partial class SettingsPage : Page
     void FirstLines_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.ShowFirstLines = FirstLinesSwitch.IsOn; }
     void CountIn_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.CountIn = CountInSwitch.IsOn; }
     void Introduction_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.PlayIntroduction = IntroductionSwitch.IsOn; }
+    void PresenterOneVerse_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.PresenterOneVerse = PresenterOneVerseSwitch.IsOn; }
+    void PresenterFollow_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.PresenterFollow = PresenterFollowSwitch.IsOn; }
     void Metronome_Toggled(object sender, RoutedEventArgs e) { if (!loading) s.Metronome = MetronomeSwitch.IsOn; }
 
     void Display_Changed(object sender, SelectionChangedEventArgs e)

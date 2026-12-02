@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Моментално не може да се користи ниту еден аудиоуред. Проверете дали звучниците или слушалките се поврзани и дали не ги користи друга апликација.",
+  "One verse at a time": "Една по една строфа",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Прикажи ја само строфата што се пее, преминувајќи на следната кога музиката ќе стигне до неа.",
+  "Follow along": "Пеј заедно",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Истакни го секој слог додека се пее, кога музиката се свири од нотите (не од снимка).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Изберете ги строфите што се прикажуваат и свират: во музиката, во текстот, на презентерот и во целата химна",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Свири го воведот од химнарот пред строфите (се памети за оваа песна)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Свири го воведот од химнарот пред строфите на целата химна. Секоја песна може да се постави поинаку на нејзината страница.",

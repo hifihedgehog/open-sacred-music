@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Enweghị ngwaọrụ ụda a ga-eji ugbu a. Lelee na ejikọtara igwe okwu ma ọ bụ ekweisi, nakwa na ngwa ọzọ anaghị eji ha.",
+  "One verse at a time": "Otu amaokwu n'otu oge",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Gosi naanị amaokwu a na-abụ, ma gaa n'nke na-esote mgbe egwu ruru ya.",
+  "Follow along": "Soro bụọ",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Mee ka mkpụrụokwu ọ bụla pụta ìhè ka a na-abụ ya, ebe egwu na-akpọ site na ndetu egwu (ọ bụghị ndekọ).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Họrọ amaokwu a na-egosi ma na-akpọ: n'egwu, n'okwu, na Ngosi na n'ukwe zuru ezu",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Kpọọ mmalite akwụkwọ ukwe tupu amaokwu ndị ahụ (a na-echeta ya maka abụ a)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Kpọọ mmalite akwụkwọ ukwe tupu amaokwu nke ukwe zuru ezu. Enwere ike ịhazi abụ ọ bụla n'ụzọ dị iche na peeji ya.",

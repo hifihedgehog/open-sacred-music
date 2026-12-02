@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Tiyanyari ekegoteo kia esauti gokorwa bono. Rigereria buna chispika gose chiheadphone nichiabekerwe, na tichiri gokorwa na app ende.",
+  "One verse at a time": "Obeti bomo bomo",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Onia bweka obeti erenge koimbwa, ogende ase obeti obwo bogokwana buna muziki yaika aroro.",
+  "Follow along": "Imba amo",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Bika rangi ase ekeng'ana gioka buna kerenge koimbwa, muziki egokubwa korwa ase chinoti (tari erekodi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Sora chibeti chirooneka na chirokubwa: ase muziki, ase amang'ana, ase Ekeonia na ase orwembo rwonsi",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Kuba ogotang'ia bw'ekitabu kia chinyimbo mbere ya chibeti (ebikwa ase orwembo oyo)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Kuba ogotang'ia bw'ekitabu kia chinyimbo mbere ya chibeti chia orwembo rwonsi. Orwembo o rumo norotegekwa ndi ase ripeji riarwo.",

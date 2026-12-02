@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Asnjë pajisje audio nuk mund të përdoret tani. Kontrollo që altoparlantët ose kufjet të jenë të lidhura dhe të mos përdoren nga një aplikacion tjetër.",
+  "One verse at a time": "Strofë pas strofe",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Shfaq vetëm strofën që po këndohet, duke kaluar te tjetra kur muzika arrin aty.",
+  "Follow along": "Këndo bashkë",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Thekso çdo rrokje kur këndohet, ndërsa muzika luhet nga notat (jo nga një regjistrim).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Zgjidh strofat që shfaqen dhe luhen: në muzikë, në fjalë, te prezantuesi dhe në himnin e plotë",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Luaj hyrjen e librit të himneve para strofave (mbahet mend për këtë këngë)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Luaj hyrjen e librit të himneve para strofave të himnit të plotë. Çdo këngë mund të caktohet ndryshe në faqen e saj.",

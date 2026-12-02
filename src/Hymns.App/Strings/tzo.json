@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Mu'yuk k'usi sventa sonido xu' stunes avi. K'elo mi chukul li bocinae o li audífonoe, xchi'uk mi mu'yuk yakal ta stunes yan aplicación.",
+  "One verse at a time": "Jun estrofa ta jujun velta",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ak' ta ilel no'ox li estrofa ti yakal ta xk'ejintaje, ta xjel ta yan k'alal ta xk'ot li músicae.",
+  "Follow along": "K'ejinan xchi'uk",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ak'bo sbonol jujun sílaba k'alal ta xk'ejintaj, k'alal ta xtijet li música ta notas (ma'uk grabación).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "T'ujo li estrofaetik ti ta xvinaj xchi'uk ta xtijee: ta música, ta k'opetik, ta presentador xchi'uk ta sjunlej himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Tijo li introducción yu'un li himnarioe ba'yel ta stojol li estrofaetike (ta xich' na'el sventa li k'ejoj li'e)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Tijo li introducción yu'un li himnarioe ba'yel ta stojol li estrofaetik yu'un li sjunlej himnoe. Jujun k'ejoj xu' ta xich' chapanel ta yan ta svunal.",

@@ -289,10 +289,13 @@
                                AutomationProperties.LiveSetting="Polite" />
                     <Rectangle Style="{StaticResource ToolDivider}" />
                     <ComboBox x:Name="SourceBox" MinWidth="220" MaxDropDownHeight="560" Height="34" SelectionChanged="Source_SelectionChanged" l:Tr.Name="Sound" l:Tr.ToolTip="What to play" />
-                    <TextBlock l:Tr.Text="Tempo" Style="{StaticResource ToolLabel}" />
-                    <Slider x:Name="TempoSlider" Width="120" Minimum="50" Maximum="150" StepFrequency="5" Value="100" VerticalAlignment="Center"
+                    <!-- Each label stays with its control when the bar wraps. -->
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock l:Tr.Text="Tempo" Style="{StaticResource ToolLabel}" />
+                        <Slider x:Name="TempoSlider" Width="120" Minimum="50" Maximum="150" StepFrequency="5" Value="100" VerticalAlignment="Center"
                             ValueChanged="Tempo_ValueChanged" l:Tr.Name="Tempo percent" />
-                    <TextBlock x:Name="TempoText" Text="♩ = 100" Style="{StaticResource ToolLabel}" MinWidth="64" />
+                        <TextBlock x:Name="TempoText" Text="♩ = 100" Style="{StaticResource ToolLabel}" MinWidth="64" />
+                    </StackPanel>
                     <DropDownButton x:Name="MixButton" Height="34" l:Tr.Content="Instruments" l:Tr.ToolTip="Choose an instrument for each part, and mute or solo parts to practice">
                         <DropDownButton.Flyout>
                             <Flyout Placement="Top"><ScrollViewer MaxHeight="520"><StackPanel x:Name="MixPanel" Spacing="10" MinWidth="420" /></ScrollViewer></Flyout>
@@ -323,8 +326,10 @@
                     <ToggleButton x:Name="MetronomeButton" Style="{StaticResource ToolToggle}" Height="34" Click="Metronome_Click" l:Tr.ToolTip="Metronome" l:Tr.Name="Metronome">
                         <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xEC92;" FontSize="14" /><TextBlock l:Tr.Text="Metronome" /></StackPanel>
                     </ToggleButton>
-                    <FontIcon Glyph="&#xE767;" FontSize="14" Margin="8,0,0,0" Foreground="{ThemeResource TextSecondaryBrush}" />
-                    <Slider x:Name="VolumeSlider" Width="90" Minimum="0" Maximum="100" Value="80" VerticalAlignment="Center" ValueChanged="Volume_ValueChanged" l:Tr.Name="Volume" />
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon Glyph="&#xE767;" FontSize="14" Margin="8,0,0,0" Foreground="{ThemeResource TextSecondaryBrush}" />
+                        <Slider x:Name="VolumeSlider" Width="90" Minimum="0" Maximum="100" Value="80" VerticalAlignment="Center" ValueChanged="Volume_ValueChanged" l:Tr.Name="Volume" />
+                    </StackPanel>
             </c:WrapPanel>
         </Grid>
     </Grid>

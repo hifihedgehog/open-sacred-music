@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kāre e rauka i te ta'anga i tētai mīni tangi i teianei. Ākara e kua tūtaki'ia te au speaker me kore te au headphone e kāre te reira e ta'anga'ia ra e tētai app kē.",
+  "One verse at a time": "E tai irava i te tai taime",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ākaari i te irava anake e imene'ia ra, e neke atu ki te irava ka aru mai ka tae te tangi ki reira.",
+  "Follow along": "Aru i te imene",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ākamārama i tētai ka tētai tuatua ririki ka imene'ia, i te tangi anga te imene mei roto i te au nota (kāre i te rekōti).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Iki i te au irava ka ākaarihia e ka ākatangihia: i roto i te nota, i roto i te tuatua, i runga i te Mata ākaari e i roto i te imene katoa",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Ākatangi i te tomo'anga o te puka imene i mua ake i te au irava (ka akamaaraia no teia imene)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Ākatangi i te tomo'anga o te puka imene i mua ake i te au irava o te imene katoa. Ka rauka i te imene tātakitai i te tuku kē ia i runga i tōna kapi.",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Tidak ada perangkat audio yang dapat digunakan saat ini. Pastikan speaker atau headphone terhubung dan tidak sedang digunakan oleh aplikasi lain.",
+  "One verse at a time": "Bait demi bait",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Tampilkan hanya bait yang sedang dinyanyikan, lalu pindah ke bait berikutnya saat musik sampai di sana.",
+  "Follow along": "Ikut bernyanyi",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Sorot setiap suku kata saat dinyanyikan, sementara musik diputar dari not (bukan rekaman).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pilih bait yang ditampilkan dan diputar: di musik, lirik, layar tayang, dan nyanyian lengkap",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Putar introduksi buku nyanyian sebelum bait (diingat untuk lagu ini)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Putar introduksi buku nyanyian sebelum bait-bait nyanyian lengkap. Setiap lagu dapat diatur berbeda di halamannya.",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "E sega ni rawa ni vakayagataki edaidai e dua na iyaya ni rorogo. Raica ke sa vakasokumuni tu na spika se na headphone ka sega ni vakayagataka tiko e dua tale na app.",
+  "One verse at a time": "Dua ga na tikina ena dua na gauna",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Vakaraitaka ga na tikina e lagati tiko, ka toso i na kena tarava ni yacova na vakatagi.",
+  "Follow along": "Lagasere vata",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Vakaraitaka matata na veiwasewase ni vosa ni lagati tiko, ni vakatagi tiko na sere mai na nota (sega ni rekodi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Digitaka na tikina e vakaraitaki ka vakatagitaki: ena ivakatagi, na vosa, ena Vakaraitaki kei na sere taucoko",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Vakatagitaka na itekitekivu ni ivola ni sere ni bera na tikina (e nanumi me baleta na sere oqo)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Vakatagitaka na itekitekivu ni ivola ni sere ni bera na tikina ni sere taucoko. E rawa ni tuvai duatani na sere yadua ena nona tabana.",

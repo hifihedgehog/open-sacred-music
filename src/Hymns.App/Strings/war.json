@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Waray audio device nga magagamit yana. Siguroha nga nakakonekta an mga speaker o headphone ngan diri ginagamit han iba nga app.",
+  "One verse at a time": "Usa nga bersikulo kada higayon",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ipakita la an bersikulo nga ginkakanta, ngan bumalhin ha sunod kon maabot na hini an musika.",
+  "Follow along": "Kumanta upod",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "I-highlight an kada silaba samtang ginkakanta, samtang gintotokar an musika tikang ha mga nota (diri rekording).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pilia an mga bersikulo nga igpapakita ngan igtotokar: ha musika, ha mga pulong, ha presentasyon ngan ha bug-os nga himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Tokara an pasiuna han himnaryo antes han mga bersikulo (hinumdoman para hini nga kanta)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Tokara an pasiuna han himnaryo antes han mga bersikulo han bug-os nga himno. An kada kanta mahimo ig-set hin lain ha iya pahina.",

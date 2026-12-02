@@ -44,6 +44,7 @@
       case "load": return load(m);
       case "set": return set(m);
       case "cursor": return Player.show(m.m, m.o);
+      case "sing": return Follow.sing(m);
       case "stop": return Player.stop();
       case "recording": return Recording.cmd(m);
       case "ink": return Ink.cmd(m);
@@ -57,7 +58,7 @@
   }
 
   async function load(m) {
-    Player.stop(); Recording.stop();
+    Player.stop(); Recording.stop(); Follow.clear();
     st.song = m.song; st.play = m.play || null;
     st.view = m.view || "music"; st.size = m.size || 1; st.fit = m.fit !== false;
     st.paper = m.paper || st.paper; st.large = !!m.large;
@@ -79,7 +80,8 @@
     if (typeof m.size === "number") { st.size = m.size; st.fit = false; rerender = true; }
     if (typeof m.fit === "boolean" && m.fit !== st.fit) { st.fit = m.fit; rerender = true; }
     if (typeof m.large === "boolean" && m.large !== st.large) { st.large = m.large; rerender = true; }
-    if (m.verseSel) { st.verseSel = m.verseSel; rerender = true; }
+    // (The same verses again needn't redraw: a highlighted syllable would be lost for nothing.)
+    if (m.verseSel && m.verseSel.join() !== st.verseSel.join()) { st.verseSel = m.verseSel; rerender = true; }
     if (typeof m.black === "boolean") $("#black").hidden = !m.black;
     if (m.xml) { st.song.xml = m.xml; st.play = m.play || st.play; st.layoutKey = m.layoutKey || st.layoutKey; Ink.load(m.ink || null); reload = true; Player.stop(); }
     if (rerender || reload) await render(reload);
@@ -121,7 +123,7 @@
     const line = (t) => el("div", {}, el("span", {}, t));
     if (sel.length === 1) {
       const v = main[sel[0]] || main[0];
-      const d = el("div", { class: "verse single" });
+      const d = el("div", { class: "verse single", "data-v": String(main[sel[0]] ? sel[0] : 0) });
       if (main.length > 1) d.append(el("div", { class: "vn" }, el("span", {}, tr("Verse {0} of {1}", sel[0] + 1, main.length))));
       for (const t of v.lines) d.append(line(t));
       words.append(d);
@@ -134,7 +136,7 @@
     }
     for (const i of sel) {
       const v = main[i]; if (!v) continue;
-      const d = el("div", { class: "verse" });
+      const d = el("div", { class: "verse", "data-v": String(i) });
       d.append(el("div", { class: "vn" }, el("span", {}, main.length > 1 ? `${i + 1}.` : "")));
       const body = el("div"); for (const t of v.lines) body.append(line(t));
       d.append(body); words.append(d);
@@ -413,6 +415,7 @@
       }
     } else {
       buildWords();
+      Follow.reapply();   // the syllable being sung stays highlighted in the redrawn words
     }
     const min = st.large ? 1.35 : 0.3;
     if (MODE === "print" && st.fitHeight > 0) {
@@ -545,6 +548,190 @@
     }
 
     return Object.assign(self, { show, stop, pause() { } });
+  })();
+
+  // ---------------------------------------------------------------- follow along (presenter)
+  /** Highlights the syllable being sung. The app says where the music is (written measure m, offset o in
+      quarter notes), which verse v is sung (-1: none, as in an introduction) and its lyric number n. The
+      syllable there comes from the song's MusicXML lyrics (not a descant's). In the words view it's found
+      in the verse's text by reading on from the last one; when it isn't just ahead (a repeated refrain, the
+      presenter opened partway, a jump back), it's looked for together with the syllables that follow it,
+      so a common word like "the" is found in the right line. In the music view the lyric under the note is
+      coloured. */
+  const Follow = (() => {
+    let xmlOf = null, at = new Map(), order = new Map();   // "m|o" → [{ n, text }]; n → [keys in order]
+    let verseOf = -1, pos = 0, marked = null, svgMarked = null, last = null;
+
+    const keyOf = (m, o) => m + "|" + Math.round(o * 1000) / 1000;
+
+    function load() {
+      if (xmlOf === (st.song?.xml || null)) return;
+      xmlOf = st.song?.xml || null; at = new Map(); order = new Map();
+      if (!xmlOf) return;
+      try {
+        const doc = new DOMParser().parseFromString(xmlOf, "application/xml");
+        // A descant (or obbligato) sings words of its own: not the verse's.
+        const descants = new Set([...doc.querySelectorAll("part-list > score-part")]
+          .filter((p) => /descant|obbligato/i.test(p.querySelector("part-name")?.textContent || "")).map((p) => p.getAttribute("id")));
+        const found = [];
+        for (const part of doc.querySelectorAll("part")) {
+          if (descants.has(part.getAttribute("id"))) continue;
+          let divisions = 1, mi = 0;
+          for (const measure of part.querySelectorAll(":scope > measure")) {
+            let t = 0, prev = 0;   // where the measure is, and where the last note began (for a chord)
+            for (const e of measure.children) {
+              const dur = +(e.querySelector(":scope > duration")?.textContent || 0);
+              if (e.tagName === "attributes") { const d = e.querySelector("divisions"); if (d) divisions = +d.textContent || 1; }
+              else if (e.tagName === "backup") t -= dur;
+              else if (e.tagName === "forward") t += dur;
+              else if (e.tagName === "note") {
+                const chord = !!e.querySelector(":scope > chord"), grace = !!e.querySelector(":scope > grace");
+                const start = chord ? prev : t;
+                if (!chord && !grace) { prev = t; t += dur; }
+                for (const ly of e.querySelectorAll(":scope > lyric")) {
+                  // The hymnbooks put the verse number before the first syllable as a piece of its own ("1." then "The").
+                  const text = [...ly.querySelectorAll(":scope > text")].map((x) => x.textContent)
+                    .filter((s) => !/^\s*\d+\s*[.)]?\s*$/.test(s)).join("");
+                  if (!text.trim()) continue;
+                  found.push({ m: mi, o: start / divisions, n: ly.getAttribute("number") || "1", text });
+                }
+              }
+            }
+            mi++;
+          }
+        }
+        found.sort((a, b) => a.m - b.m || a.o - b.o);
+        for (const f of found) {
+          const key = keyOf(f.m, f.o);
+          const list = at.get(key) || []; if (!at.has(key)) at.set(key, list);
+          if (list.some((x) => x.n === f.n)) continue;   // the same words in two parts
+          list.push({ n: f.n, text: f.text });
+          const seq = order.get(f.n) || []; if (!order.has(f.n)) order.set(f.n, seq);
+          seq.push(key);
+        }
+      } catch { at = new Map(); order = new Map(); }
+    }
+
+    // Letters and digits only, in lower case, so "Lo," "lo" and "lo-" all match.
+    const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
+    const letters = (s) => [...s.normalize("NFC").toLowerCase()].filter(isLetter);
+
+    /** The verse's text (and any refrain) as one string, the lines it came from, and where each letter is
+        (positions in the string's own units, as slice() counts them). */
+    function textOf(v) {
+      const blocks = [...words.querySelectorAll(`.verse[data-v="${v}"]`), ...words.querySelectorAll(".verse.chorus")];
+      const lines = [];
+      let text = "";
+      for (const b of blocks) for (const span of b.querySelectorAll("div > span")) {
+        if (span.parentElement.classList.contains("vn")) continue;
+        const plain = (span.dataset.plain ?? span.textContent).normalize("NFC");
+        lines.push({ span, start: text.length, plain });
+        text += plain + "\n";
+      }
+      const idx = [], chars = [];
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (isLetter(c)) { idx.push(i); chars.push(c.toLowerCase()); }
+      }
+      return { lines, idx, chars };
+    }
+
+    function find(t, syl, from, to) {
+      if (!syl.length) return -1;
+      for (let k = Math.max(0, from); k + syl.length <= Math.min(to, t.chars.length); k++) {
+        let ok = true;
+        for (let j = 0; j < syl.length && ok; j++) ok = t.chars[k + j] === syl[j];
+        if (ok) return k;
+      }
+      return -1;
+    }
+
+    function unmark() {
+      if (marked && marked.span.isConnected) marked.span.textContent = marked.plain;
+      marked = null;
+      if (svgMarked) { for (const node of svgMarked) { try { node.style.fill = ""; } catch { } } svgMarked = null; }
+    }
+
+    /** The letters of the syllable sung at key and of the next ones (count in all) in this verse's lyrics. */
+    function withNext(n, key, text, count) {
+      const seq = order.get(n) || [];
+      let s = text;
+      const i = seq.indexOf(key);
+      for (let j = 1; j < count && i >= 0 && i + j < seq.length; j++) {
+        const next = (at.get(seq[i + j]) || []).find((x) => x.n === n);
+        if (next) s += next.text;
+      }
+      return letters(s);
+    }
+
+    function markWords(v, n, key, text) {
+      const t = textOf(v);
+      if (!t.lines.length) return;
+      if (v !== verseOf) { verseOf = v; pos = 0; }
+      const from = pos;
+      const syl = letters(text);
+      if (!syl.length) return;
+      // Read on from the last syllable, a little way.
+      let k = find(t, syl, pos, pos + 40);
+      // Else the place where it and the syllables after it are sung, anywhere in the verse.
+      for (let count = 3; k < 0 && count >= 1; count--) k = find(t, withNext(n, key, text, count), 0, t.chars.length);
+      if (k < 0) return;
+      pos = k + syl.length;
+      last = { v, n, key, text, from };
+      const a = t.idx[k], b = t.idx[k + syl.length - 1] + 1;
+      const line = t.lines.filter((l) => l.start <= a).pop();
+      if (!line) return;
+      unmark();
+      const s = a - line.start, e = Math.min(b - line.start, line.plain.length);
+      line.span.dataset.plain = line.plain;
+      line.span.replaceChildren(line.plain.slice(0, s), el("mark", { class: "sing" }, line.plain.slice(s, e)), line.plain.slice(e));
+      marked = { span: line.span, plain: line.plain };
+    }
+
+    function markMusic(m, o, n) {
+      try {
+        const staves = osmd?.GraphicSheet?.MeasureList?.[m];
+        if (!staves) return;
+        const nodes = [];
+        for (const gm of staves) for (const se of gm?.staffEntries || []) {
+          if (isDescant(gm?.ParentStaff?.ParentInstrument)) continue;
+          if (Math.abs(se.relInMeasureTimestamp.RealValue * 4 - o) > 1e-3) continue;
+          for (const le of se.LyricsEntries || []) {
+            if (String(le.LyricsEntry?.VerseNumber) !== n) continue;
+            const node = le.GraphicalLabel?.SVGNode;
+            if (node) nodes.push(node);
+          }
+        }
+        if (!nodes.length) return;
+        unmark();
+        // The accent colour (a dark page draws the music inverted, which turns it light).
+        for (const node of nodes) node.style.fill = "#006184";
+        svgMarked = nodes;
+      } catch { }
+    }
+
+    function sing(m) {
+      if (m.v == null || m.v < 0) { unmark(); last = null; return; }
+      load();
+      const key = keyOf(m.m, m.o);
+      const here = at.get(key);
+      if (!here) return;
+      const n = m.n != null ? String(m.n) : String(m.v + 1);
+      // Its own line of words, or the one line sung there (words every verse shares, or a written-out form).
+      const ly = here.find((x) => x.n === n) || (here.length === 1 ? here[0] : null);
+      if (!ly) return;
+      if (st.view === "words") markWords(m.v, ly.n, key, ly.text);
+      else if (st.view === "music") markMusic(m.m, m.o, ly.n);
+    }
+
+    /** After the words are drawn again, the same syllable is marked again. */
+    function reapply() {
+      if (!last || st.view !== "words") return;
+      marked = null; verseOf = last.v; pos = last.from;
+      markWords(last.v, last.n, last.key, last.text);
+    }
+
+    return { sing, reapply, clear: () => { unmark(); verseOf = -1; pos = 0; last = null; } };
   })();
 
   // ---------------------------------------------------------------- recordings (MP3) and MIDI files

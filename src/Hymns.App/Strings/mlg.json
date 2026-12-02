@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Tsy misy fitaovana feo azo ampiasaina amin'izao fotoana izao. Hamarino fa mifandray ny fanamafisam-peo na ny écouteur ary tsy ampiasain'ny rindranasa hafa.",
+  "One verse at a time": "Andininy tsirairay",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Asehoy ihany ny andininy hiraina, ary mifindra amin'ny manaraka rehefa tonga eo ny mozika.",
+  "Follow along": "Mihira miaraka",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Asongadino ny vaninteny tsirairay rehefa hiraina, raha alefa avy amin'ny naoty ny mozika (fa tsy firaketana).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Safidio ireo andininy aseho sy alefa: ao amin'ny mozika, ny tononkira, ny fampisehoana ary ny fihirana manontolo",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Alefaso ny fampidirana avy amin'ny boky fihirana alohan'ireo andininy (tadidiana ho an'ity hira ity)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Alefaso ny fampidirana avy amin'ny boky fihirana alohan'ireo andininy amin'ny fihirana manontolo. Azo apetraka tsy mitovy ao amin'ny pejiny ny hira tsirairay.",

@@ -141,7 +141,8 @@ hymnbooks in your language. Right-to-left languages mirror the app.
   page, on Letter or A4 paper.
 - Write on the music with a pen (or mouse); marks are kept for each song and layout.
 - **Presenter**: a second window, full screen on a projector or TV, showing words (or music). The main
-  window steps through verses and songs; B blacks the screen.
+  window steps through verses and songs; B blacks the screen. In Settings › Presenter, **One verse at a
+  time** shows only the verse being sung, and **Follow along** highlights each syllable as it's sung.
 
 </details>
 
@@ -162,7 +163,9 @@ hymnbooks in your language. Right-to-left languages mirror the app.
 - Plays from the music with sampled instruments and a moving cursor: pipe organ, grand piano, choir,
   string, brass and woodwind quartets, flute or violin with piano, guitar, banjo and fiddle, harp, bells
   and more (16 ensembles), or choose any of about 50 instruments for each part, with adjustable hall
-  reverb.
+  reverb. Change the instruments while it plays and the music carries on.
+- If the speakers change, are unplugged or are taken over by another app, the sound comes back by itself
+  as soon as they're free again.
 - Tempo, count-in, metronome, repeat (the whole song or chosen measures).
 - Mute or solo soprano, alto, tenor or bass to practice one part.
 - **Practice tracks**: save audio with one part (soprano, alto, tenor or bass) loud in the middle and the

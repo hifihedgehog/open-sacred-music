@@ -115,6 +115,16 @@
                     <ComboBoxItem l:Tr.Content="Light on black" Tag="dark" /><ComboBoxItem l:Tr.Content="Dark on white" Tag="light" /><ComboBoxItem l:Tr.Content="Sepia" Tag="sepia" />
                 </ComboBox>
             </Grid>
+            <Grid Style="{StaticResource Card}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="One verse at a time" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Show only the verse being sung, turning to the next one as the music reaches it." Style="{StaticResource DescriptionStyle}" TextWrapping="Wrap" /></StackPanel>
+                <ToggleSwitch x:Name="PresenterOneVerseSwitch" Grid.Column="1" Toggled="PresenterOneVerse_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="One verse at a time" />
+            </Grid>
+            <Grid Style="{StaticResource Card}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"><TextBlock l:Tr.Text="Follow along" Style="{StaticResource CardTitle}" /><TextBlock l:Tr.Text="Highlight each syllable as it's sung, while the music plays from the notes (not a recording)." Style="{StaticResource DescriptionStyle}" TextWrapping="Wrap" /></StackPanel>
+                <ToggleSwitch x:Name="PresenterFollowSwitch" Grid.Column="1" Toggled="PresenterFollow_Toggled" l:Tr.OnContent="On" l:Tr.OffContent="Off" l:Tr.Name="Follow along" />
+            </Grid>
 
             <!-- Library -->
             <TextBlock l:Tr.Text="Library" Style="{StaticResource Group}" AutomationProperties.HeadingLevel="Level2" />

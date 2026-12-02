@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Այս պահին ոչ մի աուդիո սարք հնարավոր չէ օգտագործել։ Ստուգեք, որ բարձրախոսները կամ ականջակալները միացված են և չեն օգտագործվում այլ հավելվածի կողմից։",
+  "One verse at a time": "Միաժամանակ մեկ տուն",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ցուցադրել միայն երգվող տունը և անցնել հաջորդին, երբ երաժշտությունը հասնի դրան։",
+  "Follow along": "Միասին երգել",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ընդգծել յուրաքանչյուր վանկը, երբ այն երգվում է, մինչ երաժշտությունը նվագարկվում է նոտաներից (ոչ ձայնագրությունից)։",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Ընտրել ցուցադրվող և նվագարկվող տները՝ երաժշտության մեջ, խոսքերում, ցուցադրիչում և ամբողջական օրհներգում",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Նվագարկել օրհներգարանի նախաբանը տներից առաջ (հիշվում է այս երգի համար)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Նվագարկել օրհներգարանի նախաբանը ամբողջական օրհներգի տներից առաջ։ Յուրաքանչյուր երգ կարելի է տարբեր կերպ կարգավորել իր էջում։",

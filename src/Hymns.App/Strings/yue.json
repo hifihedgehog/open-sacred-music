@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "目前無法使用任何音訊裝置。請檢查喇叭或耳機是否已連接，並且沒有被其他應用程式佔用。",
+  "One verse at a time": "每次一節",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "只顯示正在唱的一節，音樂奏到下一節時便轉過去。",
+  "Follow along": "跟唱",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "逐個音節在唱出時標示出來，音樂按音符演奏（並非錄音）。",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "選擇要顯示和播放的詩節：在樂譜、歌詞、投影和整首聖詩中",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "在詩節前播放聖詩本的前奏（會為此歌曲記住）",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "播放整首聖詩時，在詩節前播放聖詩本的前奏。每首歌曲都可在其頁面上另行設定。",

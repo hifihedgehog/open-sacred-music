@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kunanqa mana ima audio dispositivopas apaykachakuyta atikunchu. Qhawariy parlantekuna utaq audífonokuna tinkisqa kasqankuta, mana huk appwan apaykachasqa kasqankutapas.",
+  "One verse at a time": "Sapa kuti huk estrofalla",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Takisqa estrofallata rikuchiy, musika qhipan estrofaman chayaqtintaq chayman riy.",
+  "Follow along": "Qatispa takiy",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Sapa silabata k'anchachiy takikusqanpi, musika notakunamanta tukakuchkaptin (mana grabaciónmantachu).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Rikuchisqa tukasqa estrofakunata akllay: musikapi, simikunapi, Rikuchiqpi, tukuy himnopipas",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Himnariopa introducciónninta estrofakuna ñawpaqta tukay (kay takipaq yuyarisqa)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Himnariopa introducciónninta tukuy himnopa estrofankuna ñawpaqta tukay. Sapa takitaqa paginanpi hukniray churakuyta atikun.",

@@ -160,7 +160,7 @@ public sealed class SongViewModel
     // ---------------- viewer messages ----------------
     public string LayoutKey => $"{Prefs.View}|{(Prefs.Verses is { } v ? string.Join(",", v) : "all")}|{Prefs.Transpose}:{Prefs.TransposeOctave}|{Prefs.Parts}";
 
-    public object Payload(string mode, string paper, bool large)
+    public object Payload(string mode, string paper, bool large, IReadOnlyList<int>? verseSel = null)
     {
         var o = Opened!;
         string view = Prefs.View;
@@ -187,7 +187,7 @@ public sealed class SongViewModel
             fit = mode == "present" || Prefs.Fit,
             paper,
             large,
-            verseSel = Prefs.Verses ?? [],
+            verseSel = verseSel ?? Prefs.Verses ?? [],
             layoutKey = LayoutKey,
             ink = ink == null ? null : new { json = ink },
         };

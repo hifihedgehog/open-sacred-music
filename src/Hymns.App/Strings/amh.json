@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "አሁን ምንም የድምፅ መሣሪያ መጠቀም አይቻልም። ድምፅ ማጉያዎች ወይም የጆሮ ማዳመጫዎች መገናኘታቸውንና በሌላ መተግበሪያ ጥቅም ላይ እንዳልዋሉ ያረጋግጡ።",
+  "One verse at a time": "በአንድ ጊዜ አንድ አንጓ",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "እየተዘመረ ያለውን አንጓ ብቻ ያሳያል፤ ሙዚቃው ቀጣዩ አንጓ ላይ ሲደርስ ወደ እሱ ይሸጋገራል።",
+  "Follow along": "ተከትሎ መዘመር",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "እያንዳንዱን ክፍለ ቃል ሲዘመር ያጎላል፤ ሙዚቃው የሚጫወተው ከኖታዎቹ ነው (ቅጂ አይደለም)።",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "የሚታዩትንና የሚጫወቱትን አንጓዎች ይምረጡ፦ በሙዚቃው፣ በግጥሞቹ፣ በአቅራቢው ላይ እና በሙሉ መዝሙሩ",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "ከአንጓዎቹ በፊት የመዝሙር መጽሐፉን መግቢያ አጫውት (ለዚህ መዝሙር ይታወሳል)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "ከሙሉ መዝሙሩ አንጓዎች በፊት የመዝሙር መጽሐፉን መግቢያ አጫውት። እያንዳንዱ መዝሙር በራሱ ገጽ ላይ በተለየ ሁኔታ ሊዘጋጅ ይችላል።",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Şu anda hiçbir ses aygıtı kullanılamıyor. Hoparlörlerin veya kulaklığın bağlı olduğunu ve başka bir uygulama tarafından kullanılmadığını denetleyin.",
+  "One verse at a time": "Bir seferde bir kıta",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Yalnızca söylenen kıtayı göster; müzik bir sonrakine ulaştığında ona geç.",
+  "Follow along": "Birlikte söyle",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Her heceyi söylenirken vurgula; müzik notalardan çalınır (kayıt değil).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Gösterilecek ve çalınacak kıtaları seçin: notalarda, sözlerde, sunum ekranında ve ilahinin tamamında",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Kıtalardan önce ilahi kitabındaki girişi çal (bu ilahi için hatırlanır)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "İlahinin tamamının kıtalarından önce ilahi kitabındaki girişi çal. Her ilahi kendi sayfasında farklı ayarlanabilir.",

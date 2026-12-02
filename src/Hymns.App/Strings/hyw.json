@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Այս պահուն ոչ մէկ ձայնային սարք կարելի չէ գործածել։ Ստուգեցէք, որ բարձրախօսները կամ ականջակալները միացուած են, եւ ուրիշ յաւելուած մը զանոնք չի գործածեր։",
+  "One verse at a time": "Մէկ տուն միանգամէն",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ցոյց տալ միայն երգուող տունը եւ անցնիլ յաջորդին, երբ երաժշտութիւնը հասնի անոր։",
+  "Follow along": "Միասին երգել",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ընդգծել իւրաքանչիւր վանկ, երբ կ՚երգուի, մինչ երաժշտութիւնը կը նուագուի նոտաներէն (ոչ ձայնագրութենէ)։",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Ընտրել ցուցադրուող եւ նուագուող տուները՝ երաժշտութեան մէջ, բառերուն մէջ, ցուցադրիչին վրայ եւ ամբողջ շարականին մէջ",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Նուագել շարականագիրքին ներածութիւնը տուներէն առաջ (կը յիշուի այս երգին համար)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Նուագել շարականագիրքին ներածութիւնը ամբողջ շարականին տուներէն առաջ։ Իւրաքանչիւր երգ կարելի է տարբեր ձեւով կարգաւորել իր էջին վրայ։",

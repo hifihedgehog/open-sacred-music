@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "ယခု အသုံးပြုနိုင်သော အသံကိရိယာ မရှိပါ။ စပီကာ သို့မဟုတ် နားကြပ် ချိတ်ဆက်ထားပြီး အခြားအက်ပ်က အသုံးပြုနေခြင်း မရှိကြောင်း စစ်ဆေးပါ။",
+  "One verse at a time": "တစ်ကြိမ်လျှင် အပိုဒ်တစ်ပိုဒ်",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "သီဆိုနေသော အပိုဒ်ကိုသာ ပြပြီး တေးဂီတ နောက်အပိုဒ်သို့ ရောက်သောအခါ ထိုအပိုဒ်သို့ ကူးပြောင်းပါမည်။",
+  "Follow along": "လိုက်ဆိုရန်",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "တေးဂီတကို နုတ်စ်မှ တီးခတ်နေစဉ် (အသံသွင်းချက် မဟုတ်) သီဆိုနေသော ဝဏ္ဏတစ်ခုချင်းစီကို မီးမောင်းထိုးပါ။",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "ပြသပြီး ဖွင့်မည့် အပိုဒ်များကို ရွေးပါ- တေးဂီတ၊ စာသား၊ တင်ပြမျက်နှာပြင်နှင့် ဓမ္မသီချင်း အပြည့်တွင်",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "အပိုဒ်များမတိုင်မီ ဓမ္မသီချင်းစာအုပ်၏ နိဒါန်းကို ဖွင့်ရန် (ဤသီချင်းအတွက် မှတ်ထားမည်)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "ဓမ္မသီချင်း အပြည့်၏ အပိုဒ်များမတိုင်မီ ဓမ္မသီချင်းစာအုပ်၏ နိဒါန်းကို ဖွင့်ပါ။ သီချင်းတစ်ပုဒ်ချင်းစီကို ၎င်း၏စာမျက်နှာတွင် ကွဲပြားစွာ သတ်မှတ်နိုင်သည်။",

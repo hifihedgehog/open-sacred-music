@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "現在使用できるオーディオ デバイスがありません。スピーカーまたはヘッドホンが接続されていて、ほかのアプリで使用されていないことを確認してください。",
+  "One verse at a time": "1 番ずつ表示",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "歌っている番だけを表示し、音楽が次の番に進むと切り替えます。",
+  "Follow along": "一緒に歌う",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "歌われる歌詞を 1 音ずつ強調表示します。音楽は録音ではなく楽譜から演奏されます。",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "表示・再生する節を選択: 楽譜、歌詞、プレゼンター、賛美歌全体",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "節の前に賛美歌集の前奏を再生 (この曲について記憶されます)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "賛美歌全体の節の前に賛美歌集の前奏を再生します。曲ごとに、その曲のページで個別に設定できます。",

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "در حال حاضر هیچ دستگاه صوتی قابل استفاده نیست. بررسی کنید که بلندگوها یا هدفون وصل باشند و برنامهٔ دیگری از آن‌ها استفاده نکند.",
+  "One verse at a time": "هر بار یک بند",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "فقط بندی که در حال خواندن است نمایش داده می‌شود و وقتی موسیقی به بند بعدی برسد، به آن می‌رود.",
+  "Follow along": "همخوانی",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "هر هجا هنگام خوانده شدن برجسته می‌شود، در حالی که موسیقی از روی نت‌ها پخش می‌شود (نه از صدای ضبط‌شده).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "بندهای نمایش‌داده‌شده و پخش‌شده را انتخاب کنید: در موسیقی، در متن، در نمایشگر ارائه و در کل سرود",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "پیش‌نوازی کتاب سرود را پیش از بندها پخش کن (برای این سرود به خاطر سپرده می‌شود)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "پیش‌نوازی کتاب سرود را پیش از بندهای کل سرود پخش کن. هر سرود را می‌توان در صفحهٔ خودش جداگانه تنظیم کرد.",

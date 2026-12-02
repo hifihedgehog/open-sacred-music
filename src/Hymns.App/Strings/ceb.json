@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Walay audio device nga magamit karon. Susiha nga nakakonektar ang mga speaker o headphone ug wala gigamit sa laing app.",
+  "One verse at a time": "Usa ka bersikulo matag higayon",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Ipakita lamang ang bersikulo nga gikanta, ug mobalhin sa sunod kon maabot na kini sa musika.",
+  "Follow along": "Pagsunod sa pag-awit",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "I-highlight ang matag silaba sa dihang kantahon kini, samtang ang musika motokar gikan sa mga nota (dili rekording).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Pilia ang mga bersikulo nga ipakita ug patokarahon: sa musika, sa mga pulong, sa presentasyon ug sa tibuok himno",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Patokara ang pasiuna sa himnaryo sa dili pa ang mga bersikulo (hinumdoman alang niini nga awit)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Patokara ang pasiuna sa himnaryo sa dili pa ang mga bersikulo sa tibuok himno. Ang matag awit mahimong lahi ang setting sa kaugalingon niini nga panid.",

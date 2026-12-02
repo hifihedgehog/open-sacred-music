@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Akukho sixhobo somsindo esinokusetyenziswa ngoku. Jonga ukuba izithethi okanye ii-headphone zixhunyiwe kwaye azisetyenziswa yenye i-app.",
+  "One verse at a time": "Ivesi enye ngexesha",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Bonisa kuphela ivesi ecululwayo, udlulele kwelandelayo xa umculo ufika kuyo.",
+  "Follow along": "Cula kunye",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Gqamisa inxalenye nganye yegama njengoko icululwa, ngelixa umculo udlalwa ukusuka kumanqaku (hayi irekhodi).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Khetha iivesi eziboniswayo nezidlalwayo: kumculo, kumazwi, kwisiboniso nakwiculo lonke",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Dlala intshayelelo yencwadi yamaculo phambi kweevesi (iya kukhunjulwa kule ngoma)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Dlala intshayelelo yencwadi yamaculo phambi kweevesi zeculo lonke. Ingoma nganye ingasetwa ngokwahlukileyo kwiphepha layo.",

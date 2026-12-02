@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Nta gikoresho cy'ijwi gishobora gukoreshwa ubu. Reba ko indangururamajwi cyangwa ecouteurs bicometse kandi bidakoreshwa n'indi porogaramu.",
+  "One verse at a time": "Igitero kimwe icyarimwe",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Erekana igitero kiri kuririmbwa gusa, ukajya ku gikurikiraho igihe umuziki ukigezeho.",
+  "Follow along": "Kurikira uririmba",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Garagaza buri mugemo uko uririmbwa, mu gihe umuziki ucurangwa uvuye ku nota (atari ijwi ryafashwe).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Hitamo ibitero byerekanwa kandi bicurangwa: mu muziki, mu magambo, kuri Iyerekana no mu ndirimbo yose",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Curanga intangiriro y'igitabo cy'indirimbo mbere y'ibitero (bibikwa kuri iyi ndirimbo)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Curanga intangiriro y'igitabo cy'indirimbo mbere y'ibitero by'indirimbo yose. Buri ndirimbo ishobora gushyirwaho ukundi ku ipaji yayo.",

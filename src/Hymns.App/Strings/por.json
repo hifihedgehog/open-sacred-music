@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Nenhum dispositivo de áudio pode ser usado agora. Verifique se os alto-falantes ou fones de ouvido estão conectados e não estão sendo usados por outro aplicativo.",
+  "One verse at a time": "Uma estrofe por vez",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Mostrar só a estrofe que está sendo cantada, passando para a próxima quando a música chegar nela.",
+  "Follow along": "Acompanhar a letra",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Destacar cada sílaba enquanto é cantada, com a música tocando pela partitura (não por uma gravação).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Escolha as estrofes exibidas e tocadas: na partitura, na letra, na apresentação e no hino completo",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Tocar a introdução do hinário antes das estrofes (lembrado para esta música)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Tocar a introdução do hinário antes das estrofes do hino completo. Cada música pode ser configurada de forma diferente em sua página.",

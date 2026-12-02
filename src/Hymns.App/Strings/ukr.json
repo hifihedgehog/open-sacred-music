@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Зараз не можна використати жоден аудіопристрій. Переконайтеся, що динаміки або навушники підключено і їх не використовує інша програма.",
+  "One verse at a time": "Один куплет за раз",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Показувати лише куплет, який співають, і переходити до наступного, коли до нього доходить музика.",
+  "Follow along": "Співати разом",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Виділяти кожен склад, коли його співають, а музика звучить за нотами (не запис).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Виберіть куплети, які показуються та відтворюються: у нотах, у словах, у демонстрації та у всьому гімні",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Відтворювати вступ зі збірки гімнів перед куплетами (запам'ятовується для цієї пісні)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Відтворювати вступ зі збірки гімнів перед куплетами всього гімну. Для кожної пісні це можна налаштувати окремо на її сторінці.",

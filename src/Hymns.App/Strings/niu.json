@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Nakai fai matini leo ka maeke ke fakaaoga mogonei. Kumikumi kia mauokafua kua matutaki e tau speaker po ke tau headphone mo e nakai fakaaoga he taha app.",
+  "One verse at a time": "Taha e matakupu he taha magaaho",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Fakakite ni e matakupu ne lologo, ti hiki ke he matakupu ka mui ka hoko ki ai e leo lologo.",
+  "Follow along": "Lologo fakalataha",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Fakamaama e tau vahega kupu takitaha ka lologo, he magaaho ne fakatagi e lologo mai he tau nota (nakai ko e fakamauaga leo).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Fifili e tau matakupu ne fakakite mo e fakatagi: he tau nota, tau kupu, he puipui fakakite mo e lologo tapu katoa",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Fakatagi e kamataaga he tohi lologo tapu ato hoko e tau matakupu (manatu ma e lologo nei)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Fakatagi e kamataaga he tohi lologo tapu ato hoko e tau matakupu he lologo tapu katoa. Kua maeke ke fakatoka kehekehe e lologo takitaha he hana lau.",

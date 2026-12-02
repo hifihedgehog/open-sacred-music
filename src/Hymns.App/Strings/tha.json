@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "ขณะนี้ไม่มีอุปกรณ์เสียงที่ใช้ได้ ตรวจสอบว่าได้เชื่อมต่อลำโพงหรือหูฟังไว้ และไม่ได้ถูกใช้งานโดยแอปอื่น",
+  "One verse at a time": "ทีละบท",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "แสดงเฉพาะบทที่กำลังร้อง และเปลี่ยนไปบทถัดไปเมื่อดนตรีเล่นถึง",
+  "Follow along": "ร้องตาม",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "เน้นแต่ละพยางค์ขณะที่ร้อง โดยดนตรีเล่นจากโน้ต (ไม่ใช่การบันทึกเสียง)",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "เลือกบทที่จะแสดงและเล่น: ในโน้ตดนตรี เนื้อร้อง จอนำเสนอ และเพลงสวดเต็มเพลง",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "เล่นท่อนนำจากหนังสือเพลงสวดก่อนบทต่างๆ (จดจำไว้สำหรับเพลงนี้)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "เล่นท่อนนำจากหนังสือเพลงสวดก่อนบทต่างๆ ของเพลงสวดเต็มเพลง แต่ละเพลงตั้งค่าแตกต่างกันได้ในหน้าของเพลงนั้น",

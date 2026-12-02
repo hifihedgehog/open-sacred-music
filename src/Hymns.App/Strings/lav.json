@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Pašlaik nevar izmantot nevienu audio ierīci. Pārbaudiet, vai skaļruņi vai austiņas ir pievienoti un tos neizmanto cita programma.",
+  "One verse at a time": "Pa vienam pantam",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Rādīt tikai dziedāto pantu un pāriet uz nākamo, kad mūzika līdz tam nonāk.",
+  "Follow along": "Dziedāt līdzi",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Izcelt katru zilbi, kad tā tiek dziedāta, kamēr mūzika tiek atskaņota no notīm (nevis ieraksts).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Izvēlieties rādāmos un atskaņojamos pantus: mūzikā, vārdos, prezentācijas ekrānā un visā dziesmā",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Atskaņot dziesmu grāmatas ievadu pirms pantiem (tiek atcerēts šai dziesmai)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Atskaņot dziesmu grāmatas ievadu pirms visas dziesmas pantiem. Katrai dziesmai to var iestatīt atšķirīgi tās lapā.",

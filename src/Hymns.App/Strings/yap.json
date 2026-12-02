@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Dariy ban'en ko lam ni ga rayog ni ngan fanay e chiney. Mu guy ko speaker ara headphone ni kan connect, ma da i fanay reb e app.",
+  "One verse at a time": "Taareb e vers u reb e ngiyal'",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Dag ni yigoo fare vers ni yibe tang, me yan nga reb ni bay u tomur u nap'an ni ke taw fare musik ngay.",
+  "Follow along": "Tang ni ga ulul",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Dag ni ga' gubin e ban'en ko thin u nap'an ni yibe tang, ma fare musik e be plei ko nota (ma gathi rekording).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Mel'eg e vers ni ra dag ma ra plei: u lan e musik, u lan e thin, u lan e sikrin ni ma dag nge u lan gubin e tang ni liyor",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Plei e tabolngin ko babyor ko tang ni liyor u m'on ko vers (ra lemnag ni fan ko re tang ney)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Plei e tabolngin ko babyor ko tang ni liyor u m'on ko vers ko gubin e tang ni liyor. Gubin e tang e rayog ni ngan ted rogon ni ba thil u lan e page rok.",

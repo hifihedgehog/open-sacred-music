@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ingen lydenhet kan brukes akkurat nå. Kontroller at høyttalere eller hodetelefoner er koblet til og ikke er i bruk av en annen app.",
+  "One verse at a time": "Ett vers om gangen",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Vis bare verset som synges, og gå videre til neste når musikken kommer dit.",
+  "Follow along": "Syng med",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Uthev hver stavelse mens den synges, når musikken spilles fra notene (ikke et opptak).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Velg versene som vises og spilles: i musikken, i teksten, i presentasjonen og i hele salmen",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Spill salmebokens innledning før versene (huskes for denne sangen)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Spill salmebokens innledning før versene i hele salmen. Hver sang kan stilles inn ulikt på sin egen side.",

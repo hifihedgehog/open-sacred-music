@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "දැන් කිසිදු ශ්‍රව්‍ය උපාංගයක් භාවිත කළ නොහැක. ස්පීකර් හෝ හෙඩ්ෆෝන් සම්බන්ධ කර ඇති බවත් වෙනත් යෙදුමක් විසින් භාවිත නොකරන බවත් පරීක්ෂා කරන්න.",
+  "One verse at a time": "වරකට එක් පදයක්",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "ගායනා වන පදය පමණක් පෙන්වන්න, සංගීතය ඊළඟ පදයට ළඟා වන විට එයට මාරු වේ.",
+  "Follow along": "සමඟ ගායනා කරන්න",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "ගායනා වන සෑම අක්ෂරයක්ම ඉස්මතු කරන්න, සංගීතය සංගීත සටහන්වලින් වාදනය වන අතරතුර (පටිගත කිරීමකින් නොව).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "පෙන්වන සහ වාදනය කරන පද තෝරන්න: සංගීතයේ, ගී පදවල, ප්‍රදර්ශකයේ සහ සම්පූර්ණ ගීතිකාවේ",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "පදවලට පෙර ගීතිකා පොතේ හැඳින්වීම වාදනය කරන්න (මෙම ගීතය සඳහා මතක තබා ගැනේ)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "සම්පූර්ණ ගීතිකාවේ පදවලට පෙර ගීතිකා පොතේ හැඳින්වීම වාදනය කරන්න. සෑම ගීතයක්ම එහි පිටුවේදී වෙනස් ලෙස සැකසිය හැක.",

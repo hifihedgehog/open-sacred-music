@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Kò sí ẹ̀rọ ohùn kankan tí a lè lò báyìí. Ṣàyẹ̀wò pé a ti so àwọn agbóhùnsáfẹ́fẹ́ tàbí ẹ̀rọ etí pọ̀, àti pé ohun èlò mìíràn kò sì ń lò wọ́n lọ́wọ́.",
+  "One verse at a time": "Ẹsẹ kan ní àkókò kan",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Fi ẹsẹ tí à ń kọ nìkan hàn, kí o sì lọ sí èyí tó kàn nígbà tí orin bá dé ibẹ̀.",
+  "Follow along": "Kọrin pẹ̀lú",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Fi sílébù kọ̀ọ̀kan hàn kedere bí a ti ń kọ ọ́, nígbà tí orin ń dún láti inú àwọn nọ́ọ̀tì (kì í ṣe àgbohùnsílẹ̀).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Yan àwọn ẹsẹ tí a ó fihàn tí a ó sì dún: nínú orin, nínú ọ̀rọ̀, lórí afihàn àti nínú gbogbo orin ìsìn",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Dún ìfihàn orin ti ìwé orin ìsìn ṣáájú àwọn ẹsẹ (a ó rántí rẹ̀ fún orin yìí)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Dún ìfihàn orin ti ìwé orin ìsìn ṣáájú àwọn ẹsẹ gbogbo orin ìsìn. A lè ṣètò orin kọ̀ọ̀kan lọ́tọ̀ ní ojú-ìwé rẹ̀.",

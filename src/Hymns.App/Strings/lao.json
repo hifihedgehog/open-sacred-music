@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "ບໍ່ມີອຸປະກອນສຽງທີ່ໃຊ້ໄດ້ໃນຕອນນີ້. ກວດເບິ່ງວ່າລຳໂພງ ຫຼື ຫູຟັງເຊື່ອມຕໍ່ຢູ່ ແລະ ບໍ່ໄດ້ຖືກໃຊ້ໂດຍແອັບອື່ນ.",
+  "One verse at a time": "ເທື່ອລະບົດ",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "ສະແດງສະເພາະບົດທີ່ກຳລັງຮ້ອງ ແລະ ປ່ຽນໄປບົດຕໍ່ໄປເມື່ອດົນຕີມາຮອດ.",
+  "Follow along": "ຮ້ອງຕາມ",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "ເນັ້ນແຕ່ລະພະຍາງຂະນະທີ່ຮ້ອງ ໃນຂະນະທີ່ດົນຕີຫຼິ້ນຈາກໂນ້ດ (ບໍ່ແມ່ນສຽງບັນທຶກ).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "ເລືອກບົດທີ່ສະແດງ ແລະ ຫຼິ້ນ: ໃນດົນຕີ, ເນື້ອເພງ, ຈໍສະແດງ ແລະ ເພງສວດເຕັມ",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "ຫຼິ້ນທ່ອນນຳຂອງປຶ້ມເພງສວດກ່ອນບົດເພງ (ຈື່ໄວ້ສຳລັບເພງນີ້)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "ຫຼິ້ນທ່ອນນຳຂອງປຶ້ມເພງສວດກ່ອນບົດຂອງເພງສວດເຕັມ. ແຕ່ລະເພງສາມາດຕັ້ງຄ່າແຕກຕ່າງກັນໄດ້ຢູ່ໃນໜ້າຂອງມັນ.",

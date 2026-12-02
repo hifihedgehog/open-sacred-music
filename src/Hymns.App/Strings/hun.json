@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Most egyetlen hangeszköz sem használható. Ellenőrizze, hogy a hangszórók vagy a fejhallgató csatlakoztatva van-e, és nem használja-e őket egy másik alkalmazás.",
+  "One verse at a time": "Egyszerre egy versszak",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Csak az éppen énekelt versszakot mutatja, és a következőre lapoz, amikor a zene odaér.",
+  "Follow along": "Együtténeklés",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Kiemeli az egyes szótagokat, ahogy éneklik, miközben a zene a kottából szól (nem felvételről).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "A megjelenített és lejátszott versszakok kiválasztása: a kottában, a szövegben, a kivetítőn és a teljes himnuszban",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Az énekeskönyv bevezetőjének lejátszása a versszakok előtt (ennél a dalnál megjegyezve)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Az énekeskönyv bevezetőjének lejátszása a teljes himnusz versszakai előtt. Minden dal a saját oldalán külön beállítható.",

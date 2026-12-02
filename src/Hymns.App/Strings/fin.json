@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Mitään äänilaitetta ei voi käyttää juuri nyt. Tarkista, että kaiuttimet tai kuulokkeet on liitetty eikä mikään muu sovellus käytä niitä.",
+  "One verse at a time": "Yksi säkeistö kerrallaan",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Näytä vain laulettava säkeistö ja siirry seuraavaan, kun musiikki etenee siihen.",
+  "Follow along": "Laula mukana",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Korosta jokainen tavu sitä laulettaessa, kun musiikki soi nuoteista (ei tallenteelta).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Valitse näytettävät ja soitettavat säkeistöt: nuoteissa, sanoissa, esitysnäytöllä ja koko laulussa",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Soita laulukirjan johdanto ennen säkeistöjä (muistetaan tälle laululle)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Soita laulukirjan johdanto ennen koko laulun säkeistöjä. Jokaisen laulun voi asettaa eri tavalla sen omalla sivulla.",

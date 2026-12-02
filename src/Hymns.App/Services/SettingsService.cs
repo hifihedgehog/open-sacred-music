@@ -31,6 +31,10 @@ public sealed partial class AppSettings : ObservableObject
     [ObservableProperty] public partial string PresenterContent { get; set; } = "words"; // words | music
     [ObservableProperty] public partial string? PresenterDisplay { get; set; }
     [ObservableProperty] public partial string PresenterPaper { get; set; } = "dark";
+    /// <summary>The presenter shows one verse at a time: the one being sung (else the first chosen).</summary>
+    [ObservableProperty] public partial bool PresenterOneVerse { get; set; }
+    /// <summary>The presenter highlights each syllable as it's sung (when the music plays from the notes).</summary>
+    [ObservableProperty] public partial bool PresenterFollow { get; set; }
     [ObservableProperty] public partial string? WatchFolder { get; set; }
     [ObservableProperty] public partial string LibraryCollection { get; set; } = "hymns";
     /// <summary>The language last browsed on the Church music page (the Church's code, such as "spa").</summary>

@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Does dim dyfais sain y gellir ei ddefnyddio ar hyn o bryd. Gwiriwch fod seinyddion neu glustffonau wedi'u cysylltu ac nad oes ap arall yn eu defnyddio.",
+  "One verse at a time": "Un pennill ar y tro",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Dangos dim ond y pennill sy'n cael ei ganu, gan symud i'r nesaf pan fydd y gerddoriaeth yn ei gyrraedd.",
+  "Follow along": "Canu gyda'r geiriau",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Amlygu pob sillaf wrth iddi gael ei chanu, tra bo'r gerddoriaeth yn chwarae o'r nodau (nid recordiad).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Dewiswch y penillion a ddangosir ac a chwaraeir: yn y gerddoriaeth, yn y geiriau, ar y cyflwynydd ac yn yr emyn llawn",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Chwarae rhagarweiniad y llyfr emynau cyn y penillion (cofir hyn ar gyfer y gân hon)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Chwarae rhagarweiniad y llyfr emynau cyn penillion yr emyn llawn. Gellir gosod pob cân yn wahanol ar ei thudalen ei hun.",

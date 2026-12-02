@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ara no es pot fer servir cap dispositiu d'àudio. Comproveu que els altaveus o els auriculars estiguin connectats i que cap altra aplicació no els estigui fent servir.",
+  "One verse at a time": "Una estrofa cada vegada",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Mostra només l'estrofa que s'està cantant i passa a la següent quan la música hi arriba.",
+  "Follow along": "Seguiment de la lletra",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Ressalta cada síl·laba a mesura que es canta, mentre la música sona a partir de les notes (no d'un enregistrament).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Tria les estrofes que es mostren i es toquen: a la música, a la lletra, al presentador i a l'himne complet",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Toca la introducció de l'himnari abans de les estrofes (es recorda per a aquesta cançó)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Toca la introducció de l'himnari abans de les estrofes de l'himne complet. Cada cançó es pot configurar de manera diferent a la seva pàgina.",

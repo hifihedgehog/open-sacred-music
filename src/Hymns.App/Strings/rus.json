@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Сейчас нельзя использовать ни одно звуковое устройство. Убедитесь, что динамики или наушники подключены и не заняты другим приложением.",
+  "One verse at a time": "По одному куплету",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Показывать только исполняемый куплет и переходить к следующему, когда до него доходит музыка.",
+  "Follow along": "Следить за текстом",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Выделять каждый слог по мере пения, пока музыка воспроизводится по нотам (а не из записи).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Выберите куплеты для показа и воспроизведения: в нотах, в тексте, в демонстрации и во всём гимне",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Играть вступление из сборника гимнов перед куплетами (запоминается для этой песни)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Играть вступление из сборника гимнов перед куплетами всего гимна. Для каждой песни можно задать свою настройку на её странице.",

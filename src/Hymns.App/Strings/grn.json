@@ -1,4 +1,9 @@
 {
+  "No audio device can be used right now. Check that speakers or headphones are connected and not in use by another app.": "Ndaipóri ikatúva ojepuru ko'ág̃a aparato pu rehegua. Ehecha parlante térã auricular oñembojoajúpa ha ndojepurúi ambue aplicación-pe.",
+  "One verse at a time": "Estrofa peteĩteĩ",
+  "Show only the verse being sung, turning to the next one as the music reaches it.": "Hechauka-nte estrofa ojepurahéiva ko'ág̃a, ha ohasa ambuépe música og̃uahẽ vove upépe.",
+  "Follow along": "Epurahéi oñondive",
+  "Highlight each syllable as it's sung, while the music plays from the notes (not a recording).": "Mbojekuaave peteĩteĩ sílaba ojepurahéi jave, música opu aja notakuéragui (ndaha'éi grabación).",
   "Choose the verses shown and played: in the music, the words, on the presenter and in the full hymn": "Eiporavo estrofa ojehechaukáva ha opúva: mba'epúpe, letrápe, Hechaukahápe ha himno pukukuépe",
   "Play the hymnbook's introduction before the verses (remembered for this song)": "Emopu himnario introducción estrofa mboyve (oñeñongatu ko purahéipe guarã)",
   "Play the hymnbook's introduction before the verses of the full hymn. Each song can be set differently on its page.": "Emopu himnario introducción himno pukukue estrofa mboyve. Peteĩteĩ purahéi ikatu oñemohenda iñambuéva ikuatiaroguépe.",
