@@ -54,10 +54,12 @@ function Save-Tile([int]$w, [int]$h, [string]$name, [float]$glyphScale) {
 }
 
 foreach ($s in @(@(100, 44), @(125, 55), @(150, 66), @(200, 88), @(400, 176))) { Save-Square44 $s[1] "Square44x44Logo.scale-$($s[0]).png" $true }
+# Windows shows the "unplated" sizes in Start, the taskbar and search. They carry the same blue plate as
+# the window icon, so the app looks the same everywhere (and a bare blue note would vanish on a dark taskbar).
 foreach ($t in 16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256) {
   Save-Square44 $t "Square44x44Logo.targetsize-$t.png" $true
-  Save-Square44 $t "Square44x44Logo.altform-unplated_targetsize-$t.png" $false
-  Save-Square44 $t "Square44x44Logo.altform-lightunplated_targetsize-$t.png" $false
+  Save-Square44 $t "Square44x44Logo.altform-unplated_targetsize-$t.png" $true
+  Save-Square44 $t "Square44x44Logo.altform-lightunplated_targetsize-$t.png" $true
 }
 foreach ($s in @(@(100, 1), @(200, 2), @(400, 4))) {
   Save-Tile (150 * $s[1]) (150 * $s[1]) "Square150x150Logo.scale-$($s[0]).png" 0.42
