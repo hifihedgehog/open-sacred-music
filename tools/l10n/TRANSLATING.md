@@ -49,7 +49,7 @@ Write `src/Hymns.App/Strings/<code>.json` as UTF-8 JSON, one object:
    - Keep sentence punctuation; trailing `…` means "opens a dialog" and stays.
 6. **Musical terms.** Use the standard musical vocabulary in your language: key, semitone, measure, tempo, soprano, alto, tenor, bass, descant, count-in, metronome, verse, chorus.
 7. **Instrument names.** These are General MIDI sounds; translate them as instrument names.
-8. **No Amen.** Never add words that aren't in the English.
+8. **Nothing added.** Never add words that aren't in the English.
 9. **If a string truly can't be translated,** give your best rendering anyway. Never leave English unless the English word is what speakers of your language actually use.
 
 ## Check
