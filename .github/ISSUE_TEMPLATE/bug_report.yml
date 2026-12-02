@@ -10,7 +10,7 @@ body:
     attributes:
       label: App version
       description: Shown in Settings › About.
-      placeholder: "2.7.3"
+      placeholder: "2.7.4"
     validations:
       required: true
   - type: input

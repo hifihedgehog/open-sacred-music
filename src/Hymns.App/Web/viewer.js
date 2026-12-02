@@ -649,7 +649,10 @@
     function unmark() {
       if (marked && marked.span.isConnected) marked.span.textContent = marked.plain;
       marked = null;
-      if (svgMarked) { for (const node of svgMarked) { try { node.style.fill = ""; } catch { } } svgMarked = null; }
+      if (svgMarked) {
+        for (const node of svgMarked) { try { if (node.tagName === "rect") node.remove(); else node.style.fill = ""; } catch { } }
+        svgMarked = null;
+      }
     }
 
     /** The letters of the syllable sung at key and of the next ones (count in all) in this verse's lyrics. */
@@ -704,9 +707,20 @@
         }
         if (!nodes.length) return;
         unmark();
-        // The accent colour (a dark page draws the music inverted, which turns it light).
-        for (const node of nodes) node.style.fill = "#006184";
-        svgMarked = nodes;
+        // A box in the accent colour behind the syllable, its letters white (as in the words view). A dark
+        // page draws the music inverted, which turns this into dark letters on a bright blue box.
+        const box = st.paper === "dark" ? "#006CBA" : "#006184";
+        svgMarked = [];
+        for (const node of nodes) {
+          const b = node.getBBox(), pad = b.height * 0.12;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", b.x - pad); rect.setAttribute("y", b.y - pad);
+          rect.setAttribute("width", b.width + 2 * pad); rect.setAttribute("height", b.height + 2 * pad);
+          rect.setAttribute("rx", pad); rect.setAttribute("fill", box);
+          node.parentNode.insertBefore(rect, node);
+          node.style.fill = "#FFFFFF";
+          svgMarked.push(node, rect);
+        }
       } catch { }
     }
 
